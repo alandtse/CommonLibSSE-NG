@@ -152,6 +152,10 @@ function(commonlib_resolve_prebuilt out_dir)
         return()
     endif()
 
+    if(DEFINED COMMONLIB_PREBUILT AND NOT COMMONLIB_PREBUILT)
+        return()
+    endif()
+
     # explicit override: a consumer (or this repo's self-test) points at an extracted bundle.
     # Incomplete falls through to auto-fetch (existing behavior); toolset-incompatible returns
     # empty instead, so it doesn't silently auto-fetch an unrelated tag.
@@ -166,9 +170,6 @@ function(commonlib_resolve_prebuilt out_dir)
         endif()
     endif()
 
-    if(DEFINED COMMONLIB_PREBUILT AND NOT COMMONLIB_PREBUILT)
-        return()
-    endif()
     if(NOT (DEFINED ENV{GITHUB_ACTIONS} OR COMMONLIB_PREBUILT))
         return()
     endif()
