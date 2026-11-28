@@ -1081,7 +1081,19 @@ namespace RE
 		// this many bytes.
 		static constexpr std::size_t kAE1799ShiftBytes = 0x8;
 
-		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(PLAYER_RUNTIME_DATA, GetPlayerRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x3D8, REL::VersionShift(0x3E0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+#ifndef EXCLUSIVE_SKYRIM_VR
+		// SE/AE only; VR scatters these members, use the per-member accessors
+		[[nodiscard]] inline PLAYER_RUNTIME_DATA& GetPlayerRuntimeData() noexcept
+		{
+			assert(!REL::Module::IsVR() && "GetPlayerRuntimeData() has no VR layout");
+			return REL::RelocateMemberIfNewer<PLAYER_RUNTIME_DATA>(SKSE::RUNTIME_SSE_1_6_629, this, 0x3D8, REL::VersionShift(0x3E0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+		}
+		[[nodiscard]] inline const PLAYER_RUNTIME_DATA& GetPlayerRuntimeData() const noexcept
+		{
+			return const_cast<PlayerCharacter*>(this)->GetPlayerRuntimeData();
+		}
+#endif
+
 		// VR's block starts 0x18 later than SE's 0x3D8 anchor (3 extra VR-only BSTEventSink members);
 		// matches GetVRNodeData's own 0x3F0 anchor below.
 		VR_ONLY_POINTER_ACCESSOR(VR_PLAYER_RUNTIME_DATA, GetVRPlayerRuntimeData, 0x3F0);

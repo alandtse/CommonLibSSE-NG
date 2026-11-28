@@ -22,7 +22,7 @@ namespace RE
 		inline static constexpr auto      VTABLE = VTABLE_Console;
 		constexpr static std::string_view MENU_NAME = "Console";
 
-		// AE only
+		// AE 1.6.1130 and newer only
 		struct EXTENDED_CONSOLE_DATA
 		{
 #define EXTENDED_CONSOLE_DATA_CONTENT                            \
@@ -34,10 +34,10 @@ namespace RE
 
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                \
-	BSTArray<void*> unk00; /* 00 -- element type unknown */ \
-	std::uint32_t   unk18; /* 18 */                         \
-	std::uint8_t    unk1C; /* 1C */
+#define RUNTIME_DATA_CONTENT                                                  \
+	BSTArray<ObjectRefHandle> pickedRefs;            /* 00 */                 \
+	std::int32_t              currentPickedRefIndex; /* 18 -- -1 when none */ \
+	std::uint8_t              unk1C;                 /* 1C */
 
 			RUNTIME_DATA_CONTENT
 		};
@@ -59,7 +59,7 @@ namespace RE
 
 		[[nodiscard]] inline RUNTIME_DATA& GetRuntimeData() noexcept
 		{
-			const auto offset = REL::Relocate(0x38, 0x30, 0x48);
+			const auto offset = REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_6_1130) ? 0x30 : REL::Relocate(0x38, 0x38, 0x48);
 			return REL::RelocateMember<RUNTIME_DATA>(this, offset, offset);
 		}
 
@@ -68,19 +68,19 @@ namespace RE
 			return const_cast<Console*>(this)->GetRuntimeData();
 		}
 
-		// nullptr on AE
+		// nullptr on AE 1.6.1130 and newer
 		[[nodiscard]] inline void** GetOpcode() noexcept
 		{
-			if (REL::Module::IsAE()) {
+			if (REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_6_1130)) {
 				return nullptr;
 			}
 			return &REL::RelocateMember<void*>(this, 0x30, 0x40);
 		}
 
-		// nullptr on SE and VR
+		// nullptr before AE 1.6.1130, and on SE and VR
 		[[nodiscard]] inline EXTENDED_CONSOLE_DATA* TryGetExtendedConsoleData() noexcept
 		{
-			if (!REL::Module::IsAE()) {
+			if (!REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_6_1130)) {
 				return nullptr;
 			}
 			return &REL::RelocateMember<EXTENDED_CONSOLE_DATA>(this, 0x4D, 0x4D);
@@ -95,16 +95,13 @@ namespace RE
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR)
 		void* opcode;          // 30, 40
 		RUNTIME_DATA_CONTENT;  // 38, 48
-#elif defined(EXCLUSIVE_SKYRIM_AE)
-		RUNTIME_DATA_CONTENT;           // 30
-		EXTENDED_CONSOLE_DATA_CONTENT;  // 4D
 #endif
 
 	protected:
 		void
 			SetSelectedRef_Impl(ObjectRefHandle& a_handle);
 	};
-	STATIC_ASSERT_SIZE(Console, 0x58, 0x50, 0x68, 0x30, 0x30);
+	STATIC_ASSERT_SIZE(Console, 0x58, 0x30, 0x68, 0x30, 0x30);
 }
 #undef RUNTIME_DATA_CONTENT
 #undef EXTENDED_CONSOLE_DATA_CONTENT

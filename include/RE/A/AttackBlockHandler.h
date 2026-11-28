@@ -9,13 +9,15 @@
 
 namespace RE
 {
+	class Setting;
+
 	struct AttackBlockHandler : public HeldStateHandler
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_AttackBlockHandler;
 		inline static constexpr auto VTABLE = VTABLE_AttackBlockHandler;
 
-		enum class AttackType : std::uint8_t
+		enum class AttackType : std::uint32_t
 		{
 			kRight = 0,
 			kLeft = 1,
@@ -32,50 +34,56 @@ namespace RE
 		void SetHeldStateActive(bool a_flag) override;                                  // 08
 #endif
 
+#define ATTACK_BLOCK_RUNTIME_DATA_CONTENT      \
+	std::uint64_t heldTimeMs; /* 18, 60, 58 */ \
+	BSFixedString controlID;  /* 20, 68, 60 */
+
+#define ATTACK_BLOCK_ATTACK_DATA_CONTENT        \
+	AttackType    attackType;  /* 28, 70, 9C */ \
+	std::uint32_t attackCount; /* 2C, 74, A0 */
+
+#define ATTACK_BLOCK_STATE_DATA_CONTENT                        \
+	Setting*      initialPowerAttackDelay;    /* 30, 78, A8 */ \
+	Setting*      subsequentPowerAttackDelay; /* 38, 80, B0 */ \
+	bool          ignore;                     /* 40, 88, B8 */ \
+	bool          unk41;                      /* 41, 89, B9 */ \
+	bool          heldLeft;                   /* 42, 8A, BA */ \
+	bool          heldRight;                  /* 43, 8B, BB */ \
+	std::uint32_t unk44;                      /* 44, 8C, BC */
+
 #if defined(ENABLE_SKYRIM_AE) || defined(SKYRIM_CROSS_VR)
-		// member offsets are SE; add 0x48 on VR and 0x40 on AE 1.7.99
+		// offsets are SE, VR, AE 1.7.99+
 		struct RUNTIME_DATA
 		{
-			std::uint32_t heldTimeMs;                  // 18
-			std::uint32_t unk1C;                       // 1C
-			BSFixedString controlID;                   // 20
-			AttackType    attackType;                  // 28
-			std::uint8_t  pad29;                       // 29
-			std::uint16_t pad2A;                       // 2A
-			std::uint8_t  attackCount;                 // 2C
-			float         initialPowerAttackDelay;     // 30
-			std::uint32_t pad34;                       // 34
-			float         subsequentPowerAttackDelay;  // 38
-			bool          ignore;                      // 3C
-			bool          unk41;                       // 3D
-			bool          heldLeft;                    // 3E
-			bool          heldRight;                   // 3F
-			std::uint32_t unk44;                       // 40
+			ATTACK_BLOCK_RUNTIME_DATA_CONTENT
+		};
+
+		struct ATTACK_DATA
+		{
+			ATTACK_BLOCK_ATTACK_DATA_CONTENT
+		};
+
+		struct STATE_DATA
+		{
+			ATTACK_BLOCK_STATE_DATA_CONTENT
 		};
 
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(RUNTIME_DATA, GetRuntimeData, SKSE::RUNTIME_SSE_1_7_99, 0x18, 0x60, 0x58);
+		RUNTIME_MEMBER_ACCESSOR_VERSIONED(ATTACK_DATA, GetAttackData, SKSE::RUNTIME_SSE_1_7_99, 0x28, 0x70, 0x9C);
+		RUNTIME_MEMBER_ACCESSOR_VERSIONED(STATE_DATA, GetStateData, SKSE::RUNTIME_SSE_1_7_99, 0x30, 0x78, 0xA8);
 
 	private:
 		std::uint8_t _pad18[0xA8];  // 18
 #else
 	public:
 		// members
-		std::uint32_t heldTimeMs;                  // 18
-		std::uint32_t unk1C;                       // 1C
-		BSFixedString controlID;                   // 20
-		AttackType    attackType;                  // 28
-		std::uint8_t  pad29;                       // 29
-		std::uint16_t pad2A;                       // 2A
-		std::uint8_t  attackCount;                 // 2C
-		float         initialPowerAttackDelay;     // 30
-		std::uint32_t pad34;                       // 34
-		float         subsequentPowerAttackDelay;  // 38
-		bool          ignore;                      // 3C
-		bool          unk41;                       // 3D
-		bool          heldLeft;                    // 3E
-		bool          heldRight;                   // 3F
-		std::uint32_t unk44;                       // 40
+		ATTACK_BLOCK_RUNTIME_DATA_CONTENT
+		ATTACK_BLOCK_ATTACK_DATA_CONTENT
+		ATTACK_BLOCK_STATE_DATA_CONTENT
 #endif
 	};
 	STATIC_ASSERT_SIZE(AttackBlockHandler, 0x48, 0xC0, 0x90, SIZE_UNDEFINED, 0xC0);
 }
+#undef ATTACK_BLOCK_RUNTIME_DATA_CONTENT
+#undef ATTACK_BLOCK_ATTACK_DATA_CONTENT
+#undef ATTACK_BLOCK_STATE_DATA_CONTENT
