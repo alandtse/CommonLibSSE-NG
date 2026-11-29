@@ -94,7 +94,5 @@
       ]
     }
   },
-  "default-features": [
-    "tests"
-  ]
+  "default-features": ["tests"]
 }

@@ -1,13 +1,11 @@
 include(FetchContent)
 
-# Fallback when find_package(commonlib-shared) is unavailable (e.g. add_subdirectory
-# consumers whose vcpkg manifest doesn't declare the overlay port). Fetches the
-# pinned libxse/commonlib-shared archive and builds only its REX subset, keeping
-# CommonLibSSE-NG's multi-runtime REL implementation isolated from commonlib-shared's REL.
+include("${CMAKE_CURRENT_LIST_DIR}/ports/commonlib-shared/pin.cmake")
+
 FetchContent_Declare(
 	commonlib_shared
-	URL https://github.com/libxse/commonlib-shared/archive/def5f6c93db28d20307d8e55a62118fc1c4f0b6c.tar.gz
-	URL_HASH SHA512=79e7fed14f077daa1903a5aa45763e8babc66c81fa32e37836adedc9c7e098779bfcfd787dfdb8a7183fc3b1bb75995786270b954b4b356ceb623c947e2e372d
+	URL "https://github.com/libxse/commonlib-shared/archive/${COMMONLIB_SHARED_REF}.tar.gz"
+	URL_HASH "SHA512=${COMMONLIB_SHARED_SHA512}"
 	SOURCE_SUBDIR include/REX
 )
 FetchContent_MakeAvailable(commonlib_shared)
@@ -17,6 +15,7 @@ file(COPY "${commonlib_shared_SOURCE_DIR}/include/REX" DESTINATION "${_commonlib
 
 include("${commonlib_shared_SOURCE_DIR}/res/cmake/sourcelist.cmake")
 set(_commonlib_shared_sources)
+# Of upstream's REL only Utility.cpp is built: the rest would shadow NG's multi-runtime REL.
 foreach(_entry IN LISTS SOURCES)
 	if(_entry MATCHES "^src/REX/.*\\.cpp$" OR _entry MATCHES "^src/REL/Utility\\.cpp$")
 		list(APPEND _commonlib_shared_sources "${commonlib_shared_SOURCE_DIR}/${_entry}")

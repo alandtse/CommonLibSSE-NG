@@ -43,9 +43,7 @@ package("commonlib-shared")
     end)
 
     on_install("windows", function(package)
-        -- CommonLibSSE-NG provides its own multi-runtime REL implementation (SE/AE/VR);
-        -- keep include/REL readable while building FModule.cpp and src/REL/Utility.cpp for
-        -- WriteSafeData, while stripping other single-runtime REL sources and all installed REL headers.
+        -- Installed REL headers would shadow NG's multi-runtime REL; the build itself still needs them.
         for _, file in ipairs(os.files("src/REL/*.cpp")) do
             if path.filename(file) ~= "Utility.cpp" then
                 os.tryrm(file)
@@ -277,7 +275,7 @@ target("commonlibsse-ng", function()
             local got = has_config(opt) and true or false
             if got ~= want then
                 raise("prebuilt commonlibsse-ng.lib requires %s=%s, but the consumer has %s=%s. "
-                    .. "Match the baked config (skyrim all; rex_json/toml off; patch safety on; see PREBUILT.md) "
+                    .. "Match the baked config (skyrim all; patch safety on; see PREBUILT.md) "
                     .. "or build from source.", opt, want and "y" or "n", opt, got and "y" or "n")
             end
         end

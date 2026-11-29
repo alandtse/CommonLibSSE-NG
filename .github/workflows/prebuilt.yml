@@ -287,7 +287,7 @@ jobs:
           Copy-Item extern/openvr/lib/win64/openvr_api.lib "$stage/lib/"
           Copy-Item PREBUILT.md "$stage/"
           Copy-Item licenses/LICENSE-hde64.txt "$stage/"
-          # Stamp the toolset (Prebuilt.cmake's compatibility gate); the file-version
+          # Stamp the toolset version (Prebuilt.cmake's compatibility gate); the file-version
           # resource, not the usage banner, is locale-independent and matches CMake's own format.
           $clPath = (Get-Command cl.exe -ErrorAction Stop).Source
           $clVersion = (Get-Item $clPath).VersionInfo.FileVersion

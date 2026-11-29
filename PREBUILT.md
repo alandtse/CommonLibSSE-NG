@@ -42,9 +42,9 @@ consumer **must** build with a compatible setup:
 
 - Compatible options: keep the `skyrim_*` runtimes **all on** (they default on and are the
   one layout-critical axis — disabling a runtime is **not** served, build from source). Every
-  REX config (`commonlib_ini`/`commonlib_json`/`commonlib_toml`/`commonlib_random`) and `skse_xbyak` is additive and **all baked**,
-  so the lib is a full superset: a consumer may enable any combination (or none) and still
-  link — the symbols are present regardless.
+  REX config (`commonlib_ini`/`commonlib_json`/`commonlib_toml`/`commonlib_random`) and
+  `skse_xbyak` is additive: xmake builds `commonlib-shared` for the REX configs the consumer
+  picks and `skse_xbyak` is baked into the bundle, so any combination (or none) links.
 - Same mode/ABI: xmake `releasedbg` (release CRT `/MD`, `NDEBUG`). No `debug` bundle
   is published. A true `debug` build must compile from source.
 - Patch diagnostics are compiled into the bundle. To disable them with
@@ -76,8 +76,8 @@ target("my-plugin")
 
 `includes()` runs the bundled `xmake.lua`, which sees `lib/commonlibsse-ng.lib` and
 switches to prebuilt mode — same target, same `commonlibsse-ng.plugin` rule, same
-transitive deps (`commonlib-shared`, `directxmath`, `directxtk`, `spdlog`, `simpleini`,
-`xbyak`, `rapidcsv`), just no CommonLib recompile.
+transitive deps (`commonlib-shared`, `directxmath`, `directxtk`, `spdlog`, `xbyak`,
+`rapidcsv`), just no CommonLib recompile.
 
 ## Automatic fetch on a clean release tag (no bundle swap needed)
 

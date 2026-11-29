@@ -33,7 +33,6 @@ expect("msvc consumer, same toolset" MSVC MSVC 19.44.35300 "${_tmp}/msvc19_44" T
 expect("msvc consumer, other toolset" MSVC MSVC 19.50.1 "${_tmp}/msvc19_44" FALSE)
 expect("other compiler, unstamped bundle" GNU GNU 14.2.0 "${_tmp}/legacy" FALSE)
 
-# Verify _commonlib_prebuilt_complete requires commonlib-shared.lib alongside CommonLibSSE.lib.
 set(_complete_dir "${_tmp}/complete")
 file(MAKE_DIRECTORY "${_complete_dir}/include" "${_complete_dir}/lib" "${_complete_dir}/extern/openvr/headers")
 file(WRITE "${_complete_dir}/lib/CommonLibSSE.lib" "")
