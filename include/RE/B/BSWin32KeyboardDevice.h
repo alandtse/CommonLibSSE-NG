@@ -26,14 +26,14 @@ namespace RE
 		[[nodiscard]] Key  RemapNumpadKey(REX::W32::DIK a_key);
 
 		// VR note: own members start at 0x70 (SE) / 0x78 (VR) due to BSIInputDevice unk08.
+		// VR ends after curState; capsLockOn is flat only.
 		struct RUNTIME_DATA
 		{
 #define RUNTIME_DATA_CONTENT                                 \
 	REX::W32::IDirectInput8A*    dInputDevice;     /* 070 */ \
 	REX::W32::DIDEVICEOBJECTDATA diObjData[10];    /* 078 */ \
 	std::uint8_t                 prevState[0x100]; /* 168 */ \
-	std::uint8_t                 curState[0x100];  /* 268 */ \
-	bool                         capsLockOn;       /* 368 */
+	std::uint8_t                 curState[0x100];  /* 268 */
             RUNTIME_DATA_CONTENT
 		};
 
@@ -41,7 +41,12 @@ namespace RE
 #ifndef SKYRIM_CROSS_VR
 		// members
 		RUNTIME_DATA_CONTENT
+#	ifndef ENABLE_SKYRIM_VR
+		bool capsLockOn;  // 368
+#	endif
 #endif
+
+		SE_ONLY_POINTER_ACCESSOR(bool, GetCapsLockOn, 0x368);
 
 	protected:
 	};
@@ -49,6 +54,6 @@ namespace RE
 	STATIC_ASSERT_OFFSET(BSWin32KeyboardDevice, prevState, 0x168, 0x170);
 	STATIC_ASSERT_OFFSET(BSWin32KeyboardDevice, curState, 0x268, 0x270);
 #endif
-	STATIC_ASSERT_SIZE(BSWin32KeyboardDevice, 0x370, 0x370, 0x378, 0x8);
+	STATIC_ASSERT_SIZE(BSWin32KeyboardDevice, 0x370, 0x370, 0x370, 0x8);
 }
 #undef RUNTIME_DATA_CONTENT

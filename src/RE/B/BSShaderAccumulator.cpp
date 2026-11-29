@@ -6,7 +6,7 @@ namespace RE
 {
 	BSShaderAccumulator* BSShaderAccumulator::Create(std::uint32_t a_unk)
 	{
-		auto accumulator = malloc<BSShaderAccumulator>();
+		auto accumulator = malloc_runtime<BSShaderAccumulator>(0x180, 0x1B0);
 		if (accumulator) {
 			accumulator->Ctor(a_unk);
 		}

@@ -62,29 +62,29 @@ namespace RE
 		bool                          GetDeviceButtonNameFromID(INPUT_DEVICE a_device, std::uint32_t a_key, BSFixedString& a_mapping);
 		bool                          GetDeviceKeyCodeFromID(INPUT_DEVICE a_device, std::uint32_t a_key, std::uint32_t& a_outKeyCode);
 		void                          ProcessGamepadEnabledChange();
-		void                          ReinitializeMouse();
+		void                          ReinitializeMouse(bool a_backgroundMouse);
 		void                          CreateInputDevices();
 		void                          ResetInputDevices();
 		void                          DestroyInputDevices();
 		void                          PollInputDevices(float a_secsSinceLastFrame);
 		void                          RefreshVRControllerDevices();
 
-		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x80, 0x98);
+		[[nodiscard]] std::span<BSIInputDevice*> GetDevices() noexcept { return { std::addressof(devices[0]), INPUT_DEVICES::Total() }; }
+
+		RUNTIME_MEMBER_ACCESSOR_VERSIONED(RUNTIME_DATA, GetRuntimeData, SKSE::RUNTIME_SSE_1_7_99, 0x80, 0xB8, 0x90);
 		// members
-		std::uint8_t    pad59;       // 59
-		std::uint16_t   pad5A;       // 5A
-		std::uint32_t   pad5C;       // 5C
+		std::uint8_t  pad59;  // 59
+		std::uint16_t pad5A;  // 5A
+		std::uint32_t pad5C;  // 5C
+#if defined(EXCLUSIVE_SKYRIM_VR)
+		BSIInputDevice* devices[10];  // 60
+		std::uint64_t   unkB0;        // B0
+		RUNTIME_DATA_CONTENT;         // B8
+#else
+		// 4 on SE and AE before 1.7.99, 6 on AE 1.7.99+, 10 on VR; use GetDevices()
 		BSIInputDevice* devices[4];  // 60
-#ifndef SKYRIM_CROSS_VR
-#	if defined(EXCLUSIVE_SKYRIM_VR)
-		BSTrackedControllerDevice* unkDevice;     // 80
-		BSTrackedControllerDevice* vrDevices[2];  // 88
-		RUNTIME_DATA_CONTENT                      // 98
-#	elif !defined(ENABLE_SKYRIM_VR)
-		RUNTIME_DATA_CONTENT  // 80
-#	endif
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSInputDeviceManager, 0xF0, 0xF0, 0x108, 0x80);
+	STATIC_ASSERT_SIZE(BSInputDeviceManager, 0x80, 0x80, 0x128, 0x80);
 }
 #undef RUNTIME_DATA_CONTENT

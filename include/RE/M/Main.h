@@ -2,6 +2,8 @@
 
 #include "RE/B/BSTEvent.h"
 #include "RE/B/BSTMessageQueue.h"
+#include "RE/N/NiRefObject.h"
+#include "RE/N/NiSmartPointer.h"
 #include "RE/S/ScrapHeap.h"
 
 #include "REL/RuntimeDataAccessors.h"
@@ -100,29 +102,52 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x10, 0x08);
 
+		struct MAIN_RUNTIME_DATA
+		{
+#define MAIN_RUNTIME_DATA_CONTENT                          \
+	REX::W32::HWND      wnd;                     /* 000 */ \
+	REX::W32::HINSTANCE instance;                /* 008 */ \
+	std::uint32_t       threadID;                /* 010 */ \
+	std::uint32_t       unk02C;                  /* 014 */ \
+	std::uint64_t       unk030;                  /* 018 */ \
+	ScrapHeap           packedTaskHeap;          /* 020 */ \
+	BSPackedTaskQueue   taskQueue;               /* 0B0 */ \
+	ScrapHeap           secondaryPackedTaskHeap; /* 0F0 */ \
+	BSPackedTaskQueue   secondaryTaskQueue;      /* 180 */
+
+			MAIN_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(MAIN_RUNTIME_DATA) == 0x1C0);
+
+		struct SAVE_RUNTIME_DATA
+		{
+#define SAVE_RUNTIME_DATA_CONTENT                                      \
+	std::uint8_t                 unk1D8;                      /* 00 */ \
+	std::uint8_t                 unk1D9;                      /* 01 */ \
+	std::uint16_t                unk1DA;                      /* 02 */ \
+	std::uint32_t                unk1DC;                      /* 04 */ \
+	BSSaveDataSystemUtilityImage saveDataBackgroundImages[3]; /* 08 */ \
+	BSSaveDataSystemUtilityImage saveDataIconImages[3];       /* 50 */
+
+			SAVE_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(SAVE_RUNTIME_DATA) == 0x98);
+
+		RUNTIME_DATA_ACCESSOR_EX(MAIN_RUNTIME_DATA, GetMainRuntimeData, 0x18, 0x10);
+		RUNTIME_DATA_ACCESSOR_EX(SAVE_RUNTIME_DATA, GetSaveRuntimeData, 0x1D8, 0x1E0);
+
 		// members
 #ifndef SKYRIM_CROSS_VR
-		RUNTIME_DATA_CONTENT;  // 10, 08
-#endif
-		REX::W32::HWND               wnd;                          // 018
-		REX::W32::HINSTANCE          instance;                     // 020
-		std::uint32_t                threadID;                     // 028
-		std::uint32_t                unk02C;                       // 02C
-		std::uint64_t                unk030;                       // 030
-		ScrapHeap                    packedTaskHeap;               // 038
-		BSPackedTaskQueue            taskQueue;                    // 0C8
-		ScrapHeap                    secondaryPackedTaskHeap;      // 108
-		BSPackedTaskQueue            secondaryTaskQueue;           // 198
-		std::uint8_t                 unk1D8;                       // 1D8
-		std::uint8_t                 unk1D9;                       // 1D9
-		std::uint16_t                unk1DA;                       // 1DA
-		std::uint32_t                unk1DC;                       // 1DC
-		BSSaveDataSystemUtilityImage saveDataBackgroundImages[3];  // 1E0
-		BSSaveDataSystemUtilityImage saveDataIconImages[3];        // 228
-#ifdef EXCLUSIVE_SKYRIM_VR
-		std::uint8_t unkVr268[0x10];
+		RUNTIME_DATA_CONTENT;       // 10, 08
+		MAIN_RUNTIME_DATA_CONTENT;  // 18, 10
+#	ifdef EXCLUSIVE_SKYRIM_VR
+		NiPointer<NiRefObject> unkVr1D0[2];  // 1D0
+#	endif
+		SAVE_RUNTIME_DATA_CONTENT;  // 1D8, 1E0
 #endif
 	};
-	STATIC_ASSERT_SIZE(Main, 0x270, 0x270, 0x278, 0x260);
+	STATIC_ASSERT_SIZE(Main, 0x270, 0x270, 0x278, 0x8);
 }
 #undef RUNTIME_DATA_CONTENT
+#undef MAIN_RUNTIME_DATA_CONTENT
+#undef SAVE_RUNTIME_DATA_CONTENT

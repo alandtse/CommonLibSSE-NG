@@ -46,21 +46,17 @@ namespace RE
 		struct InputContext
 		{
 		public:
-			[[nodiscard]] static SKYRIM_REL_VR std::size_t GetNumDeviceMappings() noexcept
+			[[nodiscard]] static SKYRIM_REL std::size_t GetNumDeviceMappings() noexcept
 			{
-#ifndef SKYRIM_CROSS_VR
-				return INPUT_DEVICES::kTotal;
-#else
-				if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
-					return INPUT_DEVICES::kTotal;
-				} else {
-					return INPUT_DEVICES::kFlatTotal;
-				}
-#endif
+				return INPUT_DEVICES::Total();
 			}
 
+			[[nodiscard]] std::span<BSTArray<UserEventMapping>> GetDeviceMappings() noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
+			[[nodiscard]] std::span<const BSTArray<UserEventMapping>> GetDeviceMappings() const noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
 			// members
-			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00
+			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00 - AE 1.7.99+ has 6 (size 0x90); use GetDeviceMappings()
 		};
 #ifdef ENABLE_SKYRIM_VR
 		static_assert(sizeof(InputContext) == 0xF0);

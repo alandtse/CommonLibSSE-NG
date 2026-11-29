@@ -37,8 +37,10 @@ namespace RE
 		float unkVR04;
 #else
 #endif
+#ifndef SKYRIM_CROSS_VR
 		RUNTIME_DATA_CONTENT;  // 04, 08
+#endif
 	};
-	STATIC_ASSERT_SIZE(MenuCursor, 0x30, 0x30, 0x34, 0x30);
+	STATIC_ASSERT_SIZE(MenuCursor, 0x30, 0x30, 0x34, 0x4);
 }
 #undef RUNTIME_DATA_CONTENT
