@@ -180,10 +180,11 @@ stay source-by-default (`-DCOMMONLIB_PREBUILT=ON` to opt in), or point
 `-DCOMMONLIB_PREBUILT_DIR=<extracted bundle>` at a bundle to skip the download.
 
 The headers link `spdlog`/`DirectXTK` PUBLIC, so the consumer provides those header deps
-from **its own `vcpkg.json`** (`spdlog`, `directxtk`, `directxmath`) — exactly as a
-source build already requires. The REX config parsers (simpleini / glaze / toml11 / xoshiro-cpp) live
-only in `commonlib-shared.lib` and their public headers are dep-free, so a prebuilt
-consumer using them needs **nothing extra** — the parser is baked into the lib. The one
+from **its own `vcpkg.json`** (`spdlog` with `"default-features": false` and the `wchar`
+feature, `directxtk`, `directxmath`) — exactly as a source build already requires. The REX
+config parsers (simpleini / glaze / toml11 / xoshiro-cpp) live only in
+`commonlib-shared.lib` and their public headers are dep-free, so a prebuilt consumer using
+them needs **nothing extra** — the parser is baked into the lib. The one
 exception is **`xbyak`**: `SKSE/ContextHook.h` includes `<xbyak/xbyak.h>` directly, so a
 consumer that enables `SKSE_SUPPORT_XBYAK` must add `xbyak`. As with any CommonLibSSE-NG
 plugin, the consumer also supplies a **PCH** that includes `<SKSE/Impl/PCH.h>` and
