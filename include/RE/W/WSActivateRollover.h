@@ -26,13 +26,7 @@ namespace RE
 		std::uint32_t unk64;  // 64 - padding?
 		void*         unk68;  // 68
 	};
-#	if !defined(ENABLE_SKYRIM_VR)
-	static_assert(sizeof(WSActivateRollover) == 0x68);
-#	elif defined(EXCLUSIVE_SKYRIM_VR)
 	static_assert(sizeof(WSActivateRollover) == 0x70);
-#	else
-	static_assert(sizeof(WSActivateRollover) == 0x58);
-#	endif
 }
 
 #endif
