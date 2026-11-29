@@ -24,7 +24,7 @@ namespace RE
 
 	std::uint32_t ControlMap::GetMappedKey(std::string_view a_eventID, INPUT_DEVICE a_device, InputContextID a_context) const
 	{
-		assert(a_device < INPUT_DEVICE::kTotal);
+		assert(static_cast<std::uint32_t>(a_device) < INPUT_DEVICES::Total());
 		assert(a_context < InputContextID::kTotal);
 
 		if (controlMap[a_context]) {
@@ -57,7 +57,7 @@ namespace RE
 
 	std::string_view ControlMap::GetUserEventName(std::uint32_t a_buttonID, INPUT_DEVICE a_device, InputContextID a_context) const
 	{
-		assert(a_device < INPUT_DEVICE::kTotal);
+		assert(static_cast<std::uint32_t>(a_device) < INPUT_DEVICES::Total());
 		assert(a_context < InputContextID::kTotal);
 
 		if (controlMap[a_context]) {

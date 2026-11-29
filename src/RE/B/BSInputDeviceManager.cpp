@@ -124,15 +124,18 @@ namespace RE
 
 	void BSInputDeviceManager::CreateInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
+		for (std::uint32_t i = 0; i < INPUT_DEVICES::Total(); i++) {
 			devices[i] = BSInputDeviceFactory::CreateInputDevice(static_cast<INPUT_DEVICE>(i));
-			devices[i]->Initialize();
+			// the factory returns null for the unused AE 1.7.99+ slots 3 and 4
+			if (devices[i]) {
+				devices[i]->Initialize();
+			}
 		}
 	}
 
 	void BSInputDeviceManager::ResetInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
+		for (std::uint32_t i = 0; i < INPUT_DEVICES::Total(); i++) {
 			if (devices[i]) {
 				devices[i]->ClearInputState();
 			}
@@ -141,7 +144,7 @@ namespace RE
 
 	void BSInputDeviceManager::DestroyInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
+		for (std::uint32_t i = 0; i < INPUT_DEVICES::Total(); i++) {
 			if (devices[i]) {
 				devices[i]->Shutdown();
 				BSInputDeviceFactory::DestroyInputDevice(devices[i]);
