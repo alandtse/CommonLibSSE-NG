@@ -50,8 +50,8 @@ namespace RE
 
 		void SetMode(FaceMode a_mode)
 		{
-			auto& flags = GetBillboardRuntimeData().userFlags;
-			flags = static_cast<uint16_t>((std::to_underlying(a_mode) << FACE_MODE_POS) | (flags & ~FACE_MODE_MASK));
+			auto& billboardFlags = GetBillboardRuntimeData().userFlags;
+			billboardFlags = static_cast<uint16_t>((std::to_underlying(a_mode) << FACE_MODE_POS) | (billboardFlags & ~FACE_MODE_MASK));
 		}
 
 		struct BILLBOARD_RUNTIME_DATA
