@@ -36,12 +36,9 @@ function(_commonlib_toolchain_id out_var)
     endif()
 endfunction()
 
-# A CRT/config match doesn't guarantee the bundle links: MSVC STL internal dispatch helpers
-# (e.g. __std_replace_copy_2) aren't part of the stable ABI, so a toolset mismatch in either
-# direction can LNK2001 at final link. Requires matching major.minor against TOOLSET_VERSION.txt
-# (a bundle/compiler predating this stamp is treated as compatible). The stamp is the version of the
-# bundle's own compiler: cl.exe for an msvc bundle, clang for a clangcl one, so each family only
-# ever compares against its own version scheme.
+# An msvc bundle links with its own or a newer cl.exe of the same major, while an older one can lack
+# STL helpers the bundle calls (LNK2001); this holds only while the bundle is built without /GL.
+# A clangcl stamp is clang's version, which says nothing about the MSVC STL, so keep it exact.
 function(_commonlib_prebuilt_toolset_compatible dir out_var)
     set(${out_var} TRUE PARENT_SCOPE)
     _commonlib_toolchain_id(_consumer_id)
@@ -71,13 +68,22 @@ function(_commonlib_prebuilt_toolset_compatible dir out_var)
         return()
     endif()
     string(REGEX MATCH "^([0-9]+)\\.([0-9]+)" _ignore "${_producer_version}")
+    set(_producer_major "${CMAKE_MATCH_1}")
     set(_producer_majmin "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
     string(REGEX MATCH "^([0-9]+)\\.([0-9]+)" _ignore "${CMAKE_CXX_COMPILER_VERSION}")
     set(_consumer_majmin "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
-    if(NOT _consumer_majmin STREQUAL _producer_majmin)
+    set(_compatible FALSE)
+    if(_consumer_majmin STREQUAL _producer_majmin)
+        set(_compatible TRUE)
+    elseif(_bundle_id STREQUAL "msvc"
+           AND CMAKE_MATCH_1 EQUAL _producer_major
+           AND _consumer_majmin VERSION_GREATER _producer_majmin)
+        set(_compatible TRUE)
+    endif()
+    if(NOT _compatible)
         set(${out_var} FALSE PARENT_SCOPE)
-        message(STATUS "CommonLibSSE prebuilt bundle was built with a different ${_bundle_id} toolset "
-                        "(${_producer_version}) than this one (${CMAKE_CXX_COMPILER_VERSION}) "
+        message(STATUS "CommonLibSSE prebuilt bundle was built with an incompatible ${_bundle_id} toolset "
+                        "(${_producer_version}) for this one (${CMAKE_CXX_COMPILER_VERSION}) "
                         "- building from source instead of risking an unresolved-STL-symbol link.")
     endif()
 endfunction()
