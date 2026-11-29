@@ -19,8 +19,8 @@ namespace RE
 		virtual void SetMotionDriven(void) = 0;           // 04
 		virtual void SelectAnimationDrivenMode() = 0;     // 05
 		virtual bool IsMotionDriven(void) = 0;            // 06
-		virtual void Unk_07(void) = 0;                    // 07
-		virtual void Unk_08(void) = 0;                    // 08
+		virtual bool Unk_07(void) = 0;                    // 07
+		virtual bool Unk_08(void) = 0;                    // 08
 	};
 	static_assert(sizeof(IMovementMotionDrivenControl) == 0x8);
 }

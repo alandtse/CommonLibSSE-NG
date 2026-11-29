@@ -59,7 +59,8 @@ namespace RE
 			virtual ~IRecursiveVisitor() = default;  // 00
 
 			// add
-			virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo* a_from, const BSNavmeshInfo* a_to, bool a_flag) = 0;  // 01
+			virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo* a_from, const BSNavmeshInfo* a_to, bool a_flag) = 0;                                  // 01
+			virtual BSContainer::ForEachResult VisitDoorLink(const BSNavmeshInfo* a_from, BSPathingDoor* a_door, void* a_arg3, const BSNavmeshInfo* a_to) = 0;  // 02
 		};
 		static_assert(sizeof(IRecursiveVisitor) == 0x8);
 
