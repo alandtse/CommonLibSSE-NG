@@ -24,7 +24,7 @@ endif()
 project(
 	CommonLibSSE
 	LANGUAGES CXX
-	VERSION 16.12.0
+	VERSION 16.13.0
 )
 
 include(CheckIPOSupported)
@@ -140,9 +140,8 @@ source_group(
 	FILES ${SOURCES}
 )
 
-# IPO/LTCG substantially slows Release compile+link (MSVC's LTCG especially) for a
-# correctness-only CI matrix that ships no artifact. Off by default there
-# (-DCOMMONLIB_ENABLE_IPO=OFF); the real prebuilt/release builds keep it on.
+# CI and the prebuilt bundles pass -DCOMMONLIB_ENABLE_IPO=OFF: a bundle holding /GL objects
+# links only with the exact toolset that built it.
 option(COMMONLIB_ENABLE_IPO "Enable interprocedural (link-time) optimization for Release builds" ON)
 
 if(COMMONLIB_ENABLE_IPO)
@@ -203,7 +202,7 @@ if(MSVC)
 		"$<$<CONFIG:Debug>:/Zo>"
 
 		# Standards conformance
-		/Zc:preprocessor # Enable conforming preprocessor (required for STATIC_ASSERT_SIZE variadic macro)
+		"$<$<CXX_COMPILER_ID:MSVC>:/Zc:preprocessor>" # Enable conforming preprocessor (required for STATIC_ASSERT_SIZE variadic macro); clang-cl is conforming and rejects it
 
 		# disable warnings
 		"$<$<CONFIG:Debug>:/wd4702>" # unreachable code: debug builds don't optimize away compile-time conditionals
@@ -231,6 +230,16 @@ if(MSVC)
 		/wd5053 # support for 'explicit(<expr>)' in C++17 and earlier is a vendor extension
 		/wd5204 # 'type-name': class has virtual functions, but its trivial destructor is not virtual; instances of objects derived from this class may not be destructed correctly
 		/wd5220 # 'member': a non-static data member with a volatile qualified type no longer implies that compiler generated copy / move constructors and copy / move assignment operators are not trivial
+	)
+endif()
+
+if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+	target_compile_options(
+		"${PROJECT_NAME}"
+		PUBLIC
+		-Wno-invalid-offsetof # offsetof on non-standard-layout runtime-data structs is used for layout assertions
+		-Wno-deprecated-volatile # volatile-qualified parameters in BSAtomic
+		-Wno-inconsistent-missing-override # virtual overrides are documented, not annotated
 	)
 endif()
 

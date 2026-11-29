@@ -1,5 +1,6 @@
 # Unit test for the prebuilt bundle's toolchain gate in cmake/Prebuilt.cmake: a bundle must only be
-# linked by a consumer built with the same compiler family. Run: cmake -P tests/prebuilt-toolchain-gate.cmake
+# linked by a consumer of the same compiler family and a compatible version.
+# Run: cmake -P tests/prebuilt-toolchain-gate.cmake
 include("${CMAKE_CURRENT_LIST_DIR}/../cmake/Prebuilt.cmake")
 
 set(_tmp "${CMAKE_CURRENT_LIST_DIR}/.toolchain-gate-tmp")
@@ -30,7 +31,29 @@ expect("clang-cl consumer, other clang minor" Clang MSVC 20.2.0 "${_tmp}/clangcl
 expect("clang-cl consumer, other clang major" Clang MSVC 19.1.0 "${_tmp}/clangcl" FALSE)
 expect("msvc consumer, clangcl bundle" MSVC MSVC 19.44.35207 "${_tmp}/clangcl" FALSE)
 expect("msvc consumer, same toolset" MSVC MSVC 19.44.35300 "${_tmp}/msvc19_44" TRUE)
-expect("msvc consumer, other toolset" MSVC MSVC 19.50.1 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, newer toolset" MSVC MSVC 19.50.1 "${_tmp}/msvc19_44" TRUE)
+expect("msvc consumer, older toolset" MSVC MSVC 19.43.34808 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, newer major" MSVC MSVC 20.0.1 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, older major" MSVC MSVC 18.50.1 "${_tmp}/msvc19_44" FALSE)
 expect("other compiler, unstamped bundle" GNU GNU 14.2.0 "${_tmp}/legacy" FALSE)
+
+# The dependency gate: fmt and spdlog must match the bundle's major.minor.
+file(MAKE_DIRECTORY "${_tmp}/deps")
+file(WRITE "${_tmp}/deps/DEPENDENCY_VERSIONS.txt" "fmt 12.2.0\nspdlog 1.17.0\n")
+function(expect_deps name fmt spdlog dir want)
+    set(fmt_VERSION "${fmt}")
+    set(spdlog_VERSION "${spdlog}")
+    _commonlib_prebuilt_deps_compatible("${dir}" got)
+    if(got STREQUAL want)
+        message(STATUS "PASS ${name}")
+    else()
+        message(SEND_ERROR "FAIL ${name}: compatible=${got}, expected ${want}")
+    endif()
+endfunction()
+
+expect_deps("same fmt and spdlog minors" 12.2.1 1.17.0 "${_tmp}/deps" TRUE)
+expect_deps("older fmt minor" 12.1.0 1.17.0 "${_tmp}/deps" FALSE)
+expect_deps("older spdlog minor" 12.2.0 1.16.0 "${_tmp}/deps" FALSE)
+expect_deps("unstamped bundle" 12.1.0 1.16.0 "${_tmp}/legacy" TRUE)
 
 file(REMOVE_RECURSE "${_tmp}")

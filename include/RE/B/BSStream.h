@@ -28,7 +28,6 @@ namespace RE
 		// members
 		void*                       objectRefMap;    // 620 - BSTHashMap<const char*,NiObjectNET *>* ?
 		NiPointer<BSNodeReferences> nodeReferences;  // 628
-		std::uint64_t               unk630;          // 630
 	};
-	static_assert(sizeof(BSStream) == 0x638);
+	static_assert(sizeof(BSStream) == 0x630);
 }

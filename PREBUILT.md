@@ -50,7 +50,8 @@ consumer **must** build with a compatible setup:
 - Patch diagnostics are compiled into the bundle. To disable them with
   `--skse_patch_safety=n`, build CommonLib from source.
 - Same compiler family (**MSVC**) and a compatible MSVC toolset version. Toolset drift
-  between this bundle and the consumer is the most common cause of link/ABI errors.
+  between this bundle and the consumer is the most common cause of link/ABI errors. The cmake
+  resolver enforces this (see below); the xmake resolver does not compare versions.
   A bundle is only linked by a consumer of the same compiler family: objects from MSVC and from
   clang-cl disagree on how inline STL functions return small structs (`std::strong_ordering`),
   which links fine and then corrupts memory at runtime. The cmake release publishes both
@@ -147,22 +148,34 @@ top-level project is CommonLib itself (you only auto-fetch when *consumed*), a D
 multi-config build (the bundle is Release `/MD`; a Debug `/MDd` link would be an ABI
 mismatch), a **static-CRT** consumer (`/MT` / the `x64-windows-static` triplet — the bundle
 is `/MD`, so the CRTs would collide), not on an exact tag, a dirty tree, options that don't
-match the baked config, a missing/unverified asset, or a **different MSVC toolset** than the
+match the baked config, a missing/unverified asset, or an **older MSVC toolset** than the
 one that produced the bundle (see below).
 
 A CRT/config match doesn't guarantee the bundle links: its objects may reference MSVC STL
-internal dispatch helpers (e.g. `__std_replace_copy_2`) that only exist in the import libs of
-a specific toolset/SDK vintage — not part of the stable ABI, so a toolset mismatch in either
-direction can hit a deep `LNK2001` at final link that a CRT/config check can't predict. The
-bundle carries a `TOOLSET_VERSION.txt` stamp (the producing `cl.exe` version); `Prebuilt.cmake`
-rejects the bundle — falling back to source, with a `STATUS` message — unless the consumer's
-toolset shares the same **major.minor** version (an exact patch/build match would over-trigger
-on ordinary servicing updates that change nothing relevant). This only protects against
-version *drift*, not a preview/Insiders channel that has genuinely dropped or not-yet-added a
-given internal symbol at the same nominal version — that residual case still needs a manual
-`-DCOMMONLIB_PREBUILT=OFF`. A bundle published before this stamp existed, or a non-MSVC/clang-cl
-compiler (whose reported version isn't the cl.exe toolset version this stamp compares against),
-is treated as compatible (no change for already-published tags).
+internal helpers (e.g. `__std_replace_copy_2`) that an older toolset's import libs lack, which
+surfaces as a deep `LNK2001` at final link. The bundle carries a `TOOLSET_VERSION.txt` stamp
+(the producing compiler's version), and `Prebuilt.cmake` otherwise falls back to source with a
+`STATUS` message:
+
+- **MSVC bundle:** the consumer's `cl.exe` must have the same major version and the same or a newer
+  minor version. Microsoft supports linking older static libraries with
+  [newer build tools](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017),
+  except for `/GL` objects, so the bundle is built with `COMMONLIB_ENABLE_IPO=OFF`. A published
+  bundle therefore stays usable as runners move to newer toolsets.
+- **clang-cl bundle:** the consumer's clang must match **major.minor**. The stamp doesn't record
+  the MSVC STL the bundle was compiled against, so newer clang versions are not assumed compatible.
+
+Patch versions are ignored. A bundle published before the stamp existed, or a compiler that
+reports no version, is treated as compatible. A preview channel that differs at the same nominal
+version still needs a manual `-DCOMMONLIB_PREBUILT=OFF`.
+
+The bundle's objects also call into the consumer's own compiled `fmt` and `spdlog`, and a minor
+release can add an exported symbol the bundle then needs (fmt 12.2 added `detail::allocate`, so a
+bundle built against 12.2 fails to link with fmt 12.1). A `DEPENDENCY_VERSIONS.txt` stamp records
+the versions the lib compiled against, and `Prebuilt.cmake` falls back to source unless the
+consumer's `fmt` and `spdlog` share each stamped **major.minor**. A bundle without the stamp, or a
+package whose version cannot be found, passes this check. `-DCOMMONLIB_PREBUILT=OFF` forces a source
+build, in CI and with `COMMONLIB_PREBUILT_DIR` set.
 
 A **multi-config generator** (Visual Studio) is skipped by default because the config is
 chosen at build time, so Debug can't be ruled out. A consumer that only ever builds
