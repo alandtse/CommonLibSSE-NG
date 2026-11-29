@@ -24,7 +24,7 @@ namespace RE
 		virtual bool OpenTaskGroupData(BSTaskletGroupData* a_taskGroupData) = 0;                                           // 05
 		virtual bool AttachTaskData(BSTaskletGroupData* a_taskGroupData, BSTaskletData* a_taskData, bool a_lastTask) = 0;  // 06
 		virtual bool CloseTaskGroupData(BSTaskletGroupData* a_taskGroupData) = 0;                                          // 07
-		virtual void DestroyTaskGroupData(BSTaskletData* a_tasklet) = 0;                                                   // 08
+		virtual void DestroyTaskGroupData(BSTaskletGroupData* a_taskGroupData) = 0;                                        // 08
 		virtual void InstanceAvailable();                                                                                  // 09 - { return; }
 
 		bool CreateTaskGroup(BSTaskletGroup& a_taskGroup)

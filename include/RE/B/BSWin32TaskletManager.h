@@ -26,7 +26,7 @@ namespace RE
 		bool OpenTaskGroupData(BSTaskletGroupData* a_taskGroupData) override;                                           // 05
 		bool AttachTaskData(BSTaskletGroupData* a_taskGroupData, BSTaskletData* a_taskData, bool a_lastTask) override;  // 06
 		bool CloseTaskGroupData(BSTaskletGroupData* a_taskGroupData) override;                                          // 07
-		void DestroyTaskGroupData(BSTaskletData* a_tasklet) override;                                                   // 08
+		void DestroyTaskGroupData(BSTaskletGroupData* a_taskGroupData) override;                                        // 08
 
 		// members
 		void*                initThreadHandle;    // 20
