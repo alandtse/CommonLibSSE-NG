@@ -86,12 +86,12 @@ namespace RE
 
 			struct THREAD_RUNTIME_DATA
 			{
-#define THREAD_RUNTIME_DATA_CONTENT                                                                               \
-	bool                                                                    isRunnning;                  /* 00 */ \
-	bool                                                                    isBusy;                      /* 01 */ \
-	std::uint16_t                                                           pad52;                       /* 02 */ \
-	std::uint32_t                                                           unk54;                       /* 04 */ \
-	BSEventFlag                                                             haveTask;                    /* 08 */ \
+#define THREAD_RUNTIME_DATA_CONTENT                                                                                                                                     \
+	bool                                                                    isRunnning;                  /* 00 */                                                       \
+	bool                                                                    isBusy;                      /* 01 */                                                       \
+	std::uint16_t                                                           pad52;                       /* 02 */                                                       \
+	std::uint32_t                                                           rejectRequests;              /* 04 - requests are neither queued nor processed while set */ \
+	BSEventFlag                                                             haveTask;                    /* 08 */                                                       \
 	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue; /* 10 */
 				THREAD_RUNTIME_DATA_CONTENT
 			};
