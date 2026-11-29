@@ -33,10 +33,12 @@ namespace RE
 			float                          maxDistance;             // 18
 			NiPoint3                       attackerPosition;        // 1C
 			NiPoint3                       targetPosition;          // 28
+			std::uint32_t                  pad34;                   // 34
 			std::byte                      secondaryThreats[0x18];  // 38
 			NiPointer<CombatAimController> aimController;           // 50
 		};
 		static_assert(sizeof(Params) == 0x58);
+		static_assert(offsetof(Params, secondaryThreats) == 0x38);
 
 		~CombatCoverSearch() override;  // 00
 

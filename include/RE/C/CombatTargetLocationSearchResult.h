@@ -1,12 +1,12 @@
 #pragma once
 
 #include "RE/C/CombatObject.h"
+#include "RE/C/CombatTargetLocation.h"
+#include "RE/C/CombatTargetLocationSearch.h"
 #include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
-	class CombatTargetLocation;
-	class CombatTargetLocationSearch;
 
 	class CombatTargetLocationSearchResult : public RE::CombatObject
 	{
