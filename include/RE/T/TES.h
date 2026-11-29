@@ -136,12 +136,19 @@ namespace RE
 	std::uint32_t unk128;              /* 128 */ \
 	std::uint32_t landBorderMode;      /* 12C */ \
 	std::uint32_t borderColorAGBR;     /* 130 */ \
-	float         gridBufferDistanceX; /* 134 */ \
-	float         gridBufferDistanceY; /* 138 */ \
+	std::uint8_t  unk134;              /* 134 */ \
+	std::uint8_t  unk135;              /* 135 */ \
+	std::uint8_t  unk136;              /* 136 */ \
+	std::uint8_t  unk137;              /* 137 */ \
+	std::uint8_t  unk138;              /* 138 */ \
+	std::uint8_t  unk139;              /* 139 */ \
+	std::uint8_t  unk13A;              /* 13A */ \
+	std::uint8_t  unk13B;              /* 13B */ \
 	bool          allowUnusedPurge;    /* 13C */ \
 	std::byte     pad13D[3];           /* 13D */ \
-	std::uint64_t unk140;              /* 140 - actual offset change is somewhere near showLandBorder */
-			AE_RUNTIME_DATA_CONTENT
+	float         gridBufferDistanceX; /* 140 */ \
+	float         gridBufferDistanceY; /* 144 */
+            AE_RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(AE_RUNTIME_DATA) == 0x20);
 
@@ -218,7 +225,7 @@ namespace RE
 			return &REL::RelocateMember<RUNTIME_DATA>(this, 0x128, 0x128);
 		}
 
-		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x120);
+		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x128);
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(RUNTIME_DATA2, GetRuntimeData2, SKSE::RUNTIME_SSE_1_6_1130, 0x140, 0x148);
 		// members
