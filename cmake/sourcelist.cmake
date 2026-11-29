@@ -243,6 +243,7 @@ set(SOURCES
 	include/RE/B/BGSVolumetricLighting.h
 	include/RE/B/BGSWaterUpdateI.h
 	include/RE/B/BGSWorldLocation.h
+	include/RE/B/BGSZoneTargetListener.h
 	include/RE/B/BSAnimNote.h
 	include/RE/B/BSAnimNoteListener.h
 	include/RE/B/BSAnimationGraphChannel.h
@@ -567,9 +568,11 @@ set(SOURCES
 	include/RE/B/bhkEntity.h
 	include/RE/B/bhkEntityListener.h
 	include/RE/B/bhkGroupConstraint.h
+	include/RE/B/bhkIWorldStepListener.h
 	include/RE/B/bhkListShape.h
 	include/RE/B/bhkListShapeCinfo.h
 	include/RE/B/bhkMalleableConstraint.h
+	include/RE/B/bhkMemorySystem.h
 	include/RE/B/bhkMeshMaterial.h
 	include/RE/B/bhkMouseSpringAction.h
 	include/RE/B/bhkNiCollisionObject.h
@@ -590,6 +593,7 @@ set(SOURCES
 	include/RE/B/bhkSimpleShapePhantom.h
 	include/RE/B/bhkTelekinesisListener.h
 	include/RE/B/bhkThreadMemorySource.h
+	include/RE/B/bhkTrapListener.h
 	include/RE/B/bhkUnaryAction.h
 	include/RE/B/bhkWaterfall.h
 	include/RE/B/bhkWorld.h
@@ -1164,6 +1168,7 @@ set(SOURCES
 	include/RE/G/GlobalLocations.h
 	include/RE/G/GlobalPaths.h
 	include/RE/G/GrabActorEffect.h
+	include/RE/G/GraphPhysicsStepListener.h
 	include/RE/G/GrassParam.h
 	include/RE/G/GrenadeProjectile.h
 	include/RE/G/GridArray.h
@@ -1201,8 +1206,12 @@ set(SOURCES
 	include/RE/H/hkContactPoint.h
 	include/RE/H/hkContactPointMaterial.h
 	include/RE/H/hkContainerAllocators.h
+	include/RE/H/hkCpuJobThreadPool.h
 	include/RE/H/hkFinishLoadedObjectFlag.h
 	include/RE/H/hkFixedConstraintCinfo.h
+	include/RE/H/hkJobQueue.h
+	include/RE/H/hkJobQueueHwSetup.h
+	include/RE/H/hkJobThreadPool.h
 	include/RE/H/hkLifoAllocator.h
 	include/RE/H/hkLocalFrame.h
 	include/RE/H/hkLocalFrameGroup.h
@@ -1227,6 +1236,7 @@ set(SOURCES
 	include/RE/H/hkStepInfo.h
 	include/RE/H/hkStringPtr.h
 	include/RE/H/hkSweptTransform.h
+	include/RE/H/hkThreadMemory.h
 	include/RE/H/hkTransform.h
 	include/RE/H/hkVector4.h
 	include/RE/H/hkaAnimatedReferenceFrame.h
@@ -2000,6 +2010,7 @@ set(SOURCES
 	include/RE/T/TESTopicInfo.h
 	include/RE/T/TESTopicInfoEvent.h
 	include/RE/T/TESTrackedStatsEvent.h
+	include/RE/T/TESTrapListener.h
 	include/RE/T/TESUniqueIDChangeEvent.h
 	include/RE/T/TESValueForm.h
 	include/RE/T/TESWaitStopEvent.h
