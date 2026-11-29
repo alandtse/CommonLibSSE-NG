@@ -28,6 +28,11 @@ namespace RE
 		this->registerForHudModeChangeEvent = a_registerHudModeChangeEvent;
 		this->matchAsTopMenu = a_matchAsTopMenu;
 		this->queueUpdateFixup = a_queueUpdateFixup;
+#	if defined(SKYRIM_CROSS_VR)
+		if (auto* vrData = GetVRRuntimeData()) {
+			std::construct_at(vrData);
+		}
+#	endif
 		this->SetRenderTarget(RE::VRMenuRenderTarget::kNone);
 		this->menuFlags.set(RE::UI_MENU_FLAGS::kUsesCursor, RE::UI_MENU_FLAGS::kModal,
 			RE::UI_MENU_FLAGS::kDisablePauseMenu, RE::UI_MENU_FLAGS::kTopmostRenderedMenu,
@@ -52,6 +57,17 @@ namespace RE
 		static REL::Relocation<func_t> func{ REL::Offset(0x53C2B0) };
 		return func(this, a_message);
 	}
+
+#	if defined(EXCLUSIVE_SKYRIM_VR)
+	BSEventNotifyControl WorldSpaceMenu::ProcessEvent(const HudModeChangeEvent* a_event, BSTEventSource<HudModeChangeEvent>* a_eventSource)
+	{
+		// the engine function takes the event sink subobject, not the menu
+		using func_t = BSEventNotifyControl(BSTEventSink<HudModeChangeEvent>*, const HudModeChangeEvent*, BSTEventSource<HudModeChangeEvent>*);
+		static REL::Relocation<func_t> func{ REL::Offset(0x53C3B0) };
+		return func(this, a_event, a_eventSource);
+	}
+#	endif
+
 	void WorldSpaceMenu::SetRenderTarget(VRMenuRenderTarget a_target)
 	{
 		if SKYRIM_REL_VR_CONSTEXPR (!REL::Module::IsVR()) {

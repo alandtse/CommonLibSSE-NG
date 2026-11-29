@@ -10,6 +10,7 @@
 #include "RE/M/MenuEventHandler.h"
 #include "RE/N/NiCamera.h"
 #include "RE/N/NiSmartPointer.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -164,10 +165,34 @@ namespace RE
 			bool ProcessButton(ButtonEvent* a_event) override;          // 05 (VR 08)
 #endif
 
+			struct INPUT_HANDLER_VR_RUNTIME_DATA
+			{
+#define INPUT_HANDLER_VR_RUNTIME_DATA_CONTENT        \
+	std::uint32_t unk18;    /* 00 - 3 at creation */ \
+	float         unk1C;    /* 04 */                 \
+	float         unk20;    /* 08 */                 \
+	float         unk24;    /* 0C */                 \
+	float         unk28;    /* 10 */                 \
+	bool          unk2C;    /* 14 */                 \
+	std::uint8_t  pad2D[3]; /* 15 */                 \
+	float         unk30;    /* 18 */                 \
+	float         unk34;    /* 1C */                 \
+	float         unk38;    /* 20 */                 \
+	std::uint32_t pad3C;    /* 24 */
+
+				INPUT_HANDLER_VR_RUNTIME_DATA_CONTENT
+			};
+			static_assert(sizeof(INPUT_HANDLER_VR_RUNTIME_DATA) == 0x28);
+
+			VR_ONLY_POINTER_ACCESSOR(INPUT_HANDLER_VR_RUNTIME_DATA, GetVRInputRuntimeData, 0x18);
+
 			// members
 			LocalMapMenu* localMapMenu;  // 10
+#if defined(EXCLUSIVE_SKYRIM_VR)
+			INPUT_HANDLER_VR_RUNTIME_DATA_CONTENT;  // 18
+#endif
 		};
-		static_assert(sizeof(InputHandler) == 0x18);
+		STATIC_ASSERT_SIZE(InputHandler, 0x18, 0x18, 0x40, 0x18, 0x18);
 
 		struct RUNTIME_DATA
 		{
@@ -206,3 +231,4 @@ namespace RE
 #undef RENDERER_DATA_CONTENT
 #undef VR_RENDERER_DATA_CONTENT
 #undef VR_EXTRA_RENDERER_DATA_CONTENT
+#undef INPUT_HANDLER_VR_RUNTIME_DATA_CONTENT

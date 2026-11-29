@@ -24,7 +24,10 @@ namespace RE
 		// override (IMessageBoxCallback)
 		void operator()(std::uint8_t a_button) override;  // 01
 
-		// members beyond IMessageBoxCallback (0x10) hold the save-file info used to build the
-		// LoadRequest; layout not fully reversed.
+		// members
+		void*         unk10;  // 10 - owned polymorphic object, deleted through vtable slot 0
+		std::uint32_t unk18;  // 18
+		std::uint32_t pad1C;  // 1C
 	};
+	static_assert(sizeof(LoadGameMissingContentCallBack) == 0x20);
 }

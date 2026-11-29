@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/N/NiNode.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -48,13 +49,25 @@ namespace RE
 		bool                    IsValidMasterParticleSystem(std::uint32_t a_index);
 		BSMasterParticleSystem* GetMasterParticleSystemAt(std::uint32_t a_index);
 
+		struct PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA
+		{
+#define PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA_CONTENT                                                          \
+	BSMasterParticleSystem** masterParticleSystems;         /* 00 - BSTArray<BSMasterParticleSystem*> data */ \
+	std::uint32_t            masterParticleSystemsCapacity; /* 08 */                                          \
+	std::uint32_t            unk134;                        /* 0C - pad */                                    \
+	std::uint32_t            masterParticleSystemsCount;    /* 10 */                                          \
+	std::uint32_t            unk13C;                        /* 14 - pad */                                    \
+	void*                    unk140;                        /* 18 - not yet reverse engineered */
+            PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA, GetParticleSystemManagerRuntimeData, 0x128, 0x150);
+
+#ifndef SKYRIM_CROSS_VR
 	private:
-		BSMasterParticleSystem** masterParticleSystems;          // 128 / 150 - BSTArray<BSMasterParticleSystem*> data
-		std::uint32_t            masterParticleSystemsCapacity;  // 130 / 158
-		std::uint32_t            unk134;                         // 134 / 15C - pad
-		std::uint32_t            masterParticleSystemsCount;     // 138 / 160
-		std::uint32_t            unk13C;                         // 13C / 164 - pad
-		void*                    unk140;                         // 140 / 168 - not yet reverse engineered
+		PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA_CONTENT
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSParticleSystemManager, 0x148, 0x148, 0x170, SIZE_UNDEFINED, 0x148);
+	STATIC_ASSERT_SIZE(BSParticleSystemManager, 0x148, 0x148, 0x170, 0x110, 0x148);
 }
+#undef PARTICLE_SYSTEM_MANAGER_RUNTIME_DATA_CONTENT

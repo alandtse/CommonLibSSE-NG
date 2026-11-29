@@ -2,6 +2,7 @@
 
 #include "RE/N/NiColor.h"
 #include "RE/N/NiPSysData.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -54,15 +55,29 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;        // 1A
 		void          SaveBinary(NiStream& a_stream) override;                 // 1B
 		bool          IsEqual(NiObject* a_object) override;                    // 1C
-		void          RemoveParticle(std::uint16_t a_particleCount) override;  // 28
+		void          RemoveParticle(std::uint16_t a_particleCount) override;  // 27
+
+		struct STRIP_PSYS_RUNTIME_DATA
+		{
+#define STRIP_PSYS_RUNTIME_DATA_CONTENT \
+	StripData* stripData;     /* 00 */  \
+	float      unkB0;         /* 08 */  \
+	float      unkB4;         /* 0C */  \
+	float      pointLifetime; /* 10 */  \
+	short      maxPointCount; /* 14 */  \
+	bool       doZPrepass;    /* 16 */
+
+			STRIP_PSYS_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(STRIP_PSYS_RUNTIME_DATA) == 0x18);
+
+		RUNTIME_DATA_ACCESSOR_EX(STRIP_PSYS_RUNTIME_DATA, GetStripPSysRuntimeData, 0xA8, 0xC0);
 
 		// members
-		StripData* stripData;      // A8
-		float      unkB0;          // B0
-		float      unkB4;          // B4
-		float      pointLifetime;  // B8
-		short      maxPointCount;  // BC
-		bool       doZPrepass;     // BE
+#ifndef SKYRIM_CROSS_VR
+		STRIP_PSYS_RUNTIME_DATA_CONTENT;  // A8, C0
+#endif
 	};
 	STATIC_ASSERT_SIZE(BSStripPSysData, 0xC0, 0xC0, 0xD8, 0x28);
 }
+#undef STRIP_PSYS_RUNTIME_DATA_CONTENT

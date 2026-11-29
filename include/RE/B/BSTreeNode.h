@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSLeafAnimNode.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -36,8 +37,20 @@ namespace RE
 		// [Index_38, Index_38 + count). Argument types are not yet fully reverse engineered.
 		void ComputeTreeLODBlend(std::uintptr_t a_arg1, std::uintptr_t a_arg2, std::uintptr_t a_arg3);
 
+		struct TREE_RUNTIME_DATA
+		{
+#define TREE_RUNTIME_DATA_CONTENT \
+	std::byte unk170[0x48]; /* 00 - not yet reverse engineered */
+			TREE_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(TREE_RUNTIME_DATA, GetTreeRuntimeData, 0x170, 0x198);
+
+#ifndef SKYRIM_CROSS_VR
 	private:
-		std::byte unk170[0x48];  // 170 - not yet reverse engineered
+		TREE_RUNTIME_DATA_CONTENT
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSTreeNode, 0x1B8, 0x1B8, 0x1E0, SIZE_UNDEFINED, 0x1B8);
+	STATIC_ASSERT_SIZE(BSTreeNode, 0x1B8, 0x1B8, 0x1E0, 0x110, 0x1B8);
 }
+#undef TREE_RUNTIME_DATA_CONTENT

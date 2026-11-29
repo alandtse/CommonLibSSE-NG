@@ -28,9 +28,9 @@ namespace RE
 		void operator()(std::uint8_t a_button) override;  //01
 
 		//members
-		MapMenu*     mapMenu;     // 10
-		std::int32_t cursorPosX;  // 18
-		std::int32_t cursorPosY;  // 1C
+		MapMenu* mapMenu;     // 10
+		float    cursorPosX;  // 18
+		float    cursorPosY;  // 1C
 #if defined(EXCLUSIVE_SKYRIM_VR)
 		RUNTIME_DATA_CONTENT;
 #endif

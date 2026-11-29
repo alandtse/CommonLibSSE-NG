@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/N/NiNode.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -44,16 +45,31 @@ namespace RE
 #endif
 		[[nodiscard]] FaceMode GetMode() const
 		{
-			return static_cast<FaceMode>(userFlags & FACE_MODE_MASK);
+			return static_cast<FaceMode>(GetBillboardRuntimeData().userFlags & FACE_MODE_MASK);
 		}
 
 		void SetMode(FaceMode a_mode)
 		{
-			userFlags = static_cast<uint16_t>((std::to_underlying(a_mode) << FACE_MODE_POS) | (userFlags & ~FACE_MODE_MASK));
+			auto& billboardFlags = GetBillboardRuntimeData().userFlags;
+			billboardFlags = static_cast<uint16_t>((std::to_underlying(a_mode) << FACE_MODE_POS) | (billboardFlags & ~FACE_MODE_MASK));
 		}
 
+		struct BILLBOARD_RUNTIME_DATA
+		{
+#define BILLBOARD_RUNTIME_DATA_CONTENT \
+	std::uint16_t userFlags; /* 00 */
+
+			BILLBOARD_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(BILLBOARD_RUNTIME_DATA) == 0x2);
+
+		RUNTIME_DATA_ACCESSOR_EX(BILLBOARD_RUNTIME_DATA, GetBillboardRuntimeData, 0x128, 0x150);
+
 		// members
-		std::uint16_t userFlags;  // 128
+#ifndef SKYRIM_CROSS_VR
+		BILLBOARD_RUNTIME_DATA_CONTENT;  // 128, 150
+#endif
 	};
-	STATIC_ASSERT_SIZE(NiBillboardNode, 0x130, 0x130, 0x158, 0x118);
+	STATIC_ASSERT_SIZE(NiBillboardNode, 0x130, 0x130, 0x158, 0x110);
 }
+#undef BILLBOARD_RUNTIME_DATA_CONTENT

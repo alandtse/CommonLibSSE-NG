@@ -30,15 +30,15 @@ namespace RE
 			Object* Object::Create()
 			{
 				auto object = malloc<Object>();
+				if (object) {
 #ifdef __clang__
 #	pragma clang diagnostic push
 #	pragma clang diagnostic ignored "-Wnontrivial-memaccess"
 #endif
-				std::memset(object, 0, sizeof(Object));
+					std::memset(object, 0, sizeof(Object));
 #ifdef __clang__
 #	pragma clang diagnostic pop
 #endif
-				if (object) {
 					object->Ctor();
 				}
 				return object;

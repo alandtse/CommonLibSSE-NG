@@ -23,11 +23,24 @@ namespace RE
 
 		// override (CombatAimController)
 		bool                                         CanFireAtTarget(const NiPoint3* a_arg2, const NiPoint3* a_arg3) override;  // 05
-		bool                                         CanFireNow() override;                                                     // 06
+		bool                                         CanFireNow(const NiPoint3* a_origin) override;                             // 06
 		bool                                         IsFacingTarget(float a_tolerance) override;                                // 07
 		void                                         Update() override;                                                         // 08
 		[[nodiscard]] CombatProjectileAimController* Clone() override;                                                          // 09
 		void                                         OnWeaponTypeChanged() override;                                            // 0A
+
+		bool IsAimWithinRadius()
+		{
+			using func_t = bool(CombatProjectileAimController*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43163, 44385) };
+			return func(this);
+		}
+		void OnProjectileCast()
+		{
+			using func_t = void(CombatProjectileAimController*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43168, 44390) };
+			func(this);
+		}
 
 		// members
 		BGSProjectile*        projectile;          // 48 - RTTI-checked cast from a form-ID lookup in LoadGame

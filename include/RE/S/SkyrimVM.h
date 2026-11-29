@@ -253,6 +253,7 @@ namespace RE
             RUNTIME_DATA_CONTENT
 		};
 
+#pragma pack(push, 4)
 		struct VR_RUNTIME_DATA
 		{
 #define VR_RUNTIME_DATA_CONTENT                                                                               \
@@ -262,6 +263,8 @@ namespace RE
 	mutable BSSpinLock                       registeredSleepEventsLock; /* 0778 */
             VR_RUNTIME_DATA_CONTENT
 		};
+		static_assert(sizeof(VR_RUNTIME_DATA) == 0x2C);
+#pragma pack(pop)
 
 		struct RUNTIME_DATA2
 		{
