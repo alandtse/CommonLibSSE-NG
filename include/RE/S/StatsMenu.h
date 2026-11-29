@@ -176,8 +176,8 @@ namespace RE
 	BSFadeNode*                            starsNode;                    /* 0C8 */ \
 	BSFadeNode*                            linesNode;                    /* 0D0 */ \
 	NiPointer<NiNode>                      questMarkerNode;              /* 0D8 */ \
-	NiPointer<NiNode>                      unk0E0;                       /* 0E0 */ \
-	NiPointer<NiNode>                      unk0E8;                       /* 0E8 */ \
+	NiPointer<NiNode>                      darknessNode;                 /* 0E0 */ \
+	NiPointer<NiNode>                      runeMovementNode;             /* 0E8 */ \
 	NiPointer<NiNode>                      statsModelFollowNode;         /* 0F0 */ \
 	NiPointer<NiNode>                      statsModelFollowOffsetNode;   /* 0F8 */ \
 	NiPointer<NiNode>                      skillRingMenuNode;            /* 100 */ \
