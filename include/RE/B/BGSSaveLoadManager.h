@@ -84,13 +84,27 @@ namespace RE
 			std::uint32_t ThreadProc() override;  // 01
 			void          Unk_02(void) override;  // 02
 
+			struct THREAD_RUNTIME_DATA
+			{
+#define THREAD_RUNTIME_DATA_CONTENT                                                                                                                                     \
+	bool                                                                    isRunnning;                  /* 00 */                                                       \
+	bool                                                                    isBusy;                      /* 01 */                                                       \
+	std::uint16_t                                                           pad52;                       /* 02 */                                                       \
+	std::uint32_t                                                           rejectRequests;              /* 04 - requests are neither queued nor processed while set */ \
+	BSEventFlag                                                             haveTask;                    /* 08 */                                                       \
+	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue; /* 10 */
+				THREAD_RUNTIME_DATA_CONTENT
+			};
+			static_assert(sizeof(THREAD_RUNTIME_DATA) == 0x70);
+
+			RUNTIME_DATA_ACCESSOR_EX(THREAD_RUNTIME_DATA, GetThreadRuntimeData, 0x50, 0x58);
+
 			// members
-			bool                                                                    isRunnning;                   // 50, 58
-			bool                                                                    isBusy;                       // 51, 59
-			std::uint16_t                                                           pad52;                        // 52, 5A
-			std::uint32_t                                                           pad54;                        // 54, 5C
-			BSEventFlag                                                             haveTask;                     // 58, 60
-			BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue;  // 60, 68
+#ifndef SKYRIM_CROSS_VR
+			THREAD_RUNTIME_DATA_CONTENT;  // 50, 58
+#else
+			std::byte runtimeData[sizeof(THREAD_RUNTIME_DATA)];  // 50 - use GetThreadRuntimeData(), VR starts at 58
+#endif
 		};
 		STATIC_ASSERT_SIZE(Thread, 0xC0, 0xC8);
 
@@ -125,11 +139,18 @@ namespace RE
 		bool LoadMostRecentSaveGame();
 		bool PopulateSaveList();
 
+		using RequestQueue = BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>;
+
+		// In multi-runtime VR builds the queue after the thread moves, use GetRequestQueue()
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                                                  \
-	Thread                                                                  thread; /* 2B0 */ \
-	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370; /* 370 */
+#ifndef SKYRIM_CROSS_VR
+#	define RUNTIME_DATA_CONTENT       \
+		Thread       thread; /* 2B0 */ \
+		RequestQueue unk370; /* 370, VR 378 */
+#else
+#	define RUNTIME_DATA_CONTENT Thread thread; /* 2B0 */
+#endif
 			// nothing follows the queue; adding a member here changes the AE/VR totals
 			RUNTIME_DATA_CONTENT
 		};
@@ -153,9 +174,10 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED(RUNTIME_DATA, SKSE::RUNTIME_SSE_1_6_1130, 0x2b0, 0x2f8);
 		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x2b0);
+		RUNTIME_CAST_ACCESSOR_VERSIONED_VR(RequestQueue, GetRequestQueue, SKSE::RUNTIME_SSE_1_6_1130, 0x370, 0x378, 0x3B8);
 
 		// members
-		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 078
+		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 070
 		std::uint64_t                            unk0A0;                  // 0A0
 		std::uint32_t                            unk0A8;                  // 0A8
 		std::uint32_t                            unk0AC;                  // 0AC
@@ -240,4 +262,5 @@ namespace RE
 }
 
 #undef RUNTIME_DATA_CONTENT
+#undef THREAD_RUNTIME_DATA_CONTENT
 #undef AE_RUNTIME_DATA_CONTENT

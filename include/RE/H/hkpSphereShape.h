@@ -23,6 +23,10 @@ namespace RE
 		void             GetSupportingVertexImpl(const hkVector4& a_direction, hkpCdVertex& a_supportVertexOut) const override;                       // 0E
 		void             ConvertVertexIdsToVerticesImpl(const hkpVertexID* a_ids, std::int32_t a_numIDs, hkpCdVertex* a_verticesOut) const override;  // 0F
 		void             GetCentreImpl(hkVector4& a_centreOut) const override;                                                                        // 11
+
+		// members
+		std::uint32_t pad28[3];  // 28
+		std::uint32_t pad34;     // 34
 	};
-	static_assert(sizeof(hkpSphereShape) == 0x28);
+	static_assert(sizeof(hkpSphereShape) == 0x38);
 }
