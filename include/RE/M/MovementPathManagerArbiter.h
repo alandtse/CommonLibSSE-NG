@@ -30,6 +30,12 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88431, 90855) };
 			func(this);
 		}
+		void SetGoalWithoutSolving(void* a_solution, void* a_request)
+		{
+			using func_t = void(IMovementSetGoal*, void*, void*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(88432, 90856) };
+			func(this, a_solution, a_request);
+		}
 		void UpdatePathing(void* a_updateData)
 		{
 			using func_t = void(MovementPathManagerArbiter*, void*);
@@ -54,9 +60,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88451, 90876) };
 			func(this, a_solution);
 		}
-		void HandlePathFollowerEvent(int a_event, char* a_outFlag)
+		void HandlePathFollowerEvent(std::int32_t a_event, char* a_outFlag)
 		{
-			using func_t = void(MovementPathManagerArbiter*, int, char*);
+			using func_t = void(MovementPathManagerArbiter*, std::int32_t, char*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88452, 90877) };
 			func(this, a_event, a_outFlag);
 		}

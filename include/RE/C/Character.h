@@ -71,9 +71,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36355, 37346) };
 			return func(this);
 		}
-		bool RefreshKnowledgeOf(TESObjectREFR* a_target, DetectionListener* a_listener, int a_level)
+		bool RefreshKnowledgeOf(TESObjectREFR* a_target, DetectionListener* a_listener, std::int32_t a_level)
 		{
-			using func_t = bool(Character*, TESObjectREFR*, DetectionListener*, int);
+			using func_t = bool(Character*, TESObjectREFR*, DetectionListener*, std::int32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36743, 37759) };
 			return func(this, a_target, a_listener, a_level);
 		}

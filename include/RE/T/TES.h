@@ -222,11 +222,11 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(RUNTIME_DATA2, GetRuntimeData2, SKSE::RUNTIME_SSE_1_6_1130, 0x140, 0x148);
 
-		std::uint32_t GetCellDetailLevel(TESObjectCELL* a_cell, const NiPoint3* a_position)
+		std::uint32_t GetCellDetailLevel(TESObjectCELL* a_cell, const NiPoint3* a_pos)
 		{
 			using func_t = std::uint32_t(TES*, TESObjectCELL*, const NiPoint3*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(13176, 13321) };
-			return func(this, a_cell, a_position);
+			return func(this, a_cell, a_pos);
 		}
 
 		void UpdateTerrainForAttachedCells()
@@ -236,9 +236,9 @@ namespace RE
 			func(this);
 		}
 
-		bool IsLandFadingAtGrid(std::int32_t a_gridX, std::uint16_t a_gridY)
+		bool IsLandFadingAtGrid(std::int32_t a_gridX, std::int32_t a_gridY)
 		{
-			using func_t = bool(TES*, std::int32_t, std::uint16_t);
+			using func_t = bool(TES*, std::int32_t, std::int32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(13164, 13309) };
 			return func(this, a_gridX, a_gridY);
 		}
