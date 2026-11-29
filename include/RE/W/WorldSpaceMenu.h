@@ -84,6 +84,11 @@ namespace RE
 		virtual void ResetOnShowSlot() { IMenu::ResetOnShow(); }                                      // 0A
 #endif
 
+#if defined(EXCLUSIVE_SKYRIM_VR)
+		// override (BSTEventSink<HudModeChangeEvent>)
+		BSEventNotifyControl ProcessEvent(const HudModeChangeEvent* a_event, BSTEventSource<HudModeChangeEvent>* a_eventSource) override;  // 01
+#endif
+
 		// add
 		virtual void        SetupMenuNode();          // 0B - Sets up menuNode
 		virtual RE::NiNode* GetMenuParentNode() = 0;  // 0C - purecall, menuNode is attached to this in PostCreate()
