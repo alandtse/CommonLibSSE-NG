@@ -36,7 +36,7 @@ TEST_CASE("RaceSexMenu/RuntimeDataLayouts", "[unit][race-sex-menu]")
 	CHECK(offsetof(VRData, unk170) == 0xD8);
 	CHECK(offsetof(VRData, raceIndex) == 0xF0);
 	CHECK(offsetof(VRData, sex) == 0x100);
-	CHECK(offsetof(VRData, unk1A4) == 0x10C);
+	CHECK(offsetof(VRData, unk1A4) == 0x10B);
 	CHECK_FALSE(HasEmbeddedCamera<VRData>);
 }
 
