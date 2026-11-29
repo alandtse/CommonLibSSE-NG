@@ -545,7 +545,7 @@ namespace RE
 		[[nodiscard]] bool               CanAttackActor(Actor* a_actor);
 		[[nodiscard]] bool               CanFly() const;
 		[[nodiscard]] bool               CanFlyHere() const;
-		[[nodiscard]] bool               CanNavigateToPosition(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed = 2.0f, float a_distance = 64.0f) const;
+		[[nodiscard]] bool               CanNavigateToPosition(const NiPoint3& a_pos, NiPoint3& a_new_pos, float a_speed = 2.0f, float a_distance = 64.0f) const;
 		[[nodiscard]] bool               CanOfferServices() const;
 		[[nodiscard]] bool               CanPickpocket() const;
 		// On false, shows the matching vanilla HUD message itself; a_bed selects "sleep" wording + bed-ownership checks, nullptr for plain "wait".
@@ -712,7 +712,7 @@ namespace RE
 		void                       UpdateAwakeSound(NiAVObject* a_obj3D);
 		void                       Update3DModel();
 		void                       UpdateHairColor();
-		[[nodiscard]] bool         UpdateNavPos(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed, float a_distance) const;
+		[[nodiscard]] bool         UpdateNavPos(const NiPoint3& a_pos, NiPoint3& a_new_pos, float a_speed, float a_distance) const;
 		void                       UpdateRegenDelay(ActorValue a_actorValue, float a_regenDelay);
 		void                       UpdateSkinColor();
 		void                       UpdateWeaponAbility(TESForm* a_weapon, ExtraDataList* a_extraData, bool a_leftHand);

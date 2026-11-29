@@ -174,7 +174,7 @@ namespace RE
 		return worldSpace && worldSpace->HasMaxHeightData();
 	}
 
-	bool Actor::CanNavigateToPosition(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed, float a_distance) const
+	bool Actor::CanNavigateToPosition(const NiPoint3& a_pos, NiPoint3& a_new_pos, float a_speed, float a_distance) const
 	{
 		using func_t = decltype(&Actor::CanNavigateToPosition);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(46050, 47314) };
@@ -1454,7 +1454,7 @@ namespace RE
 		}
 	}
 
-	bool Actor::UpdateNavPos(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed, float a_distance) const
+	bool Actor::UpdateNavPos(const NiPoint3& a_pos, NiPoint3& a_new_pos, float a_speed, float a_distance) const
 	{
 		using func_t = decltype(&Actor::UpdateNavPos);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(46050, 47314) };
