@@ -108,6 +108,7 @@ namespace RE
 		std::uint32_t                                              pad104;                      // 104
 		hkArray<hkpNamedMeshMaterial>                              namedMaterials;              // 108
 		std::uint64_t                                              pad118;                      // 118
+		hkVector4                                                  unk120;                      // 120
 	};
-	static_assert(sizeof(hkpCompressedMeshShape) == 0x120);
+	static_assert(sizeof(hkpCompressedMeshShape) == 0x130);
 }

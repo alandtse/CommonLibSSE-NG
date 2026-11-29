@@ -10,6 +10,7 @@ namespace RE
 {
 	struct bhkPickData;
 	class BGSAcousticSpaceListener;
+	class bhkIWorldStepListener;
 	class hkpSuspendInactiveAgentsUtil;
 	class NiAVObject;
 
@@ -54,58 +55,67 @@ namespace RE
 			return *worldScaleInverse;
 		}
 
+		void AddStepListener(bhkIWorldStepListener* a_listener)
+		{
+			using func_t = decltype(&bhkWorld::AddStepListener);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(76090, 77924) };
+			func(this, a_listener);
+		}
+
 		// members
-		std::uint8_t                  unk0020[0x320];             // 0020
-		std::uint8_t                  unk0340[0x6400];            // 0340
-		std::uint8_t                  unk6740[0x5DC0];            // 6740
-		BSTArray<void*>               unkC500;                    // C500
-		BSTArray<void*>               unkC518;                    // C518
-		BSTArray<void*>               unkC530;                    // C530
-		BSTArray<void*>               unkC548;                    // C548
-		std::uint64_t                 unkC560;                    // C560
-		std::uint32_t                 unkC568;                    // C568
-		float                         unkC56C;                    // C56C
-		bhkConstraintProjector*       constraintProjector;        // C570
-		std::uint64_t                 unkC578;                    // C578
-		std::uint32_t                 unkC580;                    // C580
-		float                         unkC584;                    // C584
-		std::uint64_t                 unkC588;                    // C588
-		std::uint64_t                 unkC590;                    // C590
-		mutable BSReadWriteLock       worldLock;                  // C598
-		mutable BSReadWriteLock       unkC5A0;                    // C5A0
-		std::uint64_t                 unkC5A8;                    // C5A8
-		hkVector4                     unkC5B0;                    // C5B0
-		std::uint64_t                 unkC5C0;                    // C5C0
-		BGSAcousticSpaceListener*     acousticSpaceListener;      // C5C8
-		hkpSuspendInactiveAgentsUtil* suspendInactiveAgentsUtil;  // C5D0
-		std::uint32_t                 unkC5D8;                    // C5D8 - incremented per frame
-		std::uint32_t                 unkC5DC;                    // C5DC
-		std::uint32_t                 unkC5E0;                    // C5E0
-		std::uint32_t                 unkC5E4;                    // C5E4
-		std::uint32_t                 unkC5E8;                    // C5E8
-		std::uint32_t                 unkC5EC;                    // C5EC
-		float                         tau;                        // C5F0
-		float                         damping;                    // C5F4
-		std::uint8_t                  unkC5F8;                    // C5F8
-		bool                          toggleCollision;            // C5F9
-		std::uint16_t                 unkC5FA;                    // C5FA
-		std::uint16_t                 unkC5FC;                    // C5FC
-		std::uint16_t                 unkC5FE;                    // C5FE
+		std::uint8_t                     unk0020[0x320];             // 0020
+		std::uint8_t                     unk0340[0x6400];            // 0340
+		std::uint8_t                     unk6740[0x5DC0];            // 6740
+		BSTArray<void*>                  unkC500;                    // C500
+		BSTArray<void*>                  unkC518;                    // C518
+		BSTArray<bhkIWorldStepListener*> stepListeners;              // C530 - cleared after every step
+		BSTArray<void*>                  unkC548;                    // C548
+		std::uint64_t                    unkC560;                    // C560
+		std::uint32_t                    unkC568;                    // C568
+		float                            unkC56C;                    // C56C
+		bhkConstraintProjector*          constraintProjector;        // C570
+		std::uint64_t                    unkC578;                    // C578
+		std::uint32_t                    unkC580;                    // C580
+		float                            unkC584;                    // C584
+		std::uint64_t                    unkC588;                    // C588
+		std::uint64_t                    unkC590;                    // C590
+		mutable BSReadWriteLock          worldLock;                  // C598
+		mutable BSReadWriteLock          stepListenerLock;           // C5A0
+		std::uint64_t                    unkC5A8;                    // C5A8
+		hkVector4                        unkC5B0;                    // C5B0
+		std::uint64_t                    unkC5C0;                    // C5C0
+		BGSAcousticSpaceListener*        acousticSpaceListener;      // C5C8
+		hkpSuspendInactiveAgentsUtil*    suspendInactiveAgentsUtil;  // C5D0
+		std::uint32_t                    unkC5D8;                    // C5D8 - incremented per frame
+		std::uint32_t                    unkC5DC;                    // C5DC
+		std::uint32_t                    unkC5E0;                    // C5E0
+		std::uint32_t                    unkC5E4;                    // C5E4
+		std::uint32_t                    unkC5E8;                    // C5E8
+		std::uint32_t                    unkC5EC;                    // C5EC
+		float                            tau;                        // C5F0
+		float                            damping;                    // C5F4
+		std::uint8_t                     unkC5F8;                    // C5F8
+		bool                             toggleCollision;            // C5F9
+		std::uint16_t                    unkC5FA;                    // C5FA
+		std::uint16_t                    unkC5FC;                    // C5FC
+		std::uint16_t                    unkC5FE;                    // C5FE
 
 #ifdef ENABLE_SKYRIM_AE
 		struct AE1799_RUNTIME_DATA
 		{
-			std::uint64_t unkC5D8;        // C5D8
-			bhkWorldCinfo worldCinfo;     // C5E0
-			std::uint32_t unkC6E0;        // C6E0
-			std::uint32_t unkC6E4;        // C6E4
-			std::uint32_t unkC6E8;        // C6E8
-			std::uint32_t unkC6EC;        // C6EC
-			std::uint32_t unkC6F0;        // C6F0
-			std::uint32_t unkC6F4;        // C6F4
-			float         tau;            // C6F8
-			float         damping;        // C6FC
-			std::uint8_t  _pad700[0x10];  // C700
+			std::uint64_t unkC5D8;          // C5D8
+			bhkWorldCinfo worldCinfo;       // C5E0
+			std::uint32_t unkC6E0;          // C6E0
+			std::uint32_t unkC6E4;          // C6E4
+			std::uint32_t unkC6E8;          // C6E8
+			std::uint32_t unkC6EC;          // C6EC
+			std::uint32_t unkC6F0;          // C6F0
+			std::uint32_t unkC6F4;          // C6F4
+			float         tau;              // C6F8
+			float         damping;          // C6FC
+			std::uint8_t  unkC700;          // C700
+			bool          toggleCollision;  // C701
+			std::uint8_t  _pad702[0xE];     // C702
 		};
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(AE1799_RUNTIME_DATA, GetAe1799RuntimeData, SKSE::RUNTIME_SSE_1_7_99, 0xC5D8);
