@@ -29,8 +29,8 @@ namespace RE
 	CombatAnimation* CombatAnimation::Create(Actor* a_actor, ANIM a_anim)
 	{
 		auto combatAnimation = malloc<CombatAnimation>();
-		std::memset(reinterpret_cast<void*>(combatAnimation), 0, sizeof(CombatAnimation));
 		if (combatAnimation) {
+			std::memset(reinterpret_cast<void*>(combatAnimation), 0, sizeof(CombatAnimation));
 			combatAnimation->Ctor(a_actor, a_anim);
 		}
 		return combatAnimation;
@@ -39,8 +39,8 @@ namespace RE
 	CombatAnimation* CombatAnimation::Create(Actor* a_actor, BGSAction* a_action)
 	{
 		auto combatAnimation = malloc<CombatAnimation>();
-		std::memset(reinterpret_cast<void*>(combatAnimation), 0, sizeof(CombatAnimation));
 		if (combatAnimation) {
+			std::memset(reinterpret_cast<void*>(combatAnimation), 0, sizeof(CombatAnimation));
 			combatAnimation->Ctor(a_actor, a_action);
 		}
 		return combatAnimation;
