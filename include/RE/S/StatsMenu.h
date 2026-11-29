@@ -202,7 +202,7 @@ namespace RE
 	std::uint32_t                          numSelectableTrees;           /* 2C8 */ \
 	std::uint8_t                           flags0;                       /* 2CC */ \
 	std::uint8_t                           flags1;                       /* 2CD */ \
-	std::uint8_t                           unk2CE;                       /* 2CE */ \
+	std::uint8_t                           flags2;                       /* 2CE */ \
 	std::uint8_t                           unk2CF;                       /* 2CF */ \
 	std::uint8_t                           flags3;                       /* 2D0 */ \
 	std::uint8_t                           unk320;                       /* 2D1 */ \
