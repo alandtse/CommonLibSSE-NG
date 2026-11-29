@@ -115,4 +115,11 @@ namespace RE
 		std::uint16_t pad1E;      // 1E
 	};
 	static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20);
+
+	inline std::int32_t GetDialogueExpressionFromEmotion(std::uint32_t a_emotion)
+	{
+		using func_t = decltype(&GetDialogueExpressionFromEmotion);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(26463, 27058) };
+		return func(a_emotion);
+	}
 }
