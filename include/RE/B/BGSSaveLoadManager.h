@@ -159,8 +159,9 @@ namespace RE
 		struct AE_RUNTIME_DATA
 		{
 #define AE_RUNTIME_DATA_CONTENT                                                                                                                                   \
-	std::uint16_t                                                           unk2B0;           /* 2B0 */                                                           \
-	std::uint16_t                                                           unk2B2;           /* 2B2 */                                                           \
+	std::uint8_t                                                            unk2B0;           /* 2B0 */                                                           \
+	std::uint8_t                                                            unk2B1;           /* 2B1 */                                                           \
+	std::uint8_t                                                            unk2B2;           /* 2B2 */                                                           \
 	BGSSaveLoadFileEntry*                                                   pendingSaveEntry; /* 2B8 - single cached/pending entry, separate from saveGameList */ \
 	BSTArray<BSFixedString>                                                 unk2C0;           /* 2C0 */                                                           \
 	BSTArray<BSFixedString>                                                 unk2D8;           /* 2D8 */                                                           \
@@ -232,8 +233,9 @@ namespace RE
 		std::uint32_t                   unk2A4;                   // 2A4
 		std::uint64_t                   unk2A8;                   // 2A8
 #if defined(EXCLUSIVE_SKYRIM_AE)                                  // AE 1130 specific change
-		std::uint16_t           unk2B0;                           // 2B0
-		std::uint16_t           unk2B2;                           // 2B2
+		std::uint8_t            unk2B0;                           // 2B0
+		std::uint8_t            unk2B1;                           // 2B1
+		std::uint8_t            unk2B2;                           // 2B2
 		BGSSaveLoadFileEntry*   pendingSaveEntry;                 // 2B8
 		BSTArray<BSFixedString> unk2C0;                           // 2C0
 		BSTArray<BSFixedString> unk2D8;                           // 2D8
