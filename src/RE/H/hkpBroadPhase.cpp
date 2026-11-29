@@ -24,11 +24,11 @@ namespace RE
 
 	void hkpBroadPhase::CalcAabbCache(const hkAabb& a_aabb, hkpBroadPhaseAabbCache* a_aabbCacheOut) const
 	{
-		return CalcAabbCache1(a_aabb, a_aabbCacheOut);
+		return CalcAabbCache2(a_aabb, a_aabbCacheOut);
 	}
 
 	void hkpBroadPhase::CalcAabbCache(const hkArrayBase<hkpCollidable*>& a_overlappingCollidables, hkpBroadPhaseAabbCache* a_aabbCacheOut) const
 	{
-		return CalcAabbCache2(a_overlappingCollidables, a_aabbCacheOut);
+		return CalcAabbCache1(a_overlappingCollidables, a_aabbCacheOut);
 	}
 }

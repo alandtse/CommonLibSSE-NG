@@ -232,7 +232,6 @@ set(SOURCES
 	include/RE/B/BGSStoryManagerTreeForm.h
 	include/RE/B/BGSStoryTeller.h
 	include/RE/B/BGSTalkingActivator.h
-	include/RE/B/BGSTerrainBlock.h
 	include/RE/B/BGSTerrainChunk.h
 	include/RE/B/BGSTerrainManager.h
 	include/RE/B/BGSTerrainNode.h
@@ -243,6 +242,7 @@ set(SOURCES
 	include/RE/B/BGSVolumetricLighting.h
 	include/RE/B/BGSWaterUpdateI.h
 	include/RE/B/BGSWorldLocation.h
+	include/RE/B/BGSZoneTargetListener.h
 	include/RE/B/BSAnimNote.h
 	include/RE/B/BSAnimNoteListener.h
 	include/RE/B/BSAnimationGraphChannel.h
@@ -365,6 +365,7 @@ set(SOURCES
 	include/RE/B/BSNavmesh.h
 	include/RE/B/BSNavmeshInfoMap.h
 	include/RE/B/BSNavmeshInfoSearch.h
+	include/RE/B/BSNavmeshObstacleData.h
 	include/RE/B/BSNavmeshSearch.h
 	include/RE/B/BSNiAllocator.h
 	include/RE/B/BSNiNode.h
@@ -501,6 +502,7 @@ set(SOURCES
 	include/RE/B/BSTriShape.h
 	include/RE/B/BSUIMessageData.h
 	include/RE/B/BSUIScaleformData.h
+	include/RE/B/BSUserContent.h
 	include/RE/B/BSUtilityShader.h
 	include/RE/B/BSVRInterface.h
 	include/RE/B/BSValueNode.h
@@ -567,12 +569,16 @@ set(SOURCES
 	include/RE/B/bhkEntity.h
 	include/RE/B/bhkEntityListener.h
 	include/RE/B/bhkGroupConstraint.h
+	include/RE/B/bhkIWorldStepListener.h
 	include/RE/B/bhkListShape.h
 	include/RE/B/bhkListShapeCinfo.h
 	include/RE/B/bhkMalleableConstraint.h
+	include/RE/B/bhkMemorySystem.h
 	include/RE/B/bhkMeshMaterial.h
 	include/RE/B/bhkMouseSpringAction.h
 	include/RE/B/bhkNiCollisionObject.h
+	include/RE/B/bhkObstacleDeactivationListener.h
+	include/RE/B/bhkObstacleRemovalListener.h
 	include/RE/B/bhkPCollisionObject.h
 	include/RE/B/bhkPhantom.h
 	include/RE/B/bhkPickData.h
@@ -588,8 +594,10 @@ set(SOURCES
 	include/RE/B/bhkShapeCollection.h
 	include/RE/B/bhkShapePhantom.h
 	include/RE/B/bhkSimpleShapePhantom.h
+	include/RE/B/bhkTTNode.h
 	include/RE/B/bhkTelekinesisListener.h
 	include/RE/B/bhkThreadMemorySource.h
+	include/RE/B/bhkTrapListener.h
 	include/RE/B/bhkUnaryAction.h
 	include/RE/B/bhkWaterfall.h
 	include/RE/B/bhkWorld.h
@@ -626,9 +634,14 @@ set(SOURCES
 	include/RE/C/CombatBehaviorAcquireItem.h
 	include/RE/C/CombatBehaviorAcquireResource.h
 	include/RE/C/CombatBehaviorAdvance.h
+	include/RE/C/CombatBehaviorAttackFromCover.h
 	include/RE/C/CombatBehaviorBackoff.h
 	include/RE/C/CombatBehaviorBlock.h
 	include/RE/C/CombatBehaviorBlockAttack.h
+	include/RE/C/CombatBehaviorCastConcentrationSpell.h
+	include/RE/C/CombatBehaviorCastImmediateSpell.h
+	include/RE/C/CombatBehaviorChase.h
+	include/RE/C/CombatBehaviorCheckUnreachableTarget.h
 	include/RE/C/CombatBehaviorChildSelector.h
 	include/RE/C/CombatBehaviorCircle.h
 	include/RE/C/CombatBehaviorCircleDistant.h
@@ -645,26 +658,63 @@ set(SOURCES
 	include/RE/C/CombatBehaviorContextSearch.h
 	include/RE/C/CombatBehaviorContextShout.h
 	include/RE/C/CombatBehaviorController.h
+	include/RE/C/CombatBehaviorDisableAim.h
+	include/RE/C/CombatBehaviorDiveBomb.h
 	include/RE/C/CombatBehaviorDodgeThreat.h
 	include/RE/C/CombatBehaviorDynamicConditionalNode.h
 	include/RE/C/CombatBehaviorDynamicSelector.h
+	include/RE/C/CombatBehaviorEnableBlackboardFlag.h
 	include/RE/C/CombatBehaviorEquipContext.h
+	include/RE/C/CombatBehaviorExitWater.h
 	include/RE/C/CombatBehaviorExpression.h
+	include/RE/C/CombatBehaviorFaceAngle.h
 	include/RE/C/CombatBehaviorFallback.h
 	include/RE/C/CombatBehaviorFallbackSelector.h
 	include/RE/C/CombatBehaviorFallbackToRanged.h
+	include/RE/C/CombatBehaviorFindAllyAttackLocation.h
+	include/RE/C/CombatBehaviorFindAttackLocation.h
+	include/RE/C/CombatBehaviorFindCover.h
+	include/RE/C/CombatBehaviorFindLateralAttackLocation.h
 	include/RE/C/CombatBehaviorFindWeapon.h
+	include/RE/C/CombatBehaviorFlank.h
+	include/RE/C/CombatBehaviorFlankDistant.h
+	include/RE/C/CombatBehaviorFlee.h
+	include/RE/C/CombatBehaviorFleeThroughDoor.h
+	include/RE/C/CombatBehaviorFleeToAlly.h
+	include/RE/C/CombatBehaviorFleeToCover.h
+	include/RE/C/CombatBehaviorFlyingAttack.h
+	include/RE/C/CombatBehaviorFollowPath.h
+	include/RE/C/CombatBehaviorGroundAttack.h
+	include/RE/C/CombatBehaviorHide.h
+	include/RE/C/CombatBehaviorHover.h
 	include/RE/C/CombatBehaviorIdle.h
+	include/RE/C/CombatBehaviorLand.h
+	include/RE/C/CombatBehaviorLandNearby.h
+	include/RE/C/CombatBehaviorMaintainOptimalRange.h
+	include/RE/C/CombatBehaviorOrbit.h
+	include/RE/C/CombatBehaviorOrbitDistant.h
 	include/RE/C/CombatBehaviorParallel.h
 	include/RE/C/CombatBehaviorPause.h
+	include/RE/C/CombatBehaviorPerchAttack.h
+	include/RE/C/CombatBehaviorPursueTarget.h
+	include/RE/C/CombatBehaviorRangedAttack.h
 	include/RE/C/CombatBehaviorRepeat.h
 	include/RE/C/CombatBehaviorReposition.h
 	include/RE/C/CombatBehaviorResource.h
+	include/RE/C/CombatBehaviorReturnToCombatArea.h
+	include/RE/C/CombatBehaviorSearch.h
+	include/RE/C/CombatBehaviorSearchCenter.h
+	include/RE/C/CombatBehaviorSearchInvestigateDoor.h
+	include/RE/C/CombatBehaviorSearchLocation.h
+	include/RE/C/CombatBehaviorSearchWander.h
 	include/RE/C/CombatBehaviorSequence.h
 	include/RE/C/CombatBehaviorSpawnParallel.h
 	include/RE/C/CombatBehaviorStack.h
+	include/RE/C/CombatBehaviorStalk.h
+	include/RE/C/CombatBehaviorStrafe.h
 	include/RE/C/CombatBehaviorSurround.h
 	include/RE/C/CombatBehaviorThread.h
+	include/RE/C/CombatBehaviorTrackTarget.h
 	include/RE/C/CombatBehaviorTree.h
 	include/RE/C/CombatBehaviorTreeConditionalNode.h
 	include/RE/C/CombatBehaviorTreeCreateContextNode.h
@@ -679,6 +729,8 @@ set(SOURCES
 	include/RE/C/CombatBehaviorTreeValueNodeT.h
 	include/RE/C/CombatBehaviorTreeWrapperNode.h
 	include/RE/C/CombatBehaviorTrees.h
+	include/RE/C/CombatBehaviorWaitBehindCover.h
+	include/RE/C/CombatBehaviorWatchTarget.h
 	include/RE/C/CombatBlackboard.h
 	include/RE/C/CombatBlackboardFlag.h
 	include/RE/C/CombatBlackboardKey.h
@@ -1164,6 +1216,7 @@ set(SOURCES
 	include/RE/G/GlobalLocations.h
 	include/RE/G/GlobalPaths.h
 	include/RE/G/GrabActorEffect.h
+	include/RE/G/GraphPhysicsStepListener.h
 	include/RE/G/GrassParam.h
 	include/RE/G/GrenadeProjectile.h
 	include/RE/G/GridArray.h
@@ -1201,8 +1254,12 @@ set(SOURCES
 	include/RE/H/hkContactPoint.h
 	include/RE/H/hkContactPointMaterial.h
 	include/RE/H/hkContainerAllocators.h
+	include/RE/H/hkCpuJobThreadPool.h
 	include/RE/H/hkFinishLoadedObjectFlag.h
 	include/RE/H/hkFixedConstraintCinfo.h
+	include/RE/H/hkJobQueue.h
+	include/RE/H/hkJobQueueHwSetup.h
+	include/RE/H/hkJobThreadPool.h
 	include/RE/H/hkLifoAllocator.h
 	include/RE/H/hkLocalFrame.h
 	include/RE/H/hkLocalFrameGroup.h
@@ -1223,10 +1280,12 @@ set(SOURCES
 	include/RE/H/hkRotation.h
 	include/RE/H/hkSimpleLocalFrame.h
 	include/RE/H/hkSmallArray.h
+	include/RE/H/hkSolverAllocator.h
 	include/RE/H/hkSseMathTypes.h
 	include/RE/H/hkStepInfo.h
 	include/RE/H/hkStringPtr.h
 	include/RE/H/hkSweptTransform.h
+	include/RE/H/hkThreadMemory.h
 	include/RE/H/hkTransform.h
 	include/RE/H/hkVector4.h
 	include/RE/H/hkaAnimatedReferenceFrame.h
@@ -1328,6 +1387,7 @@ set(SOURCES
 	include/RE/H/hkpDynamicsCpIdMgr.h
 	include/RE/H/hkpEaseConstraintsAction.h
 	include/RE/H/hkpEntity.h
+	include/RE/H/hkpEntityActivationListener.h
 	include/RE/H/hkpEntityListener.h
 	include/RE/H/hkpFixedRigidMotion.h
 	include/RE/H/hkpKeyframedRigidMotion.h
@@ -1469,6 +1529,7 @@ set(SOURCES
 	include/RE/I/IngredientItem.h
 	include/RE/I/InputDevices.h
 	include/RE/I/InputEvent.h
+	include/RE/I/InstructionStream.h
 	include/RE/I/InterfaceLightSchemes.h
 	include/RE/I/InterfaceStrings.h
 	include/RE/I/InteriorData.h
@@ -1502,6 +1563,7 @@ set(SOURCES
 	include/RE/L/LevelIncrease.h
 	include/RE/L/LevelUpMenu.h
 	include/RE/L/LightEffect.h
+	include/RE/L/LinkContext.h
 	include/RE/L/LinkerProcessor.h
 	include/RE/L/LoadGameMissingContentCallBack.h
 	include/RE/L/LoadStorageWrapper.h
@@ -1523,6 +1585,7 @@ set(SOURCES
 	include/RE/L/LogEvent.h
 	include/RE/L/Logger.h
 	include/RE/L/LoggingDisabler.h
+	include/RE/L/LoginMenu.h
 	include/RE/L/LookHandler.h
 	include/RE/L/LooseFileLocation.h
 	include/RE/L/LooseFileStream.h
@@ -1548,11 +1611,14 @@ set(SOURCES
 	include/RE/M/MapCamera.h
 	include/RE/M/MapInputHandler.h
 	include/RE/M/MapLookHandler.h
+	include/RE/M/MapMarkerText3D.h
 	include/RE/M/MapMenu.h
 	include/RE/M/MapMenuMarker.h
 	include/RE/M/MapMoveHandler.h
 	include/RE/M/MapZoomHandler.h
 	include/RE/M/MarkerUsedData.h
+	include/RE/M/MarketplaceDataProducer.h
+	include/RE/M/MarketplaceMenu.h
 	include/RE/M/MaterialIDs.h
 	include/RE/M/MemoryHeap.h
 	include/RE/M/MemoryManager.h
@@ -1593,6 +1659,7 @@ set(SOURCES
 	include/RE/N/NativeLatentFunction.h
 	include/RE/N/NavMesh.h
 	include/RE/N/NavMeshInfoMap.h
+	include/RE/N/NavMeshObstacleManager.h
 	include/RE/N/NeedToUpdateCreationClubCallback.h
 	include/RE/N/NextChildSelector.h
 	include/RE/N/NiAVObject.h
@@ -1712,6 +1779,7 @@ set(SOURCES
 	include/RE/O/ObjectTypeInfo.h
 	include/RE/O/ObjectTypes.h
 	include/RE/O/ObjectiveState.h
+	include/RE/O/ObstacleTaskData.h
 	include/RE/O/OldMessageBoxCallback.h
 	include/RE/O/OpenEffect.h
 	include/RE/Offsets_NiRTTI.h
@@ -1827,6 +1895,7 @@ set(SOURCES
 	include/RE/S/Sky.h
 	include/RE/S/SkyEffectController.h
 	include/RE/S/SkyObject.h
+	include/RE/S/SkySound.h
 	include/RE/S/SkyrimScriptObjectBindPolicy.h
 	include/RE/S/SkyrimScriptStore.h
 	include/RE/S/SkyrimVM.h
@@ -1855,6 +1924,9 @@ set(SOURCES
 	include/RE/S/State.h
 	include/RE/S/StatsEvent.h
 	include/RE/S/StatsMenu.h
+	include/RE/S/StatsMenuExtension.h
+	include/RE/S/StatsMenuPerks.h
+	include/RE/S/StatsMenuSkillRing.h
 	include/RE/S/StatsNode.h
 	include/RE/S/StealthMeter.h
 	include/RE/S/Stream.h
@@ -1999,6 +2071,7 @@ set(SOURCES
 	include/RE/T/TESTopicInfo.h
 	include/RE/T/TESTopicInfoEvent.h
 	include/RE/T/TESTrackedStatsEvent.h
+	include/RE/T/TESTrapListener.h
 	include/RE/T/TESUniqueIDChangeEvent.h
 	include/RE/T/TESValueForm.h
 	include/RE/T/TESWaitStopEvent.h
@@ -2013,6 +2086,7 @@ set(SOURCES
 	include/RE/T/TESWordOfPower.h
 	include/RE/T/TESWorldSpace.h
 	include/RE/T/TLSData.h
+	include/RE/T/TargetEntry.h
 	include/RE/T/TargetValueModifierEffect.h
 	include/RE/T/TaskQueueInterface.h
 	include/RE/T/TelekinesisEffect.h
@@ -2030,6 +2104,9 @@ set(SOURCES
 	include/RE/T/TogglePOVHandler.h
 	include/RE/T/ToggleRunHandler.h
 	include/RE/T/TrainingMenu.h
+	include/RE/T/TrapEntry.h
+	include/RE/T/TrapTargetEntry.h
+	include/RE/T/TriggerEntry.h
 	include/RE/T/TurnUndeadEffect.h
 	include/RE/T/TutorialMenu.h
 	include/RE/T/TweenMenu.h
@@ -2055,6 +2132,7 @@ set(SOURCES
 	include/RE/V/VATSCameraState.h
 	include/RE/V/VDescTable.h
 	include/RE/V/VRDeviceConnectionChange.h
+	include/RE/V/VRMenuScene.h
 	include/RE/V/VROverlayChange.h
 	include/RE/V/VRResetHMDHeight.h
 	include/RE/V/VRWandEvent.h
@@ -2070,6 +2148,8 @@ set(SOURCES
 	include/RE/V/VrWandTouchpadPositionEvent.h
 	include/RE/V/VrWandTouchpadSwipeEvent.h
 	include/RE/W/WSActivateRollover.h
+	include/RE/W/WSDebugOverlay.h
+	include/RE/W/WSEnemyMeters.h
 	include/RE/W/WeaponAnimationGraphManagerHolder.h
 	include/RE/W/WeaponEnchantmentController.h
 	include/RE/W/WeatherType.h
@@ -2082,6 +2162,7 @@ set(SOURCES
 	include/RE/X/XAudio2.h
 	include/RE/Z/ZeroFunctionArguments.h
 	include/RE/Z/ZeroOverheadHeap.h
+	include/RE/Z/ZoneEntry.h
 	include/REL/Common.h
 	include/REL/ID.h
 	include/REL/IDDB.h
@@ -2374,6 +2455,7 @@ set(SOURCES
 	src/RE/E/Effect.cpp
 	src/RE/E/EffectSetting.cpp
 	src/RE/E/EnchantConstructMenu.cpp
+	src/RE/E/ErrorLogger.cpp
 	src/RE/E/Explosion.cpp
 	src/RE/E/ExtraAliasInstanceArray.cpp
 	src/RE/E/ExtraAshPileRef.cpp
@@ -2475,6 +2557,7 @@ set(SOURCES
 	src/RE/I/IVirtualMachine.cpp
 	src/RE/I/IngredientItem.cpp
 	src/RE/I/InputEvent.cpp
+	src/RE/I/InstructionStream.cpp
 	src/RE/I/InterfaceStrings.cpp
 	src/RE/I/Inventory.cpp
 	src/RE/I/Inventory3DManager.cpp

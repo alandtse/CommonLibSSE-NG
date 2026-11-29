@@ -4,8 +4,6 @@
 
 namespace RE
 {
-	class Win32FileType;
-
 	class BSMemStorage : public BSStorage
 	{
 	public:
@@ -22,8 +20,9 @@ namespace RE
 		BSStorageDefs::ErrorCode Write(std::size_t a_numBytes, const std::byte* a_bytes) override;               // 05
 
 		// members
-		Win32FileType* file;   // 20
-		std::uint64_t  unk28;  // 28
+		std::uint32_t size;      // 20
+		std::uint32_t position;  // 24
+		std::byte*    data;      // 28
 	};
 	static_assert(sizeof(BSMemStorage) == 0x30);
 }

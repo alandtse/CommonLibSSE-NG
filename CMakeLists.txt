@@ -24,7 +24,7 @@ endif()
 project(
 	CommonLibSSE
 	LANGUAGES CXX
-	VERSION 16.12.0
+	VERSION 16.13.0
 )
 
 include(CheckIPOSupported)
@@ -140,9 +140,8 @@ source_group(
 	FILES ${SOURCES}
 )
 
-# IPO/LTCG substantially slows Release compile+link (MSVC's LTCG especially) for a
-# correctness-only CI matrix that ships no artifact. Off by default there
-# (-DCOMMONLIB_ENABLE_IPO=OFF); the real prebuilt/release builds keep it on.
+# CI and the prebuilt bundles pass -DCOMMONLIB_ENABLE_IPO=OFF: a bundle holding /GL objects
+# links only with the exact toolset that built it.
 option(COMMONLIB_ENABLE_IPO "Enable interprocedural (link-time) optimization for Release builds" ON)
 
 if(COMMONLIB_ENABLE_IPO)
