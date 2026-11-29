@@ -129,7 +129,7 @@ namespace RE
 			return func(this, a_out, a_pos, a_cell, a_worldSpace);
 		}
 
-		bool FindNearestNavmeshPoint(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_pos, float a_radius, NiPoint3* a_outPos)
+		bool FindRandomNavmeshPoint(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_pos, float a_radius, NiPoint3* a_outPos)
 		{
 			using func_t = bool(Pathing*, TESWorldSpace*, TESObjectCELL*, NiPoint3*, float, NiPoint3*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(29833, 30649) };
@@ -143,11 +143,11 @@ namespace RE
 			return func(this, a_request, a_outPoint);
 		}
 
-		bool HasSafeStraightLine(TESObjectREFR* a_from, TESObjectREFR* a_to, float a_extraRange)
+		bool HasSafeStraightLine(TESObjectREFR* a_from, TESObjectREFR* a_to, float a_extraRange, NiPoint3* a_outPoint)
 		{
-			using func_t = bool(Pathing*, TESObjectREFR*, TESObjectREFR*, float);
+			using func_t = bool(Pathing*, TESObjectREFR*, TESObjectREFR*, float, NiPoint3*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(29837, 30653) };
-			return func(this, a_from, a_to, a_extraRange);
+			return func(this, a_from, a_to, a_extraRange, a_outPoint);
 		}
 
 		BSPathingLocation* FindClosestReachableLocation(BSPathingLocation* a_out, BSPathingLocation* a_start, BSPathingLocation* a_goal, float a_maxCost)
@@ -164,9 +164,9 @@ namespace RE
 			return func(this, a_start, a_goal, a_pathOut, a_lockData, a_lockedDoorMode, a_allowTeleportFallback);
 		}
 
-		bool FindTeleportDoorBetweenRefs(TESObjectREFR* a_from, TESObjectREFR* a_to, BSPathingLockData* a_lockData, std::uint32_t* a_doorHandleOut, std::int32_t a_lockedDoorMode, float* a_lengthOut)
+		bool FindTeleportDoorBetweenLocations(BSPathingLocation* a_from, BSPathingLocation* a_to, BSPathingLockData* a_lockData, std::uint32_t* a_doorHandleOut, std::int32_t a_lockedDoorMode, float* a_lengthOut)
 		{
-			using func_t = bool(Pathing*, TESObjectREFR*, TESObjectREFR*, BSPathingLockData*, std::uint32_t*, std::int32_t, float*);
+			using func_t = bool(Pathing*, BSPathingLocation*, BSPathingLocation*, BSPathingLockData*, std::uint32_t*, std::int32_t, float*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(29843, 30659) };
 			return func(this, a_from, a_to, a_lockData, a_doorHandleOut, a_lockedDoorMode, a_lengthOut);
 		}
@@ -178,18 +178,18 @@ namespace RE
 			return func(this, a_start, a_goal, a_lengthOut);
 		}
 
-		bool CanCreatePathImpl(void* a_arg1, BSPathingLocation* a_start, BSPathingLocation* a_goal, void* a_arg4, void** a_out)
+		bool CanCreatePathImpl(BSPathingLocation* a_start, BSPathingLocation* a_goal, void* a_avoidNodes, float* a_outLength, void* a_outPath)
 		{
-			using func_t = bool(Pathing*, void*, BSPathingLocation*, BSPathingLocation*, void*, void**);
+			using func_t = bool(Pathing*, BSPathingLocation*, BSPathingLocation*, void*, float*, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88020, 90408) };
-			return func(this, a_arg1, a_start, a_goal, a_arg4, a_out);
+			return func(this, a_start, a_goal, a_avoidNodes, a_outLength, a_outPath);
 		}
 
-		bool FitPathTangentsImpl(void* a_ctx)
+		static bool FitPathTangentsImpl(void* a_ctx)
 		{
-			using func_t = bool(Pathing*, void*);
+			using func_t = bool(void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88139, 90528) };
-			return func(this, a_ctx);
+			return func(a_ctx);
 		}
 
 		static bool FitPathTangentsByHandleImpl(void* a_ctx)

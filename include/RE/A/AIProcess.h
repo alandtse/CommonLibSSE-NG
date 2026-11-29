@@ -330,9 +330,9 @@ namespace RE
 			return func(this, a_out);
 		}
 
-		void SetVoiceSubtitle(const BSFixedString& a_subtitle)
+		void SetVoiceSubtitle(const char* a_subtitle)
 		{
-			using func_t = void(AIProcess*, const BSFixedString&);
+			using func_t = void(AIProcess*, const char*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(38341, 39320) };
 			func(this, a_subtitle);
 		}

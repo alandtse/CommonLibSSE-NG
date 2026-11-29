@@ -180,11 +180,12 @@ namespace RE
 
 		RUNTIME_DATA_POINTER_ACCESSOR_EX(InventoryChanges*, GetMerchantInventory, 0xDB8, 0x1588);
 
-		void RemoveFile(TESFile* a_file)
+		// Destroys and frees a_file when found.
+		bool RemoveFile(TESFile* a_file)
 		{
-			using func_t = void(TESDataHandler*, TESFile*);
+			using func_t = bool(TESDataHandler*, TESFile*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(13633, 13736) };
-			func(this, a_file);
+			return func(this, a_file);
 		}
 
 		void UnregisterArchive(const BSFixedString& a_name)

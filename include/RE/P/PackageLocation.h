@@ -52,7 +52,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(28999, 29801) };
 			func(this, a_rad);
 		}
-		bool Equals(PackageLocation* a_other)
+		bool IsNotEqual(PackageLocation* a_other)
 		{
 			using func_t = bool(PackageLocation*, PackageLocation*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(29008, 29816) };

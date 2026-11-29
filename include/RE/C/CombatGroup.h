@@ -74,9 +74,9 @@ namespace RE
 	public:
 		bool IsSearching() const;
 
-		bool UpdateTargetFromDetection(Actor* a_member, Actor* a_target, DetectionState* a_state)
+		std::int32_t UpdateTargetFromDetection(Actor* a_member, Actor* a_target, DetectionState* a_state)
 		{
-			using func_t = bool(CombatGroup*, Actor*, Actor*, DetectionState*);
+			using func_t = std::int32_t(CombatGroup*, Actor*, Actor*, DetectionState*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(43501, 44725) };
 			return func(this, a_member, a_target, a_state);
 		}

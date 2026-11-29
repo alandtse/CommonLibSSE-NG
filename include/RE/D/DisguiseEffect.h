@@ -44,13 +44,6 @@ namespace RE
 		virtual void Start() override;                                                // 14
 		virtual void Finish() override;                                               // 15
 
-		static bool RefreshActorKnowledgeOfPlayer(DetectionListener** a_listener, std::uint32_t* a_handle)
-		{
-			using func_t = bool(DetectionListener**, std::uint32_t*);
-			static REL::Relocation<func_t> func{ RELOCATION_ID(33521, 34300) };
-			return func(a_listener, a_handle);
-		}
-
 		void StartDetectionCheck()
 		{
 			using func_t = void(DisguiseEffect*);
@@ -62,4 +55,11 @@ namespace RE
 		DisguiseEffect::State state;  // 90
 	};
 	static_assert(sizeof(DisguiseEffect) == 0x98);
+
+	inline bool RefreshActorKnowledgeOfPlayer(DetectionListener** a_listener, std::uint32_t* a_handle)
+	{
+		using func_t = decltype(&RefreshActorKnowledgeOfPlayer);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(33521, 34300) };
+		return func(a_listener, a_handle);
+	}
 }

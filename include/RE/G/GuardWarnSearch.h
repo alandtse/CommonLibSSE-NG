@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSContainer.h"
 #include "RE/T/TESPackage.h"
 
 namespace RE
@@ -12,9 +13,9 @@ namespace RE
 	class GuardWarnSearch
 	{
 	public:
-		bool Visit(std::uint32_t a_handle, void** a_knowledge)
+		BSContainer::ForEachResult Visit(std::uint32_t a_handle, void** a_knowledge)
 		{
-			using func_t = bool(GuardWarnSearch*, std::uint32_t, void**);
+			using func_t = BSContainer::ForEachResult(GuardWarnSearch*, std::uint32_t, void**);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(26620, 27293) };
 			return func(this, a_handle, a_knowledge);
 		}
