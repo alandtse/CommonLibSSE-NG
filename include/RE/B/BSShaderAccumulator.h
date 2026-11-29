@@ -217,7 +217,8 @@ namespace RE
 	std::uint32_t                  flagOverrideMask;         /* 18C */ \
 	std::uint32_t                  shadowMapIndex;           /* 190 */ \
 	NiPoint3                       eyePosition;              /* 194 */ \
-	std::uint8_t                   unk1A0[0x10];             /* 1A0 */
+	NiPoint3                       unk1A0;                   /* 1A0 */ \
+	std::uint8_t                   unk1AC[0x4];              /* 1AC */
 
 			VR_RUNTIME_DATA_CONTENT
 		};
