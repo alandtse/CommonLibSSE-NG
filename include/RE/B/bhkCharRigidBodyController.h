@@ -8,7 +8,6 @@
 namespace RE
 {
 	class bhkRigidBody;
-	class NiAVObject;
 
 	class bhkCharRigidBodyController :
 		public bhkCharacterController,        // 00
@@ -37,7 +36,7 @@ namespace RE
 
 		bhkCharacterRigidBody      charRigidBody;                   // 340
 		bhkRigidBody*              rigidBody;                       // 360
-		NiAVObject*                unk368;                          // 368
+		std::uint64_t              pad368;                          // 368
 		bhkCharacterPointCollector ignoredCollisionStartCollector;  // 370
 	};
 	static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340);
