@@ -7,7 +7,6 @@
 
 namespace RE
 {
-
 	class CombatTargetLocationSearchResult : public RE::CombatObject
 	{
 	public:
