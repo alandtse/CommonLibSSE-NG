@@ -1097,8 +1097,7 @@ namespace RE
 		// members
 		TESForm* objects[DEFAULT_OBJECTS::kTotal];  // 020 - DNAM
 #ifndef SKYRIM_CROSS_VR
-		bool          objectInit[DEFAULT_OBJECTS::kTotal];  // B80
-		std::uint32_t padCEC;                               // CEC
+		bool objectInit[DEFAULT_OBJECTS::kTotal];  // B80
 #else
 		std::uint8_t unk5D8[0x718];  // 5D8
 #endif
@@ -1107,7 +1106,7 @@ namespace RE
 	static_assert(sizeof(BGSDefaultObjectManager) == 0xD20);
 #elif defined(EXCLUSIVE_SKYRIM_FLAT)
 #	if defined(EXCLUSIVE_SKYRIM_AE)
-	static_assert(sizeof(BGSDefaultObjectManager) == 0xD08);
+	static_assert(sizeof(BGSDefaultObjectManager) == 0xD00);
 #	elif defined(EXCLUSIVE_SKYRIM_SE)
 	static_assert(sizeof(BGSDefaultObjectManager) == 0xCF0);
 #	else

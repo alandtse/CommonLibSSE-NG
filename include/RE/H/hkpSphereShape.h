@@ -23,6 +23,10 @@ namespace RE
 		void             Unk_0E(void) override;                                                                                // 0E
 		void             Unk_0F(void) override;                                                                                // 0F
 		void             Unk_11(void) override;                                                                                // 11
+
+		// members
+		std::uint32_t pad28[3];  // 28
+		std::uint32_t pad34;     // 34
 	};
-	static_assert(sizeof(hkpSphereShape) == 0x28);
+	static_assert(sizeof(hkpSphereShape) == 0x38);
 }

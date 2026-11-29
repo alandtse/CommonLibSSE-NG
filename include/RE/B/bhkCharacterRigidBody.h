@@ -1,13 +1,9 @@
 #pragma once
 
-#include "RE/B/bhkCharacterPointCollector.h"
 #include "RE/B/bhkSerializable.h"
 
 namespace RE
 {
-	class bhkRigidBody;
-	class NiAVObject;
-
 	class bhkCharacterRigidBody : public bhkSerializable
 	{
 	public:
@@ -31,11 +27,6 @@ namespace RE
 		void          Unk_2C(void) override;                              // 2C
 		void          Unk_2E(void) override;                              // 2E
 		void          Unk_2F(void) override;                              // 2F
-
-		// members
-		bhkRigidBody*              rigidBody;                       // 20
-		NiAVObject*                unk28;                           // 28
-		bhkCharacterPointCollector ignoredCollisionStartCollector;  // 30
 	};
-	static_assert(offsetof(bhkCharacterRigidBody, ignoredCollisionStartCollector) == 0x30);
+	static_assert(sizeof(bhkCharacterRigidBody) == 0x20);
 }
