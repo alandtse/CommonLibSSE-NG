@@ -14,7 +14,7 @@ namespace RE
 
 		// add
 		virtual void Unk_01(void) = 0;  // 01
-		virtual void Unk_02(void) = 0;  // 02
+		virtual bool Unk_02(void) = 0;  // 02
 	};
 	static_assert(sizeof(IMovementQueryState) == 0x8);
 }

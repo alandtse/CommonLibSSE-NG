@@ -63,7 +63,7 @@ namespace RE
 			return state->isFleeing;
 		}
 		bool CheckCombatArea(Actor* atatcker) const;
-		bool CheckStraightPath(NiPoint3& dst, float dist, float min_dist = -1.0f) const;
+		bool CheckStraightPath(NiPoint3& dst, float a_speed, float min_dist = -1.0f) const;
 
 		// members
 		CombatGroup*                   combatGroup;           // 00

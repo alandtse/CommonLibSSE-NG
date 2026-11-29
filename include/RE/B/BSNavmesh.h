@@ -236,11 +236,11 @@ namespace RE
 			return func(this, a_center, a_radius, a_out);
 		}
 
-		void GetEdgeLine2D(std::uint16_t a_triangle, std::uint32_t a_edge, float* a_outA, float* a_outB)
+		bool DoesSegmentCrossTriangleEdge2D(std::uint16_t a_triangle, std::uint32_t a_edge, const NiPoint3* a_segStart, const NiPoint3* a_segEnd)
 		{
-			using func_t = void(BSNavmesh*, std::uint16_t, std::uint32_t, float*, float*);
+			using func_t = bool(BSNavmesh*, std::uint16_t, std::uint32_t, const NiPoint3*, const NiPoint3*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88705, 91149) };
-			func(this, a_triangle, a_edge, a_outA, a_outB);
+			return func(this, a_triangle, a_edge, a_segStart, a_segEnd);
 		}
 
 		void BuildMeshGrid(void* a_arg0, void* a_arg1)

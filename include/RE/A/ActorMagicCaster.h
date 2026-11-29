@@ -12,6 +12,7 @@ namespace RE
 	class BGSArtObjectCloneTask;
 	class BSLight;
 	class ReferenceEffectController;
+	class TESForm;
 
 	struct BSAnimationGraphEvent;
 
@@ -87,15 +88,15 @@ namespace RE
 			return func(this);
 		}
 
-		void* GetCastingSourceDefaultObject()
+		TESForm* GetCastingSourceDefaultObject()
 		{
-			using func_t = void*(ActorMagicCaster*);
+			using func_t = TESForm*(ActorMagicCaster*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(33380, 34161) };
 			return func(this);
 		}
-		void* GetCastingSourceNodeName()
+		const BSFixedString* GetSpellFireEventName()
 		{
-			using func_t = void*(ActorMagicCaster*);
+			using func_t = const BSFixedString*(ActorMagicCaster*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(33381, 34162) };
 			return func(this);
 		}

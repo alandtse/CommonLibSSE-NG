@@ -50,6 +50,20 @@ namespace RE
 		};
 		static_assert(sizeof(IVisitor) == 0x8);
 
+		struct IRecursiveVisitor
+		{
+		public:
+			inline static constexpr auto RTTI = RTTI_BSNavmeshInfoMap__IRecursiveVisitor;
+			inline static constexpr auto VTABLE = VTABLE_BSNavmeshInfoMap__IRecursiveVisitor;
+
+			virtual ~IRecursiveVisitor() = default;  // 00
+
+			// add
+			virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo* a_from, const BSNavmeshInfo* a_to, bool a_flag) = 0;                                  // 01
+			virtual BSContainer::ForEachResult VisitDoorLink(const BSNavmeshInfo* a_from, BSPathingDoor* a_door, void* a_arg3, const BSNavmeshInfo* a_to) = 0;  // 02
+		};
+		static_assert(sizeof(IRecursiveVisitor) == 0x8);
+
 		virtual ~BSNavmeshInfoMap();  // 00
 
 		// add
@@ -66,9 +80,9 @@ namespace RE
 			func(this, a_startInfo, a_arg3, a_radius, a_out);
 		}
 
-		void VisitInfosBreadthFirst(BSNavmeshInfo* a_startInfo, void* a_visitor)
+		void VisitInfosBreadthFirst(BSNavmeshInfo* a_startInfo, IRecursiveVisitor* a_visitor)
 		{
-			using func_t = void(BSNavmeshInfoMap*, BSNavmeshInfo*, void*);
+			using func_t = void(BSNavmeshInfoMap*, BSNavmeshInfo*, IRecursiveVisitor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88877, 91330) };
 			func(this, a_startInfo, a_visitor);
 		}

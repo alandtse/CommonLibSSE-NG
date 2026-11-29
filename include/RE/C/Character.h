@@ -71,9 +71,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36355, 37346) };
 			return func(this);
 		}
-		bool RefreshKnowledgeOf(TESObjectREFR* a_target, DetectionListener* a_listener, int a_level)
+		bool RefreshKnowledgeOf(TESObjectREFR* a_target, DetectionListener* a_listener, std::int32_t a_level)
 		{
-			using func_t = bool(Character*, TESObjectREFR*, DetectionListener*, int);
+			using func_t = bool(Character*, TESObjectREFR*, DetectionListener*, std::int32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36743, 37759) };
 			return func(this, a_target, a_listener, a_level);
 		}
@@ -177,13 +177,13 @@ namespace RE
 			return func(this);
 		}
 
-		void AppendSpeakerAvoidNodeToRequest(void* a_request)
+		bool SetPathingGoalWithAvoidNode(void* a_request)
 		{
-			using func_t = void(Character*, void*);
+			using func_t = bool(Character*, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36785, 37801) };
-			func(this, a_request);
+			return func(this, a_request);
 		}
-		void SubmitPathRequestImpl(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
+		void InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
 		{
 			using func_t = void(Character*, void*, void*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(40612, 41642) };
@@ -210,11 +210,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36784, 37800) };
 			func(this, a_location, a_distance, a_avoid);
 		}
-		void PathToLocation(NiPoint3* a_point, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_distance, void* a_avoid)
+		bool PathToLocation(NiPoint3* a_point, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_distance, void* a_avoid)
 		{
-			using func_t = void(Character*, NiPoint3*, TESObjectCELL*, TESWorldSpace*, float, void*);
+			using func_t = bool(Character*, NiPoint3*, TESObjectCELL*, TESWorldSpace*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36786, 37802) };
-			func(this, a_point, a_cell, a_worldSpace, a_distance, a_avoid);
+			return func(this, a_point, a_cell, a_worldSpace, a_distance, a_avoid);
 		}
 		bool PathToFollowPoint(NiPoint3* a_point, float a_arg2, void* a_arg3)
 		{
@@ -260,11 +260,11 @@ namespace RE
 			return func(this);
 		}
 
-		void ActivatePathingDoor(void* a_doorInfo)
+		std::int32_t ActivatePathingDoor(void* a_doorInfo)
 		{
-			using func_t = void(Character*, void*);
+			using func_t = std::int32_t(Character*, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36854, 37878) };
-			func(this, a_doorInfo);
+			return func(this, a_doorInfo);
 		}
 
 		void RefreshCachedValues()
@@ -274,9 +274,9 @@ namespace RE
 			func(this);
 		}
 
-		bool DispatchMovementMessage(MovementMessage* a_message)
+		std::int32_t DispatchMovementMessage(MovementMessage* a_message)
 		{
-			using func_t = bool(Character*, MovementMessage*);
+			using func_t = std::int32_t(Character*, MovementMessage*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36868, 37892) };
 			return func(this, a_message);
 		}

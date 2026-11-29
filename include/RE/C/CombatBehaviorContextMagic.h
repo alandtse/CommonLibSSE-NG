@@ -56,7 +56,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(48043, 49090) };
 			return func(this);
 		}
-		bool IsWithinCastRange()
+		bool IsAimWithinRadius()
 		{
 			using func_t = bool(CombatBehaviorContextMagic*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(48044, 49091) };

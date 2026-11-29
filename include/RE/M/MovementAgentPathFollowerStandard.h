@@ -31,7 +31,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88333, 90744) };
 			func(this);
 		}
-		void UpdateActionSpeed(PathFollowerStateUpdateData* a_updateData)
+		void SetStateFollowPathToAction_4(PathFollowerStateUpdateData* a_updateData)
 		{
 			using func_t = void(MovementAgentPathFollowerStandard*, PathFollowerStateUpdateData*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88334, 90745) };
@@ -133,7 +133,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88353, 90769) };
 			func(this, a_updateData, a_pointIndex);
 		}
-		void GetActionTargetPosition(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)
+		void SendActionMessageAtPoint(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)
 		{
 			using func_t = void(MovementAgentPathFollowerStandard*, PathFollowerStateUpdateData*, std::int32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88354, 90770) };
@@ -158,11 +158,11 @@ namespace RE
 			return func(this, a_position, a_out);
 		}
 
-		float ComputeRemainingDistance()
+		float ComputeRemainingDistance(float a_from)
 		{
-			using func_t = float(MovementAgentPathFollowerStandard*);
+			using func_t = float(MovementAgentPathFollowerStandard*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88350, 90764) };
-			return func(this);
+			return func(this, a_from);
 		}
 		bool GetEndNodeTurnTarget(PathFollowerTurnTarget* a_out)
 		{
@@ -170,11 +170,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88358, 90776) };
 			return func(this, a_out);
 		}
-		bool GetNodeFacingMotion(PathFollowerTurnTarget* a_turnTarget, void* a_arg2, void* a_arg3)
+		bool GetEndNodeFacingAngles(const NiPoint3& a_position, const NiPoint3& a_angles, NiPoint3& a_outAngles)
 		{
-			using func_t = bool(MovementAgentPathFollowerStandard*, PathFollowerTurnTarget*, void*, void*);
+			using func_t = bool(MovementAgentPathFollowerStandard*, const NiPoint3&, const NiPoint3&, NiPoint3&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88359, 90777) };
-			return func(this, a_turnTarget, a_arg2, a_arg3);
+			return func(this, a_position, a_angles, a_outAngles);
 		}
 
 		// members

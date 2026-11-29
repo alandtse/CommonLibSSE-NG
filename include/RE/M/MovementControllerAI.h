@@ -167,7 +167,7 @@ namespace RE
 		virtual void            RegisterInterfaces();                                                    // 06 - no-op in the base
 		virtual void            UpdateSmallDelta(float a_deltaTime, MovementUpdateDeltas* a_output);     // 07 - builds MovementUpdateDataSmallDelta, calls each arbiter
 		virtual void            UpdateLargeDelta(float a_deltaTime, BSTArray<BSFixedString>* a_output);  // 08
-		virtual void            Unk_09(void);                                                            // 09 - { return 1; }
+		virtual bool            Unk_09(void);                                                            // 09 - { return 1; }
 
 		// members
 		mutable volatile std::uint32_t          _refCount{ 0 };  // 008

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSTSmartPointer.h"
 #include "RE/N/NiPoint3.h"
 
 namespace RE
@@ -10,6 +11,7 @@ namespace RE
 	class TESObjectCELL;
 	class TESObjectREFR;
 	class TESWorldSpace;
+	struct BSPathingSolution;
 
 	class ActorMover
 	{
@@ -49,11 +51,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(40580, 41609) };
 			func(this, a_ref, a_unkFloat, a_unk);
 		}
-		bool SubmitBSPathingRequest(BSPathingRequest** a_request, BSPathingLocation* a_location)
+		bool SubmitBSPathingRequest(const BSTSmartPointer<BSPathingSolution>& a_solution, BSTSmartPointer<BSPathingRequest>& a_outRequest)
 		{
-			using func_t = bool(ActorMover*, BSPathingRequest**, BSPathingLocation*);
+			using func_t = bool(ActorMover*, const BSTSmartPointer<BSPathingSolution>&, BSTSmartPointer<BSPathingRequest>&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(40583, 41612) };
-			return func(this, a_request, a_location);
+			return func(this, a_solution, a_outRequest);
 		}
 		void StopMoving(float a_arg)
 		{

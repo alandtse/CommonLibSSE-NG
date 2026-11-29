@@ -54,6 +54,7 @@ namespace RE
 	class NiRefObject;
 	class PackageLocation;
 	class PerkEntryVisitor;
+	class TESWorldSpace;
 	class TrespassPackage;
 	struct ActorMotionFeedbackData;
 	struct ActorMotionFeedbackOutput;
@@ -545,7 +546,7 @@ namespace RE
 		[[nodiscard]] bool               CanAttackActor(Actor* a_actor);
 		[[nodiscard]] bool               CanFly() const;
 		[[nodiscard]] bool               CanFlyHere() const;
-		[[nodiscard]] bool               CanNavigateToPosition(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed = 2.0f, float a_distance = 64.0f) const;
+		[[nodiscard]] bool               CanNavigateToPosition(const NiPoint3& a_start, NiPoint3& a_end, float a_speed = 2.0f, float a_distance = 64.0f) const;  // CombatUtilities::CheckStraightPath; a_end is in/out
 		[[nodiscard]] bool               CanOfferServices() const;
 		[[nodiscard]] bool               CanPickpocket() const;
 		// On false, shows the matching vanilla HUD message itself; a_bed selects "sleep" wording + bed-ownership checks, nullptr for plain "wait".
@@ -712,7 +713,7 @@ namespace RE
 		void                       UpdateAwakeSound(NiAVObject* a_obj3D);
 		void                       Update3DModel();
 		void                       UpdateHairColor();
-		[[nodiscard]] bool         UpdateNavPos(const NiPoint3& a_pos, const NiPoint3& a_new_pos, float a_speed, float a_distance) const;
+		[[nodiscard]] bool         UpdateNavPos(const NiPoint3& a_start, NiPoint3& a_end, float a_speed, float a_distance) const;  // same function as CanNavigateToPosition; only a_end is written
 		void                       UpdateRegenDelay(ActorValue a_actorValue, float a_regenDelay);
 		void                       UpdateSkinColor();
 		void                       UpdateWeaponAbility(TESForm* a_weapon, ExtraDataList* a_extraData, bool a_leftHand);
@@ -802,13 +803,13 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37605, 38558) };
 			return func(this, a_factor);
 		}
-		bool WouldTargetBlock(Actor* a_target)
+		bool WouldAttackKill(Actor* a_target)
 		{
 			using func_t = bool(Actor*, Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37606, 38559) };
 			return func(this, a_target);
 		}
-		void UpdateControllerNoMoveFlag()
+		void UpdateControllerNotPushableFlag()
 		{
 			using func_t = void(Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37631, 38584) };
@@ -845,13 +846,13 @@ namespace RE
 			return func(this, a_reach, a_attackData);
 		}
 
-		void RequestFollowPath()
+		void RequestFlyTakeOff()
 		{
 			using func_t = void(Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36762, 37778) };
 			func(this);
 		}
-		bool IsFollowPathRequestActive()
+		bool IsTakeOffPathRequestActive()
 		{
 			using func_t = bool(Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36763, 37779) };
@@ -870,31 +871,31 @@ namespace RE
 			func(this, a_outActorValue1F, a_outTotalCarryWeight);
 		}
 
-		void SubmitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
+		void InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
 		{
 			using func_t = void(Actor*, void*, void*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36803, 37819) };
 			func(this, a_request, a_location, a_unkFloat, a_unk);
 		}
-		void SetFlyState(std::uint32_t a_flyState)
+		bool SetFlyState(std::uint32_t a_flyState)
 		{
-			using func_t = void(Actor*, std::uint32_t);
+			using func_t = bool(Actor*, std::uint32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36922, 37947) };
-			func(this, a_flyState);
+			return func(this, a_flyState);
 		}
 
-		void WarpToRecord(void* a_record)
+		std::int32_t WarpToRecord(void* a_record)
 		{
-			using func_t = void(Actor*, void*);
+			using func_t = std::int32_t(Actor*, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36853, 37877) };
-			func(this, a_record);
+			return func(this, a_record);
 		}
 
-		void SubmitPathRequestToRefLocation(void* a_request, void* a_ref, std::uint32_t a_unk1, void* a_unk2, float a_unkFloat, void* a_unk3)
+		void SubmitPathRequestToLocation(void* a_request, NiPoint3* a_position, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_unkFloat, void* a_unk)
 		{
-			using func_t = void(Actor*, void*, void*, std::uint32_t, void*, float, void*);
+			using func_t = void(Actor*, void*, NiPoint3*, TESObjectCELL*, TESWorldSpace*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36804, 37820) };
-			func(this, a_request, a_ref, a_unk1, a_unk2, a_unkFloat, a_unk3);
+			func(this, a_request, a_position, a_cell, a_worldSpace, a_unkFloat, a_unk);
 		}
 
 		std::int32_t StartPathToReference(TESObjectREFR* a_target, float a_walkRunPercent)

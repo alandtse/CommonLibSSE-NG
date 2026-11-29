@@ -264,7 +264,7 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED(RUNTIME_DATA, SKSE::RUNTIME_SSE_1_6_629, 0x60, 0x68);
 
-		void DebugDrawCellMopp()
+		void AddCellMoppToWorld()
 		{
 			using func_t = void(TESObjectCELL*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(18537, 18996) };
