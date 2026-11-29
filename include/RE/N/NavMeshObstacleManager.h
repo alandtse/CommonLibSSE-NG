@@ -62,6 +62,12 @@ namespace RE
 
 		virtual ~NavMeshObstacleManager();  // 00
 
+		static NavMeshObstacleManager* GetSingleton()
+		{
+			static REL::Relocation<NavMeshObstacleManager**> singleton{ RELOCATION_ID(514282, 400442) };
+			return *singleton;
+		}
+
 		void AddBodyListeners(bhkRigidBody* a_body)
 		{
 			using func_t = void(NavMeshObstacleManager*, bhkRigidBody*);
