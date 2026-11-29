@@ -19,9 +19,10 @@ namespace RE
 
 		enum class AttackType : std::uint32_t
 		{
-			kRight = 0,
+			kNone = 0,
 			kLeft = 1,
-			kDual = 2
+			kRight = 2,
+			kDual = 3
 		};
 
 		~AttackBlockHandler() override;  // 00
@@ -42,6 +43,7 @@ namespace RE
 	AttackType    attackType;  /* 28, 70, 9C */ \
 	std::uint32_t attackCount; /* 2C, 74, A0 */
 
+// The delay settings point at the power bash pair after a dual attack or a right-hand bash.
 #define ATTACK_BLOCK_STATE_DATA_CONTENT                        \
 	Setting*      initialPowerAttackDelay;    /* 30, 78, A8 */ \
 	Setting*      subsequentPowerAttackDelay; /* 38, 80, B0 */ \

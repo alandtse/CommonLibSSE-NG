@@ -101,13 +101,13 @@ namespace RE
 		if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
 			for (std::uint32_t i = 0; i < VR_DEVICE::kTotal; ++i) {
 				const auto device = static_cast<VR_DEVICE>(i);
-				if (GetVRPlayerRuntimeData()->grabbedObjectData[device].grabType == GrabbingType::kNormal) {
+				if (GetVRPlayerRuntimeData()->grabbedObjectData[device].grabType != GrabbingType::kNone) {
 					DestroyMouseSpringsVR(device);
 				}
 			}
 		} else {
 #ifndef EXCLUSIVE_SKYRIM_VR
-			if (GetPlayerRuntimeData().grabType == GrabbingType::kNormal) {
+			if (GetPlayerRuntimeData().grabType != GrabbingType::kNone) {
 				DestroyMouseSprings();
 			}
 #endif
