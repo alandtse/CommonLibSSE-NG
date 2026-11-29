@@ -28,6 +28,11 @@ namespace RE
 		this->registerForHudModeChangeEvent = a_registerHudModeChangeEvent;
 		this->matchAsTopMenu = a_matchAsTopMenu;
 		this->queueUpdateFixup = a_queueUpdateFixup;
+#	if defined(SKYRIM_CROSS_VR)
+		if (auto* vrData = GetVRRuntimeData()) {
+			std::construct_at(vrData);
+		}
+#	endif
 		this->SetRenderTarget(RE::VRMenuRenderTarget::kNone);
 		this->menuFlags.set(RE::UI_MENU_FLAGS::kUsesCursor, RE::UI_MENU_FLAGS::kModal,
 			RE::UI_MENU_FLAGS::kDisablePauseMenu, RE::UI_MENU_FLAGS::kTopmostRenderedMenu,

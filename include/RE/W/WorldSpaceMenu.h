@@ -78,6 +78,11 @@ namespace RE
 #ifdef ENABLE_SKYRIM_VR
 		SKYRIM_REL_VR_VIRTUAL void SetRenderTarget(VRMenuRenderTarget a_target) SKYRIM_REL_VR_OVERRIDE;  // 09
 #endif
+#if defined(SKYRIM_CROSS_VR)
+		// IMenu declares no virtual 09 or 0A here; without these, every later slot misses the engine's by two
+		virtual void SetRenderTargetSlot(VRMenuRenderTarget a_target) { SetRenderTarget(a_target); }  // 09
+		virtual void ResetOnShowSlot() { IMenu::ResetOnShow(); }                                      // 0A
+#endif
 
 		// add
 		virtual void        SetupMenuNode();          // 0B - Sets up menuNode
@@ -88,6 +93,10 @@ namespace RE
 
 		void SetupMenuNodeWithNif(const char* nif, REX::EnumSet<QueuedMenuNodeUpdate::Flag, std::uint32_t> a_flags = QueuedMenuNodeUpdate::Flag::kNone);
 
+#if defined(SKYRIM_CROSS_VR)
+		std::byte      vrRuntimeDataStorage[sizeof(VR_RUNTIME_DATA)]{};  // 30 - use GetVRRuntimeData()
+		std::uintptr_t hudModeChangeEventSinkStorage{ 0 };               // 40 - use AsHudModeChangeEventSink()
+#endif
 		RE::NiPointer<RE::NiNode> menuNode;                       // 48 - Created automatically in SetupMenuNode()
 		bool                      registerForHudModeChangeEvent;  // 50 - Set/Used in WorldSpaceMenu constructor
 		bool                      matchAsTopMenu{ false };        // 51 - Only used when calling MessageMatchesMenu so far
@@ -95,5 +104,5 @@ namespace RE
 		std::uint8_t              pad53{ 0 };
 		std::uint32_t             pad54{ 0 };
 	};
-	STATIC_ASSERT_SIZE(WorldSpaceMenu, 0x48, 0x48, 0x58, 0x40);
+	STATIC_ASSERT_SIZE(WorldSpaceMenu, 0x48, 0x48, 0x58, 0x58);
 }
