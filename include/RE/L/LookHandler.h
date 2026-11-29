@@ -31,8 +31,7 @@ namespace RE
 			std::uint32_t unk10;         // 10 - ctor default 5; consumer unknown
 			std::uint32_t pad14;         // 14
 			SixaxisEvent  sixaxisEvent;  // 18
-			float         unkA8;         // A8
-			std::uint32_t padAC;         // AC
+			NiPoint2      unkA8;         // A8
 			std::int32_t  unkB0;         // B0 - ctor default -1
 			std::uint32_t unkB4;         // B4 - ctor default 0
 		};
