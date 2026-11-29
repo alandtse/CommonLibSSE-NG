@@ -714,21 +714,21 @@ namespace RE
 		void Revert(BGSLoadFormBuffer* a_buf) override;          // 12
 
 		// override (TESObjectREFR)
-		bool                              QCanUpdateSync() const override;                                    // 46
-		bool                              GetAllowPromoteToPersistent() const override;                       // 47 - { return false; }
-		void                              UpdateRefLight() override;                                          // 55
-		NiPoint3                          GetLookingAtLocation() const override;                              // 5B
-		NiAVObject*                       Load3D(bool a_backgroundLoading) override;                          // 6A
-		void                              Set3D(NiAVObject* a_object, bool a_queue3DTasks = true) override;   // 6C
-		NiAVObject*                       Get3D1(bool a_firstPerson) const override;                          // 6F - { return a_firstPerson ? firstPerson3D : TESObjectREFR::Get3D2(); }
-		NiAVObject*                       Get3D2() const override;                                            // 70
-		bool                              Is3rdPersonVisible() const override;                                // 71 - { return playerFlags.isInThirdPersonMode; }
-		bool                              PopulateGraphProjectsToLoad(void) const override;                   // 72
-		void                              ModifyAnimationUpdateData(BSAnimationUpdateData& a_data) override;  // 79
-		void                              UpdateAnimation(float a_delta) override;                            // 7D
-		const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const override;                       // 7E - { return a_firstPerson ? largeBiped : Character::GetBiped2(); }
-		const BSTSmartPointer<BipedAnim>& GetBiped2() const override;                                         // 7F
-		const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const override;                                   // 80 - { return GetBiped1(!Is3rdPersonVisible()); }
+		bool                              QCanUpdateSync() const override;                                                                             // 46
+		bool                              GetAllowPromoteToPersistent() const override;                                                                // 47 - { return false; }
+		void                              UpdateRefLight() override;                                                                                   // 55
+		NiPoint3                          GetLookingAtLocation() const override;                                                                       // 5B
+		NiAVObject*                       Load3D(bool a_backgroundLoading) override;                                                                   // 6A
+		void                              Set3D(NiAVObject* a_object, bool a_queue3DTasks = true) override;                                            // 6C
+		NiAVObject*                       Get3D1(bool a_firstPerson) const override;                                                                   // 6F - { return a_firstPerson ? firstPerson3D : TESObjectREFR::Get3D2(); }
+		NiAVObject*                       Get3D2() const override;                                                                                     // 70
+		bool                              Is3rdPersonVisible() const override;                                                                         // 71 - { return playerFlags.isInThirdPersonMode; }
+		bool                              PopulateGraphProjectsToLoad(NiNode* a_root, BSScrapArray<BSStaticStringT<260>>& a_projects) const override;  // 72
+		void                              ModifyAnimationUpdateData(BSAnimationUpdateData& a_data) override;                                           // 79
+		void                              UpdateAnimation(float a_delta) override;                                                                     // 7D
+		const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const override;                                                                // 7E - { return a_firstPerson ? largeBiped : Character::GetBiped2(); }
+		const BSTSmartPointer<BipedAnim>& GetBiped2() const override;                                                                                  // 7F
+		const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const override;                                                                            // 80 - { return GetBiped1(!Is3rdPersonVisible()); }
 #ifndef SKYRIM_CROSS_VR
 #	if defined(EXCLUSIVE_SKYRIM_VR)
 		void AttachWeapon(RE::TESObjectWEAP* a_weapon, bool attachToShieldHand) override;  // 82
@@ -818,7 +818,7 @@ namespace RE
 		void                 UpdateFadeSettings(bhkCharacterController* a_controller) override;                                                                                                   // 11C - { return; }
 		bool                 ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData& a_data, float a_delta, ActorMotionFeedbackOutput& a_output) override;                          // 11D
 		void                 UpdateActor3DPosition() override;                                                                                                                                    // 11F
-		void                 WornArmorChanged(void) override;                                                                                                                                     // 121
+		void                 WornArmorChanged(TESBoundObject* a_item) override;                                                                                                                   // 121
 		bool                 ShouldRespondToActorCollision(const MovementMessageActorCollision& a_msg, const ActorHandlePtr& a_target) override;                                                  // 126
 		float                CheckClampDamageModifier(ActorValue a_av, float a_delta) override;                                                                                                   // 127
 
