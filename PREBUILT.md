@@ -169,6 +169,14 @@ Patch versions are ignored. A bundle published before the stamp existed, or a co
 reports no version, is treated as compatible. A preview channel that differs at the same nominal
 version still needs a manual `-DCOMMONLIB_PREBUILT=OFF`.
 
+The bundle's objects also call into the consumer's own compiled `fmt` and `spdlog`, and a minor
+release can add an exported symbol the bundle then needs (fmt 12.2 added `detail::allocate`, so a
+bundle built against 12.2 fails to link with fmt 12.1). A `DEPENDENCY_VERSIONS.txt` stamp records
+the versions the lib compiled against, and `Prebuilt.cmake` falls back to source unless the
+consumer's `fmt` and `spdlog` share each stamped **major.minor**. A bundle without the stamp, or a
+package whose version cannot be found, passes this check. `-DCOMMONLIB_PREBUILT=OFF` forces a source
+build, in CI and with `COMMONLIB_PREBUILT_DIR` set.
+
 A **multi-config generator** (Visual Studio) is skipped by default because the config is
 chosen at build time, so Debug can't be ruled out. A consumer that only ever builds
 release-like configs can opt in with **`-DCOMMONLIB_PREBUILT_MULTICONFIG=ON`** (e.g. in its
