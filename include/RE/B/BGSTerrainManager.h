@@ -67,11 +67,11 @@ namespace RE
 			return func();
 		}
 
-		BGSTerrainChunk* GetTerrainChunkForPoint(const NiPoint3& a_position, bool a_mapTerrain)
+		BGSTerrainChunk* GetTerrainChunkForPoint(const NiPoint3& a_pos, bool a_mapTerrain)
 		{
 			using func_t = BGSTerrainChunk*(BGSTerrainManager*, const NiPoint3&, bool);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(31022, 31807) };
-			return func(this, a_position, a_mapTerrain);
+			return func(this, a_pos, a_mapTerrain);
 		}
 
 		static void CacheSettings()

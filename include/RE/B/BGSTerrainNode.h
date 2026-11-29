@@ -58,11 +58,11 @@ namespace RE
 
 		std::uint32_t GetLODLevel() const { return (nodeState.underlying() >> 21) & 0x3FC; }
 
-		bool ContainsPoint(const NiPoint3& a_position) const
+		bool ContainsPoint(const NiPoint3& a_pos) const
 		{
 			using func_t = bool(const BGSTerrainNode*, const NiPoint3&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(31055, 31842) };
-			return func(this, a_position);
+			return func(this, a_pos);
 		}
 
 		void UpdateGridFlags()
@@ -72,11 +72,11 @@ namespace RE
 			func(this);
 		}
 
-		float GetSquaredDistanceToPoint(const NiPoint3& a_position) const
+		float GetSquaredDistanceToPoint(const NiPoint3& a_pos) const
 		{
 			using func_t = float(const BGSTerrainNode*, const NiPoint3&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(31080, 31871) };
-			return func(this, a_position);
+			return func(this, a_pos);
 		}
 
 		void UpdateRecurse(const NiPoint3& a_viewPos, TESObjectCELL* a_cell, std::uint32_t a_flags)

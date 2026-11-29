@@ -144,18 +144,18 @@ namespace RE
 		~ActorState() override;  // 00
 
 		// override (IMovementState)
-		void  Unk_01(void) override;          // 01 - { return 0; }
-		void  Unk_02(void) override;          // 02 - { return; }
-		void  Unk_03(void) override;          // 03 - { return; }
-		void  Unk_04(void) override;          // 04 - { return; }
-		float DoGetMovementSpeed() override;  // 05 - { return 0.0; }
-		float DoGetRotationSpeed() override;  // 06 - { return 0.0; }
-		void  Unk_07(void) override;          // 07 - { return; }
-		void  Unk_08(void) override;          // 08 - { return 0; }
+		void  Unk_01(void) override;                                                // 01 - { return 0; }
+		void  Unk_02(void) override;                                                // 02 - { return; }
+		void  Unk_03(void) override;                                                // 03 - { return; }
+		void  Unk_04(void) override;                                                // 04 - { return; }
+		float DoGetMovementSpeed() override;                                        // 05 - { return 0.0; }
+		float DoGetRotationSpeed() override;                                        // 06 - { return 0.0; }
+		void  Unk_07(void) override;                                                // 07 - { return; }
+		bool  DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& a_retMaxSpeeds) override;  // 08 - { return 0; }
 
 		// add
 		virtual bool DoSetSitSleepState(SIT_SLEEP_STATE a_state);  // 14
-		virtual void DoSetWeaponDrawn(bool a_drawn);               // 15
+		virtual bool SetWeaponMagicDrawn(bool a_drawn);            // 15
 
 		[[nodiscard]] ATTACK_STATE_ENUM GetAttackState() const noexcept { return actorState1.meleeAttackState; }
 		[[nodiscard]] FLY_STATE         GetFlyState() const noexcept { return actorState1.flyState; }
@@ -256,14 +256,14 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88504, 90930) };
 			return func(this, a_normalized);
 		}
-		float AngularAccelerationToNormalized(float a_angularAcceleration)
+		float MovingTurnRateToNormalized(float a_turnRate)
 		{
 			using func_t = float(ActorState*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88505, 90931) };
-			return func(this, a_angularAcceleration);
+			return func(this, a_turnRate);
 		}
 
-		float NormalizedToAngularAcceleration(float a_normalized)
+		float NormalizedToMovingTurnRate(float a_normalized)
 		{
 			using func_t = float(ActorState*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88506, 90932) };

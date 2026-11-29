@@ -293,11 +293,11 @@ namespace RE
 			func();
 		}
 
-		static void ExitMapTerrain()
+		static void ExitMapTerrain(bool a_flushUpdates)
 		{
-			using func_t = void();
+			using func_t = void(bool);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(52263, 53155) };
-			func();
+			func(a_flushUpdates);
 		}
 
 		static void ShutdownMapView(bool a_arg1)

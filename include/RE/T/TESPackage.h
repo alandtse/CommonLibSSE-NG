@@ -523,9 +523,9 @@ namespace RE
 			return func(this, a_actor);
 		}
 
-		float GetLocationRadius(Actor* a_actor)
+		std::uint32_t GetLocationRadius(Actor* a_actor)
 		{
-			using func_t = float(TESPackage*, Actor*);
+			using func_t = std::uint32_t(TESPackage*, Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(28785, 29561) };
 			return func(this, a_actor);
 		}
@@ -536,11 +536,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(28784, 29560) };
 			return func(this, a_actor);
 		}
-		bool IsCurrentTargetAtSecondLocation(Actor* a_actor, float a_radius, bool* a_outFlag)
+		bool IsCurrentTargetAtSecondLocation(Actor* a_actor, float a_radius)
 		{
-			using func_t = bool(TESPackage*, Actor*, float, bool*);
+			using func_t = bool(TESPackage*, Actor*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(28803, 29579) };
-			return func(this, a_actor, a_radius, a_outFlag);
+			return func(this, a_actor, a_radius);
 		}
 
 		// members

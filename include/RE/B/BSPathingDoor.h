@@ -28,12 +28,12 @@ namespace RE
 		virtual bool          IsClosed() const = 0;                                                 // 07
 		virtual bool          IsOpening() const = 0;                                                // 08
 		virtual bool          IsClosing() const = 0;                                                // 09
-		virtual void          GetLocation(BSPathingLocation& a_out) const = 0;                      // 0A
-		virtual void          GetTeleportLocation(BSPathingLocation& a_out) const = 0;              // 0B
-		virtual void          GetRotationZ(float& a_out) const = 0;                                 // 0C
-		virtual void          GetTeleportRotationZ(float& a_out) const = 0;                         // 0D
+		virtual bool          GetLocation(BSPathingLocation& a_out) const = 0;                      // 0A
+		virtual bool          GetTeleportLocation(BSPathingLocation& a_out) const = 0;              // 0B
+		virtual bool          GetRotationZ(float& a_out) const = 0;                                 // 0C
+		virtual bool          GetTeleportRotationZ(float& a_out) const = 0;                         // 0D
 		virtual float         GetAutoLoadFadeDistance() const = 0;                                  // 0E
-		virtual void          GetLinkedDoor(BSTSmartPointer<BSPathingDoor>& a_out) const = 0;       // 0F
+		virtual bool          GetLinkedDoor(BSTSmartPointer<BSPathingDoor>& a_out) const = 0;       // 0F
 		virtual bool          IsSameDoor(const BSTSmartPointer<BSPathingDoor>& a_other) const = 0;  // 10
 		virtual void          GetDebugText(char* a_buf, std::int32_t a_size) const = 0;             // 11
 	};

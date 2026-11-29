@@ -316,11 +316,11 @@ namespace RE
 			func(this, a_actor, a_advanceProcedure, a_moveMode, a_pursue);
 		}
 
-		bool RequestFollowPathing(Character* a_follower, Character* a_leader, BSPathingLocation* a_goal, float a_followDistance, bool* a_outBeyondHysteresis, std::uint8_t* a_outGoalClientData, float* a_outFollowerPathLength, float* a_outLeaderPathLength)
+		bool RequestFollowPathing(Character* a_follower, Character* a_leader, BSPathingLocation* a_goal, float a_followDistance, bool* a_outBeyondHysteresis, bool* a_outPathLengthsValid, float* a_outFollowerPathLength, float* a_outLeaderPathLength)
 		{
-			using func_t = bool(AIProcess*, Character*, Character*, BSPathingLocation*, float, bool*, std::uint8_t*, float*, float*);
+			using func_t = bool(AIProcess*, Character*, Character*, BSPathingLocation*, float, bool*, bool*, float*, float*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(38529, 39539) };
-			return func(this, a_follower, a_leader, a_goal, a_followDistance, a_outBeyondHysteresis, a_outGoalClientData, a_outFollowerPathLength, a_outLeaderPathLength);
+			return func(this, a_follower, a_leader, a_goal, a_followDistance, a_outBeyondHysteresis, a_outPathLengthsValid, a_outFollowerPathLength, a_outLeaderPathLength);
 		}
 
 		bool GetCurrentMaxSpeeds(Movement::MaxSpeeds* a_out)
@@ -330,9 +330,9 @@ namespace RE
 			return func(this, a_out);
 		}
 
-		void SetVoiceSubtitle(const BSFixedString& a_subtitle)
+		void SetVoiceSubtitle(const char* a_subtitle)
 		{
-			using func_t = void(AIProcess*, const BSFixedString&);
+			using func_t = void(AIProcess*, const char*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(38341, 39320) };
 			func(this, a_subtitle);
 		}
@@ -519,11 +519,11 @@ namespace RE
 			func(this, a_value);
 		}
 
-		void SetPCapVoiceFailsafeTimer(std::uint32_t a_value)
+		void SetLightUpdateTime(std::uint32_t a_time)
 		{
 			using func_t = void(AIProcess*, std::uint32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(38427, 39424) };
-			func(this, a_value);
+			func(this, a_time);
 		}
 
 		float GetSceneHeadTrackTimer()

@@ -9,6 +9,7 @@ namespace RE
 {
 	class NiMatrix3;
 	class NiAVObject;
+	class NiQuaternion;
 	class BSFaceGenAnimationData : public NiExtraData
 	{
 	public:
@@ -131,9 +132,9 @@ namespace RE
 			return func();
 		}
 
-		bool GetHeadRotation(NiMatrix3& a_out)
+		bool GetHeadRotation(NiQuaternion& a_out)
 		{
-			using func_t = bool(BSFaceGenAnimationData*, NiMatrix3&);
+			using func_t = bool(BSFaceGenAnimationData*, NiQuaternion&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(25976, 26585) };
 			return func(this, a_out);
 		}
@@ -194,7 +195,7 @@ namespace RE
 			return func(this);
 		}
 
-		void UpdateEyeTrackingRotation(NiMatrix3& a_out, float a_delta, NiAVObject* a_head)
+		void UpdateTrackingRotation(NiMatrix3& a_out, float a_delta, NiAVObject* a_head)
 		{
 			using func_t = void(BSFaceGenAnimationData*, NiMatrix3&, float, NiAVObject*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(25989, 26606) };
