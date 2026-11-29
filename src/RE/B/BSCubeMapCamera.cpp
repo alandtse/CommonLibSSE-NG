@@ -8,9 +8,8 @@ namespace RE
 {
 	BSCubeMapCamera* BSCubeMapCamera::Create()
 	{
-		auto camera = malloc<BSCubeMapCamera>();
+		auto camera = malloc_runtime<BSCubeMapCamera>(0x1C8, 0x248);
 		if (camera) {
-			std::memset(reinterpret_cast<void*>(camera), 0, sizeof(BSCubeMapCamera));
 			camera->Ctor();
 		}
 		return camera;

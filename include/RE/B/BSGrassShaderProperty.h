@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSLightingShaderProperty.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -31,16 +32,30 @@ namespace RE
 		BSGraphics::TextureAddressMode QClampMode();                                         // 3F
 		void                           SetClampMode(BSGraphics::TextureAddressMode a_mode);  // 40
 
+		struct GRASS_RUNTIME_DATA
+		{
+#define GRASS_RUNTIME_DATA_CONTENT                             \
+	BSTArray<float>                fadeAlphas;        /* 00 */ \
+	std::uint64_t                  unk178;            /* 18 */ \
+	BSGraphics::TextureAddressMode clampMode;         /* 20 */ \
+	float                          wavePeriod;        /* 24 */ \
+	std::uint32_t                  windTimer;         /* 28 */ \
+	std::uint32_t                  unk18C;            /* 2C */ \
+	BSRenderPass*                  grassDepthPass;    /* 30 */ \
+	BSShaderPropertyLightData      grassLightData;    /* 38 */ \
+	RenderPassArray                grassShadowPasses; /* 60 */
+
+			GRASS_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(GRASS_RUNTIME_DATA) == 0x70);
+
+		RUNTIME_DATA_ACCESSOR_EX(GRASS_RUNTIME_DATA, GetGrassRuntimeData, 0x160, 0x178);
+
 		// members
-		BSTArray<float>                fadeAlphas;         // 160
-		std::uint64_t                  unk178;             // 178
-		BSGraphics::TextureAddressMode clampMode;          // 180
-		float                          wavePeriod;         // 184
-		std::uint32_t                  windTimer;          // 188
-		std::uint32_t                  unk18C;             // 18C
-		BSRenderPass*                  grassDepthPass;     // 190
-		BSShaderPropertyLightData      grassLightData;     // 198
-		RenderPassArray                grassShadowPasses;  // 1C0
+#ifndef SKYRIM_CROSS_VR
+		GRASS_RUNTIME_DATA_CONTENT;  // 160, 178
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSGrassShaderProperty, 0x1D0, 0x1D0, 0x1E8, 0x1D0);
+	STATIC_ASSERT_SIZE(BSGrassShaderProperty, 0x1D0, 0x1D0, 0x1E8, 0x160);
 }
+#undef GRASS_RUNTIME_DATA_CONTENT

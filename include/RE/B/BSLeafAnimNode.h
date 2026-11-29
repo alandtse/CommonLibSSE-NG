@@ -29,11 +29,11 @@ namespace RE
 		BSLeafAnimNode* AsLeafAnimNode();                                                        // 3F - Multi-runtime (non-virtual)
 #endif
 	private:
-		float sqrDistanceToCamera;  // 158 / 110
-		float leafAmplitudeRefr;    // 15C / 114
-		float leafFrequency;        // 160 / 118
-		float runningTime;          // 164 / 11C
-		float previousTimer;        // 168 / 120
+		float sqrDistanceToCamera;  // 158 / 180
+		float leafAmplitudeRefr;    // 15C / 184
+		float leafFrequency;        // 160 / 188
+		float runningTime;          // 164 / 18C
+		float previousTimer;        // 168 / 190
 	};
 #if defined(EXCLUSIVE_SKYRIM_FLAT)
 	static_assert(sizeof(BSLeafAnimNode) == 0x170);

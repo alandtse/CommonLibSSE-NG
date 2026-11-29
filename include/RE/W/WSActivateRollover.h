@@ -31,7 +31,7 @@ namespace RE
 #	elif defined(EXCLUSIVE_SKYRIM_VR)
 	static_assert(sizeof(WSActivateRollover) == 0x70);
 #	else
-	static_assert(sizeof(WSActivateRollover) == 0x58);
+	static_assert(sizeof(WSActivateRollover) == 0x70);
 #	endif
 }
 

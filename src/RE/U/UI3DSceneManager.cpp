@@ -23,7 +23,7 @@ namespace RE
 
 	void UI3DSceneManager::DetachChild(NiAVObject* a_obj, bool a_vrSecondaryList)
 	{
-		// SE/AE game callers pass false; on VR the flag selects the node list
+		// only the VR function reads the third argument
 		using func_t = void (*)(UI3DSceneManager*, NiAVObject*, bool);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(51861, 52733) };
 		return func(this, a_obj, REL::Module::IsVR() && a_vrSecondaryList);

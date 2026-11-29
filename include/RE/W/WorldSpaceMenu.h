@@ -88,6 +88,9 @@ namespace RE
 
 		void SetupMenuNodeWithNif(const char* nif, REX::EnumSet<QueuedMenuNodeUpdate::Flag, std::uint32_t> a_flags = QueuedMenuNodeUpdate::Flag::kNone);
 
+#ifdef SKYRIM_CROSS_VR
+		std::byte pad30[0x18];  // 30 - IMenu VR data and the HudModeChangeEvent sink
+#endif
 		RE::NiPointer<RE::NiNode> menuNode;                       // 48 - Created automatically in SetupMenuNode()
 		bool                      registerForHudModeChangeEvent;  // 50 - Set/Used in WorldSpaceMenu constructor
 		bool                      matchAsTopMenu{ false };        // 51 - Only used when calling MessageMatchesMenu so far
@@ -95,5 +98,5 @@ namespace RE
 		std::uint8_t              pad53{ 0 };
 		std::uint32_t             pad54{ 0 };
 	};
-	STATIC_ASSERT_SIZE(WorldSpaceMenu, 0x48, 0x48, 0x58, 0x40);
+	STATIC_ASSERT_SIZE(WorldSpaceMenu, 0x48, 0x48, 0x58, 0x58);
 }
