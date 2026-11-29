@@ -41,9 +41,12 @@ namespace RE
 		void DoOnTaskFinished() override;      // 0B - calls Unk_13; if needNotifyFlag is set, notifies the global IOManager and clears it
 
 		// add
-		virtual void Unk_12() { return; }  // 12
-		virtual void Unk_13() { return; }  // 13
-		virtual void Unk_14() { return; }  // 14
+		virtual void          Unk_12() { return; }  // 0C
+		virtual void          Unk_13() { return; }  // 0D
+		virtual void          Unk_14() { return; }  // 0E
+		virtual void          Unk_15() = 0;         // 0F
+		virtual void          Unk_16() = 0;         // 10
+		virtual std::uint32_t Unk_17() = 0;         // 11
 
 		RUNTIME_CAST_ACCESSOR(BSResource::IEntryDB::PostFlushNotify, AsPostFlushNotify, 0x38, 0x40);
 
@@ -70,6 +73,14 @@ namespace RE
 	class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
 	{
 	public:
+		// override (BSQueuedResourceCollectionBase)
+		void          Unk_15() override;  // 0F - unregisters via the global BSResourceEntryDB
+		void          Unk_16() override;  // 10 - ClearQueue: releases/frees every queued entry
+		std::uint32_t Unk_17() override;  // 11 - CountPending: counts entries whose handle flags (+0xC, masked 0x70000000) are unset
+
+		// add
+		virtual void Unk_18() { return; }  // 12
+
 		struct QUEUE_RUNTIME_DATA
 		{
 #define QUEUE_RUNTIME_DATA_CONTENT BSTSmallArray<QueuedResourceEntry, N> queue; /* 58 (VR 60) */
