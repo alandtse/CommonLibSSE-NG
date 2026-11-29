@@ -59,8 +59,9 @@ namespace RE
 
 		struct BEAM_RUNTIME_DATA
 		{
-#define BEAM_RUNTIME_DATA_CONTENT \
-	std::uint64_t unk238;  // 238, 240
+#define BEAM_RUNTIME_DATA_CONTENT       \
+	bool      unk238;    /* 238, 240 */ \
+	std::byte pad239[7]; /* 239, 241 */
 		};
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(BEAM_RUNTIME_DATA, GetBeamRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x238, 0x240);
