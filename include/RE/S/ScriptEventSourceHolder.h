@@ -153,7 +153,7 @@ namespace RE
 			return AsTESAmiiboTouchEventSource();
 		}
 
-		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(BSTEventSource<TESAmiiboTouchEvent>, AsTESAmiiboTouchEventSource, SKSE::RUNTIME_SSE_1_7_104, 0x1290);
+		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(BSTEventSource<TESAmiiboTouchEvent>, AsTESAmiiboTouchEventSource, SKSE::RUNTIME_SSE_1_7_99, 0x1290);
 
 		template <>
 		inline BSTEventSource<TESAmiiboForcedStopDetectionEvent>* GetEventSource() noexcept
@@ -161,7 +161,7 @@ namespace RE
 			return AsTESAmiiboForcedStopDetectionEventSource();
 		}
 
-		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(BSTEventSource<TESAmiiboForcedStopDetectionEvent>, AsTESAmiiboForcedStopDetectionEventSource, SKSE::RUNTIME_SSE_1_7_104, 0x12E8);
+		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(BSTEventSource<TESAmiiboForcedStopDetectionEvent>, AsTESAmiiboForcedStopDetectionEventSource, SKSE::RUNTIME_SSE_1_7_99, 0x12E8);
 
 		template <class T>
 		inline void AddEventSink(BSTEventSink<T>* a_sink)
