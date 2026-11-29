@@ -24,6 +24,12 @@ namespace RE
 
 		~MovementPathManagerArbiter() override;  // 00
 
+		void RepathFromCurrentLocation()
+		{
+			using func_t = void(IMovementSetGoal*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(88431, 90855) };
+			func(this);
+		}
 		void UpdatePathing(void* a_updateData)
 		{
 			using func_t = void(MovementPathManagerArbiter*, void*);

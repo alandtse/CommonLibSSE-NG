@@ -177,13 +177,13 @@ namespace RE
 			return func(this);
 		}
 
-		bool AppendSpeakerAvoidNodeToRequest(void* a_request)
+		bool SetPathingGoalWithAvoidNode(void* a_request)
 		{
 			using func_t = bool(Character*, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36785, 37801) };
 			return func(this, a_request);
 		}
-		void SubmitPathRequestImpl(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
+		void InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
 		{
 			using func_t = void(Character*, void*, void*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(40612, 41642) };

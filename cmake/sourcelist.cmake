@@ -412,6 +412,7 @@ set(SOURCES
 	include/RE/B/BSPathingDoor.h
 	include/RE/B/BSPathingGoalDescriptor.h
 	include/RE/B/BSPathingHermiteSegment.h
+	include/RE/B/BSPathingLOSMap.h
 	include/RE/B/BSPathingLocation.h
 	include/RE/B/BSPathingLockData.h
 	include/RE/B/BSPathingRequest.h
@@ -1714,7 +1715,6 @@ set(SOURCES
 	include/RE/N/NavmeshCostFilterRule.h
 	include/RE/N/NavmeshCostFilterSet.h
 	include/RE/N/NavmeshEdgeExpansion.h
-	include/RE/N/NavmeshSearchRayCache.h
 	include/RE/N/NeedToUpdateCreationClubCallback.h
 	include/RE/N/NextChildSelector.h
 	include/RE/N/NiAVObject.h

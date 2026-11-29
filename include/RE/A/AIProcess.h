@@ -519,11 +519,11 @@ namespace RE
 			func(this, a_value);
 		}
 
-		void SetPCapVoiceFailsafeTimer(std::uint32_t a_value)
+		void SetLightUpdateTime(std::uint32_t a_time)
 		{
 			using func_t = void(AIProcess*, std::uint32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(38427, 39424) };
-			func(this, a_value);
+			func(this, a_time);
 		}
 
 		float GetSceneHeadTrackTimer()

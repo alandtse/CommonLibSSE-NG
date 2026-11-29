@@ -803,13 +803,13 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37605, 38558) };
 			return func(this, a_factor);
 		}
-		bool WouldTargetBlock(Actor* a_target)
+		bool WouldAttackKill(Actor* a_target)
 		{
 			using func_t = bool(Actor*, Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37606, 38559) };
 			return func(this, a_target);
 		}
-		void UpdateControllerNoMoveFlag()
+		void UpdateControllerNotPushableFlag()
 		{
 			using func_t = void(Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(37631, 38584) };
@@ -846,7 +846,7 @@ namespace RE
 			return func(this, a_reach, a_attackData);
 		}
 
-		void RequestFollowPath()
+		void RequestFlyTakeOff()
 		{
 			using func_t = void(Actor*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36762, 37778) };
@@ -871,7 +871,7 @@ namespace RE
 			func(this, a_outActorValue1F, a_outTotalCarryWeight);
 		}
 
-		void SubmitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
+		void InitPathRequest(void* a_request, void* a_location, float a_unkFloat, void* a_unk)
 		{
 			using func_t = void(Actor*, void*, void*, float, void*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(36803, 37819) };

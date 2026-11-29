@@ -18,12 +18,6 @@ namespace RE
 		virtual void ClearGoal() = 0;               // 03
 		virtual void Unk_04(void) = 0;              // 04 - RepathFromCurrentLocation
 
-		void RepathFromCurrentLocation()
-		{
-			using func_t = void(IMovementSetGoal*);
-			static REL::Relocation<func_t> func{ RELOCATION_ID(88431, 90855) };
-			func(this);
-		}
 		void SetGoalWithoutSolving(void* a_p1, void* a_request, void* a_p3)
 		{
 			using func_t = void(IMovementSetGoal*, void*, void*, void*);

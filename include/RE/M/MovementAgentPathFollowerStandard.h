@@ -31,7 +31,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88333, 90744) };
 			func(this);
 		}
-		void UpdateActionSpeed(PathFollowerStateUpdateData* a_updateData)
+		void SetStateFollowPathToAction_4(PathFollowerStateUpdateData* a_updateData)
 		{
 			using func_t = void(MovementAgentPathFollowerStandard*, PathFollowerStateUpdateData*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88334, 90745) };
@@ -133,7 +133,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88353, 90769) };
 			func(this, a_updateData, a_pointIndex);
 		}
-		void GetActionTargetPosition(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)
+		void SendActionMessageAtPoint(PathFollowerStateUpdateData* a_updateData, std::int32_t a_pointIndex)
 		{
 			using func_t = void(MovementAgentPathFollowerStandard*, PathFollowerStateUpdateData*, std::int32_t);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88354, 90770) };
@@ -170,7 +170,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88358, 90776) };
 			return func(this, a_out);
 		}
-		bool GetNodeFacingMotion(const NiPoint3& a_position, const NiPoint3& a_angles, NiPoint3& a_outAngles)
+		bool GetEndNodeFacingAngles(const NiPoint3& a_position, const NiPoint3& a_angles, NiPoint3& a_outAngles)
 		{
 			using func_t = bool(MovementAgentPathFollowerStandard*, const NiPoint3&, const NiPoint3&, NiPoint3&);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88359, 90777) };

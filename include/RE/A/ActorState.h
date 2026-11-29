@@ -263,7 +263,7 @@ namespace RE
 			return func(this, a_angularAcceleration);
 		}
 
-		float NormalizedToAngularAcceleration(float a_normalized)
+		float NormalizedToMovingTurnRate(float a_normalized)
 		{
 			using func_t = float(ActorState*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88506, 90932) };
@@ -275,7 +275,7 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88507, 90933) };
 			return func(this, a_value);
 		}
-		float NormalizedToAngleAcceleration(float a_normalized)
+		float NormalizedToRotateWhileMovingSpeed(float a_normalized)
 		{
 			using func_t = float(ActorState*, float);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88508, 90934) };
