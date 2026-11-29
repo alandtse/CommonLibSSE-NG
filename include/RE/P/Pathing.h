@@ -5,6 +5,7 @@
 #include "RE/B/BSTHashMap.h"
 #include "RE/B/BSTTuple.h"
 #include "RE/P/PathingCell.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -73,6 +74,21 @@ namespace RE
 	public:
 		inline static constexpr auto RTTI = RTTI_Pathing;
 		inline static constexpr auto VTABLE = VTABLE_Pathing;
+
+		struct PATHING_CELL_DATA
+		{
+#define RUNTIME_DATA_CONTENT                                                              \
+	BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell>>       loadedCells; /* 00 */ \
+	BSTArray<BSTTuple<std::uint64_t, BSTSmartPointer<PathingCell>>> recentCells; /* 30 */
+
+			RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(PATHING_CELL_DATA) == 0x48);
+
+		RUNTIME_DATA_ACCESSOR_EX(PATHING_CELL_DATA, GetPathingCellData, 0x70, 0x90);
+		// the lock is a BSSpinLock on SE/AE and a critical section on VR
+		SE_ONLY_POINTER_ACCESSOR(BSSpinLock, GetCellCacheLock, 0x68);
+		VR_ONLY_POINTER_ACCESSOR(BSCriticalSection, GetVRCellCacheLock, 0x68);
 
 		static Pathing* GetSingleton()
 		{
@@ -212,12 +228,14 @@ namespace RE
 		}
 
 		// members
-		BSSpinLock                                                      cellCacheLock;  // 68
-		BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell>>       loadedCells;    // 70
-		BSTArray<BSTTuple<std::uint64_t, BSTSmartPointer<PathingCell>>> recentCells;    // A0
-#ifdef EXCLUSIVE_SKYRIM_VR
-		std::uint8_t unkVrB8[0x20];
+#if defined(EXCLUSIVE_SKYRIM_VR)
+		BSCriticalSection cellCacheLock;  // 68
+		RUNTIME_DATA_CONTENT;             // 90
+#elif !defined(ENABLE_SKYRIM_VR)
+		BSSpinLock cellCacheLock;  // 68
+		RUNTIME_DATA_CONTENT;      // 70
 #endif
 	};
-	STATIC_ASSERT_SIZE(Pathing, 0xB8, 0xD8);
+	STATIC_ASSERT_SIZE(Pathing, 0xB8, 0xB8, 0xD8, 0x68);
 }
+#undef RUNTIME_DATA_CONTENT
