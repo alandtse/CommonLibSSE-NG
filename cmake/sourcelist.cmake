@@ -591,6 +591,7 @@ set(SOURCES
 	include/RE/B/bhkShapeCollection.h
 	include/RE/B/bhkShapePhantom.h
 	include/RE/B/bhkSimpleShapePhantom.h
+	include/RE/B/bhkTTNode.h
 	include/RE/B/bhkTelekinesisListener.h
 	include/RE/B/bhkThreadMemorySource.h
 	include/RE/B/bhkTrapListener.h
@@ -1232,6 +1233,7 @@ set(SOURCES
 	include/RE/H/hkRotation.h
 	include/RE/H/hkSimpleLocalFrame.h
 	include/RE/H/hkSmallArray.h
+	include/RE/H/hkSolverAllocator.h
 	include/RE/H/hkSseMathTypes.h
 	include/RE/H/hkStepInfo.h
 	include/RE/H/hkStringPtr.h
@@ -2025,6 +2027,7 @@ set(SOURCES
 	include/RE/T/TESWordOfPower.h
 	include/RE/T/TESWorldSpace.h
 	include/RE/T/TLSData.h
+	include/RE/T/TargetEntry.h
 	include/RE/T/TargetValueModifierEffect.h
 	include/RE/T/TaskQueueInterface.h
 	include/RE/T/TelekinesisEffect.h
@@ -2042,6 +2045,9 @@ set(SOURCES
 	include/RE/T/TogglePOVHandler.h
 	include/RE/T/ToggleRunHandler.h
 	include/RE/T/TrainingMenu.h
+	include/RE/T/TrapEntry.h
+	include/RE/T/TrapTargetEntry.h
+	include/RE/T/TriggerEntry.h
 	include/RE/T/TurnUndeadEffect.h
 	include/RE/T/TutorialMenu.h
 	include/RE/T/TweenMenu.h
@@ -2094,6 +2100,7 @@ set(SOURCES
 	include/RE/X/XAudio2.h
 	include/RE/Z/ZeroFunctionArguments.h
 	include/RE/Z/ZeroOverheadHeap.h
+	include/RE/Z/ZoneEntry.h
 	include/REL/Common.h
 	include/REL/ID.h
 	include/REL/IDDB.h

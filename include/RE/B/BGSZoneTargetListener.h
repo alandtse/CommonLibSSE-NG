@@ -1,7 +1,13 @@
 #pragma once
 
+#include "RE/B/BSPointerHandle.h"
+
 namespace RE
 {
+	class hkpCollidable;
+	class TargetEntry;
+	class ZoneEntry;
+
 	class BGSZoneTargetListener
 	{
 	public:
@@ -11,11 +17,11 @@ namespace RE
 		virtual ~BGSZoneTargetListener();  // 00
 
 		// add
-		virtual void Unk_01(void);  // 01
-		virtual void Unk_02(void);  // 02
+		virtual ZoneEntry*   CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable);      // 01
+		virtual TargetEntry* CreateTargetEntry(const ObjectRefHandle& a_target, hkpCollidable* a_collidable);  // 02
 
 		// members
-		void* unk08;  // 08 - head of an owned linked list (node next pointer at 10)
+		ZoneEntry* zoneEntries;  // 08 - owned list
 	};
 	static_assert(sizeof(BGSZoneTargetListener) == 0x10);
 }

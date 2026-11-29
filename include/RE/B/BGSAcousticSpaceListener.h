@@ -23,9 +23,9 @@ namespace RE
 		bool ContactPointRemovedCallback(hkpRootCdPoint& a_point) override;  // 08
 
 		// members
-		bool                                       unk18;         // 18
+		bool                                       deferExits;    // 18 - false: an exit deactivates at once
 		std::uint8_t                               pad19[7];      // 19
-		BSTHashMap<ObjectRefHandle, std::uint32_t> pendingExits;  // 20 - value is a frame countdown; Update deactivates the acoustic space when it runs out
+		BSTHashMap<ObjectRefHandle, std::uint32_t> pendingExits;  // 20 - frame countdown per reference; re-entry cancels it, Update deactivates the acoustic space when it runs out
 	};
 	static_assert(sizeof(BGSAcousticSpaceListener) == 0x50);
 }

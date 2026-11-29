@@ -2,6 +2,7 @@
 
 #include "RE/B/bhkThreadMemorySource.h"
 #include "RE/H/hkMemorySystem.h"
+#include "RE/H/hkSolverAllocator.h"
 #include "RE/H/hkThreadMemory.h"
 
 namespace RE
@@ -30,7 +31,7 @@ namespace RE
 
 		// members
 		bhkThreadMemorySource threadMemorySource;  // 008
-		std::uint8_t          unk0E0[0x468];       // 0E0 - hkSolverAllocator
+		hkSolverAllocator     solverAllocator;     // 0E0
 		hkThreadMemory        threadMemory;        // 548
 		hkMemoryRouter        router;              // 700
 		FrameInfo             frameInfo;           // 778
