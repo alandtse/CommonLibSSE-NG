@@ -17,25 +17,25 @@ namespace RE
 		{
 		public:
 			// members
-			std::uint8_t                                                                                unk00;            // 00
-			std::uint8_t                                                                                pad01;            // 01
-			std::uint16_t                                                                               pad02;            // 02
-			std::uint32_t                                                                               pad04;            // 04
-			BSFixedString                                                                               unk08;            // 08
-			BSTSmartPointer<ObjectTypeInfo>                                                             parentTypeInfo;   // 10
-			std::uint32_t                                                                               unk18;            // 18
-			std::uint32_t                                                                               pad1C;            // 1C
-			BSTScrapHashMap<BSFixedString, UnkValue>                                                    unk20;            // 20
-			BSFixedString                                                                               docString;        // 50
-			BSTScrapHashMap<BSFixedString, TypeInfo>                                                    variableMap;      // 58
-			BSTScrapHashMap<BSFixedString, ObjectTypeInfo::UserFlagInfo>                                userFlagMap;      // 88
-			BSTScrapHashMap<BSFixedString, ObjectTypeInfo::UserFlagInfo>                                unkMapB8;         // B8
-			BSTScrapHashMap<BSFixedString, PropertyTypeInfo>                                            propertyMap;      // E8
-			BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>                                  staticFuncMap;    // 118
-			BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>                                  memberFuncMap;    // 148
-			BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>*> stateMap;         // 178
-			BSFixedString                                                                               autoStateName;    // 1A8
-			BSTScrapHashMap<BSFixedString, Variable>                                                    initialValueMap;  // 1B0
+			bool                                                                                        valid;                // 00
+			std::uint8_t                                                                                pad01;                // 01
+			std::uint16_t                                                                               pad02;                // 02
+			std::uint32_t                                                                               pad04;                // 04
+			BSFixedString                                                                               className;            // 08
+			BSTSmartPointer<ObjectTypeInfo>                                                             parentTypeInfo;       // 10
+			std::uint32_t                                                                               userFlags;            // 18
+			std::uint32_t                                                                               pad1C;                // 1C
+			BSTScrapHashMap<BSFixedString, std::uint8_t>                                                userFlagMap;          // 20 - flag name to bit index
+			BSFixedString                                                                               docString;            // 50
+			BSTScrapHashMap<BSFixedString, TypeInfo>                                                    variableMap;          // 58
+			BSTScrapHashMap<BSFixedString, std::uint32_t>                                               variableUserFlagMap;  // 88
+			BSTScrapHashMap<BSFixedString, std::uint32_t>                                               variableIndexMap;     // B8
+			BSTScrapHashMap<BSFixedString, PropertyTypeInfo>                                            propertyMap;          // E8
+			BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>                                  staticFuncMap;        // 118
+			BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>                                  memberFuncMap;        // 148
+			BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction>>*> stateMap;             // 178
+			BSFixedString                                                                               autoStateName;        // 1A8
+			BSTScrapHashMap<BSFixedString, Variable>                                                    initialValueMap;      // 1B0
 		};
 		static_assert(sizeof(LinkContext) == 0x1E0);
 	}
