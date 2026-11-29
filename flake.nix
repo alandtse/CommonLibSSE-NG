@@ -79,7 +79,16 @@
         in
         pkgs.writeShellScriptBin "clang-cl" ''
           export PATH="${lib.makeBinPath [ pkgs.lld ]}:$PATH"
-          exec ${clang}/bin/clang-cl "/clang:-resource-dir=${resourceDir}" "$@"
+
+          # llvm-rc (used by CMake to embed manifests) preprocesses .rc files
+          # by running `clang-cl --driver-mode=gcc ...`. In that mode the
+          # CL-style `/clang:` prefix would be taken for a file name, so use
+          # the plain GCC-style flag there.
+          case "$*" in
+            *--driver-mode=gcc*) resourceFlag="-resource-dir=${resourceDir}" ;;
+            *)                   resourceFlag="/clang:-resource-dir=${resourceDir}" ;;
+          esac
+          exec ${clang}/bin/clang-cl "$resourceFlag" "$@"
         '';
 
       # The directxtk overlay port builds a tiny fxc2.exe and looks for
@@ -289,6 +298,16 @@
                 echo "--- $f ---"
                 grep -E -B3 -A8 'CMake Error|error:|fatal error|FAILED:|wine' "$f" | cut -c1-250 | head -60
               done || true
+
+            # Since CMake 3.26 try_compile output ("compiler ABI / compile
+            # features failed") goes to CMakeConfigureLog.yaml, not to
+            # CMakeError.log, and the grep above skips those files.
+            # Only the try_compile events matter; the tail of the file is
+            # just find_program search paths.
+            echo "===== try_compile events (release configure) ====="
+            find "$HOME/.vcpkg/root/buildtrees" -name 'config-*-rel-CMakeConfigureLog.yaml.log' \
+                 -path '*directxtk*' -print0 2>/dev/null |
+              xargs -0 -r grep -h -A45 'try_compile' | cut -c1-300 | head -200 || true
           }
 
           if ! vcpkg install \
