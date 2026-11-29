@@ -16,6 +16,7 @@ namespace RE
 
 		enum class Status : std::uint32_t
 		{
+			kNone = 0,
 			kGoalFound = 1,
 			kNoGoal = 2
 		};
@@ -33,7 +34,7 @@ namespace RE
 		void*                             unk160;                 // 160
 		BSTSmartPointer<BSPathingRequest> request;                // 168
 		std::uint8_t                      pad170[0x1D0 - 0x170];  // 170
-		BSFastNavmeshTriLocation*         bestGoal;               // 1D0 - null until A* result==2; confirmed SE+VR binary RE
+		BSFastNavmeshTriLocation*         bestGoal;               // 1D0
 		void*                             unk1D8;                 // 1D8
 		Status                            status;                 // 1E0
 		std::uint32_t                     pad1E4;                 // 1E4
