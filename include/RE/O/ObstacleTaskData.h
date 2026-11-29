@@ -33,6 +33,15 @@ namespace RE
 	};
 	static_assert(sizeof(NavmeshEdgeRef) == 0x18);
 
+	struct NavmeshEdgeRefLists
+	{
+	public:
+		// members
+		BSTArray<NavmeshEdgeRef> cloneEdges;     // 00
+		BSTArray<NavmeshEdgeRef> originalEdges;  // 18
+	};
+	static_assert(sizeof(NavmeshEdgeRefLists) == 0x30);
+
 	class ObstacleTaskData : public BSWin32TaskletData
 	{
 	public:
@@ -41,6 +50,7 @@ namespace RE
 
 		// override (BSWin32TaskletData)
 		~ObstacleTaskData() override;  // 00
+		void Process() override;       // 02
 
 		bool Commit()
 		{
@@ -54,8 +64,7 @@ namespace RE
 		BSNavmesh*                      originalNavmesh;  // 30
 		BSNavmesh*                      workingNavmesh;   // 38 - clone made by Process; null when the navmesh was not loaded
 		BSTArray<ObstacleTaskOperation> operations;       // 40
-		BSTArray<NavmeshEdgeRef>        cloneEdges;       // 58
-		BSTArray<NavmeshEdgeRef>        originalEdges;    // 70
+		NavmeshEdgeRefLists             edges;            // 58
 		bool                            dirty;            // 88
 		std::uint8_t                    pad89[7];         // 89
 	};

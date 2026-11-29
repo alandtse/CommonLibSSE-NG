@@ -14,6 +14,7 @@ namespace RE
 	class BSPathingCell;
 	class BSPathingDoor;
 	struct BSNavmeshInfo;
+	struct NavmeshEdgeRefLists;
 
 	enum class EDGE_EXTRA_INFO_TYPE
 	{
@@ -174,15 +175,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88631, 91061) };
 			return func(this);
 		}
-		bool AddObstacle(BSNavmeshObstacleData** a_obstacle, BSTArray<void*>* a_outEdges)
+		bool AddObstacle(BSNavmeshObstacleData** a_obstacle, NavmeshEdgeRefLists* a_outEdges)
 		{
-			using func_t = bool(BSNavmesh*, BSNavmeshObstacleData**, BSTArray<void*>*);
+			using func_t = bool(BSNavmesh*, BSNavmeshObstacleData**, NavmeshEdgeRefLists*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88706, 91150) };
 			return func(this, a_obstacle, a_outEdges);
 		}
-		bool RemoveObstacle(BSNavmeshObstacleData** a_obstacle, BSTArray<void*>* a_outEdges)
+		bool RemoveObstacle(BSNavmeshObstacleData** a_obstacle, NavmeshEdgeRefLists* a_outEdges)
 		{
-			using func_t = bool(BSNavmesh*, BSNavmeshObstacleData**, BSTArray<void*>*);
+			using func_t = bool(BSNavmesh*, BSNavmeshObstacleData**, NavmeshEdgeRefLists*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(88707, 91151) };
 			return func(this, a_obstacle, a_outEdges);
 		}

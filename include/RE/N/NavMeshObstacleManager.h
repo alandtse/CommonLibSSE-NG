@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSTArray.h"
+#include "RE/B/BSTEvent.h"
 #include "RE/B/BSTHashMap.h"
 #include "RE/B/BSTSingleton.h"
 #include "RE/N/NiRefObject.h"
@@ -15,6 +16,7 @@ namespace RE
 	class BSNavmeshObstacleData;
 	class BSTaskletGroupData;
 	class TESObjectREFR;
+	struct CellAttachDetachEvent;
 
 	struct NavmeshTriangleRef
 	{
@@ -54,13 +56,18 @@ namespace RE
 	static_assert(sizeof(BSNavmeshReferenceObstacleArray) == 0x30);
 
 	// Owns the per-navmesh ObstacleTaskData tasks that apply dynamic obstacles (doors, placed objects) on the pathing job thread.
-	class NavMeshObstacleManager : public BSTSingletonSDM<NavMeshObstacleManager>
+	class NavMeshObstacleManager :
+		public BSTEventSink<CellAttachDetachEvent>,     // 00
+		public BSTSingletonSDM<NavMeshObstacleManager>  // 08
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_NavMeshObstacleManager;
 		inline static constexpr auto VTABLE = VTABLE_NavMeshObstacleManager;
 
-		virtual ~NavMeshObstacleManager();  // 00
+		~NavMeshObstacleManager() override;  // 00
+
+		// override (BSTEventSink<CellAttachDetachEvent>)
+		BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent* a_event, BSTEventSource<CellAttachDetachEvent>* a_eventSource) override;  // 01
 
 		static NavMeshObstacleManager* GetSingleton()
 		{

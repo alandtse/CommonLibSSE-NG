@@ -12,6 +12,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_bhkObstacleRemovalListener;
 
 		~bhkObstacleRemovalListener() override;  // 00
+
+		// override (hkpEntityListener)
+		void EntityRemovedCallback(hkpEntity* a_entity) override;  // 02
 	};
 	static_assert(sizeof(bhkObstacleRemovalListener) == 0x8);
 }
