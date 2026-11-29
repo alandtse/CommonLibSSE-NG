@@ -105,11 +105,13 @@ namespace RE
 		RUNTIME_DATA_CONTENT;                      // 1F0
 #elif !defined(ENABLE_SKYRIM_VR)
 		RUNTIME_DATA_CONTENT;  // 1D8
+#else
+		std::byte pad1D8[0x20];  // 1D8
 #endif
 
 	private:
 		PlayerControls* Ctor();
 	};
-	STATIC_ASSERT_SIZE(PlayerControls, 0x1E0, 0x1E0, 0x1F8, 0x1D8);
+	STATIC_ASSERT_SIZE(PlayerControls, 0x1E0, 0x1E0, 0x1F8, 0x1F8);
 }
 #undef RUNTIME_DATA_CONTENT

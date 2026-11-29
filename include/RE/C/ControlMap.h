@@ -51,8 +51,12 @@ namespace RE
 				return INPUT_DEVICES::Total();
 			}
 
+			[[nodiscard]] std::span<BSTArray<UserEventMapping>> GetDeviceMappings() noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
+			[[nodiscard]] std::span<const BSTArray<UserEventMapping>> GetDeviceMappings() const noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
 			// members
-			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00 - AE 1.7.99+ has 6 (size 0x90); bound by GetNumDeviceMappings()
+			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00 - AE 1.7.99+ has 6 (size 0x90); use GetDeviceMappings()
 		};
 #ifdef ENABLE_SKYRIM_VR
 		static_assert(sizeof(InputContext) == 0xF0);

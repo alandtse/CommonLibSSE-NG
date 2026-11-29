@@ -69,6 +69,8 @@ namespace RE
 		void                          PollInputDevices(float a_secsSinceLastFrame);
 		void                          RefreshVRControllerDevices();
 
+		[[nodiscard]] std::span<BSIInputDevice*> GetDevices() noexcept { return { std::addressof(devices[0]), INPUT_DEVICES::Total() }; }
+
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(RUNTIME_DATA, GetRuntimeData, SKSE::RUNTIME_SSE_1_7_99, 0x80, 0xB8, 0x90);
 		// members
 		std::uint8_t  pad59;  // 59
@@ -79,7 +81,7 @@ namespace RE
 		std::uint64_t   unkB0;        // B0
 		RUNTIME_DATA_CONTENT;         // B8
 #else
-		// 4 on SE and AE before 1.7.99, 6 on AE 1.7.99+, 10 on VR; bound by INPUT_DEVICES::Total()
+		// 4 on SE and AE before 1.7.99, 6 on AE 1.7.99+, 10 on VR; use GetDevices()
 		BSIInputDevice* devices[4];  // 60
 #endif
 	};
