@@ -14,8 +14,8 @@ namespace RE
 		~bhkObstacleDeactivationListener() override;  // 00
 
 		// override (hkpEntityActivationListener)
-		void Unk_01(void) override;  // 01
-		void Unk_02(void) override;  // 02
+		void EntityDeactivatedCallback(hkpEntity* a_entity) override;  // 01
+		void EntityActivatedCallback(hkpEntity* a_entity) override;    // 02
 	};
 	static_assert(sizeof(bhkObstacleDeactivationListener) == 0x8);
 }

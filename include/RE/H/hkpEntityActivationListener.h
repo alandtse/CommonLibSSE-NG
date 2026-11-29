@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class hkpEntity;
+
 	class hkpEntityActivationListener
 	{
 	public:
@@ -11,8 +13,8 @@ namespace RE
 		virtual ~hkpEntityActivationListener();  // 00
 
 		// add
-		virtual void Unk_01(void) = 0;  // 01
-		virtual void Unk_02(void) = 0;  // 02
+		virtual void EntityDeactivatedCallback(hkpEntity* a_entity) = 0;  // 01
+		virtual void EntityActivatedCallback(hkpEntity* a_entity) = 0;    // 02
 	};
 	static_assert(sizeof(hkpEntityActivationListener) == 0x8);
 }
