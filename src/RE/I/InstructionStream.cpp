@@ -169,6 +169,9 @@ namespace RE
 					auto&      record = records[i];
 					const auto opcode = record.opcode;
 					const auto argCount = static_cast<std::uint16_t>(record.info);
+					if (argCount < CallCountBias(opcode) || (IsJumpOpcode(opcode) && argCount == 0)) {
+						stl::report_and_fail("Failed to pack papyrus function instruction stream, it is corrupted");
+					}
 
 					record.unk08 = writer.Position();
 					writer.Write(opcode & 0x3F, 6);
