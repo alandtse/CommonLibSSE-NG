@@ -7,6 +7,7 @@
 #include "RE/N/NiMatrix3.h"
 #include "RE/N/NiPoint3.h"
 #include "RE/S/SimpleAnimationGraphManagerHolder.h"
+#include "RE/V/VRMenuScene.h"
 #include "REL/RuntimeDataAccessors.h"
 
 namespace RE
@@ -173,10 +174,10 @@ namespace RE
 
 		// members
 #if defined(EXCLUSIVE_SKYRIM_VR)
-		std::uint8_t vrMenuScene[0x58];  // 068 - VRMenuScene
-		RUNTIME_DATA_CONTENT;            // 0C0
-		std::uint32_t pad154;            // 154
-		VR_RUNTIME_DATA_CONTENT;         // 158
+		VRMenuScene vrMenuScene;  // 068
+		RUNTIME_DATA_CONTENT;     // 0C0
+		std::uint32_t pad154;     // 154
+		VR_RUNTIME_DATA_CONTENT;  // 158
 #elif defined(EXCLUSIVE_SKYRIM_FLAT)
 		NiColor ambientColors[Colors::kTotal];  // 058
 		RUNTIME_DATA_CONTENT;                   // 0A0

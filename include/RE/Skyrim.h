@@ -2054,6 +2054,7 @@
 #include "RE/V/VATSCameraState.h"
 #include "RE/V/VDescTable.h"
 #include "RE/V/VRDeviceConnectionChange.h"
+#include "RE/V/VRMenuScene.h"
 #include "RE/V/VROverlayChange.h"
 #include "RE/V/VRResetHMDHeight.h"
 #include "RE/V/VRWandEvent.h"
