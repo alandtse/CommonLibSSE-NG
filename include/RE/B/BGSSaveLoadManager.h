@@ -176,7 +176,7 @@ namespace RE
 		RUNTIME_CAST_ACCESSOR_VERSIONED_VR(RequestQueue, GetRequestQueue, SKSE::RUNTIME_SSE_1_6_1130, 0x370, 0x378, 0x3B8);
 
 		// members
-		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 078
+		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 070
 		std::uint64_t                            unk0A0;                  // 0A0
 		std::uint32_t                            unk0A8;                  // 0A8
 		std::uint32_t                            unk0AC;                  // 0AC
