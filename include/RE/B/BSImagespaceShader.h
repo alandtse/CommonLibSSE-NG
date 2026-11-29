@@ -55,8 +55,8 @@ namespace RE
 		static BSImagespaceShader* Create()
 		{
 			auto isShader = malloc<BSImagespaceShader>();
-			std::memset(reinterpret_cast<void*>(isShader), 0, sizeof(BSImagespaceShader));
 			if (isShader) {
+				std::memset(reinterpret_cast<void*>(isShader), 0, sizeof(BSImagespaceShader));
 				isShader->Ctor();
 			}
 			return isShader;

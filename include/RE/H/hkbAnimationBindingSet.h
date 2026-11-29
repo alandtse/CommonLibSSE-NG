@@ -9,7 +9,6 @@ namespace RE
 	class hkRefPtr;
 
 	class hkbAnimationBindingWithTriggers;
-	class hkbAssetBundle;
 
 	class hkbAnimationBindingSet : public hkReferencedObject
 	{
@@ -18,8 +17,7 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_hkbAnimationBindingSet;
 
 		// members
-		hkArray<hkbAnimationBindingWithTriggers*> bindings;      // 10
-		hkArray<hkRefPtr<hkbAssetBundle>>         assetBundles;  // 20
+		hkArray<hkbAnimationBindingWithTriggers*> bindings;  // 10
 	};
-	static_assert(sizeof(hkbAnimationBindingSet) == 0x30);
+	static_assert(sizeof(hkbAnimationBindingSet) == 0x20);
 }
