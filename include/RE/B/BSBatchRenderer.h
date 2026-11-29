@@ -63,7 +63,7 @@ namespace RE
 		static constexpr std::ptrdiff_t kAlphaGroupOffset = 0xF0;
 		static constexpr std::ptrdiff_t kAlphaGroupOffsetVR = 0x108;
 
-		/** alphaGroup follows 16 geometryGroups slots on SE/AE and 19 on VR. */
+		/** The alpha group follows 16 geometry group slots on SE/AE and 19 on VR. */
 		[[nodiscard]] GeometryGroup*& GetAlphaGroup() noexcept
 		{
 			return REL::RelocateMember<GeometryGroup*>(this, kAlphaGroupOffset, kAlphaGroupOffsetVR);
@@ -80,10 +80,10 @@ namespace RE
 		bool                                autoClearPasses;      // 06C
 		std::uint8_t                        pad06D;               // 06D
 		std::uint16_t                       pad06E;               // 06E
-		GeometryGroup*                      geometryGroups[16];   // 070  VR has 19 slots (070-107)
-		std::uint8_t                        unk0F0[0x18];         // 0F0  SE/AE: alphaGroup 0F0, unk0F8, unk100; VR: geometryGroups[16..18]
+		GeometryGroup*                      geometryGroups[16];   // 070
+		std::uint8_t                        unk0F0[0x18];         // 0F0
 #ifdef EXCLUSIVE_SKYRIM_VR
-		std::uint8_t unkVr108[0x18];  // 108  VR: alphaGroup 108, unk110, unk118
+		std::uint8_t unkVr108[0x18];  // 108
 #endif
 	};
 	STATIC_ASSERT_SIZE(BSBatchRenderer, 0x108, 0x120);
