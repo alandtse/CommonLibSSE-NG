@@ -124,7 +124,18 @@ endif()
 
 set(COMMONLIB_SHARED_FROM_FETCHCONTENT FALSE)
 find_package(commonlib-shared QUIET CONFIG)
-if(NOT commonlib-shared_FOUND)
+if(commonlib-shared_FOUND)
+	include(cmake/CommonLibSharedOptions.cmake)
+	get_target_property(_commonlib_shared_definitions commonlib-shared::commonlib-shared INTERFACE_COMPILE_DEFINITIONS)
+	commonlib_missing_shared_options("${_commonlib_shared_definitions}" _commonlib_missing_features)
+	if(_commonlib_missing_features)
+		message(FATAL_ERROR
+			"The installed commonlib-shared was built without: ${_commonlib_missing_features}. "
+			"Enable these features in the vcpkg manifest (in this repository, "
+			"-DVCPKG_MANIFEST_FEATURES=\"${_commonlib_missing_features}\"), or turn off the matching "
+			"COMMONLIB_* options.")
+	endif()
+else()
 	include(cmake/CommonLibShared.cmake)
 endif()
 

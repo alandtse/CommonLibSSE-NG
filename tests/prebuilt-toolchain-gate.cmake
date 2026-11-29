@@ -51,4 +51,25 @@ else()
     message(SEND_ERROR "FAIL prebuilt completeness with commonlib-shared.lib: got ${_got_complete}, expected TRUE")
 endif()
 
+include("${CMAKE_CURRENT_LIST_DIR}/../cmake/CommonLibSharedOptions.cmake")
+function(expect_missing name definitions want)
+    set(COMMONLIB_INI ON)
+    set(COMMONLIB_JSON ON)
+    set(COMMONLIB_TOML OFF)
+    set(COMMONLIB_RANDOM OFF)
+    commonlib_missing_shared_options("${definitions}" got)
+    if(got STREQUAL want)
+        message(STATUS "PASS ${name}")
+    else()
+        message(SEND_ERROR "FAIL ${name}: missing='${got}', expected '${want}'")
+    endif()
+endfunction()
+
+expect_missing("exported package with the requested features"
+    "$<$<BOOL:ON>:COMMONLIB_OPTION_INI=1>;$<$<BOOL:ON>:COMMONLIB_OPTION_JSON=1>" "")
+expect_missing("exported package without a requested feature"
+    "$<$<BOOL:ON>:COMMONLIB_OPTION_INI=1>;$<$<BOOL:OFF>:COMMONLIB_OPTION_JSON=1>" "json")
+expect_missing("plain definitions" "COMMONLIB_OPTION_INI=1;COMMONLIB_OPTION_JSON=1" "")
+expect_missing("package without definitions" "_defs-NOTFOUND" "ini;json")
+
 file(REMOVE_RECURSE "${_tmp}")
