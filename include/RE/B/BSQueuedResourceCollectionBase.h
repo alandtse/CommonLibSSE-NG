@@ -15,8 +15,7 @@ namespace RE
 	};
 	static_assert(sizeof(QueuedResourceEntry) == 0x10);
 
-	// Base of TESModelDB::TESQueuedHandles and the BSQueuedResourceCollection<Traits,N>
-	// instantiations; multiply-inherits QueuedFile (primary) and
+	// Base of the BSQueuedResourceCollection<EntryDB,N> instantiations; multiply-inherits QueuedFile (primary) and
 	// BSResource::IEntryDB::PostFlushNotify (secondary).
 	class BSQueuedResourceCollectionBase :
 #ifndef SKYRIM_CROSS_VR
@@ -50,12 +49,11 @@ namespace RE
 
 		struct COLLECTION_RUNTIME_DATA
 		{
-#define COLLECTION_RUNTIME_DATA_CONTENT                                                                                  \
-	std::uint32_t                         pendingCount;   /* 50 (VR 58) - nonzero while entries are outstanding */       \
-	bool                                  needNotifyFlag; /* 54 (VR 5C) - set by Unk_10, consumed by Unk_11 */           \
-	bool                                  unk55;          /* 55 (VR 5D) - nonzero at construction; purpose unresolved */ \
-	std::uint16_t                         pad56;          /* 56 (VR 5E) */                                               \
-	BSTSmallArray<QueuedResourceEntry, 2> queue;          /* 58 (VR 60) */
+#define COLLECTION_RUNTIME_DATA_CONTENT                                                          \
+	std::uint32_t pendingCount;   /* 50 (VR 58) - nonzero while entries are outstanding */       \
+	bool          needNotifyFlag; /* 54 (VR 5C) - set by Unk_10, consumed by Unk_11 */           \
+	bool          unk55;          /* 55 (VR 5D) - nonzero at construction; purpose unresolved */ \
+	std::uint16_t pad56;          /* 56 (VR 5E) */
 
 			COLLECTION_RUNTIME_DATA_CONTENT
 		};
@@ -66,6 +64,26 @@ namespace RE
 		COLLECTION_RUNTIME_DATA_CONTENT;  // 50 (VR 58)
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x88, 0x90);
+	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x58, 0x60);
+
+	template <class T_EntryDB, std::uint32_t N>
+	class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
+	{
+	public:
+		struct QUEUE_RUNTIME_DATA
+		{
+#define QUEUE_RUNTIME_DATA_CONTENT BSTSmallArray<QueuedResourceEntry, N> queue; /* 58 (VR 60) */
+
+			QUEUE_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(QUEUE_RUNTIME_DATA, GetQueueRuntimeData, 0x58, 0x60);
+
+		// members
+#ifndef SKYRIM_CROSS_VR
+		QUEUE_RUNTIME_DATA_CONTENT;  // 58 (VR 60)
+#endif
+	};
 }
 #undef COLLECTION_RUNTIME_DATA_CONTENT
+#undef QUEUE_RUNTIME_DATA_CONTENT
