@@ -1,5 +1,6 @@
 # Unit test for the prebuilt bundle's toolchain gate in cmake/Prebuilt.cmake: a bundle must only be
-# linked by a consumer built with the same compiler family. Run: cmake -P tests/prebuilt-toolchain-gate.cmake
+# linked by a consumer of the same compiler family and a compatible version.
+# Run: cmake -P tests/prebuilt-toolchain-gate.cmake
 include("${CMAKE_CURRENT_LIST_DIR}/../cmake/Prebuilt.cmake")
 
 set(_tmp "${CMAKE_CURRENT_LIST_DIR}/.toolchain-gate-tmp")
@@ -30,7 +31,10 @@ expect("clang-cl consumer, other clang minor" Clang MSVC 20.2.0 "${_tmp}/clangcl
 expect("clang-cl consumer, other clang major" Clang MSVC 19.1.0 "${_tmp}/clangcl" FALSE)
 expect("msvc consumer, clangcl bundle" MSVC MSVC 19.44.35207 "${_tmp}/clangcl" FALSE)
 expect("msvc consumer, same toolset" MSVC MSVC 19.44.35300 "${_tmp}/msvc19_44" TRUE)
-expect("msvc consumer, other toolset" MSVC MSVC 19.50.1 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, newer toolset" MSVC MSVC 19.50.1 "${_tmp}/msvc19_44" TRUE)
+expect("msvc consumer, older toolset" MSVC MSVC 19.43.34808 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, newer major" MSVC MSVC 20.0.1 "${_tmp}/msvc19_44" FALSE)
+expect("msvc consumer, older major" MSVC MSVC 18.50.1 "${_tmp}/msvc19_44" FALSE)
 expect("other compiler, unstamped bundle" GNU GNU 14.2.0 "${_tmp}/legacy" FALSE)
 
 file(REMOVE_RECURSE "${_tmp}")
