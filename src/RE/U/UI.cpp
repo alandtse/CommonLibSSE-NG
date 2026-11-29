@@ -50,7 +50,7 @@ namespace RE
 
 	bool UI::IsModalMenuOpen() const
 	{
-		return modal;
+		return GetRuntimeData().modal;
 	}
 
 	bool UI::IsPauseMenuDisabled() const
@@ -65,7 +65,7 @@ namespace RE
 
 	bool UI::IsShowingMenus() const
 	{
-		return menuSystemVisible;
+		return GetRuntimeData().menuSystemVisible;
 	}
 
 	bool UI::IsUsingCustomRendering() const
@@ -80,7 +80,7 @@ namespace RE
 
 	void UI::ShowMenus(bool a_show)
 	{
-		menuSystemVisible = a_show;
+		GetRuntimeData().menuSystemVisible = a_show;
 	}
 
 	void UI::GetTopMostMenu(RE::IMenu** a_result, std::uint32_t a_depthLimit)
