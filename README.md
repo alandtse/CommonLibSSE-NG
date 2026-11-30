@@ -178,13 +178,17 @@ CommonLibSSE NG migrates the build system to Ninja, resulting in faster parallel
 Dependencies are managed via vcpkg. See `vcpkg.json` for the complete list.
 
 **Core Dependencies:**
-- [fmt](https://github.com/fmtlib/fmt) 12.1+
+- [commonlib-shared](https://github.com/libxse/commonlib-shared) - provides `REX`, pinned by the overlay port in
+  `cmake/ports`
 - [rapidcsv](https://github.com/d99kris/rapidcsv) 8.9+
-- [spdlog](https://github.com/gabime/spdlog) 1.16+
+- [spdlog](https://github.com/gabime/spdlog) 1.16+ with `wchar`, formatting through `std::format`
 - [xbyak](https://github.com/herumi/xbyak) 7.28+
-- [catch2](https://github.com/catchorg/Catch2) 3.1.0+ (for testing)
+- [catch2](https://github.com/catchorg/Catch2) 3.11.0+ (for testing)
 - [directxmath](https://github.com/microsoft/DirectXMath) 2025-04-03 - DirectX Math library
 - [directxtk](https://github.com/microsoft/DirectXTK) 2025-10-27 - DirectX Toolkit
+
+Optional `REX` support needs both the `ini`, `json`, `toml` or `random` vcpkg feature and the matching
+`COMMONLIB_INI`, `COMMONLIB_JSON`, `COMMONLIB_TOML` or `COMMONLIB_RANDOM` CMake option.
 
 **Build Tools:**
 - [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) - Desktop development with C++
