@@ -171,19 +171,19 @@ namespace RE
 		}
 
 		// members
-		BGSTerrainManager*            manager;         // 00
-		Layer<BGSTerrainChunk>*       terrain;         // 08
-		Layer<BGSDistantObjectBlock>* objects;         // 10
-		Layer<BGSDistantTreeBlock>*   trees;           // 18
-		Layer<BGSTerrainChunk>*       mapTerrain;      // 20
-		Layer<BGSDistantObjectBlock>* mapObjects;      // 28
-		BGSTerrainNode* (*children)[4];                // 30
-		BGSTerrainNode*                   parent;      // 38
-		REX::EnumSet<Flag, std::uint32_t> nodeState;   // 40
-		std::uint32_t                     nodeNumber;  // 44
-		std::int16_t                      baseCellX;   // 48
-		std::int16_t                      baseCellY;   // 4A
-		std::uint32_t                     pad4C;       // 4C
+		BGSTerrainManager*            manager;          // 00
+		Layer<BGSTerrainChunk>*       terrain;          // 08
+		Layer<BGSDistantObjectBlock>* objects;          // 10
+		Layer<BGSDistantTreeBlock>*   trees;            // 18
+		Layer<BGSTerrainChunk>*       mapTerrain;       // 20
+		Layer<BGSDistantObjectBlock>* mapObjects;       // 28
+		BGSTerrainNode* (*children)[4];                 // 30
+		BGSTerrainNode*                    parent;      // 38
+		REX::TEnumSet<Flag, std::uint32_t> nodeState;   // 40
+		std::uint32_t                      nodeNumber;  // 44
+		std::int16_t                       baseCellX;   // 48
+		std::int16_t                       baseCellY;   // 4A
+		std::uint32_t                      pad4C;       // 4C
 	};
 	static_assert(sizeof(BGSTerrainNode) == 0x50);
 }

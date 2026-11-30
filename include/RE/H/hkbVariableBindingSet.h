@@ -30,19 +30,19 @@ namespace RE
 			};
 
 			// members
-			hkStringPtr                                    memberPath;             // 00
-			const hkClass*                                 memberClass;            // 08
-			std::int32_t                                   offsetInObjectPlusOne;  // 10
-			std::int32_t                                   offsetInArrayPlusOne;   // 14
-			std::int32_t                                   rootVariableIndex;      // 18
-			std::int32_t                                   variableIndex;          // 1C
-			std::int8_t                                    bitIndex;               // 20
-			REX::Enum<BindingType, std::int8_t>            bindingType;            // 21
-			std::uint8_t                                   memberType;             // 22 - hkClassMember::Type
-			std::int8_t                                    variableType;           // 23
-			REX::EnumSet<InternalBindingFlag, std::int8_t> flags;                  // 24
-			std::uint8_t                                   pad25;                  // 25
-			std::uint16_t                                  pad26;                  // 26
+			hkStringPtr                                     memberPath;             // 00
+			const hkClass*                                  memberClass;            // 08
+			std::int32_t                                    offsetInObjectPlusOne;  // 10
+			std::int32_t                                    offsetInArrayPlusOne;   // 14
+			std::int32_t                                    rootVariableIndex;      // 18
+			std::int32_t                                    variableIndex;          // 1C
+			std::int8_t                                     bitIndex;               // 20
+			REX::TEnum<BindingType, std::int8_t>            bindingType;            // 21
+			std::uint8_t                                    memberType;             // 22 - hkClassMember::Type
+			std::int8_t                                     variableType;           // 23
+			REX::TEnumSet<InternalBindingFlag, std::int8_t> flags;                  // 24
+			std::uint8_t                                    pad25;                  // 25
+			std::uint16_t                                   pad26;                  // 26
 		};
 		static_assert(sizeof(Binding) == 0x28);
 

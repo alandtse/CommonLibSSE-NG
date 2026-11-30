@@ -28,23 +28,23 @@ namespace RE
 
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                                               \
-	BSTArray<BGSHeadPart*>           headParts[7];  /* 000 */                              \
-	RaceSexCamera                    camera;        /* 0A8 */                              \
-	BSTArray<RaceComponent>          sliderData[2]; /* 100 */                              \
-	BSTArray<void*>                  unk170;        /* 130 */                              \
-	std::uint32_t                    raceIndex;     /* 148 - index into sliderData[sex] */ \
-	std::uint32_t                    pad18C;        /* 14C */                              \
-	std::uint32_t                    unk190;        /* 150 */                              \
-	std::uint32_t                    unk194;        /* 154 */                              \
-	REX::EnumSet<SEX, std::uint32_t> sex;           /* 158 */                              \
-	std::uint16_t                    unk19C;        /* 15C */                              \
-	std::uint8_t                     unk19E;        /* 15E */                              \
-	std::uint8_t                     unk19F;        /* 15F */                              \
-	std::uint8_t                     unk1A0;        /* 160 */                              \
-	std::uint8_t                     unk1A1;        /* 161 */                              \
-	std::uint16_t                    unk1A2;        /* 162 */                              \
-	std::uint32_t                    unk1A4;        /* 164 */
+#define RUNTIME_DATA_CONTENT                                                                \
+	BSTArray<BGSHeadPart*>            headParts[7];  /* 000 */                              \
+	RaceSexCamera                     camera;        /* 0A8 */                              \
+	BSTArray<RaceComponent>           sliderData[2]; /* 100 */                              \
+	BSTArray<void*>                   unk170;        /* 130 */                              \
+	std::uint32_t                     raceIndex;     /* 148 - index into sliderData[sex] */ \
+	std::uint32_t                     pad18C;        /* 14C */                              \
+	std::uint32_t                     unk190;        /* 150 */                              \
+	std::uint32_t                     unk194;        /* 154 */                              \
+	REX::TEnumSet<SEX, std::uint32_t> sex;           /* 158 */                              \
+	std::uint16_t                     unk19C;        /* 15C */                              \
+	std::uint8_t                      unk19E;        /* 15E */                              \
+	std::uint8_t                      unk19F;        /* 15F */                              \
+	std::uint8_t                      unk1A0;        /* 160 */                              \
+	std::uint8_t                      unk1A1;        /* 161 */                              \
+	std::uint16_t                     unk1A2;        /* 162 */                              \
+	std::uint32_t                     unk1A4;        /* 164 */
             RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x168);
@@ -54,25 +54,25 @@ namespace RE
 		// and VR also has no counterpart of unk19F.
 		struct VR_RUNTIME_DATA
 		{
-#define VR_RUNTIME_DATA_CONTENT                                                            \
-	BSTArray<BGSHeadPart*>           headParts[7];  /* 000 */                              \
-	BSTArray<RaceComponent>          sliderData[2]; /* 0A8 */                              \
-	BSTArray<void*>                  unk170;        /* 0D8 */                              \
-	std::uint32_t                    raceIndex;     /* 0F0 - index into sliderData[sex] */ \
-	std::uint32_t                    pad18C;        /* 0F4 */                              \
-	std::uint32_t                    unk190;        /* 0F8 */                              \
-	std::uint32_t                    unk194;        /* 0FC */                              \
-	REX::EnumSet<SEX, std::uint32_t> sex;           /* 100 */                              \
-	std::uint16_t                    unk19C;        /* 104 */                              \
-	std::uint8_t                     unk19E;        /* 106 */                              \
-	std::uint8_t                     unk1A0;        /* 107 */                              \
-	std::uint8_t                     unk1A1;        /* 108 */                              \
-	std::uint8_t                     unk1A2;        /* 109 */                              \
-	std::uint8_t                     unk1A3;        /* 10A */                              \
-	std::uint8_t                     unk1A4;        /* 10B */                              \
-	std::uint8_t                     unk1A5;        /* 10C */                              \
-	std::uint8_t                     unk15D;        /* 10D */                              \
-	std::uint8_t                     pad10E[2];     /* 10E */
+#define VR_RUNTIME_DATA_CONTENT                                                             \
+	BSTArray<BGSHeadPart*>            headParts[7];  /* 000 */                              \
+	BSTArray<RaceComponent>           sliderData[2]; /* 0A8 */                              \
+	BSTArray<void*>                   unk170;        /* 0D8 */                              \
+	std::uint32_t                     raceIndex;     /* 0F0 - index into sliderData[sex] */ \
+	std::uint32_t                     pad18C;        /* 0F4 */                              \
+	std::uint32_t                     unk190;        /* 0F8 */                              \
+	std::uint32_t                     unk194;        /* 0FC */                              \
+	REX::TEnumSet<SEX, std::uint32_t> sex;           /* 100 */                              \
+	std::uint16_t                     unk19C;        /* 104 */                              \
+	std::uint8_t                      unk19E;        /* 106 */                              \
+	std::uint8_t                      unk1A0;        /* 107 */                              \
+	std::uint8_t                      unk1A1;        /* 108 */                              \
+	std::uint8_t                      unk1A2;        /* 109 */                              \
+	std::uint8_t                      unk1A3;        /* 10A */                              \
+	std::uint8_t                      unk1A4;        /* 10B */                              \
+	std::uint8_t                      unk1A5;        /* 10C */                              \
+	std::uint8_t                      unk15D;        /* 10D */                              \
+	std::uint8_t                      pad10E[2];     /* 10E */
             VR_RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(VR_RUNTIME_DATA) == 0x110);

@@ -23,13 +23,13 @@ namespace RE
 		}
 
 		// members
-		BSSoundHandle                                      sound;        // 00
-		std::uint32_t                                      pad0C;        // 0C
-		TESWeather*                                        weather;      // 10
-		REX::EnumSet<TESWeather::SoundType, std::uint32_t> type;         // 18
-		FormID                                             soundFormID;  // 1C
-		std::uint32_t                                      nextTick;     // 20 - GetTickCount deadline in the low 31 bits
-		std::uint32_t                                      pad24;        // 24
+		BSSoundHandle                                       sound;        // 00
+		std::uint32_t                                       pad0C;        // 0C
+		TESWeather*                                         weather;      // 10
+		REX::TEnumSet<TESWeather::SoundType, std::uint32_t> type;         // 18
+		FormID                                              soundFormID;  // 1C
+		std::uint32_t                                       nextTick;     // 20 - GetTickCount deadline in the low 31 bits
+		std::uint32_t                                       pad24;        // 24
 	};
 	static_assert(sizeof(SkySound) == 0x28);
 }

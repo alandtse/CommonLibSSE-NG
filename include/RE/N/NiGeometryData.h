@@ -65,24 +65,24 @@ namespace RE
 
 		struct GEOMETRY_DATA_RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                              \
-	NiPoint3*                                vertex;             /* 00 */ \
-	NiPoint3*                                normal;             /* 08 */ \
-	NiColorA*                                color;              /* 10 */ \
-	NiPoint2*                                texture;            /* 18 */ \
-	std::uint32_t                            unk48;              /* 20 */ \
-	std::uint32_t                            unk4C;              /* 24 */ \
-	std::uint32_t                            unk50;              /* 28 */ \
-	std::uint32_t                            unk54;              /* 2C */ \
-	NiPointer<NiAdditionalGeometryData>      additionalGeomData; /* 30 */ \
-	REX::EnumSet<KeepFlag, std::uint8_t>     keepFlags;          /* 38 */ \
-	REX::EnumSet<CompressFlag, std::uint8_t> compressFlags;      /* 39 */ \
-	std::uint8_t                             unk62;              /* 3A */ \
-	std::uint8_t                             unk63;              /* 3B */ \
-	std::uint8_t                             unk64;              /* 3C */ \
-	std::uint8_t                             unk65;              /* 3D */ \
-	bool                                     hasGeoData;         /* 3E */ \
-	std::uint8_t                             unk67;              /* 3F */
+#define RUNTIME_DATA_CONTENT                                               \
+	NiPoint3*                                 vertex;             /* 00 */ \
+	NiPoint3*                                 normal;             /* 08 */ \
+	NiColorA*                                 color;              /* 10 */ \
+	NiPoint2*                                 texture;            /* 18 */ \
+	std::uint32_t                             unk48;              /* 20 */ \
+	std::uint32_t                             unk4C;              /* 24 */ \
+	std::uint32_t                             unk50;              /* 28 */ \
+	std::uint32_t                             unk54;              /* 2C */ \
+	NiPointer<NiAdditionalGeometryData>       additionalGeomData; /* 30 */ \
+	REX::TEnumSet<KeepFlag, std::uint8_t>     keepFlags;          /* 38 */ \
+	REX::TEnumSet<CompressFlag, std::uint8_t> compressFlags;      /* 39 */ \
+	std::uint8_t                              unk62;              /* 3A */ \
+	std::uint8_t                              unk63;              /* 3B */ \
+	std::uint8_t                              unk64;              /* 3C */ \
+	std::uint8_t                              unk65;              /* 3D */ \
+	bool                                      hasGeoData;         /* 3E */ \
+	std::uint8_t                              unk67;              /* 3F */
 
 			RUNTIME_DATA_CONTENT
 		};
@@ -108,11 +108,11 @@ namespace RE
 		RUNTIME_DATA_ACCESSOR_EX(GEOMETRY_DATA_RUNTIME_DATA, GetGeometryDataRuntimeData, 0x28, 0x40);
 
 		// members
-		std::uint16_t                          vertices;    // 10
-		std::uint16_t                          id;          // 12
-		REX::EnumSet<DirtyFlag, std::uint16_t> dirtyFlags;  // 14
-		REX::EnumSet<DataFlag, std::uint16_t>  dataFlags;   // 16
-		NiBound                                bound;       // 18
+		std::uint16_t                           vertices;    // 10
+		std::uint16_t                           id;          // 12
+		REX::TEnumSet<DirtyFlag, std::uint16_t> dirtyFlags;  // 14
+		REX::TEnumSet<DataFlag, std::uint16_t>  dataFlags;   // 16
+		NiBound                                 bound;       // 18
 #ifndef SKYRIM_CROSS_VR
 #	ifdef EXCLUSIVE_SKYRIM_VR
 		NiPoint3 unkVr28;  // 28 - VR inserts a box after bound (compare BSGeometry::VR_MODEL_BOUND_BOX)
