@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSCompressedNavmeshBounds.h"
 #include "RE/B/BSTEvent.h"
 #include "RE/B/BSTSingleton.h"
 #include "RE/B/BSTSmartPointer.h"
@@ -7,7 +8,7 @@
 
 namespace RE
 {
-	class BSCompressedNavmeshBounds;
+	struct BSCompressedNavmeshBounds;
 	class BSNavmesh;
 	class BSPathingCell;
 	class BSPathingDoor;
@@ -15,6 +16,13 @@ namespace RE
 	struct BSNavmeshInfo
 	{
 	public:
+		void SetNavmesh(BSNavmesh* a_navmesh)
+		{
+			using func_t = void(BSNavmeshInfo*, BSNavmesh*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(88778, 91224) };
+			func(this, a_navmesh);
+		}
+
 		std::uint32_t                   navMeshID;            // 00
 		NiPoint3                        approxLocation;       // 04
 		BSTSmartPointer<BSPathingDoor>* connectedDoorsArray;  // 10
@@ -49,6 +57,20 @@ namespace RE
 		};
 		static_assert(sizeof(IVisitor) == 0x8);
 
+		struct IRecursiveVisitor
+		{
+		public:
+			inline static constexpr auto RTTI = RTTI_BSNavmeshInfoMap__IRecursiveVisitor;
+			inline static constexpr auto VTABLE = VTABLE_BSNavmeshInfoMap__IRecursiveVisitor;
+
+			virtual ~IRecursiveVisitor() = default;  // 00
+
+			// add
+			virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo* a_from, const BSNavmeshInfo* a_to, bool a_flag) = 0;                                  // 01
+			virtual BSContainer::ForEachResult VisitDoorLink(const BSNavmeshInfo* a_from, BSPathingDoor* a_door, void* a_arg3, const BSNavmeshInfo* a_to) = 0;  // 02
+		};
+		static_assert(sizeof(IRecursiveVisitor) == 0x8);
+
 		virtual ~BSNavmeshInfoMap();  // 00
 
 		// add
@@ -57,6 +79,20 @@ namespace RE
 		virtual void           GetAllNavMeshInfo(BSTArray<BSNavmeshInfo*>& a_results) = 0;                                       // 03
 		virtual void           BuildListOfConnectedInfos(const BSNavmeshInfo* a_info, BSTArray<BSNavmeshInfo*>& a_results) = 0;  // 04
 		virtual void           ForEach(IVisitor* a_visitor) = 0;                                                                 // 05
+
+		void CollectInfosWithinRadius(BSNavmeshInfo* a_startInfo, void* a_arg3, float a_radius, BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>* a_out)
+		{
+			using func_t = void(BSNavmeshInfoMap*, BSNavmeshInfo*, void*, float, BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(88878, 91331) };
+			func(this, a_startInfo, a_arg3, a_radius, a_out);
+		}
+
+		void VisitInfosBreadthFirst(BSNavmeshInfo* a_startInfo, IRecursiveVisitor* a_visitor)
+		{
+			using func_t = void(BSNavmeshInfoMap*, BSNavmeshInfo*, IRecursiveVisitor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(88877, 91330) };
+			func(this, a_startInfo, a_visitor);
+		}
 	};
 	static_assert(sizeof(BSNavmeshInfoMap) == 0x8);
 }

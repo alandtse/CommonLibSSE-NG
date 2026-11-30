@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BGSSceneAction.h"
+#include "RE/B/BSContainer.h"
 #include "RE/B/BSTArray.h"
 
 namespace RE
@@ -28,6 +29,20 @@ namespace RE
 		void Unk_11(void) override;                                        // 11
 		void Unk_12(void) override;                                        // 12
 		void Unk_13(void) override;                                        // 13
+
+		static BSContainer::ForEachResult TryStartPackage(void* a_context, TESPackage* a_package)
+		{
+			using func_t = BSContainer::ForEachResult(void*, TESPackage*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(23801, 24253) };
+			return func(a_context, a_package);
+		}
+		// SE and VR only: AE has no equivalent function.
+		static BSContainer::ForEachResult StartFirstValidPackage(BSTArray<TESPackage*>* a_packages, void* a_context)
+		{
+			using func_t = BSContainer::ForEachResult(BSTArray<TESPackage*>*, void*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(23802, 0) };
+			return func(a_packages, a_context);
+		}
 
 		// members
 		std::uint64_t         unk20;     // 20

@@ -99,12 +99,12 @@ namespace RE
 		bool            GetLandHeight(const NiPoint3& a_positionIn, float& a_heightOut);
 		TESLandTexture* GetLandTexture(const NiPoint3& a_position) const;
 		float           GetWaterHeight(const NiPoint3& a_pos, TESObjectCELL* a_cell) const;
+		void            LoadInterior(TESObjectCELL* a_cell, const NiPoint3& a_position);
 		NiAVObject*     Pick(bhkPickData& a_pickData);
 		void            PurgeBufferedCells();
 		void            ResumeMasterFileLoads();
 
-		// Core interior/exterior cell-transition engine backing every cell
-		// attach/detach (interior enter/exit, coc, worldspace load).
+		// Delegates to LoadInterior; a_unk4 is unused by engine function 13171/13316.
 		void SetCurrentCell(TESObjectCELL* a_cell, const NiPoint3& a_position, float a_unk4);
 
 		struct RUNTIME_DATA
@@ -136,12 +136,19 @@ namespace RE
 	std::uint32_t unk128;              /* 128 */ \
 	std::uint32_t landBorderMode;      /* 12C */ \
 	std::uint32_t borderColorAGBR;     /* 130 */ \
-	float         gridBufferDistanceX; /* 134 */ \
-	float         gridBufferDistanceY; /* 138 */ \
+	std::uint8_t  unk134;              /* 134 */ \
+	std::uint8_t  unk135;              /* 135 */ \
+	std::uint8_t  unk136;              /* 136 */ \
+	std::uint8_t  unk137;              /* 137 */ \
+	std::uint8_t  unk138;              /* 138 */ \
+	std::uint8_t  unk139;              /* 139 */ \
+	std::uint8_t  unk13A;              /* 13A */ \
+	std::uint8_t  unk13B;              /* 13B */ \
 	bool          allowUnusedPurge;    /* 13C */ \
 	std::byte     pad13D[3];           /* 13D */ \
-	std::uint64_t unk140;              /* 140 - actual offset change is somewhere near showLandBorder */
-			AE_RUNTIME_DATA_CONTENT
+	float         gridBufferDistanceX; /* 140 */ \
+	float         gridBufferDistanceY; /* 144 */
+            AE_RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(AE_RUNTIME_DATA) == 0x20);
 
@@ -205,7 +212,7 @@ namespace RE
 					return nullptr;
 				}
 			}
-			return REL::RelocateMember<RUNTIME_DATA*>(this, 0x128, 0x128);
+			return &REL::RelocateMember<RUNTIME_DATA>(this, 0x128, 0x128);
 		}
 
 		[[nodiscard]] inline const RUNTIME_DATA* GetRuntimeData() const noexcept
@@ -215,12 +222,55 @@ namespace RE
 					return nullptr;
 				}
 			}
-			return REL::RelocateMember<RUNTIME_DATA*>(this, 0x128, 0x128);
+			return &REL::RelocateMember<RUNTIME_DATA>(this, 0x128, 0x128);
 		}
 
-		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x120);
+		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x128);
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(RUNTIME_DATA2, GetRuntimeData2, SKSE::RUNTIME_SSE_1_6_1130, 0x140, 0x148);
+
+		std::uint32_t GetCellDetailLevel(TESObjectCELL* a_cell, const NiPoint3* a_pos)
+		{
+			using func_t = std::uint32_t(TES*, TESObjectCELL*, const NiPoint3*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13176, 13321) };
+			return func(this, a_cell, a_pos);
+		}
+
+		void UpdateTerrainForAttachedCells()
+		{
+			using func_t = void(TES*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13238, 13389) };
+			func(this);
+		}
+
+		bool IsLandFadingAtGrid(std::int32_t a_gridX, std::int32_t a_gridY)
+		{
+			using func_t = bool(TES*, std::int32_t, std::int32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13164, 13309) };
+			return func(this, a_gridX, a_gridY);
+		}
+
+		void GetFadedInGridBounds(std::int32_t* a_bounds)
+		{
+			using func_t = void(TES*, std::int32_t*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13167, 13312) };
+			func(this, a_bounds);
+		}
+
+		void QueueAttachedCellReferenceLoads()
+		{
+			using func_t = void(TES*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13236, 13387) };
+			func(this);
+		}
+
+		void ToggleCollision()
+		{
+			using func_t = void(TES*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(13224, 13375) };
+			func(this);
+		}
+
 		// members
 		std::uint64_t                                       unk070;                     // 070
 		GridCellArray*                                      gridCells;                  // 078

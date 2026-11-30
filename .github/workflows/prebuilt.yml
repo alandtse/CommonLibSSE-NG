@@ -258,14 +258,14 @@ jobs:
           shell: pwsh
           command: |
             Set-Location "${{ github.workspace }}"
-            cmake --preset build-release-msvc-vcpkg-all "-DVCPKG_MANIFEST_FEATURES=ini;json;toml;random" -DCOMMONLIB_INI=ON -DCOMMONLIB_JSON=ON -DCOMMONLIB_TOML=ON -DCOMMONLIB_RANDOM=ON -DSKSE_SUPPORT_XBYAK=ON -DBUILD_TESTS=OFF
+            cmake --preset build-release-msvc-vcpkg-all "-DVCPKG_MANIFEST_FEATURES=ini;json;toml;random" -DCOMMONLIB_INI=ON -DCOMMONLIB_JSON=ON -DCOMMONLIB_TOML=ON -DCOMMONLIB_RANDOM=ON -DSKSE_SUPPORT_XBYAK=ON -DBUILD_TESTS=OFF -DCOMMONLIB_ENABLE_IPO=OFF
 
       - name: Build CommonLibSSE (all + commonlib_ini + commonlib_json + commonlib_toml + commonlib_random + skse_xbyak, release)
         uses: lukka/run-cmake@v10
         with:
           cmakeListsTxtPath: ${{ github.workspace }}/CMakeLists.txt
           configurePreset: build-release-msvc-vcpkg-all
-          configurePresetAdditionalArgs: "['-DVCPKG_MANIFEST_FEATURES=ini;json;toml;random', '-DCOMMONLIB_INI=ON', '-DCOMMONLIB_JSON=ON', '-DCOMMONLIB_TOML=ON', '-DCOMMONLIB_RANDOM=ON', '-DSKSE_SUPPORT_XBYAK=ON', '-DBUILD_TESTS=OFF']"
+          configurePresetAdditionalArgs: "['-DVCPKG_MANIFEST_FEATURES=ini;json;toml;random', '-DCOMMONLIB_INI=ON', '-DCOMMONLIB_JSON=ON', '-DCOMMONLIB_TOML=ON', '-DCOMMONLIB_RANDOM=ON', '-DSKSE_SUPPORT_XBYAK=ON', '-DBUILD_TESTS=OFF', '-DCOMMONLIB_ENABLE_IPO=OFF']"
           buildPreset: release-msvc-vcpkg-all
 
       - name: Assemble bundle
@@ -295,6 +295,14 @@ jobs:
           $clVersion | Out-File "$stage/TOOLSET_VERSION.txt" -Encoding ascii -NoNewline
           # Which compiler family built the bundle; Prebuilt.cmake only links it into the same family.
           "msvc" | Out-File "$stage/TOOLCHAIN_ID.txt" -Encoding ascii -NoNewline
+          # Stamp the spdlog the lib compiled against (Prebuilt.cmake's dependency gate).
+          $deps = foreach ($cfg in @('spdlog/spdlogConfigVersion.cmake')) {
+            $file = Get-ChildItem "build/release-msvc-vcpkg-all/vcpkg_installed/*/share/$cfg" | Select-Object -First 1
+            $ver = ((Get-Content $file | Select-String '^set\(PACKAGE_VERSION "(\d+\.\d+\.\d+)"\)').Matches | Select-Object -First 1).Groups[1].Value
+            if (-not $ver) { Write-Error "could not read the version from $cfg"; exit 1 }
+            "$($cfg.Split('/')[0]) $ver"
+          }
+          ($deps -join "`n") | Out-File "$stage/DEPENDENCY_VERSIONS.txt" -Encoding ascii -NoNewline
           Copy-Item -Recurse include "$stage/include"
           $sharedRexInc = "build/release-msvc-vcpkg-all/vcpkg_installed/x64-windows-static-md/include/REX"
           if (-not (Test-Path $sharedRexInc)) { Write-Error "REX headers not found at $sharedRexInc"; exit 1 }
@@ -487,6 +495,14 @@ jobs:
           if (-not $clangVersion) { Write-Error "could not read clang-cl version"; exit 1 }
           $clangVersion | Out-File "$stage/TOOLSET_VERSION.txt" -Encoding ascii -NoNewline
           "clangcl" | Out-File "$stage/TOOLCHAIN_ID.txt" -Encoding ascii -NoNewline
+          # Stamp the spdlog the lib compiled against (Prebuilt.cmake's dependency gate).
+          $deps = foreach ($cfg in @('spdlog/spdlogConfigVersion.cmake')) {
+            $file = Get-ChildItem "build/release-clang-cl-vcpkg-all/vcpkg_installed/*/share/$cfg" | Select-Object -First 1
+            $ver = ((Get-Content $file | Select-String '^set\(PACKAGE_VERSION "(\d+\.\d+\.\d+)"\)').Matches | Select-Object -First 1).Groups[1].Value
+            if (-not $ver) { Write-Error "could not read the version from $cfg"; exit 1 }
+            "$($cfg.Split('/')[0]) $ver"
+          }
+          ($deps -join "`n") | Out-File "$stage/DEPENDENCY_VERSIONS.txt" -Encoding ascii -NoNewline
           Copy-Item -Recurse include "$stage/include"
           $sharedRexInc = "build/release-clang-cl-vcpkg-all/vcpkg_installed/x64-windows-static-md/include/REX"
           if (-not (Test-Path $sharedRexInc)) { Write-Error "REX headers not found at $sharedRexInc"; exit 1 }

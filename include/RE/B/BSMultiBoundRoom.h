@@ -2,6 +2,7 @@
 
 #include "RE/B/BSMultiBoundNode.h"
 #include "RE/N/NiTPointerList.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -37,11 +38,25 @@ namespace RE
 		bool              CheckBound2(const NiBound& a_targetBound) override;                               // 41
 #endif
 
+		struct MULTI_BOUND_ROOM_RUNTIME_DATA
+		{
+#define MULTI_BOUND_ROOM_RUNTIME_DATA_CONTENT                              \
+	NiTPointerList<BSPortal*>               portalList;           /* 00 */ \
+	NiTPointerList<BSOcclusionShape*>       occluderList;         /* 18 */ \
+	NiTPointerList<NiPointer<BSMultiBound>> joinedMultiBoundList; /* 30 */ \
+	BSTArray<BSLight*>                      lights;               /* 48 */
+
+			MULTI_BOUND_ROOM_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(MULTI_BOUND_ROOM_RUNTIME_DATA) == 0x60);
+
+		RUNTIME_DATA_ACCESSOR_EX(MULTI_BOUND_ROOM_RUNTIME_DATA, GetMultiBoundRoomRuntimeData, 0x138, 0x160);
+
 		// members
-		NiTPointerList<BSPortal*>               portalList;            // 138
-		NiTPointerList<BSOcclusionShape*>       occluderList;          // 150
-		NiTPointerList<NiPointer<BSMultiBound>> joinedMultiBoundList;  // 168
-		BSTArray<BSLight*>                      lights;                // 180
+#ifndef SKYRIM_CROSS_VR
+		MULTI_BOUND_ROOM_RUNTIME_DATA_CONTENT;  // 138, 160
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSMultiBoundRoom, 0x198, 0x1C0);
+	STATIC_ASSERT_SIZE(BSMultiBoundRoom, 0x198, 0x198, 0x1C0, 0x110, 0x198);
 }
+#undef MULTI_BOUND_ROOM_RUNTIME_DATA_CONTENT

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "REL/Common.h"
+
 using SteamAPICall_t = std::uint64_t;
 
 namespace RE
@@ -7,6 +9,9 @@ namespace RE
 	class CCallbackBase
 	{
 	public:
+		inline static constexpr auto RTTI = RTTI_CCallbackBase;
+		inline static constexpr auto VTABLE = VTABLE_CCallbackBase;
+
 		enum
 		{
 			k_ECallbackFlagsRegistered = 0x01,
@@ -41,6 +46,10 @@ namespace RE
 		SteamAPICall_t apiCall;  // 10
 		T*             obj;      // 18
 		func_t         func;     // 20
+
+	private:
+		using CCallbackBase::RTTI;
+		using CCallbackBase::VTABLE;
 	};
 	// size == 0x30
 
@@ -55,12 +64,18 @@ namespace RE
 		void         Run(void* a_param, bool a_IOFailure, SteamAPICall_t a_steamAPICall) override;  // 00
 		std::int32_t GetCallbackSizeBytes() override;                                               // 02
 
+#ifdef EXCLUSIVE_SKYRIM_AE
 		// add
-		virtual ~CCallback();  // 03
+		virtual ~CCallback();  // 03 - AE only
+#endif
 
 		// members
 		T*     obj;   // 10
 		func_t func;  // 18
+
+	private:
+		using CCallbackBase::RTTI;
+		using CCallbackBase::VTABLE;
 	};
 	// size == 0x28
 }

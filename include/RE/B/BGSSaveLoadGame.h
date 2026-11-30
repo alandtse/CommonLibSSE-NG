@@ -108,7 +108,7 @@ namespace RE
 		struct RUNTIME_DATA2
 		{
 #define RUNTIME_DATA2_CONTENT                                                           \
-	BGSSaveLoadFormIDMap                      worldspaceFormIDMap;        /*030, 1fe */ \
+	BGSSaveLoadFormIDMap                      worldspaceFormIDMap;        /*030, 200 */ \
 	BSTHashMap<std::uint32_t, ActorHandle>    queuedInitPackageLocations; /*098*/       \
 	BGSSaveLoadReferencesMap                  references;                 /*0C8*/       \
 	BSTHashMap<FormID, FormID>                changedFormIDs;             /*158*/       \
@@ -126,7 +126,7 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x0, 0x0);
 		VR_RUNTIME_DATA_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x0);
-		RUNTIME_DATA_ACCESSOR_EX(RUNTIME_DATA2, GetRuntimeData2, 0x30, 0x1fe);
+		RUNTIME_DATA_ACCESSOR_EX(RUNTIME_DATA2, GetRuntimeData2, 0x30, 0x200);
 		[[nodiscard]] bool GetGlobalAllowChanges() const noexcept { return GetRuntimeData2().globalFlags.all(GlobalFlags::kGlobalAllowChanges); }
 		[[nodiscard]] bool GetSaveGameLoading() const noexcept { return GetRuntimeData2().globalFlags.all(GlobalFlags::kSaveGameLoading); }
 		[[nodiscard]] bool GetSaveGameSaving() const noexcept { return GetRuntimeData2().globalFlags.all(GlobalFlags::kSaveGameSaving); }
@@ -156,6 +156,20 @@ namespace RE
 		VR_RUNTIME_DATA_CONTENT;
 		RUNTIME_DATA2_CONTENT;
 #endif
+
+		void MoveLoadedActorsToPackageLocation()
+		{
+			using func_t = void(BGSSaveLoadGame*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34685, 35608) };
+			func(this);
+		}
+
+		void* FindChangesEntryForForm(void* a_outIterator, TESForm* a_form)
+		{
+			using func_t = void*(BGSSaveLoadGame*, void*, TESForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34657, 35579) };
+			return func(this, a_outIterator, a_form);
+		}
 	};
 	STATIC_ASSERT_SIZE(BGSSaveLoadGame, 0x348, 0x348, 0x518, 0x1);
 }

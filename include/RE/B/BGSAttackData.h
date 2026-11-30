@@ -53,8 +53,8 @@ namespace RE
 		static BGSAttackData* Create()
 		{
 			auto attackData = malloc<BGSAttackData>();
-			std::memset(reinterpret_cast<void*>(attackData), 0, sizeof(BGSAttackData));
 			if (attackData) {
+				std::memset(reinterpret_cast<void*>(attackData), 0, sizeof(BGSAttackData));
 				attackData->Ctor();
 			}
 			return attackData;
