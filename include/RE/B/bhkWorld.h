@@ -37,7 +37,7 @@ namespace RE
 		void          Unk_2F(void) override;                                       // 2F
 
 		// add
-		virtual void Unk_32(void);                                              // 32
+		virtual bool StepSimulation(std::uint32_t a_flags);                     // 32
 		virtual bool PickObject(bhkPickData& a_pickData);                       // 33
 		virtual void Unk_34(void);                                              // 34
 		virtual void Unk_35(void);                                              // 35
