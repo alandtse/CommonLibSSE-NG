@@ -1222,7 +1222,7 @@ namespace RE
 		return func(this, a_caster, a_hasTargetAnim, a_target, a_leftHand);
 	}
 
-	void Actor::RefreshEquippedActorValueCharge(const RE::TESForm* a_object, const RE::ExtraDataList* a_extraList, bool a_isLeft)
+	void Actor::RefreshEquippedActorValueCharge(TESForm* a_object, ExtraDataList* a_extraList, bool a_isLeft)
 	{
 		using func_t = decltype(&Actor::RefreshEquippedActorValueCharge);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(37803, 38752) };
@@ -1352,6 +1352,13 @@ namespace RE
 			AddWornOutfit(a_outfit, a_update3D);
 		}
 		return true;
+	}
+
+	void Actor::Stagger(float a_staggerMult, Actor* a_aggressor)
+	{
+		using func_t = decltype(&Actor::Stagger);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(36700, 37710) };
+		func(this, a_staggerMult, a_aggressor);
 	}
 
 	bool Actor::StartCombat(Actor* a_target, CombatGroup* a_combatGroup)
@@ -1493,13 +1500,6 @@ namespace RE
 		using func_t = decltype(&Actor::UpdateVoiceTimer);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(36738, 37752) };
 		return func(this, a_forceEnd);
-	}
-
-	void Actor::UpdateWeaponAbility(TESForm* a_weapon, ExtraDataList* a_extraData, bool a_leftHand)
-	{
-		using func_t = decltype(&Actor::UpdateWeaponAbility);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(37803, 38752) };
-		return func(this, a_weapon, a_extraData, a_leftHand);
 	}
 
 	void Actor::VisitArmorAddon(TESObjectARMO* a_armor, TESObjectARMA* a_arma, std::function<void(bool a_firstPerson, NiAVObject& a_obj)> a_visitor)
@@ -1806,9 +1806,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::OnItemEquipped)>(0x0B2, 0x0B4, this, a_playAnim);
 	}
 
-	void Actor::Unk_B3()
+	bool Actor::Unk_B3()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_B3)>(0x0B3, 0x0B5, this);
+		return RelocateVirtual<decltype(&Actor::Unk_B3)>(0x0B3, 0x0B5, this);
 	}
 
 	void Actor::Unk_B4()
@@ -1901,9 +1901,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
 	}
 
-	void Actor::Unk_C6()
+	std::int32_t Actor::Unk_C6()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_C6)>(0x0C6, 0x0C8, this);
+		return RelocateVirtual<decltype(&Actor::Unk_C6)>(0x0C6, 0x0C8, this);
 	}
 
 	float Actor::GetAcrobatics() const
@@ -1956,9 +1956,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::UnlockWord)>(0x0D0, 0x0D2, this, a_power);
 	}
 
-	void Actor::Unk_D1()
+	bool Actor::Unk_D1(void* a_arg1)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_D1)>(0x0D1, 0x0D3, this);
+		return RelocateVirtual<decltype(&Actor::Unk_D1)>(0x0D1, 0x0D3, this, a_arg1);
 	}
 
 	std::uint32_t Actor::UseAmmo(std::uint32_t a_shotCount)
@@ -2146,9 +2146,9 @@ namespace RE
 		return RelocateVirtual<decltype(&Actor::SetBeenAttacked)>(0x0F6, 0x0F8, this, a_set);
 	}
 
-	void Actor::UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3)
+	void Actor::UseSkill(ActorValue a_av, float a_points, TESForm* a_advanceObject, SKILL_ACTION a_advanceAction)
 	{
-		RelocateVirtual<decltype(&Actor::UseSkill)>(0x0F7, 0x0F9, this, a_av, a_points, a_arg3);
+		RelocateVirtual<decltype(&Actor::UseSkill)>(0x0F7, 0x0F9, this, a_av, a_points, a_advanceObject, a_advanceAction);
 	}
 
 	bool Actor::IsAtPoint(const NiPoint3& a_point, float a_radius, bool a_expandRadius, bool a_alwaysTestHeight)

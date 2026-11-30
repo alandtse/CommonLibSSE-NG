@@ -17,7 +17,7 @@ namespace RE
 		~PlacePlayerMarkerCallbackFunctor() override;  // 00
 
 		// override (IMessageBoxCallback)
-		virtual void Run(std::uint8_t a_button) override;
+		void operator()(std::uint8_t a_button) override;
 
 		VR_ONLY_POINTER_ACCESSOR(NiPoint3, GetVRUnk20, 0x20);
 
