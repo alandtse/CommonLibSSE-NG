@@ -30,11 +30,18 @@ namespace RE
 		func(this, a_waterObj, a_waterType, a_waterHeight, a_multiBoundShape, a_noDisplacement, a_isProcedural);
 	}
 
-	void TESWaterSystem::Enable()
+	bool TESWaterSystem::Disable(bool a_arg2, bool a_arg3)
+	{
+		using func_t = decltype(&TESWaterSystem::Disable);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(31407, 32214) };
+		return func(this, a_arg2, a_arg3);
+	}
+
+	bool TESWaterSystem::Enable()
 	{
 		using func_t = decltype(&TESWaterSystem::Enable);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(31406, 32213) };
-		func(this);
+		return func(this);
 	}
 
 	void TESWaterSystem::RemoveLODWater(NiAVObject* a_LODWater, NiNode* a_waterLODRoot)
@@ -49,5 +56,12 @@ namespace RE
 		using func_t = decltype(&TESWaterSystem::RemoveWater);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(31391, 32182) };
 		return func(this, a_waterObj);
+	}
+
+	void TESWaterSystem::SetWaterVisible(bool a_visible, bool a_arg3, bool a_toggle)
+	{
+		using func_t = decltype(&TESWaterSystem::SetWaterVisible);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(31392, 32183) };
+		func(this, a_visible, a_arg3, a_toggle);
 	}
 }
