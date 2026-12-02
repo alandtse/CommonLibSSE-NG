@@ -55,16 +55,16 @@ namespace RE
 		struct CAMERASTATE_RUNTIME_DATA
 		{
 #if !defined(ENABLE_SKYRIM_VR)  // Non-VR
-#	define CAMERASTATE_RUNTIME_DATA_CONTENT                                                               \
-		ViewData camViewData;       /* 08 VR is BSTArray, Each array has 2 elements (one for each eye?) */ \
-		NiPoint3 posAdjust;         /* 20 */                                                               \
-		NiPoint3 currentPosAdjust;  /* 38 */                                                               \
-		NiPoint3 previousPosAdjust; /* 50 */
+#	define CAMERASTATE_RUNTIME_DATA_CONTENT                     \
+		ViewData camViewData;       /* 010 in CameraStateData */ \
+		NiPoint3 posAdjust;         /* 260 */                    \
+		NiPoint3 currentPosAdjust;  /* 26C */                    \
+		NiPoint3 previousPosAdjust; /* 278 */
 #elif defined(EXCLUSIVE_SKYRIM_VR)  // VR
-#	define CAMERASTATE_RUNTIME_DATA_CONTENT                                                                         \
-		BSTArray<ViewData> camViewData;       /* 08 VR is BSTArray, Each array has 2 elements (one for each eye?) */ \
-		BSTArray<NiPoint3> posAdjust;         /* 20 */                                                               \
-		BSTArray<NiPoint3> currentPosAdjust;  /* 38 */                                                               \
+#	define CAMERASTATE_RUNTIME_DATA_CONTENT                                       \
+		BSTArray<ViewData> camViewData;       /* 08 in CameraStateData, per eye */ \
+		BSTArray<NiPoint3> posAdjust;         /* 20 */                             \
+		BSTArray<NiPoint3> currentPosAdjust;  /* 38 */                             \
 		BSTArray<NiPoint3> previousPosAdjust; /* 50 */
 #else
 #	define CAMERASTATE_RUNTIME_DATA_CONTENT
@@ -99,13 +99,36 @@ namespace RE
 				return REL::Relocate<std::size_t>(0x290, 0x290, 0x70);
 			}
 
+			// VR stores these as BSTArrays indexed by a_eye; nullptr when a_eye is out of range
+			[[nodiscard]] ViewData* GetViewData(std::uint32_t a_eye = 0) noexcept
+			{
+				return GetEyeMember<ViewData>(0x10, 0x08, a_eye);
+			}
+
+			[[nodiscard]] NiPoint3* GetPosAdjust(std::uint32_t a_eye = 0) noexcept
+			{
+				return GetEyeMember<NiPoint3>(0x260, 0x20, a_eye);
+			}
+
 			// members
 			NiCamera* referenceCamera;         // 00
-			CAMERASTATE_RUNTIME_DATA_CONTENT;  // 08, flat 10
+			CAMERASTATE_RUNTIME_DATA_CONTENT;  // 010, VR 08
 #ifndef SKYRIM_CROSS_VR
 			bool          useJitter;  // 284, VR 68
 			std::uint32_t numData;    // 288, VR 6C
 #endif
+
+		private:
+			template <class T>
+			[[nodiscard]] T* GetEyeMember(std::ptrdiff_t a_seAndAE, std::ptrdiff_t a_vr, std::uint32_t a_eye) noexcept
+			{
+				if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
+					auto& eyes = REL::RelocateMember<BSTArray<T>>(this, a_vr);
+					return a_eye < eyes.size() ? std::addressof(eyes[a_eye]) : nullptr;
+				} else {
+					return a_eye == 0 ? std::addressof(REL::RelocateMember<T>(this, a_seAndAE)) : nullptr;
+				}
+			}
 		};
 #pragma warning(pop)
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_AE)  // SE/AE only
