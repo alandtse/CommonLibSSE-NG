@@ -57,19 +57,19 @@ namespace RE
 		virtual void          Unk_12();                                                          // 12 - { return; }
 
 		// members
-		std::uint32_t                                   unk10;               // 10
-		std::uint32_t                                   pad14;               // 14
-		hkpWorld*                                       world;               // 18
-		REX::TEnumSet<LastProcessingStep, std::uint8_t> lastProcessingStep;  // 20
-		std::uint8_t                                    pad21;               // 21
-		std::uint16_t                                   pad22;               // 22
-		float                                           currentTime;         // 24
-		float                                           currentPsiTime;      // 28
-		float                                           physicsDeltaTime;    // 2C
-		float                                           simulateUntilTime;   // 30
-		float                                           frameMarkerPsiSnap;  // 34
-		REX::TEnumSet<hkpStepResult, std::uint32_t>     previousStepResult;  // 38
-		std::uint32_t                                   pad3C;               // 3C
+		std::uint32_t                                   determinismCheckFrameCounter;  // 10
+		std::uint32_t                                   pad14;                         // 14
+		hkpWorld*                                       world;                         // 18
+		REX::TEnumSet<LastProcessingStep, std::uint8_t> lastProcessingStep;            // 20
+		std::uint8_t                                    pad21;                         // 21
+		std::uint16_t                                   pad22;                         // 22
+		float                                           currentTime;                   // 24
+		float                                           currentPsiTime;                // 28
+		float                                           physicsDeltaTime;              // 2C
+		float                                           simulateUntilTime;             // 30
+		float                                           frameMarkerPsiSnap;            // 34
+		REX::TEnumSet<hkpStepResult, std::uint32_t>     previousStepResult;            // 38
+		std::uint32_t                                   pad3C;                         // 3C
 	};
 	static_assert(sizeof(hkpSimulation) == 0x40);
 }
