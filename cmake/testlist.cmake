@@ -5,6 +5,7 @@ set(TESTS
     tests/RE/B/BSInputEventQueue.test.cpp
     tests/RE/B/BSScrapArray.test.cpp
     tests/RE/B/BSTHashMap.test.cpp
+    tests/RE/B/BSFixedString.test.cpp
     tests/RE/B/BSTPointerAndFlags.test.cpp
     tests/RE/B/BSTSmallArray.test.cpp
     tests/RE/B/BSTSmallSharedArray.test.cpp

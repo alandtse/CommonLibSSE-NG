@@ -23,8 +23,22 @@ namespace RE
 			static inline void release(const char*& a_entry) { release8(a_entry); }
 			static inline void release(const wchar_t*& a_entry) { release16(a_entry); }
 
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+			// The engine path below caches its relocation per process, so a test that installs its
+			// own table can be shadowed by whichever fixture resolved the id first. Overriding the
+			// hook keeps the release path testable without an address library.
+			inline static void (*release8Hook)(const char*&) = nullptr;
+			inline static void (*release16Hook)(const wchar_t*&) = nullptr;
+#endif
+
 			static inline void release8(const char*& a_entry)
 			{
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+				if (release8Hook) {
+					release8Hook(a_entry);
+					return;
+				}
+#endif
 				using func_t = decltype(&Entry::release8);
 				static REL::Relocation<func_t> func{ RELOCATION_ID(67847, 69192) };
 				func(a_entry);
@@ -32,6 +46,12 @@ namespace RE
 
 			static inline void release16(const wchar_t*& a_entry)
 			{
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+				if (release16Hook) {
+					release16Hook(a_entry);
+					return;
+				}
+#endif
 				using func_t = decltype(&Entry::release16);
 				static REL::Relocation<func_t> func{ RELOCATION_ID(67848, 69193) };
 				func(a_entry);

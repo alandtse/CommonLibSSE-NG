@@ -176,6 +176,20 @@ namespace RE
 
 			[[nodiscard]] inline const_pointer underlying() const noexcept { return _data; }
 
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+			// ctor8/ctor16 cache their relocation per process, so a second fixture cannot rebind the
+			// id. Tests set these to drive the interning path with an owned pool.
+			inline static BSFixedString* (*ctor8Hook)(BSFixedString*, const char*) = nullptr;
+			inline static BSFixedString* (*ctor16Hook)(BSFixedString*, const wchar_t*) = nullptr;
+
+			// _data is private and the engine pool is not reachable from a test.
+			BSFixedString* setUnderlying(const_pointer a_data) noexcept
+			{
+				_data = a_data;
+				return this;
+			}
+#endif
+
 		private:
 			[[nodiscard]] static inline int strncmp(const char* a_lhs, const char* a_rhs, std::size_t a_length)
 			{
@@ -192,6 +206,11 @@ namespace RE
 
 			inline BSFixedString* ctor8(const char* a_data)
 			{
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+				if (ctor8Hook) {
+					return ctor8Hook(this, a_data);
+				}
+#endif
 				using func_t = decltype(&BSFixedString::ctor8);
 				static REL::Relocation<func_t> func{ RELOCATION_ID(67819, 69161) };
 				return func(this, a_data);
@@ -199,6 +218,11 @@ namespace RE
 
 			inline BSFixedString* ctor16(const wchar_t* a_data)
 			{
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+				if (ctor16Hook) {
+					return ctor16Hook(this, a_data);
+				}
+#endif
 				using func_t = decltype(&BSFixedString::ctor16);
 				static REL::Relocation<func_t> func{ RELOCATION_ID(67834, 69176) };
 				return func(this, a_data);
