@@ -1,3 +1,18 @@
+## [19.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v18.0.0...v19.0.0) (2026-12-05)
+
+### ⚠ BREAKING CHANGES
+
+* **rel:** `STATIC_ASSERT_SIZE` without a Flat or All size now checks a lower bound in flatrim and all-runtime builds, and `ExtraDataList`, `TESObjectREFR`, `TESObjectCELL` and their subclasses are larger in those builds.
+
+### Features
+
+* port 1.6.1170 functions from powerof3 ([#616](https://github.com/alandtse/CommonLibSSE-NG/issues/616)) ([f41fad3](https://github.com/alandtse/CommonLibSSE-NG/commit/f41fad3df307ed3394086670a200a4fa63b08395))
+
+### Bug Fixes
+
+* build with fmt-based spdlog, gate bundle ([#614](https://github.com/alandtse/CommonLibSSE-NG/issues/614)) ([513987f](https://github.com/alandtse/CommonLibSSE-NG/commit/513987f6d01bd48d9792567be21b751c2f473cef))
+* **rel:** size multi-runtime types to largest ([#613](https://github.com/alandtse/CommonLibSSE-NG/issues/613)) ([7c115b4](https://github.com/alandtse/CommonLibSSE-NG/commit/7c115b49aea04046a9d394046d77941d0087af35))
+
 ## [18.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v17.0.0...v18.0.0) (2026-12-05)
 
 ### ⚠ BREAKING CHANGES
