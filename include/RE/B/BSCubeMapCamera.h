@@ -50,7 +50,7 @@ namespace RE
 
 		// add
 		void                       SetFace(Face a_face);
-		SKYRIM_REL_VR_VIRTUAL void RenderCubemap(FaceEnableFlags a_faceMask, bool a_arg2, bool a_clearScenes, bool a_arg4);  // 35
+		SKYRIM_REL_VR_VIRTUAL void RenderCubemap(FaceEnableFlags a_faceMask, bool a_silhouette, bool a_clearScenes, bool a_arg4);  // 35
 
 		struct CUBE_MAP_RUNTIME_DATA
 		{

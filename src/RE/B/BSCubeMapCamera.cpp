@@ -39,9 +39,9 @@ namespace RE
 	}
 
 #ifdef SKYRIM_CROSS_VR
-	void BSCubeMapCamera::RenderCubemap(FaceEnableFlags a_faceMask, bool a_arg2, bool a_clearScenes, bool a_arg4)
+	void BSCubeMapCamera::RenderCubemap(FaceEnableFlags a_faceMask, bool a_silhouette, bool a_clearScenes, bool a_arg4)
 	{
-		REL::RelocateVirtual<decltype(&BSCubeMapCamera::RenderCubemap)>(0x35, 0x36, this, a_faceMask, a_arg2, a_clearScenes, a_arg4);
+		REL::RelocateVirtual<decltype(&BSCubeMapCamera::RenderCubemap)>(0x35, 0x36, this, a_faceMask, a_silhouette, a_clearScenes, a_arg4);
 	}
 #endif
 }

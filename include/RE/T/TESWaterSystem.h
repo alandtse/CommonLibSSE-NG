@@ -35,9 +35,11 @@ namespace RE
 		void AddRipple(const NiPoint3& a_pos, float a_scale);
 		void AddLODWater(NiAVObject* a_LODWater, TESWorldSpace* a_worldSpace, NiNode* a_waterLODRoot, BSMultiBoundNode* a_bound, bool a_enableLODWaterHeight);
 		void AddWater(NiAVObject* a_waterObj, TESWaterForm* a_waterType, float a_waterHeight, const BSTArray<NiPointer<BSMultiBoundAABB>>* a_multiBoundShape, bool a_noDisplacement, bool a_isProcedural);
-		void Enable();
+		bool Disable(bool a_arg2, bool a_arg3);
+		bool Enable();
 		void RemoveLODWater(NiAVObject* a_LODWater, NiNode* a_waterLODRoot);
 		bool RemoveWater(NiAVObject* a_waterObj);
+		void SetWaterVisible(bool a_visible, bool a_arg3, bool a_toggle);
 
 		// members
 		std::uint32_t                                pad000;                          // 000
@@ -64,7 +66,7 @@ namespace RE
 		std::uint32_t                                unk0B4;                          // 0B4
 		bool                                         playerUnderwater;                // 0B8
 		bool                                         partiallyUnderwater;             // 0B9
-		bool                                         unk0BA;                          // 0BA
+		bool                                         waterVisible;                    // 0BA
 		std::uint8_t                                 pad0BB;                          // 0BB
 		std::uint32_t                                lastUpdateFrame;                 // 0BC
 		float                                        underwaterHeight;                // 0C0
@@ -72,7 +74,7 @@ namespace RE
 		std::uint8_t                                 pad0C5;                          // 0C5
 		std::uint8_t                                 unk0C6;                          // 0C6
 		bool                                         showProcedualWater;              // 0C7
-		std::uint8_t                                 unk0C8;                          // 0C8
+		bool                                         ripplesActive;                   // 0C8
 		std::uint8_t                                 padC9;                           // 0C9
 		std::uint16_t                                padCA;                           // 0CA
 		std::int32_t                                 maxActorDisplacement;            // 0CC
