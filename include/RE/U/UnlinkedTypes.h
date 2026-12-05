@@ -56,19 +56,36 @@ namespace RE
 			class Function
 			{
 			public:
+				Function() :
+					returnTypeName(""),
+					docString(""),
+					isNative(false),
+					isGlobal(false),
+					pad12(0),
+					functionType(),
+					userFlags(0),
+					instructionStream({}, {}) {}
+
+				~Function() = default;
+
+				Function(const Function&) = delete;
+				Function& operator=(const Function&) = delete;
+				Function(Function&&) noexcept = default;
+				Function& operator=(Function&&) noexcept = default;
+
 				// members
-				BSFixedString               returnTypeName;      // 00
-				BSFixedString               docString;           // 08
-				bool                        isNative;            // 10
-				bool                        isGlobal;            // 11
-				std::uint16_t               pad12;               // 12
-				std::uint32_t               isPropertyFunction;  // 14
-				std::uint32_t               userFlags;           // 18
-				BSScrapArray<BSFixedString> paramNameArray;      // 20 - index i holds the name of the parameter
-				BSScrapArray<BSFixedString> paramTypeArray;      // 40 - index i holds the type of said parameter from above
-				BSScrapArray<BSFixedString> localNameArray;      // 60 - index i holds the name of the local var
-				BSScrapArray<BSFixedString> localTypeArray;      // 80 - index i holds the type of said local var from above
-				InstructionStream           instructionStream;   // A0
+				BSFixedString               returnTypeName;     // 00
+				BSFixedString               docString;          // 08
+				bool                        isNative;           // 10
+				bool                        isGlobal;           // 11
+				std::uint16_t               pad12;              // 12
+				IFunction::FunctionType     functionType;       // 14
+				std::uint32_t               userFlags;          // 18
+				BSScrapArray<BSFixedString> paramNameArray;     // 20 - index i holds the name of the parameter
+				BSScrapArray<BSFixedString> paramTypeArray;     // 40 - index i holds the type of said parameter from above
+				BSScrapArray<BSFixedString> localNameArray;     // 60 - index i holds the name of the local var
+				BSScrapArray<BSFixedString> localTypeArray;     // 80 - index i holds the type of said local var from above
+				InstructionStream           instructionStream;  // A0
 			};
 			static_assert(sizeof(Function) == 0xE8);
 
@@ -76,7 +93,7 @@ namespace RE
 			{
 			public:
 				// members
-				std::uint32_t               functionType;            // 00
+				IFunction::FunctionType     functionType;            // 00
 				BSFixedString               className;               // 08
 				BSFixedString               stateName;               // 10
 				BSFixedString               functionName;            // 18
