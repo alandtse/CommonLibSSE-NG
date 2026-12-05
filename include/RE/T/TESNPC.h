@@ -243,7 +243,7 @@ namespace RE
 		bool                         AddPerk(BGSPerk* a_perk, std::int8_t a_rank);
 		bool                         AddPerks(const std::vector<BGSPerk*>& a_perks, std::int8_t a_rank);
 		void                         ChangeHeadPart(BGSHeadPart* a_target);
-		bool                         ContainsKeyword(std::string_view a_editorID);
+		bool                         ContainsKeywordString(std::string_view a_str) const { return HasKeywordContaining(a_str); }
 		[[nodiscard]] BGSHeadPart**  GetBaseOverlays() const;
 		[[nodiscard]] float          GetBaseScale() const;
 		BGSHeadPart*                 GetCurrentHeadPartByType(HeadPartType a_type);
@@ -254,11 +254,11 @@ namespace RE
 		std::optional<std::uint32_t> GetPerkIndex(BGSPerk* a_perk) const;
 		TESSpellList::SpellData*     GetSpellList();
 		TESRace*                     GetRace();
+		const TESRace*               GetRace() const;
 		TESNPC*                      GetRootFaceNPC();
 		[[nodiscard]] const TESNPC*  GetRootFaceNPC() const;
 		[[nodiscard]] SEX            GetSex() const;
 		Actor*                       GetUniqueActor();
-		bool                         HasApplicableKeywordString(std::string_view a_editorID);
 		bool                         HasOverlays();
 		bool                         InitWornObject(TESObjectREFR* a_ref, const BSTSmartPointer<BipedAnim>& a_bipedAnim, InventoryEntryData* a_entry);
 		bool                         IsInClass(TESClass* a_class) const;
@@ -271,6 +271,10 @@ namespace RE
 		void                         SetSkinFromTint(NiColorA* a_result, TintMask* a_tintMask, bool a_fromTint);
 		bool                         SetSleepOutfit(BGSOutfit* a_outfit);
 		void                         UpdateNeck(BSFaceGenNiNode* a_faceNode);
+
+		// deprecated
+		[[deprecated("Use HasKeywordContaining instead")]] bool            ContainsKeyword(std::string_view a_editorID) const { return HasKeywordContaining(a_editorID); }
+		[[nodiscard, deprecated("Use HasKeywordByEditorID instead")]] bool HasApplicableKeywordString(std::string_view a_editorID) const { return HasKeywordByEditorID(a_editorID); }
 
 		TESPackage* GetEnterCombatOverridePackage(Actor* a_actor)
 		{
