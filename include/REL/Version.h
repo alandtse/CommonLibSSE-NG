@@ -228,11 +228,12 @@ struct std::formatter<REL::VersionBase<T>, CharT> : formatter<std::basic_string_
 #endif
 
 #ifdef FMT_VERSION
-template <typename T>
-struct fmt::formatter<REL::VersionBase<T>> : fmt::formatter<std::string_view>
+// A full specialization: VersionBase has begin()/end(), so a partial one is ambiguous with fmt/ranges.h's range formatter.
+template <>
+struct fmt::formatter<REL::Version> : fmt::formatter<std::string_view>
 {
 	template <class FormatContext>
-	auto format(const REL::VersionBase<T>& a_version, FormatContext& a_ctx) const
+	auto format(const REL::Version& a_version, FormatContext& a_ctx) const
 	{
 		return fmt::formatter<std::string_view>::format(a_version.string(), a_ctx);
 	}

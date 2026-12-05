@@ -1,16 +1,17 @@
 #pragma once
 
+// spdlog must precede REX: REX/FModule.h includes REL/Version.h, whose fmt::formatter needs fmt already seen.
+#pragma warning(push)
+#include <spdlog/spdlog.h>
+
+#pragma warning(pop)
+
 #include "REX/BASE.h"
 #include "REX/REX.h"
 #include "REX/W32/KERNEL32.h"
 #include "REX/W32/USER32.h"
 #include <coroutine>
 #include <numbers>
-
-#pragma warning(push)
-#include <spdlog/spdlog.h>
-
-#pragma warning(pop)
 
 namespace SKSE
 {

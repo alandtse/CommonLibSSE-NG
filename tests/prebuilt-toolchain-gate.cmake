@@ -95,4 +95,40 @@ expect_deps("older fmt minor" 12.1.0 1.17.0 "${_tmp}/deps" FALSE)
 expect_deps("older spdlog minor" 12.2.0 1.16.0 "${_tmp}/deps" FALSE)
 expect_deps("unstamped bundle" 12.1.0 1.16.0 "${_tmp}/legacy" TRUE)
 
+# spdlog's format backend and wide-char options must match the bundle's stamp exactly.
+file(MAKE_DIRECTORY "${_tmp}/opts")
+file(WRITE "${_tmp}/opts/DEPENDENCY_VERSIONS.txt"
+    "spdlog 1.17.0
+spdlog_options SPDLOG_FMT_EXTERNAL,SPDLOG_WCHAR_TO_UTF8_SUPPORT
+")
+function(expect_options name options want)
+    set(spdlog_VERSION 1.17.0)
+    set(spdlog_ABI_OPTIONS "${options}")
+    _commonlib_prebuilt_deps_compatible("${_tmp}/opts" got)
+    if(got STREQUAL want)
+        message(STATUS "PASS ${name}")
+    else()
+        message(SEND_ERROR "FAIL ${name}: compatible=${got}, expected ${want}")
+    endif()
+endfunction()
+
+expect_options("same spdlog options" "SPDLOG_FMT_EXTERNAL,SPDLOG_WCHAR_TO_UTF8_SUPPORT" TRUE)
+expect_options("std::format spdlog" "SPDLOG_USE_STD_FORMAT,SPDLOG_WCHAR_TO_UTF8_SUPPORT" FALSE)
+expect_options("spdlog without wchar" "SPDLOG_FMT_EXTERNAL" FALSE)
+expect_options("spdlog not found" "NOTFOUND" TRUE)
+expect_deps("options-stamped bundle, versions only" 12.2.0 1.17.0 "${_tmp}/deps" TRUE)
+
+# The options come from spdlog's exported definitions and its tweakme.h, sorted and de-duplicated.
+file(WRITE "${_tmp}/opts/spdlog/tweakme.h"
+    "// #define SPDLOG_USE_STD_FORMAT
+#define SPDLOG_WCHAR_TO_UTF8_SUPPORT
+#define SPDLOG_FMT_EXTERNAL
+")
+commonlib_spdlog_options("SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL" "${_tmp}/opts" got)
+if(got STREQUAL "SPDLOG_FMT_EXTERNAL,SPDLOG_WCHAR_TO_UTF8_SUPPORT")
+    message(STATUS "PASS spdlog options from definitions and tweakme.h")
+else()
+    message(SEND_ERROR "FAIL spdlog options from definitions and tweakme.h: got '${got}'")
+endif()
+
 file(REMOVE_RECURSE "${_tmp}")
