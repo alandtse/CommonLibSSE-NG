@@ -1,3 +1,27 @@
+## [18.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v17.0.0...v18.0.0) (2026-12-05)
+
+### ⚠ BREAKING CHANGES
+
+* **unlinkedtypes:** UnlinkedTypes::Function::isPropertyFunction is now
+functionType (IFunction::FunctionType), FunctionDebugInfo::functionType
+is now IFunction::FunctionType, and UnlinkedTypes::Function can no
+longer be copied.
+
+### Features
+
+* **bhkWorld:** name bhkWorld::StepSimulation ([#600](https://github.com/alandtse/CommonLibSSE-NG/issues/600)) ([828f9d1](https://github.com/alandtse/CommonLibSSE-NG/commit/828f9d1bd42bb7494167055a33558bd17b692b2f))
+* BSTSmartPointer hashing ([#605](https://github.com/alandtse/CommonLibSSE-NG/issues/605)) ([43b826a](https://github.com/alandtse/CommonLibSSE-NG/commit/43b826ad3f53a44db156158b37a519c8d535314a))
+* **havok:** add Havok simulation classes ([#601](https://github.com/alandtse/CommonLibSSE-NG/issues/601)) ([97882b8](https://github.com/alandtse/CommonLibSSE-NG/commit/97882b8d560f2184a8b041ffdb3d943bc6fab58f))
+* name TESWaterSystem members ([#602](https://github.com/alandtse/CommonLibSSE-NG/issues/602)) ([285413d](https://github.com/alandtse/CommonLibSSE-NG/commit/285413d6ba6976faaff57848e35e05ebef840fe3))
+* **state:** add CameraStateData runtime accessors ([#603](https://github.com/alandtse/CommonLibSSE-NG/issues/603)) ([8825952](https://github.com/alandtse/CommonLibSSE-NG/commit/8825952e100da66d52028701b03591297cea61c5))
+* **unlinkedtypes:** concrete function ([#606](https://github.com/alandtse/CommonLibSSE-NG/issues/606)) ([de79c25](https://github.com/alandtse/CommonLibSSE-NG/commit/de79c25798978e1b92cc02d1fd85e52b9d768006))
+
+### Bug Fixes
+
+* **arma:** use native IsValidRace ([#608](https://github.com/alandtse/CommonLibSSE-NG/issues/608)) ([8cb94f9](https://github.com/alandtse/CommonLibSSE-NG/commit/8cb94f9352eafa49d48a59e010d7e1c1577c9643))
+* **variable:** intern empty string in SetString ([#612](https://github.com/alandtse/CommonLibSSE-NG/issues/612)) ([58b6289](https://github.com/alandtse/CommonLibSSE-NG/commit/58b628966c1729c4c2e80b561f97f92af8b295df))
+* **variable:** intern empty string when assigning ([#607](https://github.com/alandtse/CommonLibSSE-NG/issues/607)) ([7875036](https://github.com/alandtse/CommonLibSSE-NG/commit/78750360ba3945bb33eb074a446ecc61aed16102))
+
 ## [17.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.13.0...v17.0.0) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES
