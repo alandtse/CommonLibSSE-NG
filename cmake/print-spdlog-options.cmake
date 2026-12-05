@@ -1,6 +1,7 @@
 # Prints the spdlog ABI options (see commonlib_spdlog_options) of a vcpkg-installed spdlog, for the
 # prebuilt bundle's DEPENDENCY_VERSIONS.txt stamp.
 # Run: cmake -DSPDLOG_ROOT=<vcpkg_installed>/<triplet> -P cmake/print-spdlog-options.cmake
+cmake_minimum_required(VERSION 3.19)
 include("${CMAKE_CURRENT_LIST_DIR}/Prebuilt.cmake")
 
 set(_targets "${SPDLOG_ROOT}/share/spdlog/spdlogConfigTargets.cmake")

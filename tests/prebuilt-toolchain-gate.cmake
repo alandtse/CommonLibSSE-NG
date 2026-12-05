@@ -1,6 +1,7 @@
 # Unit test for the prebuilt bundle's toolchain gate in cmake/Prebuilt.cmake: a bundle must only be
 # linked by a consumer of the same compiler family and a compatible version.
 # Run: cmake -P tests/prebuilt-toolchain-gate.cmake
+cmake_minimum_required(VERSION 3.19)
 include("${CMAKE_CURRENT_LIST_DIR}/../cmake/Prebuilt.cmake")
 
 set(_tmp "${CMAKE_CURRENT_LIST_DIR}/.toolchain-gate-tmp")
