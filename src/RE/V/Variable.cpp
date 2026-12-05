@@ -407,7 +407,7 @@ namespace RE
 				value.obj = a_rhs.value.obj;
 				break;
 			case Type::kString:
-				value.str = a_rhs.value.str;
+				value.str = a_rhs.value.str.empty() ? "" : a_rhs.value.str.c_str();
 				break;
 			case Type::kNone:
 			case Type::kInt:
