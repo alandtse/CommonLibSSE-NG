@@ -371,6 +371,13 @@ namespace RE
 		return func(this, a_flags, a_enable);
 	}
 
+	void ExtraDataList::SetHeadingTargetRefHandle(ObjectRefHandle& a_handle)
+	{
+		using func_t = decltype(&ExtraDataList::SetHeadingTargetRefHandle);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11530, 11676) };
+		return func(this, a_handle);
+	}
+
 	void ExtraDataList::SetInventoryChanges(InventoryChanges* a_changes)
 	{
 		using func_t = decltype(&ExtraDataList::SetInventoryChanges);
