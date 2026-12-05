@@ -436,6 +436,8 @@ namespace RE
 		[[nodiscard]] bool                              HasCollision() const;
 		[[nodiscard]] bool                              HasContainer() const;
 		[[nodiscard]] bool                              HasKeyword(const BGSKeyword* a_keyword) const;
+		[[nodiscard]] bool                              HasKeywordByEditorID(std::string_view a_editorID) const;
+		[[nodiscard]] bool                              HasKeywordByID(FormID a_formID) const;
 		[[nodiscard]] bool                              HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const;
 		[[nodiscard]] bool                              HasKeywordInList(BGSListForm* a_keywordList, bool a_matchAll) const;
 		bool                                            HasKeywordWithType(DEFAULT_OBJECT keywordType) const;

@@ -700,7 +700,6 @@ namespace RE
 		[[nodiscard]] TESObjectARMO*                                              GetWornArmor(BGSBipedObjectForm::BipedObjectSlot a_slot, bool a_noInit = false);
 		[[nodiscard]] TESObjectARMO*                                              GetWornArmor(FormID a_formID, bool a_noInit = false);
 		[[nodiscard]] bool                                                        HasKeyword(const BGSKeyword* a_keyword) const;
-		[[nodiscard]] bool                                                        HasKeywordString(std::string_view a_formEditorID);
 		[[nodiscard]] bool                                                        HasLineOfSight(TESObjectREFR* a_ref, bool& a_arg2);
 		[[nodiscard]] bool                                                        HasMagicEffectWithKeyword(RE::BGSKeyword* a_kywd);
 		[[nodiscard]] bool                                                        HasOutfitItems(BGSOutfit* a_outfit);
@@ -796,6 +795,12 @@ namespace RE
 		void                       VisitSpells(ForEachSpellVisitor& a_visitor);
 		[[nodiscard]] std::uint8_t WhoIsCasting();
 		bool                       WouldBeStealing(const TESObjectREFR* a_target) const;
+
+		// deprecated
+		[[deprecated("Use HasKeywordByEditorID instead")]] bool HasKeywordString(std::string_view a_formEditorID) const
+		{
+			return HasKeywordByEditorID(a_formEditorID);
+		}
 
 		struct ACTOR_RUNTIME_DATA
 		{
