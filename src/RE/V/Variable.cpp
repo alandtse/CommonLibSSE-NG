@@ -357,10 +357,7 @@ namespace RE
 		void Variable::SetString(std::string_view a_val)
 		{
 			ChangeType(TypeInfo::RawType::kString);
-			// The engine's Variable::Assign routes the source through GetString, so a null source
-			// becomes the static empty BSFixedString. BSFixedString's string_view assignment skips
-			// interning an empty view, so pass a non-null pointer to keep that invariant.
-			value.str = BSFixedString(a_val.empty() ? "" : a_val.data());
+			value.str = a_val;
 		}
 
 		void Variable::ChangeType(TypeInfo::RawType a_type)
