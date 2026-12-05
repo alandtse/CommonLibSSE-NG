@@ -173,8 +173,12 @@ version still needs a manual `-DCOMMONLIB_PREBUILT=OFF`.
 The bundle's objects also call into the consumer's own compiled `spdlog`, and a minor release can
 add an exported symbol the bundle then needs. A `DEPENDENCY_VERSIONS.txt` stamp records the version
 the lib compiled against, and `Prebuilt.cmake` falls back to source unless the consumer's `spdlog`
-shares the stamped **major.minor**. A bundle without the stamp, or a
-package whose version cannot be found, passes this check. `-DCOMMONLIB_PREBUILT=OFF` forces a source
+shares the stamped **major.minor**. The stamp also records spdlog's format backend and wide-char
+options (`SPDLOG_FMT_EXTERNAL` or `SPDLOG_USE_STD_FORMAT`, `SPDLOG_WCHAR_TO_UTF8_SUPPORT`), which
+change the symbols the bundle imports, and these must match exactly. A bundle without the stamp, a stamp
+without a `spdlog_options` record (bundles published before the options were stamped), or a package
+whose version or options cannot be found, passes this check; a consumer whose options differ from
+such a bundle needs `-DCOMMONLIB_PREBUILT=OFF`. `-DCOMMONLIB_PREBUILT=OFF` forces a source
 build, in CI and with `COMMONLIB_PREBUILT_DIR` set.
 
 A **multi-config generator** (Visual Studio) is skipped by default because the config is

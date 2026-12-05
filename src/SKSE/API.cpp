@@ -120,9 +120,11 @@ namespace SKSE
 					spdlog::set_default_logger(std::move(logger));
 					spdlog::set_pattern(info.logPattern ? info.logPattern : "[%T.%e] [%=5t] [%L] %v");
 
-#ifdef ENABLE_SKYRIM_AE
-					log::info("{} v{}", GetPluginName(), GetPluginVersion());
-#endif
+					if (const auto version = GetPluginVersion(); version != REL::Version{}) {
+						log::info("{} v{}", GetPluginName(), version);
+					} else {
+						log::info("{}", GetPluginName());
+					}
 				});
 			}
 		}
