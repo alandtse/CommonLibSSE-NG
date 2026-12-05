@@ -1425,6 +1425,7 @@ set(SOURCES
 	include/RE/H/hkpContactMgr.h
 	include/RE/H/hkpContactPointEvent.h
 	include/RE/H/hkpContactPointProperties.h
+	include/RE/H/hkpContinuousSimulation.h
 	include/RE/H/hkpConvexListFilter.h
 	include/RE/H/hkpConvexShape.h
 	include/RE/H/hkpConvexVerticesShape.h
@@ -1448,6 +1449,7 @@ set(SOURCES
 	include/RE/H/hkpMoppCode.h
 	include/RE/H/hkpMotion.h
 	include/RE/H/hkpMouseSpringAction.h
+	include/RE/H/hkpMultiThreadedSimulation.h
 	include/RE/H/hkpPhantom.h
 	include/RE/H/hkpPhantomCallbackShape.h
 	include/RE/H/hkpPhantomListener.h
@@ -1476,6 +1478,7 @@ set(SOURCES
 	include/RE/H/hkpSimpleShapePhantom.h
 	include/RE/H/hkpSimpleWorldRayCaster.h
 	include/RE/H/hkpSimplexSolver.h
+	include/RE/H/hkpSimulation.h
 	include/RE/H/hkpSimulationIsland.h
 	include/RE/H/hkpSingleShapeContainer.h
 	include/RE/H/hkpSolverInfo.h
