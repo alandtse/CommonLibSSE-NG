@@ -118,6 +118,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;              // VR 100
 #endif
 	};
-	STATIC_ASSERT_SIZE(TESAmmo, 0x128, 0x118);
+	STATIC_ASSERT_SIZE(TESAmmo, 0x128, 0x128, 0x118, 0xB0, 0x128);
 }
 #undef RUNTIME_DATA_CONTENT

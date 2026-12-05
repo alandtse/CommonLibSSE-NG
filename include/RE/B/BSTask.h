@@ -49,5 +49,5 @@ namespace RE
 		std::uint8_t unk18[8];  // 18 - VR only; byte 0 is zeroed at construction
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSTask, 0x18, 0x20);
+	STATIC_ASSERT_SIZE(BSTask, 0x18, 0x18, 0x20, 0x18, 0x18);
 }

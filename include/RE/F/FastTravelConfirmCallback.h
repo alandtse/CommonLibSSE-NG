@@ -36,6 +36,6 @@ namespace RE
 #endif
 		VR_ONLY_POINTER_ACCESSOR(RUNTIME_DATA, GetRuntimeData, 0x20);
 	};
-	STATIC_ASSERT_SIZE(FastTravelConfirmCallback, 0x20, 0x20, 0x30);
+	STATIC_ASSERT_SIZE(FastTravelConfirmCallback, 0x20, 0x20, 0x30, 0x20);
 }
 #undef RUNTIME_DATA_CONTENT

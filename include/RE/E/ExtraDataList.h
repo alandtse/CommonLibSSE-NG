@@ -42,8 +42,6 @@ namespace RE
 
 		[[nodiscard]] const PresenceBitfield*& GetPresence() const noexcept;
 
-		// Cross-runtime builds take the virtual-dtor branch below: members sit 8 bytes higher
-		// than on SE/VR, with the same total size.
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR)
 		~BaseExtraList();  // 00
 
@@ -60,15 +58,17 @@ namespace RE
 		TES_HEAP_REDEFINE_NEW();
 
 		// members
-		BSExtraData*      data = nullptr;      // 08
-		PresenceBitfield* presence = nullptr;  // 10
+		BSExtraData*                                                                                                             data = nullptr;      // 08
+		PresenceBitfield*                                                                                                        presence = nullptr;  // 10
+#else
+		TES_HEAP_REDEFINE_NEW();
+
+	private:
+		// members
+		REL::RuntimeStorage<0x10, 0x18, 0x10> _storage;  // 00
 #endif
 	};
-#if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR)
-	static_assert(sizeof(BaseExtraList) == 0x10);
-#elif defined(EXCLUSIVE_SKYRIM_AE)
-	static_assert(sizeof(BaseExtraList) == 0x18);
-#endif
+	STATIC_ASSERT_SIZE(BaseExtraList, 0x10, 0x18, 0x10);
 
 	class ExtraDataList
 	{
@@ -262,8 +262,10 @@ namespace RE
 
 		// members
 		BaseExtraList _extraData;  // 00
-#ifndef SKYRIM_CROSS_VR
+#if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		mutable BSReadWriteLock _lock;  // 10 / 18 (AE 1.6.629+)
+#else
+		REL::RuntimeStorage<sizeof(BSReadWriteLock), sizeof(BSReadWriteLock), sizeof(BSReadWriteLock), alignof(BSReadWriteLock)> _lock;               // 10 / 18 (AE 1.6.629+)
 #endif
 	};
 	// AE-exclusive (1.6.629+) has virtual BaseExtraList → 0x18 + lock = 0x20

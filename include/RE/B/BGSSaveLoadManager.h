@@ -106,7 +106,7 @@ namespace RE
 			std::byte runtimeData[sizeof(THREAD_RUNTIME_DATA)];  // 50 - use GetThreadRuntimeData(), VR starts at 58
 #endif
 		};
-		STATIC_ASSERT_SIZE(Thread, 0xC0, 0xC8);
+		STATIC_ASSERT_SIZE(Thread, 0xC0, 0xC0, 0xC8, 0xC0, 0xC0);
 
 		struct SaveEntry
 		{

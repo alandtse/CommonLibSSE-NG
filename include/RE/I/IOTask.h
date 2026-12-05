@@ -18,5 +18,5 @@ namespace RE
 		virtual void GenerateKey();                         // 07
 		virtual void Requeue(std::uint32_t a_newPriority);  // 08
 	};
-	STATIC_ASSERT_SIZE(IOTask, 0x18, 0x20);
+	STATIC_ASSERT_SIZE(IOTask, 0x18, 0x18, 0x20, 0x18, 0x18);
 }

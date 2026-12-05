@@ -1290,7 +1290,7 @@ namespace RE
 	private:
 		bool CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell);
 	};
-	STATIC_ASSERT_SIZE(PlayerCharacter, 0xBE0, 0xBE8, 0x12D8, 0x1E8);
+	STATIC_ASSERT_SIZE(PlayerCharacter, 0xBE0, 0xBE8, 0x12D8, 0x200, 0xA08);
 #if defined(EXCLUSIVE_SKYRIM_VR)
 	static_assert(offsetof(PlayerCharacter, questTargetsLock) == 0x9C8);
 	static_assert(offsetof(PlayerCharacter, questTargets) == 0xB88);

@@ -25,5 +25,5 @@ namespace RE
 		std::uint8_t unkVr20[0x8];
 #endif
 	};
-	STATIC_ASSERT_SIZE(MapMoveHandler, 0x20, 0x28);
+	STATIC_ASSERT_SIZE(MapMoveHandler, 0x20, 0x20, 0x28, 0x20, 0x20);
 }

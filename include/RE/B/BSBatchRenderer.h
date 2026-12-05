@@ -86,5 +86,5 @@ namespace RE
 		std::uint8_t unkVr108[0x18];  // 108
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSBatchRenderer, 0x108, 0x120);
+	STATIC_ASSERT_SIZE(BSBatchRenderer, 0x108, 0x108, 0x120, 0x108, 0x108);
 }

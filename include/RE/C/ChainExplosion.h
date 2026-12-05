@@ -74,6 +74,6 @@ namespace RE
 	private:
 		TES_HEAP_REDEFINE_NEW();
 	};
-	STATIC_ASSERT_SIZE(ChainExplosion, 0x1A0, 0x1A8, 0x1A0);
+	STATIC_ASSERT_SIZE(ChainExplosion, 0x1A0, 0x1A8, 0x1A0, 0x90, 0x90);
 }
 #undef CHAIN_EXPLOSION_RUNTIME_DATA_CONTENT

@@ -187,5 +187,5 @@ namespace RE
 			GetEventSource<T>()->SendEvent(a_event);
 		}
 	};
-	STATIC_ASSERT_SIZE(ScriptEventSourceHolder, 0x1290, 0x1238);
+	STATIC_ASSERT_SIZE(ScriptEventSourceHolder, 0x1290, 0x1290, 0x1238, 0x1238, 0x1290);
 }

@@ -32,5 +32,5 @@ namespace RE
 		std::uint8_t pad09[7];     // 09
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSIInputDevice, 0x8, 0x10);
+	STATIC_ASSERT_SIZE(BSIInputDevice, 0x8, 0x8, 0x10, 0x8, 0x8);
 }

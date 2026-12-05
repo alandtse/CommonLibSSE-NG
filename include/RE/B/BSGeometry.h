@@ -53,7 +53,7 @@ namespace RE
 #endif
 			MODEL_DATA_CONTENT
 		};
-		STATIC_ASSERT_SIZE(MODEL_DATA, 0x10, 0x28);
+		STATIC_ASSERT_SIZE(MODEL_DATA, 0x10, 0x10, 0x28, 0x10, 0x10);
 
 		struct GEOMETRY_RUNTIME_DATA
 		{
@@ -142,7 +142,7 @@ namespace RE
 #	endif
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSGeometry, 0x158, 0x198);
+	STATIC_ASSERT_SIZE(BSGeometry, 0x158, 0x158, 0x198, 0x110, 0x158);
 }
 #undef MODEL_DATA_CONTENT
 #undef RUNTIME_DATA_CONTENT

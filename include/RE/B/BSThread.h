@@ -34,5 +34,5 @@ namespace RE
 		std::uint32_t padVr54;  // 54
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSThread, 0x50, 0x58);
+	STATIC_ASSERT_SIZE(BSThread, 0x50, 0x50, 0x58, 0x50, 0x50);
 }
