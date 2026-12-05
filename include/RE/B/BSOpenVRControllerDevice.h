@@ -148,7 +148,7 @@ namespace RE
 		RUNTIME_DATA_CONTENT
 #	endif
 	};
-	STATIC_ASSERT_SIZE(BSOpenVRControllerDevice, SIZE_UNDEFINED, SIZE_UNDEFINED, 0x150, SIZE_UNDEFINED, SIZE_UNDEFINED);
+	STATIC_ASSERT_SIZE(BSOpenVRControllerDevice, SIZE_UNDEFINED, SIZE_UNDEFINED, 0x150, 0x8, SIZE_UNDEFINED);
 #	undef RUNTIME_DATA_CONTENT
 
 	// Returns a canonical string name for a given OpenVR controller key code

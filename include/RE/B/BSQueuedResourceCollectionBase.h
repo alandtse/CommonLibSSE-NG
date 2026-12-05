@@ -67,7 +67,7 @@ namespace RE
 		COLLECTION_RUNTIME_DATA_CONTENT;  // 50 (VR 58)
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x58, 0x60);
+	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x58, 0x58, 0x60, 0x18, 0x58);
 
 	template <class T_EntryDB, std::uint32_t N>
 	class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase

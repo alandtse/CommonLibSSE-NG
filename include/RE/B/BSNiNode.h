@@ -17,5 +17,5 @@ namespace RE
 		const NiRTTI* GetRTTI() const override;                           // 02
 		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;  // 17
 	};
-	STATIC_ASSERT_SIZE(BSNiNode, 0x128, 0x150);
+	STATIC_ASSERT_SIZE(BSNiNode, 0x128, 0x128, 0x150, 0x110, 0x128);
 }

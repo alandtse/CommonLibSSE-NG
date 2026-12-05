@@ -31,5 +31,5 @@ namespace RE
 		VR_RUNTIME_DATA vrRuntimeData;  // 10
 #endif
 	};
-	STATIC_ASSERT_SIZE(SneakHandler, 0x10, 0x18);
+	STATIC_ASSERT_SIZE(SneakHandler, 0x10, 0x10, 0x18, 0x10, 0x10);
 }

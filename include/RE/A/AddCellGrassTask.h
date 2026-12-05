@@ -49,5 +49,5 @@ namespace RE
 #endif
 	};
 #undef RUNTIME_DATA_CONTENT
-	STATIC_ASSERT_SIZE(AddCellGrassTask, 0x50, 0x58);
+	STATIC_ASSERT_SIZE(AddCellGrassTask, 0x50, 0x50, 0x58, 0x18, 0x50);
 }

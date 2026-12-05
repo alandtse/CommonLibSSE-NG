@@ -53,6 +53,6 @@ namespace RE
 		std::uint32_t pad13C;          // 13C, 17C
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSOrderedNode, 0x140, 0x180);
+	STATIC_ASSERT_SIZE(BSOrderedNode, 0x140, 0x140, 0x180, 0x110, 0x140);
 }
 #undef RUNTIME_DATA_CONTENT

@@ -104,3 +104,49 @@ TEST_CASE("STATIC_ASSERT_SIZE/PreprocessorConformance")
 		CHECK(true);
 	}
 }
+
+namespace
+{
+	// The largest size among the runtimes this build enables.
+	constexpr std::size_t kExpectedRuntimeSize =
+#if defined(ENABLE_SKYRIM_AE)
+		0x20;
+#elif defined(ENABLE_SKYRIM_VR)
+		0x18;
+#else
+		0x10;
+#endif
+
+	// SE, AE and VR sizes with no Flat or All size: multi-runtime builds check the lower bound.
+	struct TestRuntimeStorage
+	{
+		REL::RuntimeStorage<0x10, 0x20, 0x18> storage;
+	};
+	STATIC_ASSERT_SIZE(TestRuntimeStorage, 0x10, 0x20, 0x18);
+
+	struct TestRuntimeStorageAfterByte
+	{
+		std::uint8_t                          tag;
+		REL::RuntimeStorage<0x10, 0x20, 0x18> storage;
+	};
+}
+
+TEST_CASE("RuntimeSize/LargestEnabledRuntime")
+{
+	STATIC_REQUIRE(REL::RuntimeSize(0x10, 0x20, 0x18) == kExpectedRuntimeSize);
+	STATIC_REQUIRE(sizeof(TestRuntimeStorage) == kExpectedRuntimeSize);
+
+	SECTION("Undefined sizes are ignored")
+	{
+		STATIC_REQUIRE(REL::RuntimeSize(SIZE_UNDEFINED, SIZE_UNDEFINED, SIZE_UNDEFINED) == 0);
+#if defined(ENABLE_SKYRIM_SE)
+		STATIC_REQUIRE(REL::RuntimeSize(0x10, SIZE_UNDEFINED, SIZE_UNDEFINED) == 0x10);
+#endif
+	}
+
+	SECTION("Storage is pointer-aligned")
+	{
+		STATIC_REQUIRE(alignof(TestRuntimeStorage) == alignof(void*));
+		STATIC_REQUIRE(offsetof(TestRuntimeStorageAfterByte, storage) == alignof(void*));
+	}
+}

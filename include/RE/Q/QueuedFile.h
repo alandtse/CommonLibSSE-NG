@@ -49,5 +49,5 @@ namespace RE
 #endif
 	};
 #undef RUNTIME_DATA_CONTENT
-	STATIC_ASSERT_SIZE(QueuedFile, 0x38, 0x40);
+	STATIC_ASSERT_SIZE(QueuedFile, 0x38, 0x38, 0x40, 0x18, 0x38);
 }

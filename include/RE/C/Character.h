@@ -289,5 +289,5 @@ namespace RE
 			func(this, a_time, a_outLocation);
 		}
 	};
-	STATIC_ASSERT_SIZE(Character, 0x2B0, 0x2B8, 0x2B0, 0xC0, 0xC8);
+	STATIC_ASSERT_SIZE(Character, 0x2B0, 0x2B8, 0x2B0, 0xD8, 0xD8);
 }

@@ -43,5 +43,5 @@ namespace RE
 		std::uint8_t padVr81[7];  // 81
 #endif
 	};
-	STATIC_ASSERT_SIZE(ImageSpaceShaderParam, 0x80, 0x88);
+	STATIC_ASSERT_SIZE(ImageSpaceShaderParam, 0x80, 0x80, 0x88, 0x80, 0x80);
 }

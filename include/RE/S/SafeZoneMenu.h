@@ -16,5 +16,5 @@ namespace RE
 
 		~SafeZoneMenu() override;  // 00
 	};
-	STATIC_ASSERT_SIZE(SafeZoneMenu, 0x30, 0x40);
+	STATIC_ASSERT_SIZE(SafeZoneMenu, 0x30, 0x30, 0x40, 0x30, 0x30);
 }
