@@ -62,7 +62,7 @@ namespace RE
 		float                                        intialRotationVariance;           // 0C4
 		float                                        rotationSpeed;                    // 0C8
 		float                                        rotationSpeedVariance;            // 0CC
-		bool                                         unk0D0;                           // 0D0
+		bool                                         hasAnimatedTexture;               // 0D0
 		std::uint8_t                                 pad0D1;                           // 0D1
 		std::uint16_t                                pad0D2;                           // 0D2
 		float                                        animatedStartFrame;               // 0D4

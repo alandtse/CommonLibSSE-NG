@@ -97,6 +97,13 @@ namespace RE
 			return func(this);
 		}
 
+		[[nodiscard]] static bool IsEquipmentOrMagicNode(const BSFixedString& a_name)
+		{
+			using func_t = decltype(&ShaderReferenceEffect::IsEquipmentOrMagicNode);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34136, 34938) };
+			return func(a_name);
+		}
+
 		BSParticleShaderObjectEmitter* CreateParticleEmitter(BSParticleShaderProperty* a_property)
 		{
 			using func_t = decltype(&ShaderReferenceEffect::CreateParticleEmitter);
