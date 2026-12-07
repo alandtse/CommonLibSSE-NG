@@ -72,6 +72,13 @@ namespace RE
 		NiAVObject*      GetAttachRoot() override;                                  // 3C
 		void             DetachImpl() override;                                     // 3E
 
+		BSParticleShaderObjectEmitter* CreateParticleEmitter(BSParticleShaderProperty* a_property)
+		{
+			using func_t = decltype(&ShaderReferenceEffect::CreateParticleEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34134, 34936) };
+			return func(this, a_property);
+		}
+
 		// members
 		BSTArray<TextureRequest>           textureRequests;         // 048
 		BSTArray<NiPointer<NiAVObject>>    addonObjects;            // 060 - smart ptrs
