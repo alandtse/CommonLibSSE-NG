@@ -42,14 +42,15 @@ namespace RE
 		bool                               InterpTargetIsCorrectType(NiObjectNET* a_target) const override;                                                                                                                                        // 3C
 
 		// members
-		NiPointer<NiInterpolator> visibilityInterpolator;  // 60
-		void*                     unk68;                   // 68
-		float                     unk70;                   // 70
-		std::uint32_t             unk74;                   // 74
-		std::uint8_t              unk78;                   // 78
-		std::uint8_t              pad79[7];                // 79
-		void*                     unk80;                   // 80
-		void*                     unk88;                   // 88
+		NiPointer<NiInterpolator> visibilityInterpolator;       // 60
+		NiInterpolator*           cachedBirthRateInterpolator;  // 68
+		float                     lastUpdateTime;               // 70
+		float                     emissionRemainder;            // 74
+		bool                      wasActive;                    // 78
+		std::uint8_t              pad79[7];                     // 79
+		float*                    spawnOffsets;                 // 80
+		std::uint32_t             spawnOffsetsCapacity;         // 88
+		std::uint32_t             spawnOffsetsSize;             // 8C
 	};
 	static_assert(sizeof(NiPSysEmitterCtlr) == 0x90);
 }
