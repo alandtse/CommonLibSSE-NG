@@ -2,11 +2,16 @@
 
 #include "RE/C/Color.h"
 #include "RE/F/FormTypes.h"
+#include "RE/N/NiSmartPointer.h"
 #include "RE/T/TESForm.h"
 #include "RE/T/TESTexture.h"
 
 namespace RE
 {
+	class BSEffectShaderData;
+	class BSParticleShaderGeometry;
+	class BSParticleShaderProperty;
+	class NiAVObject;
 	enum class D3DBLEND;
 	enum class D3DBLENDOP;
 
@@ -201,15 +206,22 @@ namespace RE
 		bool Load(TESFile* a_mod) override;  // 06
 		void InitItemImpl() override;        // 13
 
+		void ClearEffectData(NiAVObject* a_root, BSEffectShaderData* a_data)
+		{
+			using func_t = decltype(&TESEffectShader::ClearEffectData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16947, 17331) };
+			return func(this, a_root, a_data);
+		}
+
 		// members
-		EffectShaderData data;                    // 020 - DATA
-		TESTexture       fillTexture;             // 1C0 - ICON
-		TESTexture       particleShaderTexture;   // 1D0 - ICO2
-		TESTexture       holesTexture;            // 1E0 - NAM7
-		TESTexture       membranePaletteTexture;  // 1F0 - NAM8
-		TESTexture       particlePaletteTexture;  // 200 - NAM9
-		void*            unk210;                  // 210 - smart ptr
-		void*            unk218;                  // 218 - smart ptr
+		EffectShaderData                    data;                          // 020 - DATA
+		TESTexture                          fillTexture;                   // 1C0 - ICON
+		TESTexture                          particleShaderTexture;         // 1D0 - ICO2
+		TESTexture                          holesTexture;                  // 1E0 - NAM7
+		TESTexture                          membranePaletteTexture;        // 1F0 - NAM8
+		TESTexture                          particlePaletteTexture;        // 200 - NAM9
+		NiPointer<BSParticleShaderProperty> cachedParticleShaderProperty;  // 210
+		NiPointer<BSParticleShaderGeometry> cachedParticleShaderGeometry;  // 218
 	};
 	static_assert(sizeof(TESEffectShader) == 0x220);
 }
