@@ -1868,15 +1868,22 @@ set(SOURCES
 	include/RE/N/NiObjectGroup.h
 	include/RE/N/NiObjectNET.h
 	include/RE/N/NiPSysAgeDeathModifier.h
+	include/RE/N/NiPSysAirFieldModifier.h
 	include/RE/N/NiPSysBombModifier.h
 	include/RE/N/NiPSysData.h
+	include/RE/N/NiPSysDragFieldModifier.h
 	include/RE/N/NiPSysDragModifier.h
+	include/RE/N/NiPSysFieldModifier.h
+	include/RE/N/NiPSysGravityFieldModifier.h
 	include/RE/N/NiPSysGravityModifier.h
 	include/RE/N/NiPSysGrowFadeModifier.h
 	include/RE/N/NiPSysModifier.h
 	include/RE/N/NiPSysPositionModifier.h
+	include/RE/N/NiPSysRadialFieldModifier.h
 	include/RE/N/NiPSysRotationModifier.h
 	include/RE/N/NiPSysSpawnModifier.h
+	include/RE/N/NiPSysTurbulenceFieldModifier.h
+	include/RE/N/NiPSysVortexFieldModifier.h
 	include/RE/N/NiParticleSystem.h
 	include/RE/N/NiParticles.h
 	include/RE/N/NiParticlesData.h
