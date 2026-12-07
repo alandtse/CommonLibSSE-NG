@@ -397,6 +397,7 @@ set(SOURCES
 	include/RE/B/BSPCOrbisGamepadDevice.h
 	include/RE/B/BSPSysArrayEmitter.h
 	include/RE/B/BSPSysHavokUpdateModifier.h
+	include/RE/B/BSPSysInheritVelocityModifier.h
 	include/RE/B/BSPSysLODModifier.h
 	include/RE/B/BSPSysMultiTargetEmitterCtlr.h
 	include/RE/B/BSPSysRecycleBoundModifier.h
@@ -580,6 +581,7 @@ set(SOURCES
 	include/RE/B/BottomBar.h
 	include/RE/B/BoundItemEffect.h
 	include/RE/B/ButtonEvent.h
+	include/RE/B/PArrayPoint.h
 	include/RE/B/VolumetricLightingDescriptor.h
 	include/RE/B/bhkAction.h
 	include/RE/B/bhkBackfaceContactListener.h
@@ -1864,6 +1866,7 @@ set(SOURCES
 	include/RE/N/NiMath.h
 	include/RE/N/NiMatrix3.h
 	include/RE/N/NiMemManager.h
+	include/RE/N/NiMeshPSysData.h
 	include/RE/N/NiMeshParticleSystem.h
 	include/RE/N/NiMultiTargetTransformController.h
 	include/RE/N/NiNode.h
@@ -1878,6 +1881,8 @@ set(SOURCES
 	include/RE/N/NiPSysBombModifier.h
 	include/RE/N/NiPSysBoundUpdateModifier.h
 	include/RE/N/NiPSysBoxEmitter.h
+	include/RE/N/NiPSysCollider.h
+	include/RE/N/NiPSysColliderManager.h
 	include/RE/N/NiPSysColorModifier.h
 	include/RE/N/NiPSysCylinderEmitter.h
 	include/RE/N/NiPSysData.h
@@ -1912,12 +1917,14 @@ set(SOURCES
 	include/RE/N/NiPSysModifierBoolCtlr.h
 	include/RE/N/NiPSysModifierCtlr.h
 	include/RE/N/NiPSysModifierFloatCtlr.h
+	include/RE/N/NiPSysPlanarCollider.h
 	include/RE/N/NiPSysPositionModifier.h
 	include/RE/N/NiPSysRadialFieldModifier.h
 	include/RE/N/NiPSysResetOnLoopCtlr.h
 	include/RE/N/NiPSysRotationModifier.h
 	include/RE/N/NiPSysSpawnModifier.h
 	include/RE/N/NiPSysSphereEmitter.h
+	include/RE/N/NiPSysSphericalCollider.h
 	include/RE/N/NiPSysTurbulenceFieldModifier.h
 	include/RE/N/NiPSysUpdateCtlr.h
 	include/RE/N/NiPSysVolumeEmitter.h
