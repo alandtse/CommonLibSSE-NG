@@ -1878,6 +1878,7 @@ set(SOURCES
 	include/RE/N/NiPSysDragFieldModifier.h
 	include/RE/N/NiPSysDragModifier.h
 	include/RE/N/NiPSysEmitterCtlr.h
+	include/RE/N/NiPSysEmitterCtlrData.h
 	include/RE/N/NiPSysEmitterDeclinationCtlr.h
 	include/RE/N/NiPSysEmitterDeclinationVarCtlr.h
 	include/RE/N/NiPSysEmitterInitialRadiusCtlr.h
