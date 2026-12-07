@@ -11,7 +11,10 @@ namespace RE
 	class BSEffectShaderData;
 	class BSParticleShaderGeometry;
 	class BSParticleShaderProperty;
+	class BSParticleShaderEmitter;
+	class NiAlphaProperty;
 	class NiAVObject;
+	class NiSourceTexture;
 	enum class D3DBLEND;
 	enum class D3DBLENDOP;
 
@@ -205,6 +208,48 @@ namespace RE
 		void InitializeData() override;      // 04
 		bool Load(TESFile* a_mod) override;  // 06
 		void InitItemImpl() override;        // 13
+
+		BSParticleShaderProperty* CreateParticleShaderProperty(NiSourceTexture* a_particleTexture, NiSourceTexture* a_paletteTexture, bool a_shared)
+		{
+			using func_t = decltype(&TESEffectShader::CreateParticleShaderProperty);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16941, 17325) };
+			return func(this, a_particleTexture, a_paletteTexture, a_shared);
+		}
+
+		void InitParticleShaderProperty(BSParticleShaderProperty* a_property, NiAlphaProperty* a_alpha, NiSourceTexture* a_particleTexture, NiSourceTexture* a_paletteTexture)
+		{
+			using func_t = decltype(&TESEffectShader::InitParticleShaderProperty);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16942, 17326) };
+			return func(this, a_property, a_alpha, a_particleTexture, a_paletteTexture);
+		}
+
+		void ReleaseParticleEmitter(BSParticleShaderEmitter* a_emitter)
+		{
+			using func_t = decltype(&TESEffectShader::ReleaseParticleEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16943, 17327) };
+			return func(this, a_emitter);
+		}
+
+		BSEffectShaderData* CreateEffectShaderData(NiAVObject* a_root, NiSourceTexture* a_fillTexture, NiSourceTexture* a_holesTexture, NiSourceTexture* a_paletteTexture)
+		{
+			using func_t = decltype(&TESEffectShader::CreateEffectShaderData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16944, 17328) };
+			return func(this, a_root, a_fillTexture, a_holesTexture, a_paletteTexture);
+		}
+
+		void InitEffectShaderData(BSEffectShaderData* a_data, NiAVObject* a_root, NiSourceTexture* a_fillTexture, NiSourceTexture* a_holesTexture, NiSourceTexture* a_paletteTexture)
+		{
+			using func_t = decltype(&TESEffectShader::InitEffectShaderData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16945, 17329) };
+			return func(this, a_data, a_root, a_fillTexture, a_holesTexture, a_paletteTexture);
+		}
+
+		std::int32_t ApplyEffectData(NiAVObject* a_root, BSEffectShaderData* a_data, bool a_unk)
+		{
+			using func_t = decltype(&TESEffectShader::ApplyEffectData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16946, 17330) };
+			return func(this, a_root, a_data, a_unk);
+		}
 
 		void ClearEffectData(NiAVObject* a_root, BSEffectShaderData* a_data)
 		{
