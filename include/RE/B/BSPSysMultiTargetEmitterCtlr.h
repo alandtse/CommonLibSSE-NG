@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class BSMasterParticleSystem;
+
 	class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
 	{
 	public:
@@ -25,10 +27,10 @@ namespace RE
 		void          Update(NiUpdateData& a_data) override;               // 27
 
 		// members
-		void*         unk90;        // 90
-		std::uint16_t maxEmitters;  // 98
-		std::uint16_t pad9A;        // 9A
-		std::uint32_t pad9C;        // 9C
+		BSMasterParticleSystem* masterParticleSystem;  // 90
+		std::uint16_t           maxEmitters;           // 98
+		std::uint16_t           pad9A;                 // 9A
+		std::uint32_t           pad9C;                 // 9C
 	};
 	static_assert(sizeof(BSPSysMultiTargetEmitterCtlr) == 0xA0);
 }
