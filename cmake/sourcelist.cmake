@@ -406,11 +406,14 @@ set(SOURCES
 	include/RE/B/BSPSysStripUpdateModifier.h
 	include/RE/B/BSPSysSubTexModifier.h
 	include/RE/B/BSParabolicCullingProcess.h
+	include/RE/B/BSParticleShaderCollisionEmitter.h
 	include/RE/B/BSParticleShaderCubeEmitter.h
 	include/RE/B/BSParticleShaderEmitter.h
+	include/RE/B/BSParticleShaderGeometryEmitter.h
 	include/RE/B/BSParticleShaderObjectEmitter.h
 	include/RE/B/BSParticleShaderProperty.h
 	include/RE/B/BSParticleShaderRainEmitter.h
+	include/RE/B/BSParticleShaderRayEmitter.h
 	include/RE/B/BSParticleShaderSnowEmitter.h
 	include/RE/B/BSParticleSystemManager.h
 	include/RE/B/BSPathBuilder.h
