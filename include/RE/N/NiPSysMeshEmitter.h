@@ -16,6 +16,22 @@ namespace RE
 		inline static constexpr auto Ni_RTTI = NiRTTI_NiPSysMeshEmitter;
 		inline static constexpr auto VTABLE = VTABLE_NiPSysMeshEmitter;
 
+		enum class VelocityType
+		{
+			kUseNormals = 0,
+			kUseRandom = 1,
+			kUseDirection = 2
+		};
+
+		enum class EmissionType
+		{
+			kFromVertices = 0,
+			kFromFaceCenter = 1,
+			kFromEdgeCenter = 2,
+			kFromFaceSurface = 3,
+			kFromEdgeSurface = 4
+		};
+
 		~NiPSysMeshEmitter() override;  // 00
 
 		// override (NiPSysEmitter)
@@ -30,12 +46,12 @@ namespace RE
 		void          GetEmitPositionAndVelocity(NiPoint3* a_position, NiPoint3* a_velocity) override;  // 2B
 
 		// members
-		NiTObjectArray<NiPointer<BSTriShape>> meshes;               // 70
-		NiTObjectArray<NiPointer<NiGeometry>> legacyMeshes;         // 88
-		std::uint32_t                         initialVelocityType;  // A0
-		std::uint32_t                         emissionType;         // A4
-		NiPoint3                              emissionAxis;         // A8
-		std::uint32_t                         padB4;                // B4
+		NiTObjectArray<NiPointer<BSTriShape>>      meshes;               // 70
+		NiTObjectArray<NiPointer<NiGeometry>>      legacyMeshes;         // 88
+		REX::TEnumSet<VelocityType, std::uint32_t> initialVelocityType;  // A0
+		REX::TEnumSet<EmissionType, std::uint32_t> emissionType;         // A4
+		NiPoint3                                   emissionAxis;         // A8
+		std::uint32_t                              padB4;                // B4
 	};
 	static_assert(sizeof(NiPSysMeshEmitter) == 0xB8);
 }

@@ -13,6 +13,13 @@ namespace RE
 		inline static constexpr auto Ni_RTTI = NiRTTI_BSPSysArrayEmitter;
 		inline static constexpr auto VTABLE = VTABLE_BSPSysArrayEmitter;
 
+		enum class NodeFilter
+		{
+			kGeometry = 0,
+			kPArrayPoint = 1,
+			kAll = 2
+		};
+
 		~BSPSysArrayEmitter() override;  // 00
 
 		// override (NiPSysVolumeEmitter)
@@ -29,9 +36,9 @@ namespace RE
 		void          EmitInVolume(const NiTransform& a_transform, NiPoint3* a_position, NiPoint3* a_velocity) override;  // 2D
 
 		// members
-		std::uint32_t                            nodeFilterMode;  // 78
-		std::uint32_t                            pad7C;           // 7C
-		NiTPrimitiveArray<NiPointer<NiAVObject>> emitterNodes;    // 80
+		REX::TEnumSet<NodeFilter, std::uint32_t> nodeFilter;    // 78
+		std::uint32_t                            pad7C;         // 7C
+		NiTPrimitiveArray<NiPointer<NiAVObject>> emitterNodes;  // 80
 	};
 	static_assert(sizeof(BSPSysArrayEmitter) == 0x98);
 }
