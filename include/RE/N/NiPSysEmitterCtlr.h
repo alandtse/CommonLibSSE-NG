@@ -2,6 +2,7 @@
 
 #include "RE/N/NiPSysModifierCtlr.h"
 #include "RE/N/NiSmartPointer.h"
+#include "RE/N/NiTSet.h"
 
 namespace RE
 {
@@ -48,9 +49,7 @@ namespace RE
 		float                     emissionRemainder;            // 74
 		bool                      wasActive;                    // 78
 		std::uint8_t              pad79[7];                     // 79
-		float*                    spawnOffsets;                 // 80
-		std::uint32_t             spawnOffsetsCapacity;         // 88
-		std::uint32_t             spawnOffsetsSize;             // 8C
+		NiTPrimitiveSet<float>    spawnOffsets;                 // 80
 	};
 	static_assert(sizeof(NiPSysEmitterCtlr) == 0x90);
 }
