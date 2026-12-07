@@ -1929,6 +1929,8 @@ set(SOURCES
 	include/RE/N/NiPSysUpdateCtlr.h
 	include/RE/N/NiPSysVolumeEmitter.h
 	include/RE/N/NiPSysVortexFieldModifier.h
+	include/RE/N/NiParticleMeshes.h
+	include/RE/N/NiParticleMeshesData.h
 	include/RE/N/NiParticleSystem.h
 	include/RE/N/NiParticles.h
 	include/RE/N/NiParticlesData.h
