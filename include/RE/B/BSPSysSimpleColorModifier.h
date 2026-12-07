@@ -34,7 +34,7 @@ namespace RE
 		float        color1StartPercent;  // 6C
 		float        color2EndPercent;    // 70
 		float        color2StartPercent;  // 74
-		std::uint8_t unk78;               // 78
+		bool         needsMaterialSetup;  // 78
 		std::uint8_t pad79[7];            // 79
 	};
 	static_assert(sizeof(BSPSysSimpleColorModifier) == 0x80);
