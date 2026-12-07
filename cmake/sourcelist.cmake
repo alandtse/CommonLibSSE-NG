@@ -395,6 +395,9 @@ set(SOURCES
 	include/RE/B/BSPCGamepadDeviceDelegate.h
 	include/RE/B/BSPCGamepadDeviceHandler.h
 	include/RE/B/BSPCOrbisGamepadDevice.h
+	include/RE/B/BSPSysScaleModifier.h
+	include/RE/B/BSPSysSimpleColorModifier.h
+	include/RE/B/BSPSysSubTexModifier.h
 	include/RE/B/BSParabolicCullingProcess.h
 	include/RE/B/BSParticleShaderCubeEmitter.h
 	include/RE/B/BSParticleShaderEmitter.h
@@ -1861,7 +1864,10 @@ set(SOURCES
 	include/RE/N/NiObject.h
 	include/RE/N/NiObjectGroup.h
 	include/RE/N/NiObjectNET.h
+	include/RE/N/NiPSysAgeDeathModifier.h
+	include/RE/N/NiPSysBombModifier.h
 	include/RE/N/NiPSysData.h
+	include/RE/N/NiPSysDragModifier.h
 	include/RE/N/NiPSysGravityModifier.h
 	include/RE/N/NiPSysModifier.h
 	include/RE/N/NiParticleSystem.h
