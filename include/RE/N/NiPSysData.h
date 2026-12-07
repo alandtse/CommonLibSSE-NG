@@ -13,8 +13,8 @@ namespace RE
 		float         age;         // 0C
 		float         lifespan;    // 10
 		float         lastUpdate;  // 14
-		std::uint16_t unk18;       // 18
-		std::uint16_t unk1A;       // 1A
+		std::uint16_t generation;  // 18
+		std::uint16_t code;        // 1A
 		std::uint32_t pad1C;       // 1C
 	};
 	static_assert(sizeof(NiParticleInfo) == 0x20);

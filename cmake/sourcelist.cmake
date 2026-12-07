@@ -395,6 +395,7 @@ set(SOURCES
 	include/RE/B/BSPCGamepadDeviceDelegate.h
 	include/RE/B/BSPCGamepadDeviceHandler.h
 	include/RE/B/BSPCOrbisGamepadDevice.h
+	include/RE/B/BSPSysArrayEmitter.h
 	include/RE/B/BSPSysHavokUpdateModifier.h
 	include/RE/B/BSPSysLODModifier.h
 	include/RE/B/BSPSysMultiTargetEmitterCtlr.h
@@ -1876,10 +1877,13 @@ set(SOURCES
 	include/RE/N/NiPSysAirFieldSpreadCtlr.h
 	include/RE/N/NiPSysBombModifier.h
 	include/RE/N/NiPSysBoundUpdateModifier.h
+	include/RE/N/NiPSysBoxEmitter.h
 	include/RE/N/NiPSysColorModifier.h
+	include/RE/N/NiPSysCylinderEmitter.h
 	include/RE/N/NiPSysData.h
 	include/RE/N/NiPSysDragFieldModifier.h
 	include/RE/N/NiPSysDragModifier.h
+	include/RE/N/NiPSysEmitter.h
 	include/RE/N/NiPSysEmitterCtlr.h
 	include/RE/N/NiPSysEmitterCtlrData.h
 	include/RE/N/NiPSysEmitterDeclinationCtlr.h
@@ -1901,6 +1905,7 @@ set(SOURCES
 	include/RE/N/NiPSysInitialRotAngleVarCtlr.h
 	include/RE/N/NiPSysInitialRotSpeedCtlr.h
 	include/RE/N/NiPSysInitialRotSpeedVarCtlr.h
+	include/RE/N/NiPSysMeshEmitter.h
 	include/RE/N/NiPSysMeshUpdateModifier.h
 	include/RE/N/NiPSysModifier.h
 	include/RE/N/NiPSysModifierActiveCtlr.h
@@ -1912,8 +1917,10 @@ set(SOURCES
 	include/RE/N/NiPSysResetOnLoopCtlr.h
 	include/RE/N/NiPSysRotationModifier.h
 	include/RE/N/NiPSysSpawnModifier.h
+	include/RE/N/NiPSysSphereEmitter.h
 	include/RE/N/NiPSysTurbulenceFieldModifier.h
 	include/RE/N/NiPSysUpdateCtlr.h
+	include/RE/N/NiPSysVolumeEmitter.h
 	include/RE/N/NiPSysVortexFieldModifier.h
 	include/RE/N/NiParticleSystem.h
 	include/RE/N/NiParticles.h
