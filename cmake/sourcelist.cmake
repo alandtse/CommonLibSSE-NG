@@ -396,6 +396,7 @@ set(SOURCES
 	include/RE/B/BSPCGamepadDeviceHandler.h
 	include/RE/B/BSPCOrbisGamepadDevice.h
 	include/RE/B/BSPSysLODModifier.h
+	include/RE/B/BSPSysMultiTargetEmitterCtlr.h
 	include/RE/B/BSPSysRecycleBoundModifier.h
 	include/RE/B/BSPSysScaleModifier.h
 	include/RE/B/BSPSysSimpleColorModifier.h
@@ -1876,6 +1877,7 @@ set(SOURCES
 	include/RE/N/NiPSysData.h
 	include/RE/N/NiPSysDragFieldModifier.h
 	include/RE/N/NiPSysDragModifier.h
+	include/RE/N/NiPSysEmitterCtlr.h
 	include/RE/N/NiPSysEmitterDeclinationCtlr.h
 	include/RE/N/NiPSysEmitterDeclinationVarCtlr.h
 	include/RE/N/NiPSysEmitterInitialRadiusCtlr.h
@@ -1902,9 +1904,11 @@ set(SOURCES
 	include/RE/N/NiPSysModifierFloatCtlr.h
 	include/RE/N/NiPSysPositionModifier.h
 	include/RE/N/NiPSysRadialFieldModifier.h
+	include/RE/N/NiPSysResetOnLoopCtlr.h
 	include/RE/N/NiPSysRotationModifier.h
 	include/RE/N/NiPSysSpawnModifier.h
 	include/RE/N/NiPSysTurbulenceFieldModifier.h
+	include/RE/N/NiPSysUpdateCtlr.h
 	include/RE/N/NiPSysVortexFieldModifier.h
 	include/RE/N/NiParticleSystem.h
 	include/RE/N/NiParticles.h
