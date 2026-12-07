@@ -33,9 +33,9 @@ namespace RE
 		// members
 		NiAVObject* colliderObject;     // 40
 		float       radius;             // 48
-		float       unk4C;              // 4C
-		float       unk50;              // 50
-		NiPoint3    unk54;              // 54
+		float       localRadius;        // 4C
+		float       localRadiusSq;      // 50
+		NiPoint3    localCenter;        // 54
 		NiTransform colliderTransform;  // 60
 		NiTransform systemTransform;    // 94
 	};
