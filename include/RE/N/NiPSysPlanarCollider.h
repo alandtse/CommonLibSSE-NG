@@ -38,8 +38,8 @@ namespace RE
 		float       height;             // 4C
 		NiPoint3    xAxis;              // 50
 		NiPoint3    yAxis;              // 5C
-		float       unk68;              // 68
-		float       unk6C;              // 6C
+		float       halfWidthSq;        // 68 - (width * scale * 0.5)^2
+		float       halfHeightSq;       // 6C - (height * scale * 0.5)^2
 		NiPlane     plane;              // 70
 		NiPoint3    localPosition;      // 80
 		NiMatrix3   localRotation;      // 8C
