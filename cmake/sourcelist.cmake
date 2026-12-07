@@ -410,6 +410,7 @@ set(SOURCES
 	include/RE/B/BSParticleShaderCollisionEmitter.h
 	include/RE/B/BSParticleShaderCubeEmitter.h
 	include/RE/B/BSParticleShaderEmitter.h
+	include/RE/B/BSParticleShaderGeometry.h
 	include/RE/B/BSParticleShaderGeometryEmitter.h
 	include/RE/B/BSParticleShaderObjectEmitter.h
 	include/RE/B/BSParticleShaderProperty.h
