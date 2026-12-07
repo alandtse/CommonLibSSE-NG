@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class NiParticleSystem;
+
 	class NiPSysSpawnModifier : public NiPSysModifier
 	{
 	public:
@@ -22,6 +24,9 @@ namespace RE
 		void          SaveBinary(NiStream& a_stream) override;                                                                                   // 1B
 		bool          IsEqual(NiObject* a_object) override;                                                                                      // 1C - { return false; }
 		bool          Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override;  // 25
+
+		// add
+		virtual void SpawnFromParticle(NiPSysModifier* a_source, float a_time, std::uint16_t a_index, NiParticleSystem* a_system, NiPoint3* a_position, NiColorA* a_rotation);  // 2A
 
 		// members
 		std::uint16_t numSpawnGenerations;  // 30
