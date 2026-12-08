@@ -1,3 +1,26 @@
+## [20.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v19.0.0...v20.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ADDON_DATA::Flag::kAlwaysLoaded is now 1 << 1 (was 3) and kMasterParticleSystem is added as 1 << 0.
+* the three renamed manager members change type and name; any code reading them as BSMasterParticleSystem* was wrong. unk0D0 is a placeholder rename.
+
+### Features
+
+* add BSParticleShader ([#620](https://github.com/alandtse/CommonLibSSE-NG/issues/620)) ([84ef092](https://github.com/alandtse/CommonLibSSE-NG/commit/84ef09230142e05729a70d187f837dda5cb94ff8))
+* add BSParticleShaderGeometry ([#621](https://github.com/alandtse/CommonLibSSE-NG/issues/621)) ([def40bf](https://github.com/alandtse/CommonLibSSE-NG/commit/def40bf3ca9b8bf0becea8120381a47ad6def1fb))
+* add effect shader factory functions ([#626](https://github.com/alandtse/CommonLibSSE-NG/issues/626)) ([1706aa9](https://github.com/alandtse/CommonLibSSE-NG/commit/1706aa91636b035c83dd807f3f427f074d98900b))
+* add effect shader helper functions ([#625](https://github.com/alandtse/CommonLibSSE-NG/issues/625)) ([b63153e](https://github.com/alandtse/CommonLibSSE-NG/commit/b63153e406e6fc361223a526e4abd7ea7cef7ef6))
+* add emitter particle data init ([#627](https://github.com/alandtse/CommonLibSSE-NG/issues/627)) ([4435a4d](https://github.com/alandtse/CommonLibSSE-NG/commit/4435a4dec5682cacc8b389bb8637a135869b99d5))
+* add NiPSys modifier and emitter classes ([#618](https://github.com/alandtse/CommonLibSSE-NG/issues/618)) ([9079126](https://github.com/alandtse/CommonLibSSE-NG/commit/9079126910dc0d9bb84886775e318a26074f25c3))
+* add particle system manager functions ([#628](https://github.com/alandtse/CommonLibSSE-NG/issues/628)) ([c27ba37](https://github.com/alandtse/CommonLibSSE-NG/commit/c27ba37252b569081d4970cfc191b7109ea60ea7))
+* add shader effect attach functions ([#624](https://github.com/alandtse/CommonLibSSE-NG/issues/624)) ([fcb3c69](https://github.com/alandtse/CommonLibSSE-NG/commit/fcb3c6941a240b0f55f9cbf7f2c70d806f410d5a))
+* add shader particle emitters ([#619](https://github.com/alandtse/CommonLibSSE-NG/issues/619)) ([f01723f](https://github.com/alandtse/CommonLibSSE-NG/commit/f01723f5e16ad3da8e81eb5131d6d91bf7eb9cfe))
+
+### Bug Fixes
+
+* correct addon node flags and add wrappers ([#629](https://github.com/alandtse/CommonLibSSE-NG/issues/629)) ([8a4371a](https://github.com/alandtse/CommonLibSSE-NG/commit/8a4371a58d73d7440f4bb3c1bd1d64d7e2e2f0d4))
+
 ## [19.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v18.0.0...v19.0.0) (2026-12-05)
 
 ### ⚠ BREAKING CHANGES
