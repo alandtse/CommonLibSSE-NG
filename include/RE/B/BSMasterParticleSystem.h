@@ -36,7 +36,7 @@ namespace RE
 	BSTArray<NiPointer<NiAVObject>> emitterObjs;          /* 128 */ \
 	BSTArray<NiParticles*>          particles;            /* 140 */ \
 	std::int32_t                    index;                /* 158 */ \
-	float                           accumulatedTime;      /* 15C */ \
+	std::uint32_t                   unk15C;               /* 15C */ \
 	std::uint16_t                   activeEmitterCount;   /* 160 */ \
 	std::uint16_t                   maxEmitterObj;        /* 162 */ \
 	std::uint16_t                   maxParticlesPerFrame; /* 164 */ \
