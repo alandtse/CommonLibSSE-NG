@@ -56,8 +56,8 @@ namespace RE
 		virtual ~BSParticleShaderEmitter();  // 00
 
 		// add
-		virtual NiAVObject* GetBoundsObject();                                              // 02
-		virtual bool        Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3) = 0;  // 03
+		virtual NiAVObject* GetBoundsObject();                                                             // 02
+		virtual bool        Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction) = 0;  // 03
 
 		// members
 		BSParticleShaderProperty*                  property;          // 10
