@@ -59,6 +59,13 @@ namespace RE
 		virtual NiAVObject* GetBoundsObject();                                                             // 02
 		virtual bool        Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction) = 0;  // 03
 
+		void InitializeParticleData()
+		{
+			using func_t = decltype(&BSParticleShaderEmitter::InitializeParticleData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(100363, 107081) };
+			return func(this);
+		}
+
 		// members
 		BSParticleShaderProperty*                  property;          // 10
 		REX::TEnumSet<EMITTER_TYPE, std::uint16_t> emitterType;       // 18
