@@ -30,6 +30,10 @@ namespace RE
 			kNone = 0,
 			kThirdPerson = 1 << 0,
 			kInterfaceEffect = 1 << 1,
+			kForceRootUpdate = 1 << 2,
+			kTexturesReady = 1 << 3,
+			kAttached = 1 << 4,
+			kRetargeted = 1 << 5,
 			kSuspended = 1 << 6,
 			kAllowTargetRoot = 1 << 7
 		};
@@ -71,6 +75,34 @@ namespace RE
 		void             UpdatePosition() override;                                 // 3B
 		NiAVObject*      GetAttachRoot() override;                                  // 3C
 		void             DetachImpl() override;                                     // 3E
+
+		void AttachShaderEffect()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::AttachShaderEffect);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34132, 34934) };
+			return func(this);
+		}
+
+		void UpdateAttachState()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::UpdateAttachState);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34131, 34933) };
+			return func(this);
+		}
+
+		void ReleaseTextureRequests()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::ReleaseTextureRequests);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34128, 34930) };
+			return func(this);
+		}
+
+		BSParticleShaderObjectEmitter* CreateParticleEmitter(BSParticleShaderProperty* a_property)
+		{
+			using func_t = decltype(&ShaderReferenceEffect::CreateParticleEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34134, 34936) };
+			return func(this, a_property);
+		}
 
 		// members
 		BSTArray<TextureRequest>           textureRequests;         // 048
