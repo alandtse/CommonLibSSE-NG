@@ -1293,6 +1293,8 @@ set(SOURCES
 	include/RE/H/HUDObject.h
 	include/RE/H/HandleManager.h
 	include/RE/H/HandlePolicy.h
+	include/RE/H/HavokHitJob.h
+	include/RE/H/HavokHitJobs.h
 	include/RE/H/Hazard.h
 	include/RE/H/HeapBlock.h
 	include/RE/H/HeapBlockFreeHead.h
@@ -2378,6 +2380,7 @@ set(SOURCES
 	include/RE/V/VATSCameraState.h
 	include/RE/V/VDescTable.h
 	include/RE/V/VRDeviceConnectionChange.h
+	include/RE/V/VRMeleeData.h
 	include/RE/V/VRMenuScene.h
 	include/RE/V/VROverlayChange.h
 	include/RE/V/VRResetHMDHeight.h
