@@ -47,6 +47,12 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(101298, 108285) };
 			func(this);
 		}
+		void RemoveFromRoomsAndPortals()
+		{
+			using func_t = void (*)(BSLight*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(101308, 108301) };
+			func(this);
+		}
 		void AttachGeometry(BSGeometry* a_geometry)
 		{
 			using func_t = void (*)(BSLight*, BSGeometry*);
