@@ -133,9 +133,12 @@ namespace SKSE
 			private:
 				// The queued task holds only a FormID, so confirm the target is still in the form
 				// map before dispatching instead of sending to a reference that has since unloaded.
+				// Uses the untyped lookup on purpose: the typed overload instantiates
+				// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
+				// depend on consumers including it.
 				[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
 				{
-					return RE::TESForm::LookupByID<RE::TESObjectREFR>(a_targetID) != nullptr;
+					return RE::TESForm::LookupByID(a_targetID) != nullptr;
 				}
 
 				inline void Dispatch(RE::FormID a_targetID, PassFilterFunc a_callback, Args... a_args)
@@ -221,9 +224,12 @@ namespace SKSE
 			private:
 				// The queued task holds only a FormID, so confirm the target is still in the form
 				// map before dispatching instead of sending to a reference that has since unloaded.
+				// Uses the untyped lookup on purpose: the typed overload instantiates
+				// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
+				// depend on consumers including it.
 				[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
 				{
-					return RE::TESForm::LookupByID<RE::TESObjectREFR>(a_targetID) != nullptr;
+					return RE::TESForm::LookupByID(a_targetID) != nullptr;
 				}
 
 				inline void Dispatch(RE::FormID a_targetID, PassFilterFunc a_callback)
