@@ -35,11 +35,23 @@ TEST_CASE("RegistrationTraits/ConstPointers", "[unit]")
 
 TEST_CASE("RegistrationTraits/QueueEventCompiles", "[unit]")
 {
-	// taking the addresses instantiates the QueueEvent bodies (their task lambdas) with const reference and form arguments
+	// Taking the address of QueueEvent instantiates its body, including the task lambda,
+	// for const reference and const form argument packs. Nothing is invoked here: the
+	// queued task must be captured (and typed) at compile time, not run.
 	using SetUnique = SKSE::RegistrationSetUnique<const RE::TESObjectREFR*, const RE::TESForm*>;
+	using SetUniqueNoArgs = SKSE::RegistrationSetUnique<>;
 	using MapUnique = SKSE::RegistrationMapUnique<std::uint32_t, const RE::TESObjectREFR*, const RE::TESForm*>;
 	using MapUniqueNoArgs = SKSE::RegistrationMapUnique<std::uint32_t>;
-	CHECK(&SetUnique::QueueEvent != nullptr);
-	CHECK(&MapUnique::QueueEvent != nullptr);
-	CHECK(&MapUniqueNoArgs::QueueEvent != nullptr);
+
+	// A member function pointer is never null; just prove the addresses are formable.
+	(void)&SetUnique::QueueEvent;
+	(void)&SetUnique::SendEvent;
+	(void)&SetUniqueNoArgs::QueueEvent;
+	(void)&SetUniqueNoArgs::SendEvent;
+	(void)&MapUnique::QueueEvent;
+	(void)&MapUnique::SendEvent;
+	(void)&MapUniqueNoArgs::QueueEvent;
+	(void)&MapUniqueNoArgs::SendEvent;
+
+	SUCCEED("QueueEvent and SendEvent instantiate for const reference and const form args");
 }
