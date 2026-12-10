@@ -19,5 +19,6 @@ set(TESTS
     tests/REL/RuntimeDataAccessors.test.cpp
     tests/REL/StaticAssertSize.test.cpp
     tests/SKSE/Interfaces.test.cpp
+    tests/SKSE/RegistrationTraits.test.cpp
     tests/SKSE/Trampoline.test.cpp
 )

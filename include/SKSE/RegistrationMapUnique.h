@@ -100,11 +100,53 @@ namespace SKSE
 
 				inline void SendEvent(const RE::TESObjectREFR* a_target, PassFilterFunc a_callback, Args... a_args)
 				{
+					assert(a_target);
+					if (a_target) {
+						Dispatch(a_target->GetFormID(), std::move(a_callback), std::move(a_args)...);
+					}
+				}
+
+				inline void QueueEvent(RE::TESObjectREFR* a_target, PassFilterFunc a_callback, Args... a_args)
+				{
+					assert(a_target);
+					if (!a_target) {
+						return;
+					}
+
+					std::tuple args(VMArg(std::forward<Args>(a_args))...);
+					auto       task = GetTaskInterface();
+					assert(task);
+					if (task) {
+						// Dispatch is keyed by FormID, so the queued task only needs the ID. Holding a
+						// RE::NiPointer<RE::TESObjectREFR> here would pin BSHandleRefObject::_refCount,
+						// which has only 10 usable bits before it carries into kHandleValid (1 << 10)
+						// and the handle index kept in bits 11..31.
+						const auto targetID = a_target->GetFormID();
+						task->AddTask([targetID, a_callback, args, this]() mutable {
+							if (IsTargetLoaded(targetID)) {
+								Dispatch_Tuple(targetID, a_callback, std::move(args), index_sequence_for_tuple<decltype(args)>{});
+							}
+						});
+					}
+				}
+
+			private:
+				// The queued task holds only a FormID, so confirm the target is still in the form
+				// map before dispatching instead of sending to a reference that has since unloaded.
+				// Uses the untyped lookup on purpose: the typed overload instantiates
+				// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
+				// depend on consumers including it.
+				[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
+				{
+					return RE::TESForm::LookupByID(a_targetID) != nullptr;
+				}
+
+				inline void Dispatch(RE::FormID a_targetID, PassFilterFunc a_callback, Args... a_args)
+				{
 					RE::BSFixedString eventName(this->_eventName);
 
 					if (auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {
-						const auto targetFormID = a_target->GetFormID();
-						if (auto it = this->_regs.find(targetFormID); it != this->_regs.end()) {
+						if (auto it = this->_regs.find(a_targetID); it != this->_regs.end()) {
 							for (auto& [eventFilter, handles] : it->second) {
 								if (a_callback(eventFilter.first, eventFilter.second)) {
 									for (auto& handle : handles) {
@@ -121,23 +163,10 @@ namespace SKSE
 					}
 				}
 
-				inline void QueueEvent(RE::TESObjectREFR* a_target, PassFilterFunc a_callback, Args... a_args)
-				{
-					std::tuple args(VMArg(std::forward<Args>(a_args))...);
-					auto       task = GetTaskInterface();
-					assert(task);
-					if (task) {
-						task->AddTask([a_target, a_callback, args, this]() mutable {
-							SendEvent_Tuple(a_target, a_callback, std::move(args), index_sequence_for_tuple<decltype(args)>{});
-						});
-					}
-				}
-
-			private:
 				template <class Tuple, std::size_t... I>
-				inline void SendEvent_Tuple(RE::TESObjectREFR* a_target, PassFilterFunc a_callback, Tuple&& a_tuple, std::index_sequence<I...>)
+				inline void Dispatch_Tuple(RE::FormID a_targetID, PassFilterFunc a_callback, Tuple&& a_tuple, std::index_sequence<I...>)
 				{
-					SendEvent(a_target, a_callback, std::get<I>(std::forward<Tuple>(a_tuple)).Unpack()...);
+					Dispatch(a_targetID, a_callback, std::get<I>(std::forward<Tuple>(a_tuple)).Unpack()...);
 				}
 			};
 
@@ -163,11 +192,52 @@ namespace SKSE
 
 				inline void SendEvent(const RE::TESObjectREFR* a_target, PassFilterFunc a_callback)
 				{
+					assert(a_target);
+					if (a_target) {
+						Dispatch(a_target->GetFormID(), std::move(a_callback));
+					}
+				}
+
+				inline void QueueEvent(RE::TESObjectREFR* a_target, PassFilterFunc a_callback)
+				{
+					assert(a_target);
+					if (!a_target) {
+						return;
+					}
+
+					auto task = GetTaskInterface();
+					assert(task);
+					if (task) {
+						// Dispatch is keyed by FormID, so the queued task only needs the ID. Holding a
+						// RE::NiPointer<RE::TESObjectREFR> here would pin BSHandleRefObject::_refCount,
+						// which has only 10 usable bits before it carries into kHandleValid (1 << 10)
+						// and the handle index kept in bits 11..31.
+						const auto targetID = a_target->GetFormID();
+						task->AddTask([targetID, a_callback, this]() {
+							if (IsTargetLoaded(targetID)) {
+								Dispatch(targetID, std::move(a_callback));
+							}
+						});
+					}
+				}
+
+			private:
+				// The queued task holds only a FormID, so confirm the target is still in the form
+				// map before dispatching instead of sending to a reference that has since unloaded.
+				// Uses the untyped lookup on purpose: the typed overload instantiates
+				// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
+				// depend on consumers including it.
+				[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
+				{
+					return RE::TESForm::LookupByID(a_targetID) != nullptr;
+				}
+
+				inline void Dispatch(RE::FormID a_targetID, PassFilterFunc a_callback)
+				{
 					RE::BSFixedString eventName(this->_eventName);
 
 					if (auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {
-						const auto targetFormID = a_target->GetFormID();
-						if (auto it = this->_regs.find(targetFormID); it != this->_regs.end()) {
+						if (auto it = this->_regs.find(a_targetID); it != this->_regs.end()) {
 							for (auto& [eventFilter, handles] : it->second) {
 								if (a_callback(eventFilter.first, eventFilter.second)) {
 									for (auto& handle : handles) {
@@ -178,15 +248,6 @@ namespace SKSE
 							}
 						}
 					}
-				}
-
-				inline void QueueEvent(RE::TESObjectREFR* a_target, PassFilterFunc a_callback)
-				{
-					auto task = GetTaskInterface();
-					assert(task);
-					task->AddTask([a_target, a_callback, this]() {
-						SendEvent(a_target, std::move(a_callback));
-					});
 				}
 			};
 		};
