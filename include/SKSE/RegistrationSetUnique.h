@@ -109,12 +109,21 @@ namespace SKSE
 					// and the handle index kept in bits 11..31.
 					const auto targetID = a_target->GetFormID();
 					task->AddTask([targetID, args, this]() mutable {
-						Dispatch_Tuple(targetID, std::move(args), index_sequence_for_tuple<decltype(args)>{});
+						if (IsTargetLoaded(targetID)) {
+							Dispatch_Tuple(targetID, std::move(args), index_sequence_for_tuple<decltype(args)>{});
+						}
 					});
 				}
 			}
 
 		private:
+			// The queued task holds only a FormID, so confirm the target is still in the form
+			// map before dispatching instead of sending to a reference that has since unloaded.
+			[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
+			{
+				return RE::TESForm::LookupByID<RE::TESObjectREFR>(a_targetID) != nullptr;
+			}
+
 			inline void Dispatch(RE::FormID a_targetID, Args... a_args)
 			{
 				RE::BSFixedString eventName(_eventName);
@@ -185,12 +194,21 @@ namespace SKSE
 					// and the handle index kept in bits 11..31.
 					const auto targetID = a_target->GetFormID();
 					task->AddTask([targetID, this]() {
-						Dispatch(targetID);
+						if (IsTargetLoaded(targetID)) {
+							Dispatch(targetID);
+						}
 					});
 				}
 			}
 
 		private:
+			// The queued task holds only a FormID, so confirm the target is still in the form
+			// map before dispatching instead of sending to a reference that has since unloaded.
+			[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
+			{
+				return RE::TESForm::LookupByID<RE::TESObjectREFR>(a_targetID) != nullptr;
+			}
+
 			inline void Dispatch(RE::FormID a_targetID)
 			{
 				RE::BSFixedString eventName(_eventName);
