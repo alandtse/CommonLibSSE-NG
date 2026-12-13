@@ -103,13 +103,9 @@ namespace SKSE
 				auto       task = GetTaskInterface();
 				assert(task);
 				if (task) {
-					// Dispatch is keyed by FormID, so the queued task only needs the ID. Holding a
-					// RE::NiPointer<RE::TESObjectREFR> here would pin BSHandleRefObject::_refCount,
-					// which has only 10 usable bits before it carries into kHandleValid (1 << 10)
-					// and the handle index kept in bits 11..31.
 					const auto targetID = a_target->GetFormID();
 					task->AddTask([targetID, args, this]() mutable {
-						if (IsTargetLoaded(targetID)) {
+						if (IsFormLoaded(targetID)) {
 							Dispatch_Tuple(targetID, std::move(args), index_sequence_for_tuple<decltype(args)>{});
 						}
 					});
@@ -117,16 +113,6 @@ namespace SKSE
 			}
 
 		private:
-			// The queued task holds only a FormID, so confirm the target is still in the form
-			// map before dispatching instead of sending to a reference that has since unloaded.
-			// Uses the untyped lookup on purpose: the typed overload instantiates
-			// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
-			// depend on consumers including it.
-			[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
-			{
-				return RE::TESForm::LookupByID(a_targetID) != nullptr;
-			}
-
 			inline void Dispatch(RE::FormID a_targetID, Args... a_args)
 			{
 				RE::BSFixedString eventName(_eventName);
@@ -191,13 +177,9 @@ namespace SKSE
 				auto task = GetTaskInterface();
 				assert(task);
 				if (task) {
-					// Dispatch is keyed by FormID, so the queued task only needs the ID. Holding a
-					// RE::NiPointer<RE::TESObjectREFR> here would pin BSHandleRefObject::_refCount,
-					// which has only 10 usable bits before it carries into kHandleValid (1 << 10)
-					// and the handle index kept in bits 11..31.
 					const auto targetID = a_target->GetFormID();
 					task->AddTask([targetID, this]() {
-						if (IsTargetLoaded(targetID)) {
+						if (IsFormLoaded(targetID)) {
 							Dispatch(targetID);
 						}
 					});
@@ -205,16 +187,6 @@ namespace SKSE
 			}
 
 		private:
-			// The queued task holds only a FormID, so confirm the target is still in the form
-			// map before dispatching instead of sending to a reference that has since unloaded.
-			// Uses the untyped lookup on purpose: the typed overload instantiates
-			// TESForm::As<T>, whose definition lives in FormTraits.h, and this header must not
-			// depend on consumers including it.
-			[[nodiscard]] static bool IsTargetLoaded(RE::FormID a_targetID)
-			{
-				return RE::TESForm::LookupByID(a_targetID) != nullptr;
-			}
-
 			inline void Dispatch(RE::FormID a_targetID)
 			{
 				RE::BSFixedString eventName(_eventName);

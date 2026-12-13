@@ -8,6 +8,13 @@ namespace SKSE
 {
 	namespace Impl
 	{
+		// QueueEvent tasks hold only a FormID; this skips dispatch when the target has since unloaded.
+		// Untyped lookup on purpose: the typed overload needs FormTraits.h.
+		[[nodiscard]] inline bool IsFormLoaded(RE::FormID a_formID)
+		{
+			return RE::TESForm::LookupByID(a_formID) != nullptr;
+		}
+
 		template <class T>
 		using is_object_pointer = std::is_convertible<std::decay_t<T>, const RE::TESObjectREFR*>;
 
