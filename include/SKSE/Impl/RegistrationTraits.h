@@ -8,8 +8,15 @@ namespace SKSE
 {
 	namespace Impl
 	{
+		// QueueEvent tasks hold only a FormID; this skips dispatch when the target has since unloaded.
+		// Untyped lookup on purpose: the typed overload needs FormTraits.h.
+		[[nodiscard]] inline bool IsFormLoaded(RE::FormID a_formID)
+		{
+			return RE::TESForm::LookupByID(a_formID) != nullptr;
+		}
+
 		template <class T>
-		using is_object_pointer = std::is_convertible<std::decay_t<T>, RE::TESObjectREFR*>;
+		using is_object_pointer = std::is_convertible<std::decay_t<T>, const RE::TESObjectREFR*>;
 
 		template <class T>
 		inline constexpr bool is_object_pointer_v = is_object_pointer<T>::value;
@@ -21,7 +28,7 @@ namespace SKSE
 		inline constexpr bool is_not_object_pointer_v = is_not_object_pointer<T>::value;
 
 		template <class T>
-		using is_form_pointer = std::is_convertible<std::decay_t<T>, RE::TESForm*>;
+		using is_form_pointer = std::is_convertible<std::decay_t<T>, const RE::TESForm*>;
 
 		template <class T>
 		inline constexpr bool is_form_pointer_v = is_form_pointer<T>::value;
@@ -123,6 +130,7 @@ namespace SKSE
 		{
 		public:
 			using value_type = std::decay_t<T>;
+			using object_type = std::remove_const_t<std::remove_pointer_t<value_type>>;
 
 			VMArg() :
 				_object(nullptr)
@@ -140,7 +148,7 @@ namespace SKSE
 			template <class U, std::enable_if_t<std::is_same_v<std::decay_t<U>, value_type>, int> = 0>
 			void Pack(U&& a_arg)
 			{
-				_object.reset(a_arg);
+				_object.reset(const_cast<object_type*>(a_arg));
 			}
 
 			value_type Unpack()
@@ -149,7 +157,7 @@ namespace SKSE
 			}
 
 		private:
-			RE::NiPointer<std::remove_pointer_t<value_type>> _object;
+			RE::NiPointer<object_type> _object;
 		};
 
 		template <class T>
