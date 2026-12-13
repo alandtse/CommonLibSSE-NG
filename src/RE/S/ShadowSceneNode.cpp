@@ -54,6 +54,20 @@ namespace RE
 		return nullptr;
 	}
 
+	void ShadowSceneNode::ProcessQueuedLights(BSGeometryListCullingProcess* a_cullingProcess)
+	{
+		using func_t = decltype(&ShadowSceneNode::ProcessQueuedLights);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(99701, 106335) };
+		func(this, a_cullingProcess);
+	}
+
+	void ShadowSceneNode::PurgeStaleLights(BSTArray<NiPointer<BSLight>>& a_lights, BSGeometryListCullingProcess* a_cullingProcess)
+	{
+		using func_t = decltype(&ShadowSceneNode::PurgeStaleLights);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(99746, 106392) };
+		func(this, a_lights, a_cullingProcess);
+	}
+
 	void ShadowSceneNode::RemoveAllLights()
 	{
 		using func_t = decltype(&ShadowSceneNode::RemoveAllLights);
@@ -75,10 +89,24 @@ namespace RE
 		func(this, a_light);
 	}
 
+	void ShadowSceneNode::RemoveLightAssociations(void* a_root)
+	{
+		using func_t = decltype(&ShadowSceneNode::RemoveLightAssociations);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(99702, 106336) };
+		func(this, a_root);
+	}
+
 	void ShadowSceneNode::SetPortalGraph(BSPortalGraph* a_graph)
 	{
 		using func_t = decltype(&ShadowSceneNode::SetPortalGraph);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(99741, 106385) };
 		func(this, a_graph);
+	}
+
+	void ShadowSceneNode::UnlinkLight(const NiPointer<BSLight>& a_light)
+	{
+		using func_t = decltype(&ShadowSceneNode::UnlinkLight);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(99699, 106333) };
+		func(this, a_light);
 	}
 }

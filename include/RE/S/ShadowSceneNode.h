@@ -9,6 +9,7 @@
 namespace RE
 {
 	class BSCullingProcess;
+	class BSGeometryListCullingProcess;
 	class BSCompoundFrustum;
 	class BSLight;
 	class BSFogProperty;
@@ -151,6 +152,11 @@ namespace RE
 		void               RemoveLight(const NiPointer<BSLight>& a_light);
 		BSCompoundFrustum* BuildSharedCompoundFrustum(BSCullingProcess* a_cullingProcess, BSPortal* a_portal);
 		void               SetPortalGraph(BSPortalGraph* a_graph);  // called from ResetCellGrid on cell transition
+		/// Erases the light from activeLights or activeShadowLights without calling BSLight::ClearGeometryList.
+		void UnlinkLight(const NiPointer<BSLight>& a_light);
+		void ProcessQueuedLights(BSGeometryListCullingProcess* a_cullingProcess);
+		void RemoveLightAssociations(void* a_root);
+		void PurgeStaleLights(BSTArray<NiPointer<BSLight>>& a_lights, BSGeometryListCullingProcess* a_cullingProcess);
 
 		// members
 #ifndef SKYRIM_CROSS_VR
