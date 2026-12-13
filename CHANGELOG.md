@@ -1,3 +1,15 @@
+## [20.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.0.0...v20.1.0) (2026-12-13)
+
+### Features
+
+* add HavokHitJob, HavokHitJobs, VRMeleeData ([#630](https://github.com/alandtse/CommonLibSSE-NG/issues/630)) ([a2167a1](https://github.com/alandtse/CommonLibSSE-NG/commit/a2167a146c15223aa2b4f263ce7eab2e2c6a7bb4))
+* add ShadowSceneNode light removal funcs ([#631](https://github.com/alandtse/CommonLibSSE-NG/issues/631)) ([de56ef9](https://github.com/alandtse/CommonLibSSE-NG/commit/de56ef97d19c6c9efec47c0c1309f099e7e71aa3))
+
+### Bug Fixes
+
+* **camera:** fix FreeCameraState and NiCamera VR ([#633](https://github.com/alandtse/CommonLibSSE-NG/issues/633)) ([eb953ae](https://github.com/alandtse/CommonLibSSE-NG/commit/eb953aee6a9cecdcb1816f2b900e1cb660395ef8))
+* **registration:** queue unique events by FormID ([#632](https://github.com/alandtse/CommonLibSSE-NG/issues/632)) ([1db7126](https://github.com/alandtse/CommonLibSSE-NG/commit/1db7126344c7d6d1d6c422a734020061148f4cfb))
+
 ## [20.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v19.0.0...v20.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
