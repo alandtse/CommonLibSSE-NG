@@ -259,6 +259,15 @@ namespace RE
 	};
 }
 
+template <class CharT>
+struct std::hash<RE::detail::BSFixedString<CharT>>
+{
+	[[nodiscard]] std::size_t operator()(const RE::detail::BSFixedString<CharT>& a_key) const noexcept
+	{
+		return std::hash<const void*>()(a_key.underlying());
+	}
+};
+
 #ifdef FMT_VERSION
 template <>
 struct fmt::formatter<RE::BSFixedString>
