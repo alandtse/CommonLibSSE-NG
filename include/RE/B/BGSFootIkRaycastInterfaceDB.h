@@ -1,6 +1,6 @@
 #pragma once
 
-#include "RE/H/hkArray.h"
+#include "RE/B/BSTArray.h"
 
 namespace RE
 {
@@ -31,9 +31,10 @@ namespace RE
 		static_assert(offsetof(CachedRaycastData, isSupported) == 0x30);
 
 		// members
-		void*                      vtbl;         // 00
-		std::uint8_t               unk08[0x38];  // 08
-		hkArray<CachedRaycastData> raycastData;  // 40
+		void*                       vtbl;         // 00
+		std::uint8_t                unk08[0x38];  // 08
+		BSTArray<CachedRaycastData> raycastData;  // 40
 	};
 	static_assert(offsetof(BGSFootIkRaycastInterfaceDB, raycastData) == 0x40);
+	static_assert(sizeof(BGSFootIkRaycastInterfaceDB) == 0x58);
 }
