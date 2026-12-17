@@ -1,3 +1,9 @@
+## [20.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.2.0...v20.3.0) (2026-12-17)
+
+### Features
+
+* std hashing for BSFixedString ([#635](https://github.com/alandtse/CommonLibSSE-NG/issues/635)) ([739ea7d](https://github.com/alandtse/CommonLibSSE-NG/commit/739ea7d03fb4dd449d4f5d30693dcc8332672118))
+
 ## [20.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.1.0...v20.2.0) (2026-12-17)
 
 ### Features
