@@ -1,3 +1,9 @@
+## [20.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.1.0...v20.2.0) (2026-12-17)
+
+### Features
+
+* add hazard flags, missing from sync with po3 ([#634](https://github.com/alandtse/CommonLibSSE-NG/issues/634)) ([87c5100](https://github.com/alandtse/CommonLibSSE-NG/commit/87c51006d52df693e19eedcf032005ea4d3f338a))
+
 ## [20.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.0.0...v20.1.0) (2026-12-13)
 
 ### Features
