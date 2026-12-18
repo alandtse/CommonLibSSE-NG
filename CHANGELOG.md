@@ -1,3 +1,13 @@
+## [21.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.3.0...v21.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* BGSFootIkRaycastInterfaceDB::raycastData is now a BSTArray and the class grows from 0x50 to 0x58. Replace any hkArray-specific use (naming the type or its private fields) with the BSTArray equivalent and rebuild.
+
+### Bug Fixes
+
+* correct raycast DB array and Hazard flags ([#637](https://github.com/alandtse/CommonLibSSE-NG/issues/637)) ([87f478b](https://github.com/alandtse/CommonLibSSE-NG/commit/87f478b75e4303dcf72f24a412140a362f18ea1c))
+
 ## [20.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.2.0...v20.3.0) (2026-12-17)
 
 ### Features
