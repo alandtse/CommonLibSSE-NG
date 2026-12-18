@@ -24,7 +24,9 @@ namespace RE
 		{
 			kNone = 0,
 			kShuttingDown = 1 << 0,
-			kExpired = 1 << 1
+			kExpired = 1 << 1,
+			kInit3DDone = 1 << 2,
+			kRemovalQueued = 1 << 3
 		};
 
 		struct RecordFlags
