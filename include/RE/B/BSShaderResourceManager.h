@@ -41,7 +41,7 @@ namespace RE
 		virtual void Unk_18();                                                                                                 // 18
 		virtual void Unk_19();                                                                                                 // 19
 		virtual void CreateSourceTextureRendererData(NiSourceTexture* a_texture);                                              // 1A
-		virtual void Unk_1B();                                                                                                 // 1B
+		virtual void AddRefTexture(BSGraphics::Texture* a_texture);                                                            // 1B
 		virtual void ReleaseTexture(BSGraphics::Texture* a_texture);                                                           // 1C
 		virtual void GetSourceTextureDimensions(NiSourceTexture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height);  // 1D
 	};

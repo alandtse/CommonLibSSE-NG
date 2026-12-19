@@ -301,6 +301,15 @@ namespace RE
 			[[nodiscard]] NiTexture::RendererData* CreateRenderTexture(std::uint32_t a_width, std::uint32_t a_height);
 			void                                   SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, TextureFileFormat a_textureFileFormat);
 
+			/** @brief Atomically increments the texture's reference count. */
+			void AddRefTexture(Texture* a_texture);
+
+			/** @brief Decrements the reference count and frees the texture and its views at zero. */
+			void ReleaseTexture(Texture* a_texture);
+
+			/** @brief Reads the texture's dimensions through its shader resource view; leaves the outputs untouched if it has none. */
+			void GetTextureDimensions(Texture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height);
+
 			/**
 			 * @brief Creates a renderer texture from a DDS stream, as used by NiSourceTexture loading.
 			 * @param a_stream Stream positioned at a DDS file.

@@ -40,6 +40,27 @@ namespace RE
 			return func(this, a_width, a_height);
 		}
 
+		void Renderer::AddRefTexture(Texture* a_texture)
+		{
+			using func_t = decltype(&Renderer::AddRefTexture);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(530715, 77321) };
+			func(this, a_texture);
+		}
+
+		void Renderer::ReleaseTexture(Texture* a_texture)
+		{
+			using func_t = decltype(&Renderer::ReleaseTexture);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75527, 77322) };
+			func(this, a_texture);
+		}
+
+		void Renderer::GetTextureDimensions(Texture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height)
+		{
+			using func_t = decltype(&Renderer::GetTextureDimensions);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75528, 77323) };
+			func(this, a_texture, a_width, a_height);
+		}
+
 		Texture* Renderer::CreateTextureFromStream(BSResourceNiBinaryStream* a_stream)
 		{
 			using func_t = decltype(&Renderer::CreateTextureFromStream);
