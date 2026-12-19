@@ -38,12 +38,12 @@ namespace RE
 		return UI_MESSAGE_RESULTS::kHandled;
 	}
 
-	void IMenu::AdvanceMovie(float, std::uint32_t a_currentTime)
+	void IMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
 	{
 		if (uiMovie) {
 			const GFxValue currentTime(static_cast<double>(a_currentTime));
 			uiMovie->SetVariable("CurrentTime", currentTime, GFxMovie::SetVarType::kNormal);
-			uiMovie->Advance(static_cast<float>(currentTime.GetNumber()));
+			uiMovie->Advance(a_interval);
 		}
 	}
 
