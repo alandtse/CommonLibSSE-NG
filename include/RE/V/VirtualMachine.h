@@ -99,13 +99,13 @@ namespace RE
 				void SetCallableFromTasklets2(const char* a_className, const char* a_fnName, bool a_callable) override;                                                     // 1A - { SetCallableFromTasklets1(a_className, 0, a_fnName, a_callable); }
 				// This is where the vtable differs between AE/SE and VR.
 #if defined(EXCLUSIVE_SKYRIM_VR)
-				void* New_1B(std::uint64_t a_unk1, std::uint64_t a_unk2, std::uint64_t a_unk3) = 0;
+				void ForEachBoundObjectVR(VMHandle a_handle, std::function<BSContainer::ForEachResult(Object*, bool)> a_functor) override = 0;  // VR 1B
 #endif
 #ifndef SKYRIM_CROSS_VR
 				void ForEachBoundObject(VMHandle a_handle, IForEachScriptObjectFunctor* a_functor) override;  // 1B, 1C
 #endif
 #if defined(EXCLUSIVE_SKYRIM_VR)
-				void* New_1D(std::uint64_t a_unk1, std::uint64_t a_unk2, std::uint64_t a_unk3) = 0;
+				bool ObjectHasMemberMethod(Object* a_object, const BSFixedString& a_fnName) override = 0;  // VR 1D
 #endif
 #ifndef SKYRIM_CROSS_VR
 				bool                       FindBoundObject(VMHandle a_handle, const char* a_className, BSTSmartPointer<Object>& a_result) const override;                                                                                   // 1C
