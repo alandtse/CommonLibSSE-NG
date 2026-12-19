@@ -299,6 +299,7 @@
 #include "RE/B/BSExtraData.h"
 #include "RE/B/BSFaceGenAnimationData.h"
 #include "RE/B/BSFaceGenBaseMorphExtraData.h"
+#include "RE/B/BSFaceGenDB.h"
 #include "RE/B/BSFaceGenKeyframe.h"
 #include "RE/B/BSFaceGenKeyframeMultiple.h"
 #include "RE/B/BSFaceGenManager.h"

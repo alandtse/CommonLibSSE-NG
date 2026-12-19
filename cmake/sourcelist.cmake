@@ -297,6 +297,7 @@ set(SOURCES
 	include/RE/B/BSExtraData.h
 	include/RE/B/BSFaceGenAnimationData.h
 	include/RE/B/BSFaceGenBaseMorphExtraData.h
+	include/RE/B/BSFaceGenDB.h
 	include/RE/B/BSFaceGenKeyframe.h
 	include/RE/B/BSFaceGenKeyframeMultiple.h
 	include/RE/B/BSFaceGenManager.h
@@ -2512,6 +2513,7 @@ set(SOURCES
 	src/RE/B/BSEffectShaderData.cpp
 	src/RE/B/BSExtraData.cpp
 	src/RE/B/BSFaceGenAnimationData.cpp
+	src/RE/B/BSFaceGenDB.cpp
 	src/RE/B/BSFaceGenKeyframeMultiple.cpp
 	src/RE/B/BSFaceGenNiNode.cpp
 	src/RE/B/BSFadeNode.cpp
