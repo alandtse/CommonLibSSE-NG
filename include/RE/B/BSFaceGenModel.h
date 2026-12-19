@@ -1,12 +1,12 @@
 #pragma once
 
+#include "RE/B/BSFaceGenMorphData.h"
 #include "RE/B/BSTSmartPointer.h"
 #include "RE/N/NiRefObject.h"
 #include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
-	class BSFaceGenMorphData;
 	class BSFaceGenNiNode;
 	class BSTriShape;
 
