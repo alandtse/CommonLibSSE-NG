@@ -1,3 +1,14 @@
+## [21.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.0.0...v21.1.0) (2026-12-19)
+
+### Features
+
+* **objecttypeinfo:** add spans and lookups ([#640](https://github.com/alandtse/CommonLibSSE-NG/issues/640)) ([eb109d5](https://github.com/alandtse/CommonLibSSE-NG/commit/eb109d5b89d581fce5eed15b92a6d52ddbed403f))
+
+### Bug Fixes
+
+* declare IsValidLight on BSShaderProperty ([#638](https://github.com/alandtse/CommonLibSSE-NG/issues/638)) ([8df2dff](https://github.com/alandtse/CommonLibSSE-NG/commit/8df2dff013033a43022bc8eb2198adb4ad3df4e3))
+* pass frame interval to menu Advance ([#644](https://github.com/alandtse/CommonLibSSE-NG/issues/644)) ([ad8a008](https://github.com/alandtse/CommonLibSSE-NG/commit/ad8a008073e473335084a5b351cb7f35b0ed4939)), closes [#639](https://github.com/alandtse/CommonLibSSE-NG/issues/639)
+
 ## [21.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.3.0...v21.0.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES
