@@ -606,7 +606,7 @@ namespace RE
 		template <class... Args>
 		inline reference emplace_back(Args&&... a_args)
 		{
-			if constexpr (std::is_move_constructible_v<value_type>) {
+			if constexpr (kStageBeforeRelocating<Args...>) {
 				if (size() == capacity()) {
 					// a_args may refer to an element that growing frees or overwrites
 					value_type temp(std::forward<Args>(a_args)...);
@@ -639,13 +639,9 @@ namespace RE
 				return emplace_back(std::forward<Args>(a_args)...);
 			}
 
-			// staging must not add a throw after the shift that direct construction could not
-			constexpr bool kStage = std::is_nothrow_move_constructible_v<value_type> ||
-			                        (std::is_move_constructible_v<value_type> && !std::is_nothrow_constructible_v<value_type, Args...>);
-
 			// a_args may refer to an element that the shift below moves
-			[[maybe_unused]] std::conditional_t<kStage, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
-			if constexpr (kStage) {
+			[[maybe_unused]] std::conditional_t<kStageBeforeRelocating<Args...>, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
+			if constexpr (kStageBeforeRelocating<Args...>) {
 				temp.emplace(std::forward<Args>(a_args)...);
 			}
 
@@ -667,7 +663,7 @@ namespace RE
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
 			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
-			if constexpr (kStage) {
+			if constexpr (kStageBeforeRelocating<Args...>) {
 				std::construct_at(newData + headPartToCopy, std::move(*temp));
 			} else {
 				std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
@@ -709,6 +705,12 @@ namespace RE
 	private:
 		static constexpr size_type DF_CAP = 4;           // beth default
 		static constexpr float     GROWTH_FACTOR = 2.0;  // not part of native type
+
+		// staging must not add a throw that direct construction could not
+		template <class... Args>
+		static constexpr bool kStageBeforeRelocating =
+			std::is_nothrow_move_constructible_v<value_type> ||
+			(std::is_move_constructible_v<value_type> && !std::is_nothrow_constructible_v<value_type, Args...>);
 
 		[[nodiscard]] static constexpr size_type inline_capacity() noexcept
 		{

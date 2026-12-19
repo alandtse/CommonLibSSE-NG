@@ -12,6 +12,7 @@ namespace
 	{
 		ThrowsOnMove() = default;
 		explicit ThrowsOnMove(int) noexcept {}
+		explicit ThrowsOnMove(const char*) { throw 0; }
 		ThrowsOnMove(ThrowsOnMove&&) { throw 0; }
 	};
 
@@ -67,11 +68,21 @@ TEST_CASE("BSTArray/InsertingAnElementOfTheSameArray", "[unit]")
 	}
 }
 
-TEST_CASE("BSTArray/ThrowingMoveLeavesSizeUnchanged", "[unit]")
+TEST_CASE("BSTArray/EmplaceBackWithThrowingTypes", "[unit]")
 {
 	RE::BSTArray<ThrowsOnMove> array;
 
-	CHECK_THROWS(array.emplace_back(1));
+	SECTION("a throwing move is not needed to append")
+	{
+		CHECK_NOTHROW(array.emplace_back(1));
 
-	CHECK(array.empty());
+		CHECK(array.size() == 1);
+	}
+
+	SECTION("a throwing constructor leaves the size unchanged")
+	{
+		CHECK_THROWS(array.emplace_back(""));
+
+		CHECK(array.empty());
+	}
 }
