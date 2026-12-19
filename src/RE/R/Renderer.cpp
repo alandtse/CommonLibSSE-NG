@@ -40,6 +40,27 @@ namespace RE
 			return func(this, a_width, a_height);
 		}
 
+		Texture* Renderer::CreateTextureFromStream(BSResourceNiBinaryStream* a_stream)
+		{
+			using func_t = decltype(&Renderer::CreateTextureFromStream);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75509, 77301) };
+			return func(a_stream);
+		}
+
+		std::int32_t Renderer::LoadTextureFromStream(REX::W32::ID3D11Device* a_device, BSResourceNiBinaryStream* a_stream, Texture** a_texture, DDSInfo* a_ddsInfo, std::uint32_t a_param5, std::uint32_t a_param6)
+		{
+			using func_t = decltype(&Renderer::LoadTextureFromStream);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75721, 77533) };
+			return func(a_device, a_stream, a_texture, a_ddsInfo, a_param5, a_param6);
+		}
+
+		std::int32_t Renderer::CreateTextureFromDDS(REX::W32::ID3D11Device* a_device, DDSInfo::DDS_HEADER* a_header, void* a_bitData, std::uint64_t a_bitSize, Texture** a_texture, std::uint64_t a_param6, std::int32_t a_param7)
+		{
+			using func_t = decltype(&Renderer::CreateTextureFromDDS);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75725, 77539) };
+			return func(a_device, a_header, a_bitData, a_bitSize, a_texture, a_param6, a_param7);
+		}
+
 		void Renderer::SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, BSGraphics::TextureFileFormat a_textureFileFormat)
 		{
 			using func_t = decltype(&Renderer::SaveRenderTargetToFile);
