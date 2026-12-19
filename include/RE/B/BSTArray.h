@@ -619,10 +619,9 @@ namespace RE
 				grow_capacity();
 			}
 
+			auto* elem = std::construct_at(data() + size(), std::forward<Args>(a_args)...);
 			set_size(size() + 1);
-			auto& elem = back();
-			std::construct_at(std::addressof(elem), std::forward<Args>(a_args)...);
-			return elem;
+			return *elem;
 		}
 
 		inline void insert(const_iterator position, const value_type& a_value) { emplace(position, a_value); }
