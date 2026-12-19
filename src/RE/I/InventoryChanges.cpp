@@ -105,6 +105,13 @@ namespace RE
 		return func(this, a_ref, a_item, a_count, a_reason, a_extraDataList, a_moveToRef, a_dropLoc, a_dropRef);
 	}
 
+	void InventoryChanges::RemoveStolenItems(TESObjectREFR* a_holder, TESObjectREFR* a_moveToRef, TESForm* a_owner, bool a_arg5, bool a_showMessage)
+	{
+		using func_t = decltype(&InventoryChanges::RemoveStolenItems);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(15880, 16120) };
+		return func(this, a_holder, a_moveToRef, a_owner, a_arg5, a_showMessage);
+	}
+
 	void InventoryChanges::RemoveAllItems(TESObjectREFR* a_ref, TESObjectREFR* a_moveToRef, bool a_stealing, bool a_keepOwnership, bool a_arg6)
 	{
 		using func_t = decltype(&InventoryChanges::RemoveAllItems);

@@ -875,6 +875,7 @@ namespace RE
 		bool                                   CenterOnCell(TESObjectCELL* a_cell);
 		bool                                   CheckCast(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason& a_reason);
 		void                                   CheckPoisonWeapon(AlchemyItem* a_poison);
+		void                                   ClearCurrentPrisonFaction();
 		void                                   DestroyMouseSprings();
 		void                                   DestroyMouseSpringsVR(VR_DEVICE a_device);
 		void                                   EndGrabObject();
