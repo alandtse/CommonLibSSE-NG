@@ -611,8 +611,9 @@ namespace RE
 					// a_args may refer to an element that growing frees or overwrites
 					value_type temp(std::forward<Args>(a_args)...);
 					grow_capacity();
+					auto* elem = std::construct_at(data() + size(), std::move(temp));
 					set_size(size() + 1);
-					return *std::construct_at(std::addressof(back()), std::move(temp));
+					return *elem;
 				}
 			} else if (size() == capacity()) {
 				grow_capacity();
@@ -639,9 +640,13 @@ namespace RE
 				return emplace_back(std::forward<Args>(a_args)...);
 			}
 
+			// staging must not add a throw after the shift that direct construction could not
+			constexpr bool kStage = std::is_nothrow_move_constructible_v<value_type> ||
+			                        (std::is_move_constructible_v<value_type> && !std::is_nothrow_constructible_v<value_type, Args...>);
+
 			// a_args may refer to an element that the shift below moves
-			[[maybe_unused]] std::conditional_t<std::is_move_constructible_v<value_type>, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
-			if constexpr (std::is_move_constructible_v<value_type>) {
+			[[maybe_unused]] std::conditional_t<kStage, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
+			if constexpr (kStage) {
 				temp.emplace(std::forward<Args>(a_args)...);
 			}
 
@@ -663,7 +668,7 @@ namespace RE
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
 			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
-			if constexpr (std::is_move_constructible_v<value_type>) {
+			if constexpr (kStage) {
 				std::construct_at(newData + headPartToCopy, std::move(*temp));
 			} else {
 				std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);

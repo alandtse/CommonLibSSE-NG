@@ -8,6 +8,13 @@ namespace
 {
 	using Array = RE::BSTSmallArray<int, 16>;
 
+	struct ThrowsOnMove
+	{
+		ThrowsOnMove() = default;
+		explicit ThrowsOnMove(int) noexcept {}
+		ThrowsOnMove(ThrowsOnMove&&) { throw 0; }
+	};
+
 	[[nodiscard]] std::vector<int> Values(const Array& a_array)
 	{
 		return { a_array.begin(), a_array.end() };
@@ -58,4 +65,13 @@ TEST_CASE("BSTArray/InsertingAnElementOfTheSameArray", "[unit]")
 		REQUIRE(array.size() == size + 1);
 		CHECK(array.back() == 1);
 	}
+}
+
+TEST_CASE("BSTArray/ThrowingMoveLeavesSizeUnchanged", "[unit]")
+{
+	RE::BSTArray<ThrowsOnMove> array;
+
+	CHECK_THROWS(array.emplace_back(1));
+
+	CHECK(array.empty());
 }
