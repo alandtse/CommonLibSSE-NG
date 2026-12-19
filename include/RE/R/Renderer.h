@@ -4,6 +4,7 @@
 
 #include "RE/B/BSShader.h"
 #include "RE/B/BSShaderRenderTargets.h"
+#include "RE/N/NiSourceTexture.h"
 #include "RE/N/NiTexture.h"
 #include "RE/R/RenderTargetData.h"
 #include "RE/R/RenderTargetProperties.h"
@@ -18,6 +19,7 @@
 namespace RE
 {
 	class BSShaderAccumulator;
+	class BSResourceNiBinaryStream;
 	class NiCamera;
 
 	namespace BSGraphics
@@ -298,6 +300,37 @@ namespace RE
 
 			[[nodiscard]] NiTexture::RendererData* CreateRenderTexture(std::uint32_t a_width, std::uint32_t a_height);
 			void                                   SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, TextureFileFormat a_textureFileFormat);
+
+			/** @brief Atomically increments the texture's reference count. */
+			void AddRefTexture(Texture* a_texture);
+
+			/** @brief Decrements the reference count and frees the texture and its views at zero. */
+			void ReleaseTexture(Texture* a_texture);
+
+			/** @brief Reads the texture's dimensions through its shader resource view; leaves the outputs untouched if it has none. */
+			void GetTextureDimensions(Texture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height);
+
+			/**
+			 * @brief Creates a renderer texture from a DDS stream, as used by NiSourceTexture loading.
+			 * @param a_stream Stream positioned at a DDS file.
+			 * @return The new texture with a reference count of 1. SE and VR do not check for a failed load and crash in the engine; only AE returns nullptr.
+			 */
+			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream);
+
+			/**
+			 * @brief Reads a whole DDS file from a stream, validates its header and creates the texture.
+			 * @param a_ddsInfo Required out-parameter; the header is written through it without a null check.
+			 * @return HRESULT; a non-DDS magic number fails before any D3D call.
+			 */
+			static std::int32_t LoadTextureFromStream(REX::W32::ID3D11Device* a_device, BSResourceNiBinaryStream* a_stream, Texture** a_texture, DDSInfo* a_ddsInfo, std::uint32_t a_param5, std::uint32_t a_param6);
+
+			/**
+			 * @brief Creates a texture from DDS pixel data already in memory.
+			 * @param a_header Header following the DDS magic number.
+			 * @param a_bitData First byte after the header (and DX10 extension, if any).
+			 * @return HRESULT.
+			 */
+			static std::int32_t CreateTextureFromDDS(REX::W32::ID3D11Device* a_device, DDSInfo::DDS_HEADER* a_header, void* a_bitData, std::uint64_t a_bitSize, Texture** a_texture, std::uint64_t a_param6, std::int32_t a_param7);
 
 			static void PrepareVSConstantGroup(ConstantGroupLevel level);
 			static void PreparePSConstantGroup(ConstantGroupLevel level);

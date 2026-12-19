@@ -477,6 +477,7 @@
 #include "RE/B/BSShaderProperty.h"
 #include "RE/B/BSShaderPropertyLightData.h"
 #include "RE/B/BSShaderRenderTargets.h"
+#include "RE/B/BSShaderResourceManager.h"
 #include "RE/B/BSShaderTextureSet.h"
 #include "RE/B/BSShadowDirectionalLight.h"
 #include "RE/B/BSShadowFrustumLight.h"
