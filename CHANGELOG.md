@@ -1,3 +1,20 @@
+## [22.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.1.0...v22.0.0) (2026-12-19)
+
+### ⚠ BREAKING CHANGES
+
+* **vm:** IForEachScriptObjectFunctor::Visit now takes a second parameter, bool a_diskLoaded. Add it to any override of Visit and rebuild.
+
+### Features
+
+* add FaceGen tri morph data types ([#646](https://github.com/alandtse/CommonLibSSE-NG/issues/646)) ([e840025](https://github.com/alandtse/CommonLibSSE-NG/commit/e8400252cd7847d37f1706fbd5ba6f50d28fd4f9))
+* **vm:** RE VR vfuncs and fix script functor ([#642](https://github.com/alandtse/CommonLibSSE-NG/issues/642)) ([484ac0e](https://github.com/alandtse/CommonLibSSE-NG/commit/484ac0ee56653aab2dd3410b95ecf97e218efd88))
+
+### Bug Fixes
+
+* **bstarray:** keep aliased args valid ([#647](https://github.com/alandtse/CommonLibSSE-NG/issues/647)) ([d859c14](https://github.com/alandtse/CommonLibSSE-NG/commit/d859c14d5eef713e3677133d82b5a715b7aa08a9))
+* **bstarray:** Use local capacity for small array ([#643](https://github.com/alandtse/CommonLibSSE-NG/issues/643)) ([41f29b9](https://github.com/alandtse/CommonLibSSE-NG/commit/41f29b96c5ff19733f9b67701280c09aa43098d7))
+* **bstarray:** use memmove to shift in emplace ([#645](https://github.com/alandtse/CommonLibSSE-NG/issues/645)) ([b9ab7d0](https://github.com/alandtse/CommonLibSSE-NG/commit/b9ab7d01479f68d85a05158d4a2d8314a2ef1d5f))
+
 ## [21.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.0.0...v21.1.0) (2026-12-19)
 
 ### Features
