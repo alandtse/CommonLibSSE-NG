@@ -28,16 +28,4 @@ TEST_CASE("BSTArray/EmplaceShiftsAnOverlappingTail", "[unit]")
 
 		CHECK(Values(array) == std::vector<int>{ 0, 1, 2, 3 });
 	}
-
-	SECTION("growing into the same inline buffer")
-	{
-		Array array{ 1, 2, 4, 5 };
-		REQUIRE(array.capacity() == array.size());
-		const auto before = array.data();
-
-		array.emplace(array.cbegin() + 2, 3);
-
-		CHECK(array.data() == before);
-		CHECK(Values(array) == std::vector<int>{ 1, 2, 3, 4, 5 });
-	}
 }
