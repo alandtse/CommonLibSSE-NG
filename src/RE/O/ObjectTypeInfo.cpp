@@ -7,6 +7,8 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class ErrorLogger;
+
 		ObjectTypeInfo::ObjectTypeInfo(const BSFixedString& a_className)
 		{
 			name = a_className;
@@ -42,6 +44,11 @@ namespace RE
 			-> const Func*
 		{
 			return reinterpret_cast<const Func*>((std::uintptr_t)this + memberFunctionOffset);
+		}
+
+		auto ObjectTypeInfo::NamedStateInfo::GetFuncSpan() const -> std::span<const Func>
+		{
+			return { GetFuncIter(), GetNumFuncs() };
 		}
 
 		ObjectTypeInfo::~ObjectTypeInfo()
@@ -93,6 +100,11 @@ namespace RE
 			return reinterpret_cast<const UserFlagInfo*>(data);
 		}
 
+		auto ObjectTypeInfo::GetUserFlagSpan() const -> std::span<const UserFlagInfo>
+		{
+			return { GetUserFlagIter(), GetNumUserFlags() };
+		}
+
 		std::uint32_t ObjectTypeInfo::GetTotalNumVariables() const
 		{
 			auto numVars = GetNumVariables();
@@ -106,6 +118,11 @@ namespace RE
 			-> VariableInfo*
 		{
 			return reinterpret_cast<VariableInfo*>(GetUserFlagIter() + GetNumUserFlags());
+		}
+
+		auto ObjectTypeInfo::GetVariableSpan() const -> std::span<const VariableInfo>
+		{
+			return { GetVariableIter(), GetNumVariables() };
 		}
 
 		auto ObjectTypeInfo::GetVariableIter() const
@@ -126,6 +143,11 @@ namespace RE
 			return reinterpret_cast<const InitialValueInfo*>(GetVariableIter() + GetNumVariables());
 		}
 
+		auto ObjectTypeInfo::GetInitialValueSpan() const -> std::span<const InitialValueInfo>
+		{
+			return { GetInitialValueIter(), GetNumInitalValues() };
+		}
+
 		auto ObjectTypeInfo::GetPropertyIter()
 			-> PropertyInfo*
 		{
@@ -136,6 +158,11 @@ namespace RE
 			-> const PropertyInfo*
 		{
 			return reinterpret_cast<const PropertyInfo*>(GetInitialValueIter() + GetNumInitalValues());
+		}
+
+		auto ObjectTypeInfo::GetPropertySpan() const -> std::span<const PropertyInfo>
+		{
+			return { GetPropertyIter(), GetNumProperties() };
 		}
 
 		auto ObjectTypeInfo::GetGlobalFuncIter()
@@ -150,6 +177,11 @@ namespace RE
 			return reinterpret_cast<const GlobalFuncInfo*>(GetPropertyIter() + GetNumProperties());
 		}
 
+		auto ObjectTypeInfo::GetGlobalFuncSpan() const -> std::span<const GlobalFuncInfo>
+		{
+			return { GetGlobalFuncIter(), GetNumGlobalFuncs() };
+		}
+
 		auto ObjectTypeInfo::GetMemberFuncIter()
 			-> MemberFuncInfo*
 		{
@@ -160,6 +192,11 @@ namespace RE
 			-> const MemberFuncInfo*
 		{
 			return reinterpret_cast<const MemberFuncInfo*>(GetGlobalFuncIter() + GetNumGlobalFuncs());
+		}
+
+		auto ObjectTypeInfo::GetMemberFuncSpan() const -> std::span<const MemberFuncInfo>
+		{
+			return { GetMemberFuncIter(), GetNumMemberFuncs() };
 		}
 
 		auto ObjectTypeInfo::GetNamedStateIter()
@@ -174,6 +211,11 @@ namespace RE
 			return reinterpret_cast<const NamedStateInfo*>(GetMemberFuncIter() + GetNumMemberFuncs());
 		}
 
+		auto ObjectTypeInfo::GetNamedStateSpan() const -> std::span<const NamedStateInfo>
+		{
+			return { GetNamedStateIter(), GetNumNamedStates() };
+		}
+
 		std::uint32_t ObjectTypeInfo::GetPropertyIndex(const BSFixedString& a_name) const
 		{
 			const auto props = GetPropertyIter();
@@ -186,6 +228,86 @@ namespace RE
 				}
 			}
 			return static_cast<std::uint32_t>(-1);
+		}
+
+		void ObjectTypeInfo::LookupMemberVariableName(BSFixedString& a_nameOut, std::uint32_t a_slot)
+		{
+			auto type = BSTSmartPointer(this);
+			while (type) {
+				const auto          parent = type->parentTypeInfo;
+				const std::uint32_t parentTotal = parent ? parent->GetTotalNumVariables() : 0;
+				if (a_slot >= parentTotal) {
+					a_slot -= parentTotal;
+					if (a_slot < type->GetNumVariables()) {
+						a_nameOut = type->GetVariableIter()[a_slot].name;
+					}
+					return;
+				}
+				type = parent;
+			}
+		}
+
+		bool ObjectTypeInfo::LookupDeclaredMemberFunction(const BSFixedString& a_stateName, const BSFixedString& a_fnName, BSTSmartPointer<IFunction>& a_outFunc, const bool requireLinked)
+		{
+			a_outFunc = nullptr;
+			if (linkedValid == LinkValidState::kLinkedValid || (!requireLinked && linkedValid == LinkValidState::kLinkedInvalid)) {
+				if (!a_stateName.empty()) {
+					for (const auto& stateInfo : GetNamedStateSpan()) {
+						if (stateInfo.name == a_stateName) {
+							for (auto& [func] : stateInfo.GetFuncSpan()) {
+								if (func->GetName() == a_fnName) {
+									a_outFunc = func;
+									return true;
+								}
+							}
+						}
+					}
+				} else {
+					for (const auto& [func] : GetMemberFuncSpan()) {
+						if (func->GetName() == a_fnName) {
+							a_outFunc = func;
+							return true;
+						}
+					}
+				}
+			} else if (linkedValid == LinkValidState::kNotLinked && !requireLinked) {
+				auto unlinkedFunction = GetUnlinkedFunctionIter();
+				while (unlinkedFunction != nullptr) {
+					auto func = unlinkedFunction->func;
+					if (func->GetName() == a_fnName && func->GetStateName() == a_stateName && !func->GetIsStatic()) {
+						a_outFunc = func;
+						return true;
+					}
+					unlinkedFunction = unlinkedFunction->next;
+				}
+			}
+
+			return false;
+		}
+
+		bool ObjectTypeInfo::LookupDeclaredStaticFunction(const BSFixedString& a_fnName, BSTSmartPointer<IFunction>& a_outFunc, const bool requireLinked)
+		{
+			a_outFunc = nullptr;
+			if (linkedValid == LinkValidState::kLinkedValid || (!requireLinked && linkedValid == LinkValidState::kLinkedInvalid)) {
+				for (const auto& [func] : GetGlobalFuncSpan()) {
+					if (func->GetName() == a_fnName) {
+						a_outFunc = func;
+						return true;
+					}
+				}
+			} else if (linkedValid == LinkValidState::kNotLinked && !requireLinked) {
+				auto unlinkedFunction = GetUnlinkedFunctionIter();
+				while (unlinkedFunction != nullptr) {
+					auto func = unlinkedFunction->func;
+					if (func->GetName() == a_fnName && func->GetIsStatic()) {
+						a_outFunc = func;
+						return true;
+					}
+					unlinkedFunction = unlinkedFunction->next;
+				}
+			}
+
+			return false;
 		}
 
 		[[nodiscard]] bool ObjectTypeInfo::HasAutoState() const noexcept
