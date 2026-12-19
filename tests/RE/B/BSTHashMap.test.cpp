@@ -6,12 +6,10 @@ namespace
 {
 	struct DoubleFreeTracker
 	{
-		static inline int destroyCount = 0;
 		static inline int doubleFreeCount = 0;
 
 		static void Reset()
 		{
-			destroyCount = 0;
 			doubleFreeCount = 0;
 		}
 
@@ -33,7 +31,6 @@ namespace
 
 		~DoubleFreeTracker()
 		{
-			++destroyCount;
 			if (_destroyed) {
 				++doubleFreeCount;
 			}
