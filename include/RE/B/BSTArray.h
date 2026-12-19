@@ -606,7 +606,15 @@ namespace RE
 		template <class... Args>
 		inline reference emplace_back(Args&&... a_args)
 		{
-			if (size() == capacity()) {
+			if constexpr (std::is_move_constructible_v<value_type>) {
+				if (size() == capacity()) {
+					// a_args may refer to an element that growing frees or overwrites
+					value_type temp(std::forward<Args>(a_args)...);
+					grow_capacity();
+					set_size(size() + 1);
+					return *std::construct_at(std::addressof(back()), std::move(temp));
+				}
+			} else if (size() == capacity()) {
 				grow_capacity();
 			}
 
@@ -631,6 +639,12 @@ namespace RE
 				return emplace_back(std::forward<Args>(a_args)...);
 			}
 
+			// a_args may refer to an element that the shift below moves
+			[[maybe_unused]] std::conditional_t<std::is_move_constructible_v<value_type>, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
+			if constexpr (std::is_move_constructible_v<value_type>) {
+				temp.emplace(std::forward<Args>(a_args)...);
+			}
+
 			pointer   oldData;
 			pointer   newData;
 			size_type newCapacity;
@@ -649,7 +663,11 @@ namespace RE
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
 			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
-			std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			if constexpr (std::is_move_constructible_v<value_type>) {
+				std::construct_at(newData + headPartToCopy, std::move(*temp));
+			} else {
+				std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			}
 			const auto headBytesToCopy = headPartToCopy * sizeof(T);
 			std::memmove(newData, cbegin(), headBytesToCopy);
 
