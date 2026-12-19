@@ -648,10 +648,10 @@ namespace RE
 			const auto headPartToCopy = position - cbegin();
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
-			std::memcpy(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
+			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
 			std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
 			const auto headBytesToCopy = headPartToCopy * sizeof(T);
-			std::memcpy(newData, cbegin(), headBytesToCopy);
+			std::memmove(newData, cbegin(), headBytesToCopy);
 
 			if (oldData) {
 				deallocate(oldData);
