@@ -156,6 +156,7 @@ namespace RE
 	{
 	public:
 		using size_type = std::uint32_t;
+		static constexpr std::size_t inline_buffer_size = N;
 
 		constexpr BSTSmallArrayHeapAllocator() noexcept :
 			_capacity(0),
@@ -225,11 +226,12 @@ namespace RE
 
 		constexpr void set_allocator_traits(void* a_data, std::uint32_t a_capacity, std::size_t a_typeSize) noexcept
 		{
-			_capacity = a_capacity;
-			if (a_capacity * a_typeSize > N) {
+			if (static_cast<std::size_t>(a_capacity) * a_typeSize > N) {
+				_capacity = a_capacity;
 				_local = 0;
 				_data.heap = a_data;
 			} else {
+				_capacity = static_cast<std::uint32_t>(N / a_typeSize);
 				_local = 1;
 				if (a_data && a_data != _data.local) {
 					std::memmove(_data.local, a_data, static_cast<std::size_t>(a_capacity) * a_typeSize);
@@ -260,7 +262,7 @@ namespace RE
 				}
 			}
 
-			std::memcpy(data(), a_rhs.data(), capacity());
+			std::memcpy(data(), a_rhs.data(), local() ? N : capacity());
 		}
 
 		inline void copy(BSTSmallArrayHeapAllocator&& a_rhs)
@@ -686,6 +688,15 @@ namespace RE
 		static constexpr size_type DF_CAP = 4;           // beth default
 		static constexpr float     GROWTH_FACTOR = 2.0;  // not part of native type
 
+		[[nodiscard]] static constexpr size_type inline_capacity() noexcept
+		{
+			if constexpr (requires { allocator_type::inline_buffer_size; }) {
+				return static_cast<size_type>(allocator_type::inline_buffer_size / sizeof(value_type));
+			} else {
+				return 0;
+			}
+		}
+
 		[[nodiscard]] inline pointer allocate(size_type a_num)
 		{
 			return static_cast<pointer>(allocator_type::allocate(a_num * sizeof(value_type)));
@@ -751,6 +762,10 @@ namespace RE
 		/// Capacity grows exponentially: hint * 2^level, where level is the number of times the capacity has grown.
 		inline size_type next_capacity(size_type a_hint) const
 		{
+			if (const auto inlineCap = inline_capacity(); capacity() == 0 && inlineCap > 0 && a_hint <= inlineCap) {
+				return inlineCap;
+			}
+
 			auto cap = a_hint;
 			cap = cap > 0 ? static_cast<size_type>(std::ceil(static_cast<float>(cap) * GROWTH_FACTOR)) : DF_CAP;
 			return cap;
