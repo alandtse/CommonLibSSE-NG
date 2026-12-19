@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSFaceGenMorphData.h"
 #include "RE/B/BSFixedString.h"
 #include "RE/B/BSIntrusiveRefCounted.h"
 #include "RE/B/BSTArray.h"
@@ -8,7 +9,6 @@
 
 namespace RE
 {
-	class BSFaceGenMorphData;
 	class NiAVObject;
 
 	namespace BSFaceGenDB::TRI::DBTraits

@@ -305,6 +305,7 @@
 #include "RE/B/BSFaceGenManager.h"
 #include "RE/B/BSFaceGenModel.h"
 #include "RE/B/BSFaceGenModelExtraData.h"
+#include "RE/B/BSFaceGenMorphData.h"
 #include "RE/B/BSFaceGenNiNode.h"
 #include "RE/B/BSFadeNode.h"
 #include "RE/B/BSFadeNodeCuller.h"
