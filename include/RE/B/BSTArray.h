@@ -151,26 +151,29 @@ namespace RE
 	};
 	static_assert(sizeof(BSTArrayHeapAllocator) == 0x10);
 
-	template <std::uint32_t N>
+	template <std::uint32_t N, std::uint32_t SIZE>
 	class BSTSmallArrayHeapAllocator
 	{
+		static_assert(N != 0, "BSTSmallArrayHeapAllocator needs room for at least one inline element");
+		static_assert(SIZE % N == 0, "BSTSmallArrayHeapAllocator's inline buffer must be N elements of equal size");
+
 	public:
 		using size_type = std::uint32_t;
 
 		constexpr BSTSmallArrayHeapAllocator() noexcept :
-			_capacity(0),
+			_capacity(N),
 			_local(1)
 		{}
 
 		inline BSTSmallArrayHeapAllocator(const BSTSmallArrayHeapAllocator& a_rhs) :
-			_capacity(0),
+			_capacity(N),
 			_local(1)
 		{
 			copy(a_rhs);
 		}
 
 		inline BSTSmallArrayHeapAllocator(BSTSmallArrayHeapAllocator&& a_rhs) :
-			_capacity(0),
+			_capacity(N),
 			_local(1)
 		{
 			copy(std::move(a_rhs));
@@ -204,7 +207,7 @@ namespace RE
 	protected:
 		void* allocate(std::size_t a_size)
 		{
-			if (a_size > N) {
+			if (a_size > SIZE) {
 				const auto mem = malloc(a_size);
 				if (!mem)
 					stl::report_and_fail("out of memory");
@@ -225,11 +228,12 @@ namespace RE
 
 		constexpr void set_allocator_traits(void* a_data, std::uint32_t a_capacity, std::size_t a_typeSize) noexcept
 		{
-			_capacity = a_capacity;
-			if (a_capacity * a_typeSize > N) {
+			if (static_cast<std::size_t>(a_capacity) * a_typeSize > SIZE) {
+				_capacity = a_capacity;
 				_local = 0;
 				_data.heap = a_data;
 			} else {
+				_capacity = N;
 				_local = 1;
 				if (a_data && a_data != _data.local) {
 					std::memmove(_data.local, a_data, static_cast<std::size_t>(a_capacity) * a_typeSize);
@@ -241,7 +245,7 @@ namespace RE
 		union Data
 		{
 			void* heap;
-			char  local[N]{ 0 };
+			char  local[SIZE]{ 0 };
 		};
 
 		inline void copy(const BSTSmallArrayHeapAllocator& a_rhs)
@@ -251,8 +255,9 @@ namespace RE
 			_capacity = a_rhs._capacity;
 			_local = a_rhs._local;
 
+			const std::size_t bytes = local() ? static_cast<std::size_t>(SIZE) : static_cast<std::size_t>(capacity()) * ELEMENT_SIZE;
 			if (!local()) {
-				const auto mem = malloc(capacity());
+				const auto mem = malloc(bytes);
 				if (!mem) {
 					stl::report_and_fail("out of memory"sv);
 				} else {
@@ -260,7 +265,7 @@ namespace RE
 				}
 			}
 
-			std::memcpy(data(), a_rhs.data(), capacity());
+			std::memcpy(data(), a_rhs.data(), bytes);
 		}
 
 		inline void copy(BSTSmallArrayHeapAllocator&& a_rhs)
@@ -271,13 +276,13 @@ namespace RE
 			_local = a_rhs._local;
 
 			if (local()) {
-				std::memmove(_data.local, a_rhs._data.local, N);
+				std::memmove(_data.local, a_rhs._data.local, SIZE);
 			} else {
 				_data.heap = a_rhs._data.heap;
 			}
 
 			std::memset(&a_rhs._data, 0, sizeof(a_rhs._data));
-			a_rhs._capacity = 0;
+			a_rhs._capacity = N;
 			a_rhs._local = 1;
 		}
 
@@ -290,9 +295,11 @@ namespace RE
 			}
 
 			std::memset(&_data, 0, sizeof(_data));
-			_capacity = 0;
+			_capacity = N;
 			_local = 1;
 		}
+
+		static constexpr std::uint32_t ELEMENT_SIZE = SIZE / N;
 
 		// members
 		std::uint32_t _capacity: 31;  // 00
@@ -771,7 +778,7 @@ namespace RE
 	};
 
 	template <class T, std::uint32_t N = 1>
-	using BSTSmallArray = BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N>>;
+	using BSTSmallArray = BSTArray<T, BSTSmallArrayHeapAllocator<N, sizeof(T) * N>>;
 
 	template <class T>
 	using BSScrapArray = BSTArray<T, BSScrapArrayAllocator>;
