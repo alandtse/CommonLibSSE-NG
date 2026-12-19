@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSContainer.h"
 #include "RE/B/BSFixedString.h"
 #include "RE/B/BSIntrusiveRefCounted.h"
 #include "RE/B/BSJobs.h"
@@ -91,11 +92,12 @@ namespace RE
 			virtual void SetCallableFromTasklets1(const char* a_className, const char* a_stateName, const char* a_fnName, bool a_callable) = 0;                            // 19
 			virtual void SetCallableFromTasklets2(const char* a_className, const char* a_fnName, bool a_callable) = 0;                                                     // 1A
 #if defined(EXCLUSIVE_SKYRIM_VR)
-			virtual void* New_1B(std::uint64_t a_unk1, std::uint64_t a_unk2, std::uint64_t a_unk3) = 0;
+			// std::function requires the correct MSVC variant to match Skyrim VR
+			virtual void ForEachBoundObjectVR(VMHandle a_handle, std::function<BSContainer::ForEachResult(Object*, bool)> a_functor) = 0;
 #endif
 			SKYRIM_REL_VR_VIRTUAL void ForEachBoundObject(VMHandle a_handle, IForEachScriptObjectFunctor* a_functor);  // 1B, 1C
 #if defined(EXCLUSIVE_SKYRIM_VR)
-			virtual void* New_1D(std::uint64_t a_unk1, std::uint64_t a_unk2, std::uint64_t a_unk3) = 0;
+			virtual bool ObjectHasMemberMethod(Object* a_object, const BSFixedString& a_fnName) = 0;
 #endif
 			SKYRIM_REL_VR_VIRTUAL bool                       FindBoundObject(VMHandle a_handle, const char* a_className, BSTSmartPointer<Object>& a_result) const;                                                                                   // 1C
 			SKYRIM_REL_VR_VIRTUAL void                       MoveBoundObjects(VMHandle a_from, VMHandle a_to);                                                                                                                                       // 1D
