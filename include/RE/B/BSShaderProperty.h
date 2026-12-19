@@ -6,9 +6,11 @@
 #include "RE/B/BSShaderMaterial.h"
 #include "RE/B/BSTSmartPointer.h"
 #include "RE/N/NiShadeProperty.h"
+#include "REL/Relocation.h"
 
 namespace RE
 {
+	class BSLight;
 	class BSShaderAccumulator;
 	class BSShaderMaterial;
 	class BSShaderPropertyLightData;
@@ -227,6 +229,13 @@ namespace RE
 		void              SetEffectShaderData(const BSTSmartPointer<BSEffectShaderData>& a_data);
 		void              SetMaterial(BSShaderMaterial* a_material, bool a_unk1);
 		void              SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
+
+		bool IsValidLight(BSLight* a_light)
+		{
+			using func_t = bool (*)(BSShaderProperty*, BSLight*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(98902, 105550) };
+			return func(this, a_light);
+		}
 
 		// members
 		float                                             alpha;                      // 30
