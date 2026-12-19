@@ -419,6 +419,20 @@ namespace RE
 		}
 	}
 
+	void ExtraDataList::SetGlobal(TESGlobal* a_global)
+	{
+		using func_t = decltype(&ExtraDataList::SetGlobal);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11464, 11610) };
+		return func(this, a_global);
+	}
+
+	void ExtraDataList::SetRank(std::int32_t a_rank)
+	{
+		using func_t = decltype(&ExtraDataList::SetRank);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11465, 11611) };
+		return func(this, a_rank);
+	}
+
 	void ExtraDataList::SetOwner(TESForm* a_owner)
 	{
 		if (a_owner && a_owner->IsDynamicForm()) {
