@@ -606,14 +606,22 @@ namespace RE
 		template <class... Args>
 		inline reference emplace_back(Args&&... a_args)
 		{
-			if (size() == capacity()) {
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				if (size() == capacity()) {
+					// a_args may refer to an element that growing frees or overwrites
+					value_type temp(std::forward<Args>(a_args)...);
+					grow_capacity();
+					auto* elem = std::construct_at(data() + size(), std::move(temp));
+					set_size(size() + 1);
+					return *elem;
+				}
+			} else if (size() == capacity()) {
 				grow_capacity();
 			}
 
+			auto* elem = std::construct_at(data() + size(), std::forward<Args>(a_args)...);
 			set_size(size() + 1);
-			auto& elem = back();
-			std::construct_at(std::addressof(elem), std::forward<Args>(a_args)...);
-			return elem;
+			return *elem;
 		}
 
 		inline void insert(const_iterator position, const value_type& a_value) { emplace(position, a_value); }
@@ -629,6 +637,12 @@ namespace RE
 
 			if (position == cend()) {
 				return emplace_back(std::forward<Args>(a_args)...);
+			}
+
+			// a_args may refer to an element that the shift below moves
+			[[maybe_unused]] std::conditional_t<kStageBeforeRelocating<Args...>, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				temp.emplace(std::forward<Args>(a_args)...);
 			}
 
 			pointer   oldData;
@@ -649,7 +663,11 @@ namespace RE
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
 			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
-			std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				std::construct_at(newData + headPartToCopy, std::move(*temp));
+			} else {
+				std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			}
 			const auto headBytesToCopy = headPartToCopy * sizeof(T);
 			std::memmove(newData, cbegin(), headBytesToCopy);
 
@@ -687,6 +705,12 @@ namespace RE
 	private:
 		static constexpr size_type DF_CAP = 4;           // beth default
 		static constexpr float     GROWTH_FACTOR = 2.0;  // not part of native type
+
+		// staging must not add a throw that direct construction could not
+		template <class... Args>
+		static constexpr bool kStageBeforeRelocating =
+			std::is_nothrow_move_constructible_v<value_type> ||
+			(std::is_move_constructible_v<value_type> && !std::is_nothrow_constructible_v<value_type, Args...>);
 
 		[[nodiscard]] static constexpr size_type inline_capacity() noexcept
 		{
