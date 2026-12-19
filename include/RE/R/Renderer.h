@@ -313,12 +313,13 @@ namespace RE
 			/**
 			 * @brief Creates a renderer texture from a DDS stream, as used by NiSourceTexture loading.
 			 * @param a_stream Stream positioned at a DDS file.
-			 * @return The new texture with a reference count of 1, or nullptr on failure.
+			 * @return The new texture with a reference count of 1. SE and VR do not check for a failed load and crash in the engine; only AE returns nullptr.
 			 */
-			[[nodiscard]] static Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream);
+			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream);
 
 			/**
 			 * @brief Reads a whole DDS file from a stream, validates its header and creates the texture.
+			 * @param a_ddsInfo Required out-parameter; the header is written through it without a null check.
 			 * @return HRESULT; a non-DDS magic number fails before any D3D call.
 			 */
 			static std::int32_t LoadTextureFromStream(REX::W32::ID3D11Device* a_device, BSResourceNiBinaryStream* a_stream, Texture** a_texture, DDSInfo* a_ddsInfo, std::uint32_t a_param5, std::uint32_t a_param6);

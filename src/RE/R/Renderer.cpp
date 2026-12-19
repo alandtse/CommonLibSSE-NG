@@ -65,7 +65,7 @@ namespace RE
 		{
 			using func_t = decltype(&Renderer::CreateTextureFromStream);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(75509, 77301) };
-			return func(a_stream);
+			return func(this, a_stream);
 		}
 
 		std::int32_t Renderer::LoadTextureFromStream(REX::W32::ID3D11Device* a_device, BSResourceNiBinaryStream* a_stream, Texture** a_texture, DDSInfo* a_ddsInfo, std::uint32_t a_param5, std::uint32_t a_param6)
