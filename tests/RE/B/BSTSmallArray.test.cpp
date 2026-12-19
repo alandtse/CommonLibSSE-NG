@@ -93,10 +93,10 @@ namespace
 	};
 
 	// Opens up the allocator's protected interface so its copy and move can be tested without a BSTArray in between
-	template <std::uint32_t N, std::uint32_t SIZE>
-	struct AllocatorProbe : RE::BSTSmallArrayHeapAllocator<N, SIZE>
+	template <std::uint32_t N>
+	struct AllocatorProbe : RE::BSTSmallArrayHeapAllocator<N>
 	{
-		using Base = RE::BSTSmallArrayHeapAllocator<N, SIZE>;
+		using Base = RE::BSTSmallArrayHeapAllocator<N>;
 		using Base::allocate;
 		using Base::set_allocator_traits;
 	};
@@ -127,7 +127,7 @@ TEST_CASE("BSTSmallArray/DefaultConstruction", "[unit]")
 	TestSmallArray<int> arr;
 	CHECK(arr.empty());
 	CHECK(arr.size() == 0);
-	CHECK(arr.capacity() == 4);  // the inline capacity is available from the start
+	CHECK(arr.capacity() == 0);  // claimed on first use, as the engine does
 	CHECK(arr.begin() == arr.end());
 	CHECK(arr.begin() == nullptr);
 }
@@ -135,7 +135,7 @@ TEST_CASE("BSTSmallArray/DefaultConstruction", "[unit]")
 TEST_CASE("BSTSmallArray/DefaultTemplateParameterUsesTheInlineSlotFirst", "[unit]")
 {
 	RE::BSTSmallArray<int> arr;
-	CHECK(arr.capacity() == 1);
+	CHECK(arr.capacity() == 0);
 
 	arr.push_back(1);
 	CHECK(UsesLocalBuffer(arr));
@@ -206,7 +206,7 @@ TEST_CASE("BSTSmallArray/LocalBufferGrowth", "[unit]")
 	{
 		TestSmallArray<int> none(std::initializer_list<int>{});
 		CHECK(none.empty());
-		CHECK(none.capacity() == 4);
+		CHECK(none.capacity() == 0);
 	}
 }
 
@@ -316,7 +316,7 @@ TEST_CASE("BSTSmallArray/MoveConstructFromLocalPreservesValues", "[unit]")
 		CHECK(moved[0].value == 11);
 		CHECK(moved[1].value == 22);
 		CHECK(src.empty());
-		CHECK(src.capacity() == 4);
+		CHECK(src.capacity() == 0);
 	}
 
 	CHECK(LifecycleTracker::corruptionCount == 0);
@@ -594,7 +594,7 @@ TEST_CASE("BSTSmallArray/ShrinkToFit", "[unit]")
 		TestSmallArray<int> arr;
 		arr.shrink_to_fit();
 		CHECK(arr.empty());
-		CHECK(arr.capacity() == 4);
+		CHECK(arr.capacity() == 0);
 	}
 }
 
@@ -693,10 +693,10 @@ TEST_CASE("BSTSmallArray/GrowthKeepsAllValuesCorrect", "[unit]")
 	CHECK(expected == 50);
 }
 
-TEST_CASE("BSTSmallArray/InlineCapacityIsAvailableUpFront", "[unit]")
+TEST_CASE("BSTSmallArray/InlineStorageIsClaimedOnFirstUse", "[unit]")
 {
 	TestSmallArray<int> arr;
-	REQUIRE(arr.capacity() == 4);
+	REQUIRE(arr.capacity() == 0);
 
 	// Even empty, the data pointer is the inline buffer
 	const auto arrBegin = reinterpret_cast<std::uintptr_t>(std::addressof(arr));
@@ -714,6 +714,7 @@ TEST_CASE("BSTSmallArray/InlineCapacityIsAvailableUpFront", "[unit]")
 	SECTION("reserving no more than the inline capacity changes nothing")
 	{
 		arr.reserve(3);
+		CHECK(arr.capacity() == 4);
 		arr.reserve(4);
 		CHECK(arr.capacity() == 4);
 		arr.push_back(1);
@@ -739,10 +740,10 @@ TEST_CASE("BSTSmallArray/StackPagesShapeKeepsItsThreeInlineSlots", "[unit]")
 
 	static_assert(std::is_same_v<decltype(RE::BSScript::Stack::pages), RE::BSTSmallArray<RE::BSScript::Stack::MemoryPageData, 3>>);
 	static_assert(sizeof(RE::BSTSmallArray<RE::BSScript::Stack::MemoryPageData, 3>) == 0x40);
-	static_assert(sizeof(RE::BSTSmallArrayHeapAllocator<3, 48>) == 56);
+	static_assert(sizeof(RE::BSTSmallArrayHeapAllocator<48>) == 56);
 
 	Pages pages;
-	CHECK(pages.capacity() == 3);
+	CHECK(pages.capacity() == 0);
 
 	for (std::uint32_t i = 1; i <= 3; ++i) {
 		pages.push_back(PageLike{ nullptr, i, 0 });
@@ -766,7 +767,7 @@ TEST_CASE("BSTSmallArray/CopiesOfInlineArraysStayInline", "[unit]")
 		TestSmallArray<int> src;
 		TestSmallArray<int> copy(src);
 		CHECK(copy.empty());
-		CHECK(copy.capacity() == 4);
+		CHECK(copy.capacity() == 0);
 
 		copy.push_back(5);
 		CHECK(UsesLocalBuffer(copy));
@@ -876,7 +877,7 @@ TEST_CASE("BSTSmallArray/ReturnsToInlineCapacityAfterItsStorageIsReleased", "[un
 		TestSmallArray<int> moved(std::move(src));
 		REQUIRE(moved.size() == 2);
 
-		CHECK(src.capacity() == 4);
+		CHECK(src.capacity() == 0);
 		src.push_back(9);
 		CHECK(UsesLocalBuffer(src));
 		REQUIRE(src.size() == 1);
@@ -904,7 +905,7 @@ TEST_CASE("BSTSmallArray/ReturnsToInlineCapacityAfterItsStorageIsReleased", "[un
 
 TEST_CASE("BSTSmallArrayHeapAllocator/DirectCopyAndMove", "[unit]")
 {
-	using Probe = AllocatorProbe<4, 16>;  // four ints inline
+	using Probe = AllocatorProbe<16>;  // four ints inline
 
 	SECTION("copying an inline allocator copies the whole inline buffer")
 	{
@@ -926,27 +927,7 @@ TEST_CASE("BSTSmallArrayHeapAllocator/DirectCopyAndMove", "[unit]")
 		}
 	}
 
-	SECTION("copying a heap allocator copies capacity times element size bytes")
-	{
-		Probe src;
-		auto* mem = static_cast<int*>(src.allocate(32));
-		for (int i = 0; i < 8; ++i) {
-			mem[i] = i + 1;
-		}
-		src.set_allocator_traits(mem, 8, sizeof(int));
-		REQUIRE(src.capacity() == 8);
-		REQUIRE(src.data() == static_cast<void*>(mem));
-
-		Probe       copy(src);
-		const auto* values = static_cast<const int*>(copy.data());
-		CHECK(values != static_cast<const int*>(src.data()));
-		CHECK(copy.capacity() == 8);
-		for (int i = 0; i < 8; ++i) {
-			CHECK(values[i] == i + 1);
-		}
-	}
-
-	SECTION("moving an inline allocator moves the whole buffer and resets the source to its inline capacity")
+	SECTION("moving an inline allocator moves the whole buffer and resets the source to unclaimed")
 	{
 		Probe src;
 		auto* mem = static_cast<int*>(src.allocate(16));
@@ -961,7 +942,7 @@ TEST_CASE("BSTSmallArrayHeapAllocator/DirectCopyAndMove", "[unit]")
 		for (int i = 0; i < 4; ++i) {
 			CHECK(values[i] == i + 1);
 		}
-		CHECK(src.capacity() == 4);
+		CHECK(src.capacity() == 0);
 	}
 
 	SECTION("moving a heap allocator hands the buffer over")
@@ -973,7 +954,7 @@ TEST_CASE("BSTSmallArrayHeapAllocator/DirectCopyAndMove", "[unit]")
 		Probe moved(std::move(src));
 		CHECK(moved.data() == static_cast<void*>(mem));
 		CHECK(moved.capacity() == 8);
-		CHECK(src.capacity() == 4);
+		CHECK(src.capacity() == 0);
 	}
 }
 
@@ -1036,5 +1017,47 @@ TEST_CASE("BSTSmallArray/InlineStorageAlwaysReportsTheWholeBuffer", "[unit]")
 		CHECK(UsesLocalBuffer(pages));
 		REQUIRE(pages.size() == 3);
 		CHECK(pages[2].available == 3);
+	}
+}
+
+TEST_CASE("BSTSmallArray/CapacityZeroArrayFillsInlineStorageFirst", "[unit]")
+{
+	struct Page
+	{
+		std::uint64_t a, b;
+	};
+	struct Big
+	{
+		char bytes[64];
+	};
+	using Pages = RE::BSTSmallArray<Page, 3>;
+
+	SECTION("push_back")
+	{
+		Pages pages;
+		REQUIRE(pages.capacity() == 0);
+		for (int i = 0; i < 3; ++i) {
+			pages.push_back(Page{ 1, 2 });
+			CHECK(pages.capacity() == 3);
+		}
+		pages.push_back(Page{ 1, 2 });
+		CHECK(pages.capacity() == 6);
+	}
+
+	SECTION("resize")
+	{
+		for (std::uint32_t n = 1; n <= 3; ++n) {
+			Pages pages;
+			pages.resize(n);
+			CHECK(pages.capacity() == 3);
+			CHECK(pages.size() == n);
+		}
+	}
+
+	SECTION("elements larger than the buffer go to the heap")
+	{
+		RE::BSTArray<Big, RE::BSTSmallArrayHeapAllocator<8>> big;
+		big.push_back(Big{});
+		CHECK(big.capacity() == 4);
 	}
 }

@@ -151,29 +151,27 @@ namespace RE
 	};
 	static_assert(sizeof(BSTArrayHeapAllocator) == 0x10);
 
-	template <std::uint32_t N, std::uint32_t SIZE>
+	template <std::uint32_t N>
 	class BSTSmallArrayHeapAllocator
 	{
-		static_assert(N != 0, "BSTSmallArrayHeapAllocator needs room for at least one inline element");
-		static_assert(SIZE % N == 0, "BSTSmallArrayHeapAllocator's inline buffer must be N elements of equal size");
-
 	public:
 		using size_type = std::uint32_t;
+		static constexpr std::size_t inline_buffer_size = N;
 
 		constexpr BSTSmallArrayHeapAllocator() noexcept :
-			_capacity(N),
+			_capacity(0),
 			_local(1)
 		{}
 
 		inline BSTSmallArrayHeapAllocator(const BSTSmallArrayHeapAllocator& a_rhs) :
-			_capacity(N),
+			_capacity(0),
 			_local(1)
 		{
 			copy(a_rhs);
 		}
 
 		inline BSTSmallArrayHeapAllocator(BSTSmallArrayHeapAllocator&& a_rhs) :
-			_capacity(N),
+			_capacity(0),
 			_local(1)
 		{
 			copy(std::move(a_rhs));
@@ -207,7 +205,7 @@ namespace RE
 	protected:
 		void* allocate(std::size_t a_size)
 		{
-			if (a_size > SIZE) {
+			if (a_size > N) {
 				const auto mem = malloc(a_size);
 				if (!mem)
 					stl::report_and_fail("out of memory");
@@ -228,12 +226,12 @@ namespace RE
 
 		constexpr void set_allocator_traits(void* a_data, std::uint32_t a_capacity, std::size_t a_typeSize) noexcept
 		{
-			if (static_cast<std::size_t>(a_capacity) * a_typeSize > SIZE) {
+			if (static_cast<std::size_t>(a_capacity) * a_typeSize > N) {
 				_capacity = a_capacity;
 				_local = 0;
 				_data.heap = a_data;
 			} else {
-				_capacity = N;
+				_capacity = static_cast<std::uint32_t>(N / a_typeSize);
 				_local = 1;
 				if (a_data && a_data != _data.local) {
 					std::memmove(_data.local, a_data, static_cast<std::size_t>(a_capacity) * a_typeSize);
@@ -245,7 +243,7 @@ namespace RE
 		union Data
 		{
 			void* heap;
-			char  local[SIZE]{ 0 };
+			char  local[N]{ 0 };
 		};
 
 		inline void copy(const BSTSmallArrayHeapAllocator& a_rhs)
@@ -255,9 +253,8 @@ namespace RE
 			_capacity = a_rhs._capacity;
 			_local = a_rhs._local;
 
-			const std::size_t bytes = local() ? static_cast<std::size_t>(SIZE) : static_cast<std::size_t>(capacity()) * ELEMENT_SIZE;
 			if (!local()) {
-				const auto mem = malloc(bytes);
+				const auto mem = malloc(capacity());
 				if (!mem) {
 					stl::report_and_fail("out of memory"sv);
 				} else {
@@ -265,7 +262,7 @@ namespace RE
 				}
 			}
 
-			std::memcpy(data(), a_rhs.data(), bytes);
+			std::memcpy(data(), a_rhs.data(), local() ? N : capacity());
 		}
 
 		inline void copy(BSTSmallArrayHeapAllocator&& a_rhs)
@@ -276,13 +273,13 @@ namespace RE
 			_local = a_rhs._local;
 
 			if (local()) {
-				std::memmove(_data.local, a_rhs._data.local, SIZE);
+				std::memmove(_data.local, a_rhs._data.local, N);
 			} else {
 				_data.heap = a_rhs._data.heap;
 			}
 
 			std::memset(&a_rhs._data, 0, sizeof(a_rhs._data));
-			a_rhs._capacity = N;
+			a_rhs._capacity = 0;
 			a_rhs._local = 1;
 		}
 
@@ -295,11 +292,9 @@ namespace RE
 			}
 
 			std::memset(&_data, 0, sizeof(_data));
-			_capacity = N;
+			_capacity = 0;
 			_local = 1;
 		}
-
-		static constexpr std::uint32_t ELEMENT_SIZE = SIZE / N;
 
 		// members
 		std::uint32_t _capacity: 31;  // 00
@@ -693,6 +688,15 @@ namespace RE
 		static constexpr size_type DF_CAP = 4;           // beth default
 		static constexpr float     GROWTH_FACTOR = 2.0;  // not part of native type
 
+		[[nodiscard]] static constexpr size_type inline_capacity() noexcept
+		{
+			if constexpr (requires { allocator_type::inline_buffer_size; }) {
+				return static_cast<size_type>(allocator_type::inline_buffer_size / sizeof(value_type));
+			} else {
+				return 0;
+			}
+		}
+
 		[[nodiscard]] inline pointer allocate(size_type a_num)
 		{
 			return static_cast<pointer>(allocator_type::allocate(a_num * sizeof(value_type)));
@@ -758,6 +762,10 @@ namespace RE
 		/// Capacity grows exponentially: hint * 2^level, where level is the number of times the capacity has grown.
 		inline size_type next_capacity(size_type a_hint) const
 		{
+			if (const auto inlineCap = inline_capacity(); capacity() == 0 && inlineCap > 0 && a_hint <= inlineCap) {
+				return inlineCap;
+			}
+
 			auto cap = a_hint;
 			cap = cap > 0 ? static_cast<size_type>(std::ceil(static_cast<float>(cap) * GROWTH_FACTOR)) : DF_CAP;
 			return cap;
@@ -778,7 +786,7 @@ namespace RE
 	};
 
 	template <class T, std::uint32_t N = 1>
-	using BSTSmallArray = BSTArray<T, BSTSmallArrayHeapAllocator<N, sizeof(T) * N>>;
+	using BSTSmallArray = BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N>>;
 
 	template <class T>
 	using BSScrapArray = BSTArray<T, BSScrapArrayAllocator>;
