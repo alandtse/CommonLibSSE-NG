@@ -2,6 +2,7 @@
 
 #include <cstddef>
 
+#include "RE/B/BSGraphicsShapes.h"
 #include "RE/B/BSShader.h"
 #include "RE/B/BSShaderRenderTargets.h"
 #include "RE/N/NiSourceTexture.h"
@@ -331,6 +332,48 @@ namespace RE
 			 * @return HRESULT.
 			 */
 			static std::int32_t CreateTextureFromDDS(REX::W32::ID3D11Device* a_device, DDSInfo::DDS_HEADER* a_header, void* a_bitData, std::uint64_t a_bitSize, Texture** a_texture, std::uint64_t a_param6, std::int32_t a_param7);
+
+			/** @brief Creates TriShape renderer data from a NIF stream. @param a_stream Stream whose reader is at +298; the vertex and index data are read from it. @return Reference count 1. */
+			[[nodiscard]] TriShape* CreateTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
+
+			/** @brief Creates TriShape renderer data from vertex and index arrays in memory; both are copied. @return Reference count 1. */
+			[[nodiscard]] TriShape* CreateTriShapeFromData(void* a_vertexData, std::uint32_t a_vertexBytes, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount);
+
+			/** @brief Creates TriShape renderer data that reuses the vertex buffer and CPU vertex copy of an existing VertexBufferData, with its own index data. @return Reference count 1. */
+			[[nodiscard]] TriShape* CreateTriShapeSharingVertexBuffer(VertexBufferData* a_source, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount);
+
+			/** @brief Creates DynamicTriShape renderer data from a NIF stream. @return Reference count 1. */
+			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
+
+			/** @brief Creates DynamicTriShape renderer data from memory; the vertex buffer is skipped when a_vertexBytes is zero. @return Reference count 1. */
+			[[nodiscard]] DynamicTriShape* CreateDynamicTriShapeFromData(void* a_vertexData, std::int32_t a_vertexBytes, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::uint32_t a_indexCount);
+
+			/** @brief Creates LineShape renderer data from memory. @param a_param5 Unused by the engine. @return Reference count 1. */
+			[[nodiscard]] LineShape* CreateLineShape(void* a_vertexData, std::uint32_t a_vertexBytes, VertexDesc a_vertexDesc, std::uint64_t a_param5, void* a_indexData, std::int32_t a_indexCount);
+
+			/** @brief Creates DynamicLineShape renderer data from memory; the vertex buffer is skipped when a_vertexBytes is zero. @return Reference count 1. */
+			[[nodiscard]] DynamicLineShape* CreateDynamicLineShape(void* a_vertexData, std::int32_t a_vertexBytes, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::int32_t a_indexCount);
+
+			/** @brief Creates a vertex buffer of a_size bytes initialised from a_data, keeping a CPU copy. */
+			[[nodiscard]] VertexBufferData* CreateVertexBufferData(std::uint32_t a_size, void* a_data);
+
+			/** @brief Releases the buffer, frees the CPU copy and the object. A null pointer is ignored. */
+			void DestroyVertexBufferData(VertexBufferData* a_data);
+
+			/** @brief Atomically increments the reference count. */
+			void AddRefDynamicTriShape(DynamicTriShape* a_shape);
+
+			/** @brief Decrements the reference count; at zero releases the buffers and frees the index copy and the object. */
+			void ReleaseDynamicTriShape(DynamicTriShape* a_shape);
+
+			/** @brief Atomically increments the reference count. */
+			void AddRefLineShape(LineShape* a_shape);
+
+			/** @brief Atomically increments the reference count. */
+			void AddRefDynamicLineShape(DynamicLineShape* a_shape);
+
+			/** @brief Decrements the reference count; at zero releases the buffers and frees the index copy and the object. */
+			void ReleaseDynamicLineShape(DynamicLineShape* a_shape);
 
 			static void PrepareVSConstantGroup(ConstantGroupLevel level);
 			static void PreparePSConstantGroup(ConstantGroupLevel level);

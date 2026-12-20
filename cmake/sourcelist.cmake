@@ -317,6 +317,7 @@ set(SOURCES
 	include/RE/B/BSGamepadDevice.h
 	include/RE/B/BSGeometry.h
 	include/RE/B/BSGeometryListCullingProcess.h
+	include/RE/B/BSGraphicsShapes.h
 	include/RE/B/BSGrassShaderProperty.h
 	include/RE/B/BSHandleRefObject.h
 	include/RE/B/BSIInputDevice.h
