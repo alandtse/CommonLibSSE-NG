@@ -21,6 +21,7 @@ namespace RE
 {
 	class BSShaderAccumulator;
 	class BSResourceNiBinaryStream;
+	class NiStream;
 	class NiCamera;
 
 	namespace BSGraphics
@@ -333,8 +334,8 @@ namespace RE
 			 */
 			static std::int32_t CreateTextureFromDDS(REX::W32::ID3D11Device* a_device, DDSInfo::DDS_HEADER* a_header, void* a_bitData, std::uint64_t a_bitSize, Texture** a_texture, std::uint64_t a_param6, std::int32_t a_param7);
 
-			/** @brief Creates TriShape renderer data from a NIF stream. @param a_stream Stream whose reader is at +298; the vertex and index data are read from it. @return Reference count 1. */
-			[[nodiscard]] TriShape* CreateTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
+			/** @brief Creates TriShape renderer data from a NIF stream; the vertex and index data are read from its input stream. @return Reference count 1. */
+			[[nodiscard]] TriShape* CreateTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
 
 			/** @brief Creates TriShape renderer data from vertex and index arrays in memory; both are copied. @return Reference count 1. */
 			[[nodiscard]] TriShape* CreateTriShapeFromData(void* a_vertexData, std::uint32_t a_vertexBytes, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount);
@@ -343,7 +344,7 @@ namespace RE
 			[[nodiscard]] TriShape* CreateTriShapeSharingVertexBuffer(VertexBufferData* a_source, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount);
 
 			/** @brief Creates DynamicTriShape renderer data from a NIF stream. @return Reference count 1. */
-			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
+			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount);
 
 			/** @brief Creates DynamicTriShape renderer data from memory; the vertex buffer is skipped when a_vertexBytes is zero. @return Reference count 1. */
 			[[nodiscard]] DynamicTriShape* CreateDynamicTriShapeFromData(void* a_vertexData, std::int32_t a_vertexBytes, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::uint32_t a_indexCount);

@@ -82,7 +82,7 @@ namespace RE
 			return func(a_device, a_header, a_bitData, a_bitSize, a_texture, a_param6, a_param7);
 		}
 
-		TriShape* Renderer::CreateTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
+		TriShape* Renderer::CreateTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
 		{
 			using func_t = decltype(&Renderer::CreateTriShape);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(75473, 77259) };
@@ -103,7 +103,7 @@ namespace RE
 			return func(this, a_source, a_vertexDesc, a_indexData, a_indexCount);
 		}
 
-		DynamicTriShape* Renderer::CreateDynamicTriShape(void* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
+		DynamicTriShape* Renderer::CreateDynamicTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
 		{
 			using func_t = decltype(&Renderer::CreateDynamicTriShape);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(75481, 77268) };

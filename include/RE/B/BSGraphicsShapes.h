@@ -17,7 +17,7 @@ namespace RE
 			std::uint32_t           vertexBufferSize;  // 1C - vertex stride * vertex count
 			volatile std::uint32_t  refCount;          // 20
 			std::uint32_t           pad24;             // 24
-			std::uint8_t*           rawVertexData;     // 28
+			std::uint8_t*           rawVertexData;     // 28 - only the stream creator sets it; never freed, uninitialised otherwise
 			std::uint16_t*          rawIndexData;      // 30 - freed on release
 		};
 		static_assert(sizeof(DynamicTriShape) == 0x38);
@@ -44,7 +44,7 @@ namespace RE
 			volatile std::uint32_t  refCount;          // 20
 			std::uint32_t           pad24;             // 24
 			std::uint8_t*           unk28;             // 28
-			std::uint16_t*          rawIndexData;      // 30 - freed on release
+			std::uint16_t*          rawIndexData;      // 30 - always null here
 		};
 		static_assert(sizeof(DynamicLineShape) == 0x38);
 
