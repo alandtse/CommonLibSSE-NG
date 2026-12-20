@@ -31,6 +31,13 @@ namespace RE
 		return *mat;
 	}
 
+	std::int32_t BGSDistantObjectBlock::Load(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y)
+	{
+		using func_t = std::int32_t(void*&, BGSTerrainNode*, std::uint32_t, std::int16_t, std::int16_t);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(30736, 31574) };
+		return func(a_handle, a_node, a_level, a_x, a_y);
+	}
+
 	void BGSDistantObjectBlock::Attach()
 	{
 		using func_t = decltype(&BGSDistantObjectBlock::Attach);
