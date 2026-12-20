@@ -82,6 +82,13 @@ namespace RE
 		func(this, a_poison);
 	}
 
+	void PlayerCharacter::ClearCurrentPrisonFaction()
+	{
+		using func_t = decltype(&PlayerCharacter::ClearCurrentPrisonFaction);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(39623, 40709) };
+		func(this);
+	}
+
 	void PlayerCharacter::DestroyMouseSprings()
 	{
 		using func_t = decltype(&PlayerCharacter::DestroyMouseSprings);

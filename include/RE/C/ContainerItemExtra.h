@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class ExtraDataList;
 	class TESForm;
 	class TESGlobal;
 
@@ -23,6 +24,9 @@ namespace RE
 		ContainerItemExtra();
 		ContainerItemExtra(TESForm* a_owner);
 		~ContainerItemExtra() = default;
+
+		[[nodiscard]] bool IsDefault() const;
+		void               ApplyTo(ExtraDataList* a_extraList, TESForm* a_object);
 
 		TES_HEAP_REDEFINE_NEW();
 

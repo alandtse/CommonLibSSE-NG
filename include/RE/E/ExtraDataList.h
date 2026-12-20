@@ -225,6 +225,8 @@ namespace RE
 		void                  SetLinkedRef(TESObjectREFR* a_targetRef, BGSKeyword* a_keyword);
 		void                  SetOverrideName(const char* a_name);
 		void                  SetOwner(TESForm* a_owner);
+		void                  SetGlobal(TESGlobal* a_global);
+		void                  SetRank(std::int32_t a_rank);
 		void                  SetStartingPosition(TESObjectREFR* a_refr, const NiPoint3& a_position, const NiPoint3& a_rotation, BGSLocation* a_location);
 
 		void RemoveSayToTopicInfo()
