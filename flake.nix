@@ -1,14 +1,9 @@
 # Nix sandboxes have no network, so everything that must be downloaded is a
 # fixed-output derivation (FOD, pinned by hash). Everything else builds offline.
 #
-#   nix build .#xwin-sysroot     # Windows SDK/CRT       (FOD, needs network)
-#   nix build .#vcpkg-downloads  # vcpkg source archives (FOD, needs network)
-#   nix build .#vcpkg-deps       # vcpkg build           (offline)
-#   nix build                    # CommonLibSSE.lib      (offline)
-#   nix develop                  # shell with the whole toolchain
+#   nix build .#commonlibsse-ng  # CommonLibSSE (lib, headers, CMake package; offline)
 #
-# To update a pinned hash: set it to `lib.fakeHash`, run the build once, and
-# copy the "got:" hash from the error message.
+# To update a pinned hash: run the build once, and copy the "got:" hash from the error message.
 {
   description = "CommonLibSSE-NG: Linux-host cross-compile to Windows PE (MSVC ABI)";
 
@@ -149,6 +144,9 @@
         # CommonLibSSE itself: vcpkg and Wine are not needed any more, the
         # dependencies are already built.
         build = [ cmake ninja jq clangCl lld llvm ];
+
+        # A plugin built against CommonLibSSE (dev shell and `mkPlugin`).
+        plugin = [ cmake ninja clangCl lld llvm ];
       };
 
       # ====================================================================
@@ -346,14 +344,57 @@
           cmake --build --preset release-linux-clangcl-vcpkg-all --target CommonLibSSE
         '';
 
+        # Install the whole package (library, headers, CMake config), plus
+        # the patched toolchain file so plugin builds use the same compiler
+        # setup (its Nix store paths are baked in by `postPatch`).
         installPhase = ''
           set -euo pipefail
-          build=build/release-linux-clangcl-vcpkg-all
 
-          mkdir -p $out/lib
-          cp "$build/CommonLibSSE.lib" $out/lib/
+          cmake --install build/release-linux-clangcl-vcpkg-all --prefix $out
+
+          mkdir -p $out/share/commonlibsse-ng
+          cp -r cmake $out/share/commonlibsse-ng/
         '';
       });
+
+      # ====================================================================
+      # For plugin authors
+      # ====================================================================
+
+      # Environment for building a plugin against CommonLibSSE. CMake reads
+      # CMAKE_TOOLCHAIN_FILE (>= 3.21) and CMAKE_PREFIX_PATH from the
+      # environment, so a plain `cmake -S . -B build` needs no extra flags.
+      pluginEnv = ''
+        export XWIN_SYSROOT=${xwinSysroot}
+        export CMAKE_TOOLCHAIN_FILE=${commonlibsse-ng}/share/commonlibsse-ng/cmake/toolchain-linux-clangcl.cmake
+        export CMAKE_PREFIX_PATH="${commonlibsse-ng}:${vcpkgDeps}/x64-windows-clangcl''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+      '';
+
+      # Build a plugin in the Nix sandbox. Any other mkDerivation attribute
+      # can be passed and overrides the defaults.
+      #
+      #   commonlibsse-ng.lib.mkPlugin { pname = "my-plugin"; src = self; }
+      mkPlugin = { cmakeFlags ? [ ], ... }@args:
+        pkgs.stdenv.mkDerivation ({
+          version = "0.1.0";
+          nativeBuildInputs = tools.plugin;
+          dontConfigure = true;
+          dontFixup = true;
+          hardeningDisable = [ "all" ];
+
+          buildPhase = ''
+            set -euo pipefail
+            ${pluginEnv}
+
+            cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              ${lib.escapeShellArgs cmakeFlags}
+            cmake --build build
+          '';
+
+          installPhase = ''
+            cmake --install build --prefix $out
+          '';
+        } // removeAttrs args [ "cmakeFlags" ]);
     in
     {
       packages.${system} = {
@@ -364,19 +405,7 @@
         default = commonlibsse-ng;
       };
 
-      # Toolchain plus the cross environment (sysroot, vcpkg root, overlay
-      # ports), for `nix develop` run from the repo root. The working tree is
-      # NOT patched. To debug the real build with the same patches and
-      # dependencies, use `nix develop .#commonlibsse-ng` and run the build
-      # phases (unpackPhase, patchPhase, buildPhase) in a temporary copy.
-      devShells.${system}.default = pkgs.mkShell {
-        packages = lib.unique (lib.concatLists [
-          tools.vcpkgDownloads
-          tools.vcpkgDeps
-          tools.build
-        ]);
-        shellHook = crossEnv;
-      };
+      lib = { inherit mkPlugin; };
 
       formatter.${system} = pkgs.nixpkgs-fmt;
     };
