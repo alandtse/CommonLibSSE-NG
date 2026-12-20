@@ -1,3 +1,10 @@
+## [22.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.0.0...v22.1.0) (2026-12-20)
+
+### Features
+
+* add pay fine and container functions ([#648](https://github.com/alandtse/CommonLibSSE-NG/issues/648)) ([cb09033](https://github.com/alandtse/CommonLibSSE-NG/commit/cb09033d61a308f1caf5a455f4f2c5d5c8af765f))
+* **renderer:** add DDS texture load bindings ([#649](https://github.com/alandtse/CommonLibSSE-NG/issues/649)) ([17f2ea1](https://github.com/alandtse/CommonLibSSE-NG/commit/17f2ea1c0eb751e234b5796407b1a3b74aa6cbfe))
+
 ## [22.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.1.0...v22.0.0) (2026-12-19)
 
 ### ⚠ BREAKING CHANGES
