@@ -4,6 +4,13 @@
 #   nix build .#commonlibsse-ng  # CommonLibSSE (lib, headers, CMake package; offline)
 #
 # To update a pinned hash: run the build once, and copy the "got:" hash from the error message.
+#
+# To use this flake in your project include these two lines into your flake.nix
+# 1. In flake inputs:
+# commonlibsse-ng.url = "github:alandtse/CommonLibSSE-NG";
+# 2. Install the package:
+# inputs.commonlibsse-ng.packages.${system}.commonlibsse-ng
+
 {
   description = "CommonLibSSE-NG: Linux-host cross-compile to Windows PE (MSVC ABI)";
 
