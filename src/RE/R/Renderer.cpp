@@ -40,6 +40,146 @@ namespace RE
 			return func(this, a_width, a_height);
 		}
 
+		void Renderer::AddRefTexture(Texture* a_texture)
+		{
+			using func_t = decltype(&Renderer::AddRefTexture);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(530715, 77321) };
+			func(this, a_texture);
+		}
+
+		void Renderer::ReleaseTexture(Texture* a_texture)
+		{
+			using func_t = decltype(&Renderer::ReleaseTexture);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75527, 77322) };
+			func(this, a_texture);
+		}
+
+		void Renderer::GetTextureDimensions(Texture* a_texture, std::uint32_t* a_width, std::uint32_t* a_height)
+		{
+			using func_t = decltype(&Renderer::GetTextureDimensions);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75528, 77323) };
+			func(this, a_texture, a_width, a_height);
+		}
+
+		Texture* Renderer::CreateTextureFromStream(BSResourceNiBinaryStream* a_stream)
+		{
+			using func_t = decltype(&Renderer::CreateTextureFromStream);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75509, 77301) };
+			return func(this, a_stream);
+		}
+
+		std::int32_t Renderer::LoadTextureFromStream(REX::W32::ID3D11Device* a_device, BSResourceNiBinaryStream* a_stream, Texture** a_texture, DDSInfo* a_ddsInfo, std::uint32_t a_param5, std::uint32_t a_param6)
+		{
+			using func_t = decltype(&Renderer::LoadTextureFromStream);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75721, 77533) };
+			return func(a_device, a_stream, a_texture, a_ddsInfo, a_param5, a_param6);
+		}
+
+		std::int32_t Renderer::CreateTextureFromDDS(REX::W32::ID3D11Device* a_device, DDSInfo::DDS_HEADER* a_header, void* a_bitData, std::uint64_t a_bitSize, Texture** a_texture, std::uint64_t a_param6, std::int32_t a_param7)
+		{
+			using func_t = decltype(&Renderer::CreateTextureFromDDS);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75725, 77539) };
+			return func(a_device, a_header, a_bitData, a_bitSize, a_texture, a_param6, a_param7);
+		}
+
+		TriShape* Renderer::CreateTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateTriShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75473, 77259) };
+			return func(this, a_stream, a_vertexDesc, a_vertexCount, a_indexCount);
+		}
+
+		TriShape* Renderer::CreateTriShapeFromData(void* a_vertexData, std::uint32_t a_vertexBytes, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateTriShapeFromData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75474, 77260) };
+			return func(this, a_vertexData, a_vertexBytes, a_vertexDesc, a_indexData, a_indexCount);
+		}
+
+		TriShape* Renderer::CreateTriShapeSharingVertexBuffer(VertexBufferData* a_source, VertexDesc a_vertexDesc, void* a_indexData, std::uint32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateTriShapeSharingVertexBuffer);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75476, 77262) };
+			return func(this, a_source, a_vertexDesc, a_indexData, a_indexCount);
+		}
+
+		DynamicTriShape* Renderer::CreateDynamicTriShape(NiStream* a_stream, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, std::uint32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateDynamicTriShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75481, 77268) };
+			return func(this, a_stream, a_vertexDesc, a_vertexCount, a_indexCount);
+		}
+
+		DynamicTriShape* Renderer::CreateDynamicTriShapeFromData(void* a_vertexData, std::int32_t a_vertexBytes, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::uint32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateDynamicTriShapeFromData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75482, 77269) };
+			return func(this, a_vertexData, a_vertexBytes, a_vertexDesc, a_vertexCount, a_indexData, a_indexCount);
+		}
+
+		LineShape* Renderer::CreateLineShape(void* a_vertexData, std::uint32_t a_vertexBytes, VertexDesc a_vertexDesc, std::uint64_t a_param5, void* a_indexData, std::int32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateLineShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75493, 77281) };
+			return func(this, a_vertexData, a_vertexBytes, a_vertexDesc, a_param5, a_indexData, a_indexCount);
+		}
+
+		DynamicLineShape* Renderer::CreateDynamicLineShape(void* a_vertexData, std::int32_t a_vertexBytes, VertexDesc a_vertexDesc, std::int32_t a_vertexCount, void* a_indexData, std::int32_t a_indexCount)
+		{
+			using func_t = decltype(&Renderer::CreateDynamicLineShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75496, 77286) };
+			return func(this, a_vertexData, a_vertexBytes, a_vertexDesc, a_vertexCount, a_indexData, a_indexCount);
+		}
+
+		VertexBufferData* Renderer::CreateVertexBufferData(std::uint32_t a_size, void* a_data)
+		{
+			using func_t = decltype(&Renderer::CreateVertexBufferData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75502, 77293) };
+			return func(this, a_size, a_data);
+		}
+
+		void Renderer::DestroyVertexBufferData(VertexBufferData* a_data)
+		{
+			using func_t = decltype(&Renderer::DestroyVertexBufferData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75506, 77297) };
+			func(this, a_data);
+		}
+
+		void Renderer::AddRefDynamicTriShape(DynamicTriShape* a_shape)
+		{
+			using func_t = decltype(&Renderer::AddRefDynamicTriShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(530711, 77279) };
+			func(this, a_shape);
+		}
+
+		void Renderer::ReleaseDynamicTriShape(DynamicTriShape* a_shape)
+		{
+			using func_t = decltype(&Renderer::ReleaseDynamicTriShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75492, 77280) };
+			func(this, a_shape);
+		}
+
+		void Renderer::AddRefLineShape(LineShape* a_shape)
+		{
+			using func_t = decltype(&Renderer::AddRefLineShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(530712, 77283) };
+			func(this, a_shape);
+		}
+
+		void Renderer::AddRefDynamicLineShape(DynamicLineShape* a_shape)
+		{
+			using func_t = decltype(&Renderer::AddRefDynamicLineShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(530713, 77291) };
+			func(this, a_shape);
+		}
+
+		void Renderer::ReleaseDynamicLineShape(DynamicLineShape* a_shape)
+		{
+			using func_t = decltype(&Renderer::ReleaseDynamicLineShape);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75501, 77292) };
+			func(this, a_shape);
+		}
+
 		void Renderer::SaveRenderTargetToFile(RENDER_TARGET a_renderTarget, const char* a_filePath, BSGraphics::TextureFileFormat a_textureFileFormat)
 		{
 			using func_t = decltype(&Renderer::SaveRenderTargetToFile);

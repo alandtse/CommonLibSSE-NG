@@ -317,6 +317,7 @@ set(SOURCES
 	include/RE/B/BSGamepadDevice.h
 	include/RE/B/BSGeometry.h
 	include/RE/B/BSGeometryListCullingProcess.h
+	include/RE/B/BSGraphicsShapes.h
 	include/RE/B/BSGrassShaderProperty.h
 	include/RE/B/BSHandleRefObject.h
 	include/RE/B/BSIInputDevice.h
@@ -475,6 +476,7 @@ set(SOURCES
 	include/RE/B/BSShaderProperty.h
 	include/RE/B/BSShaderPropertyLightData.h
 	include/RE/B/BSShaderRenderTargets.h
+	include/RE/B/BSShaderResourceManager.h
 	include/RE/B/BSShaderTextureSet.h
 	include/RE/B/BSShadowDirectionalLight.h
 	include/RE/B/BSShadowFrustumLight.h
