@@ -1,3 +1,9 @@
+## [22.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.1.0...v22.2.0) (2026-12-21)
+
+### Features
+
+* add distant object block Load binding ([#650](https://github.com/alandtse/CommonLibSSE-NG/issues/650)) ([a270026](https://github.com/alandtse/CommonLibSSE-NG/commit/a270026ce15ce9d95b5beb8fb03a0539454b0d6e))
+
 ## [22.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.0.0...v22.1.0) (2026-12-20)
 
 ### Features
