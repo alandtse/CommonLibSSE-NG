@@ -20,6 +20,8 @@ namespace RE
 		static BGSMaterialObject* GetSnowLODMaterial();
 		static BGSMaterialObject* GetSnowLODMaterialHD();
 
+		static std::int32_t Load(void*& a_handle, BGSTerrainNode* a_node, std::uint32_t a_level, std::int16_t a_x, std::int16_t a_y);
+
 		void Attach();
 		void Detach();
 		void Prepare();
