@@ -51,7 +51,7 @@ namespace RE
 
 		// add
 		virtual bool DoResolve(Resolution& a_resolution) = 0;  // 01
-		virtual void Unk_02(void) = 0;                         // 02
+		virtual bool Unk_02(void) = 0;                         // 02
 	};
 	static_assert(sizeof(BSISoundDescriptor) == 0x8);
 }

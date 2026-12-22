@@ -32,8 +32,8 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
 		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          MoveToWorld(bhkWorld* a_world) override;            // 29
-		void          RemoveFromCurrentWorld() override;                  // 2A
+		bool          MoveToWorld(bhkWorld* a_world) override;            // 29
+		bool          RemoveFromCurrentWorld() override;                  // 2A
 		void          FreeCinfo(bool a_free) override;                    // 2B
 		std::uint32_t GetCinfoSize() override;                            // 2C - { return 0x110; }
 		std::uint32_t SaveCinfo(NiStream& a_stream) override;             // 2D

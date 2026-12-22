@@ -42,7 +42,7 @@ namespace RE
 		hkbNode* Clone(hkbBehaviorGraph& a_rootBehavior) override;                                                                                                      // 0C
 		bool     IsBehaviorGraph() override;                                                                                                                            // 16 - { return 1; }
 		void     Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) override;  // 17
-		void     Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
+		bool     Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
 		void     UpdateSync(const hkbContext& a_context, void* a_nodeInfo) override;                                                                                    // 19
 
 		// members

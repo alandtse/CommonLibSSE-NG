@@ -21,7 +21,7 @@ namespace RE
 		bool LoadSceneAction(TESFile* a_mod) override;                     // 01
 		void Unk_02(void) override;                                        // 02
 		Type GetType() const override;                                     // 07 - { return kPackage; }
-		void Unk_08(void) override;                                        // 08
+		bool Unk_08(void) override;                                        // 08
 		void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override;  // 09
 		void SaveBuffer(BGSSaveFormBuffer* a_buf) override;                // 0A
 		void ClearActiveFlags() override;                                  // 0B

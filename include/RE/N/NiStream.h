@@ -49,7 +49,7 @@ namespace RE
 		virtual bool          LoadHeader();                                             // 0D
 		virtual void          SaveHeader();                                             // 0E
 		virtual bool          LoadStream();                                             // 0F
-		virtual void          SaveStream();                                             // 10
+		virtual bool          SaveStream();                                             // 10
 		virtual void          RegisterObjects();                                        // 11
 		virtual void          LoadTopLevelObjects();                                    // 12
 		virtual void          SaveTopLevelObjects();                                    // 13

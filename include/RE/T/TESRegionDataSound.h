@@ -44,7 +44,7 @@ namespace RE
 		[[nodiscard]] bool IsLoaded() const override;                             // 07 - { return music == 0; }
 
 		// add
-		virtual void Load(TESFile* a_mod);  // 08
+		virtual bool Load(TESFile* a_mod);  // 08
 
 		// members
 		BGSMusicType*    music;   // 10 - RDMO

@@ -63,7 +63,7 @@ namespace RE
 			virtual ~IPostCreationModification();  // 00
 
 			// add
-			virtual void ModifyActiveEffect(ActiveEffect* a_effect) = 0;  // 01
+			virtual bool ModifyActiveEffect(ActiveEffect* a_effect) = 0;  // 01
 		};
 		static_assert(sizeof(IPostCreationModification) == 0x8);
 

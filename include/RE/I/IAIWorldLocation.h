@@ -34,7 +34,7 @@ namespace RE
 		virtual bool                 HasFacing() = 0;                               // 0C
 		virtual bool                 IsMinimumRadius() = 0;                         // 0D
 		virtual float                GetAngleTolerance() = 0;                       // 0E
-		virtual void                 Unk_0F(void) = 0;                              // 0F
+		virtual bool                 Unk_0F(void) = 0;                              // 0F
 		virtual bool                 Unk_10(void) = 0;                              // 10
 		virtual ObjectRefHandle      Unk_11() = 0;                                  // 11
 		virtual bool                 IsValid() = 0;                                 // 12

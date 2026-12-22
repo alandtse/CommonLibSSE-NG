@@ -22,7 +22,7 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;         // 26
 		hkpWorld*     GetWorld1() override;                              // 27 - { return referencedObject ? static_cast<hkpWorldObject*>(referencedObject.get())->world : nullptr; }
 		ahkpWorld*    GetWorld2() override;                              // 28 - same as GetWorld1
-		void          MoveToWorld(bhkWorld* a_world) override;           // 29
+		bool          MoveToWorld(bhkWorld* a_world) override;           // 29
 
 		// add
 		virtual bool Unk_32(bhkWorld* a_world);  // 32 - { return Unk_29(); }

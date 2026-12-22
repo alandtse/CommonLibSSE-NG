@@ -61,14 +61,14 @@ namespace RE
 		virtual void Unk_06(void) = 0;                            // 06
 		virtual void Unk_07(void) = 0;                            // 07
 		virtual bool GetSuccessCompletesPackage();                // 08 - base returns false
-		virtual void Unk_09(void);                                // 09
-		virtual void Unk_0A(void) = 0;                            // 0A
-		virtual void Unk_0B(void) = 0;                            // 0B
+		virtual bool Unk_09(void);                                // 09
+		virtual bool Unk_0A(void) = 0;                            // 0A
+		virtual bool Unk_0B(void) = 0;                            // 0B
 		virtual void Unk_0C(void) = 0;                            // 0C
 		virtual void Unk_0D(void) = 0;                            // 0D
 		virtual void Unk_0E(void) = 0;                            // 0E
-		virtual void Unk_0F(void) = 0;                            // 0F
-		virtual void Unk_10(void) = 0;                            // 10
+		virtual bool Unk_0F(void) = 0;                            // 0F
+		virtual bool Unk_10(void) = 0;                            // 10
 	};
 	static_assert(sizeof(IProcedureTreeItem) == 0x8);
 }

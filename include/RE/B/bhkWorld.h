@@ -40,8 +40,8 @@ namespace RE
 		virtual bool StepSimulation(std::uint32_t a_flags);                     // 32
 		virtual bool PickObject(bhkPickData& a_pickData);                       // 33
 		virtual void Unk_34(void);                                              // 34
-		virtual void Unk_35(void);                                              // 35
-		virtual void InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);  // 36
+		virtual bool Unk_35(void);                                              // 35
+		virtual bool InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);  // 36
 
 		static float GetWorldScale()
 		{

@@ -89,7 +89,7 @@ namespace RE
 		void                CollectReferencedEventIds(void* a_ids) override;                                                                                                       // 12
 		void                CollectReferencedVariableIds(void* a_ids) override;                                                                                                    // 14
 		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) override;  // 17
-		void                Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
+		bool                Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
 		void                UpdateSync(const hkbContext& a_context, void* a_nodeInfo) override;                                                                                    // 19
 		void                Unk_1B(void) override;                                                                                                                                 // 1B - { echoNextUpdate = true; }
 

@@ -50,7 +50,7 @@ namespace RE
 			~PostCreationCallback() override;  // 00
 
 			// override (IPostCreationModification)
-			void ModifyActiveEffect(ActiveEffect* a_effect) override;  // 01
+			bool ModifyActiveEffect(ActiveEffect* a_effect) override;  // 01
 
 			// members
 			std::uint64_t unk08[8];

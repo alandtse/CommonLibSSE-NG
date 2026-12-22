@@ -18,13 +18,13 @@ namespace RE
 		void Unk_02(void) override;          // 02
 		void Load(TESFile* a_mod) override;  // 03
 		void Unk_05(void) override;          // 05
-		void Unk_0A(void) override;          // 0A - { return 1; }
-		void Unk_0B(void) override;          // 0B
+		bool Unk_0A(void) override;          // 0A - { return 1; }
+		bool Unk_0B(void) override;          // 0B
 		void Unk_0C(void) override;          // 0C
 		void Unk_0D(void) override;          // 0D - { return 0; }
 		void Unk_0E(void) override;          // 0E - { return; }
-		void Unk_0F(void) override;          // 0F - { return 0; }
-		void Unk_10(void) override;          // 10
+		bool Unk_0F(void) override;          // 0F - { return 0; }
+		bool Unk_10(void) override;          // 10
 
 		// add
 		virtual void AddConditionalItem(BGSProcedureTreeConditionalItem* a_item);  // 11

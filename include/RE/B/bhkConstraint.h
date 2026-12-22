@@ -24,7 +24,7 @@ namespace RE
 		virtual void       SetEntityB(hkpEntity* a_entity);              // 33
 		virtual hkpEntity* GetEntityA();                                 // 34
 		virtual hkpEntity* GetEntityB();                                 // 35
-		virtual void       MoveToWorld(bhkWorld* a_world, bool a_arg2);  // 36
+		virtual bool       MoveToWorld(bhkWorld* a_world, bool a_arg2);  // 36
 	};
 	static_assert(sizeof(bhkConstraint) == 0x20);
 }

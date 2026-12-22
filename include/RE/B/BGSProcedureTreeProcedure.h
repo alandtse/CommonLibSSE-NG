@@ -26,14 +26,14 @@ namespace RE
 		void Unk_06(void) override;                  // 06
 		void Unk_07(void) override;                  // 07
 		bool GetSuccessCompletesPackage() override;  // 08
-		void Unk_09(void) override;                  // 09
-		void Unk_0A(void) override;                  // 0A
-		void Unk_0B(void) override;                  // 0B
+		bool Unk_09(void) override;                  // 09
+		bool Unk_0A(void) override;                  // 0A
+		bool Unk_0B(void) override;                  // 0B
 		void Unk_0C(void) override;                  // 0C
 		void Unk_0D(void) override;                  // 0D
 		void Unk_0E(void) override;                  // 0E
-		void Unk_0F(void) override;                  // 0F - { return 1; }
-		void Unk_10(void) override;                  // 10
+		bool Unk_0F(void) override;                  // 0F - { return 1; }
+		bool Unk_10(void) override;                  // 10
 
 		// members
 		BGSProcedureBase* procedure;  // 10

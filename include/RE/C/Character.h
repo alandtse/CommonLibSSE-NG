@@ -62,7 +62,7 @@ namespace RE
 
 		// add
 		SKYRIM_REL_VR_VIRTUAL void Unk_128(void);  // 128
-		SKYRIM_REL_VR_VIRTUAL void Unk_129(void);  // 129 - { return 1; }
+		SKYRIM_REL_VR_VIRTUAL bool Unk_129(void);  // 129 - { return 1; }
 
 		void SetAnimationDrivenMotion(bool a_active);
 
