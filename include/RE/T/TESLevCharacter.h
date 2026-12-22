@@ -42,7 +42,7 @@ namespace RE
 		void        LoadGame(BGSLoadFormBuffer* a_buf) override;  // 0F
 		void        Revert(BGSLoadFormBuffer* a_buf) override;    // 12
 		void        InitItemImpl() override;                      // 13
-		void        UnClone3D(TESObjectREFR* a_ref) override;     // 4A - { return; }
+		void        UnClone3D(TESObjectREFR* a_ref) override;     // 41 - { return; }
 		NiAVObject* Clone3D(TESObjectREFR* a_ref) override;       // 4A - { return 0; }
 
 		// override (TESLeveledList)
