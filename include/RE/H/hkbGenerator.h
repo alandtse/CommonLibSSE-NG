@@ -15,7 +15,7 @@ namespace RE
 		~hkbGenerator() override;  // 00
 
 		// override (hkbNode)
-		void Unk_15(void) override;  // 15 - { return 1; }
+		bool IsGenerator() override;  // 15 - { return 1; }
 
 		// add
 		virtual void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) = 0;  // 17
