@@ -14,14 +14,14 @@ namespace RE
 		~hkpMultiThreadedSimulation() override;  // 00
 
 		// override (hkpContinuousSimulation)
-		hkpStepResult InitMtStep(hkJobQueue* a_jobQueue, float a_physicsDeltaTime) override;      // 07
-		hkpStepResult FinishMtStep(hkJobQueue* a_jobQueue, hkJobThreadPool* a_pool) override;     // 08
-		void          GetMultithreadingConfig(hkpMultithreadingConfig& a_config) override;        // 09
-		void          SetMultithreadingConfig(const hkpMultithreadingConfig& a_config) override;  // 0A
-		void          Unk_0D() override;                                                          // 0D - { return; }
-		void          Unk_0F() override;                                                          // 0F - { return; }
-		void          Unk_13() override;                                                          // 13
-		void          Unk_14() override;                                                          // 14
+		hkpStepResult InitMtStep(hkJobQueue* a_jobQueue, float a_physicsDeltaTime) override;                                                   // 07
+		hkpStepResult FinishMtStep(hkJobQueue* a_jobQueue, hkJobThreadPool* a_pool) override;                                                  // 08
+		void          GetMultithreadingConfig(hkpMultithreadingConfig& a_config) override;                                                     // 09
+		void          SetMultithreadingConfig(const hkpMultithreadingConfig& a_config) override;                                               // 0A
+		void          Unk_0D() override;                                                                                                       // 0D - { return; }
+		void          Unk_0F() override;                                                                                                       // 0F - { return; }
+		void          CollideEntitiesNarrowPhaseToi(hkpEntity** a_entities, std::int32_t a_numEntities, void* a_arg3, void* a_arg4) override;  // 13
+		void          ReCollidePsi(void* a_arg1, void* a_arg2, void* a_arg3) override;                                                         // 14
 
 		// members
 		std::uint8_t               entityEntityBroadPhaseListener[0x10];  // 070 - MtEntityEntityBroadPhaseListener
