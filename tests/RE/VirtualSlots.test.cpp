@@ -6,11 +6,14 @@ namespace
 {
 	std::size_t g_calledSlot = 0;
 
+	// Returned by every fake slot, so a caller of a class-returning virtual reads valid memory
+	alignas(16) std::uintptr_t g_result[8]{};
+
 	template <std::size_t N>
 	std::uintptr_t RecordSlot()
 	{
 		g_calledSlot = N;
-		return 0;
+		return reinterpret_cast<std::uintptr_t>(g_result);
 	}
 
 	template <std::size_t... I>
@@ -64,6 +67,10 @@ TEST_CASE("Overloaded virtuals use the engine's vtable slots", "[vtable]")
 	auto* motion = Fake<RE::hkpMotion>();
 	CHECK_SLOT(motion->ApplyForce(0.0f, FakeArg<RE::hkVector4>()), 0x16);
 	CHECK_SLOT(motion->ApplyForce(0.0f, FakeArg<RE::hkVector4>(), FakeArg<RE::hkVector4>()), 0x17);
+
+	auto* movie = Fake<RE::GFxMovieView>();
+	CHECK_SLOT(movie->TranslateToScreen(FakeArg<RE::GRectF>(), nullptr), 0x3F);
+	CHECK_SLOT(movie->TranslateToScreen(FakeArg<RE::GPointF>(), nullptr), 0x40);
 
 	auto* heap = Fake<RE::GMemoryHeap>();
 	CHECK_SLOT(heap->Alloc(1, 8), 0x09);
