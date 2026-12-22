@@ -46,7 +46,7 @@ namespace RE
 			return;
 		}
 		if (a_spell->IsPermanent()) {
-			AddSpell(a_spell);
+			a_target->AddSpell(a_spell);
 		} else {
 			GetMagicCaster(MagicSystem::CastingSource::kInstant)->CastSpellImmediate(a_spell, false, a_target, 1.0, false, 0.0, nullptr);
 		}
@@ -59,9 +59,10 @@ namespace RE
 
 	void Actor::FullyHealAllAttributes()
 	{
-		RestoreActorValue(ActorValue::kHealth, GetMaxHealth());
-		RestoreActorValue(ActorValue::kStamina, GetMaxStamina());
-		RestoreActorValue(ActorValue::kMagicka, GetMaxMagicka());
+		const auto owner = AsActorValueOwner();
+		owner->RestoreActorValue(ActorValue::kHealth, GetMaxHealth());
+		owner->RestoreActorValue(ActorValue::kStamina, GetMaxStamina());
+		owner->RestoreActorValue(ActorValue::kMagicka, GetMaxMagicka());
 	}
 
 	float Actor::GetCurrentLightLevel() const
@@ -86,17 +87,17 @@ namespace RE
 
 	float Actor::GetMaxHealth() const
 	{
-		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kHealth) + GetPermanentActorValue(ActorValue::kHealth);
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kHealth) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kHealth);
 	}
 
 	float Actor::GetMaxMagicka() const
 	{
-		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kMagicka) + GetPermanentActorValue(ActorValue::kMagicka);
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kMagicka) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kMagicka);
 	}
 
 	float Actor::GetMaxStamina() const
 	{
-		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kStamina) + GetPermanentActorValue(ActorValue::kStamina);
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kStamina) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kStamina);
 	}
 
 	void Actor::GetPerksFromBaseActor(std::vector<BGSPerk*>& a_perksOut)
