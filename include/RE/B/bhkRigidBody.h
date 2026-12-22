@@ -34,11 +34,11 @@ namespace RE
 		bool          IsEqual(NiObject* a_object) override;               // 1C
 		void          MoveToWorld(bhkWorld* a_world) override;            // 29
 		void          RemoveFromCurrentWorld() override;                  // 2A
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C - { return 0x110; }
-		void          Unk_2D(void) override;                              // 2D
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		void          FreeCinfo(bool a_free) override;                    // 2B
+		std::uint32_t GetCinfoSize() override;                            // 2C - { return 0x110; }
+		std::uint32_t SaveCinfo(NiStream& a_stream) override;             // 2D
+		void          Init(void* a_cinfo) override;                       // 2E
+		void*         CreateCinfo(bool& a_created) override;              // 2F
 		void          Unk_30(void) override;                              // 30
 		void          Unk_32(void) override;                              // 32
 

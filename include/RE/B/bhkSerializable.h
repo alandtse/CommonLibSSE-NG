@@ -26,17 +26,17 @@ namespace RE
 		void          SetReferencedObject(hkReferencedObject* a_object) override;  // 25
 
 		// add
-		virtual hkpWorld*  GetWorld1();                     // 27 - { return 0; }
-		virtual ahkpWorld* GetWorld2();                     // 28 - { return 0; }
-		virtual void       MoveToWorld(bhkWorld* a_world);  // 29
-		virtual void       RemoveFromCurrentWorld();        // 2A
-		virtual void       Unk_2B(void);                    // 2B
-		virtual void       Unk_2C(void);                    // 2C - { return 1; }
-		virtual void       Unk_2D(void);                    // 2D
-		virtual void       Unk_2E(void) = 0;                // 2E
-		virtual void       Unk_2F(void) = 0;                // 2F
-		virtual void       Unk_30(void);                    // 30
-		virtual void       Unk_31(void);                    // 31
+		virtual hkpWorld*     GetWorld1();                       // 27 - { return 0; }
+		virtual ahkpWorld*    GetWorld2();                       // 28 - { return 0; }
+		virtual void          MoveToWorld(bhkWorld* a_world);    // 29
+		virtual void          RemoveFromCurrentWorld();          // 2A
+		virtual void          FreeCinfo(bool a_free);            // 2B
+		virtual std::uint32_t GetCinfoSize();                    // 2C - { return 1; }
+		virtual std::uint32_t SaveCinfo(NiStream& a_stream);     // 2D
+		virtual void          Init(void* a_cinfo) = 0;           // 2E
+		virtual void*         CreateCinfo(bool& a_created) = 0;  // 2F
+		virtual void          Unk_30(void);                      // 30
+		virtual void          Unk_31(void);                      // 31
 
 		// members - cinfo's identity confirmed by cross-referencing
 		// https://github.com/adamhynek/activeragdoll (GPL-3.0), which independently

@@ -23,10 +23,10 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;          // 26
 		hkpWorld*     GetWorld1() override;                               // 27
 		ahkpWorld*    GetWorld2() override;                               // 28
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		void          FreeCinfo(bool a_free) override;                    // 2B
+		std::uint32_t GetCinfoSize() override;                            // 2C
+		void          Init(void* a_cinfo) override;                       // 2E
+		void*         CreateCinfo(bool& a_created) override;              // 2F
 	};
 	static_assert(sizeof(bhkCharacterRigidBody) == 0x20);
 }

@@ -24,11 +24,11 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
 		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C - { return 48; }
-		void          Unk_2D(void) override;                              // 2D
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		void          FreeCinfo(bool a_free) override;                    // 2B
+		std::uint32_t GetCinfoSize() override;                            // 2C - { return 48; }
+		std::uint32_t SaveCinfo(NiStream& a_stream) override;             // 2D
+		void          Init(void* a_cinfo) override;                       // 2E
+		void*         CreateCinfo(bool& a_created) override;              // 2F
 		void          Unk_32(void) override;                              // 32
 		void          Unk_35(void) override;                              // 35
 		void          Unk_36(void) override;                              // 36
