@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class CombatPath;
 	class CombatPathSpeedController : public CombatObject
 	{
 	public:
@@ -13,6 +14,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatPathSpeedController;
 
 		~CombatPathSpeedController() override;  // 00
+
+		// add
+		virtual void UpdateSpeed(CombatPath* a_combatPath) = 0;  // 05
 	};
 	static_assert(sizeof(CombatPathSpeedController) == 0x10);
 
@@ -23,6 +27,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatApproachTargetSpeedController;
 
 		~CombatApproachTargetSpeedController() override;  // 00
+
+		// override (CombatPathSpeedController)
+		void UpdateSpeed(CombatPath* a_combatPath) override;  // 05
 
 		// members
 		ObjectRefHandle handle10;  // 10
@@ -42,6 +49,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_DiveBombSpeedController;
 
 		~DiveBombSpeedController() override;  // 00
+
+		// override (CombatPathSpeedController)
+		void UpdateSpeed(CombatPath* a_combatPath) override;  // 05
 
 		// members
 		std::uint32_t handle10;  // 10

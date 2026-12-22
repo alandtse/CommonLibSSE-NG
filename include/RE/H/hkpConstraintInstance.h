@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class hkpEntity;
 	class hkpConstraintData;
 	class hkpConstraintListener;
 	class hkpConstraintOwner;
@@ -47,6 +48,12 @@ namespace RE
 		{
 			return reinterpret_cast<hkpRigidBody*>(entities[1]);
 		}
+
+		// add
+		virtual void         Unk_03();                                    // 03
+		virtual void         EntityRemovedCallback(hkpEntity* a_entity);  // 04
+		virtual void         Unk_05();                                    // 05
+		virtual std::int32_t GetType() const;                             // 06
 
 		// members
 		hkpConstraintOwner*                                 owner;                 // 10
