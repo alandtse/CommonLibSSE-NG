@@ -19,7 +19,7 @@ namespace RE
 		void          Unk_35(void) override;     // 35
 
 		// add
-		virtual void Unk_36(void) = 0;  // 36
+		virtual MATERIAL_ID GetSubShapeMaterialID(hkpShapeKey a_key) = 0;  // 36
 	};
 	static_assert(sizeof(bhkShapeCollection) == 0x28);
 }

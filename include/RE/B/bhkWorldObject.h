@@ -25,7 +25,7 @@ namespace RE
 		void          MoveToWorld(bhkWorld* a_world) override;           // 29
 
 		// add
-		virtual void Unk_32(void);  // 32 - { return Unk_29(); }
+		virtual bool Unk_32(bhkWorld* a_world);  // 32 - { return Unk_29(); }
 
 		// members
 		// NOT hkpWorld* - GetWorld1/GetWorld2/MoveToWorld resolve the live hkpWorld via referencedObject

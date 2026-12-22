@@ -31,7 +31,7 @@ namespace RE
 		void*         CreateCinfo(bool& a_created) override;              // 2F
 		void          Unk_32(void) override;                              // 32
 		void          Unk_35(void) override;                              // 35
-		void          Unk_36(void) override;                              // 36
+		MATERIAL_ID   GetSubShapeMaterialID(hkpShapeKey a_key) override;  // 36
 
 		// members
 		NiPointer<bhkCompressedMeshShapeData> data;  // 28

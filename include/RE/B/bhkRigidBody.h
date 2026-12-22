@@ -40,7 +40,7 @@ namespace RE
 		void          Init(void* a_cinfo) override;                       // 2E
 		void*         CreateCinfo(bool& a_created) override;              // 2F
 		void          Unk_30(void) override;                              // 30
-		void          Unk_32(void) override;                              // 32
+		bool          Unk_32(bhkWorld* a_world) override;                 // 32
 
 		// add
 		virtual void GetPosition(hkVector4& a_outPosition);                                    // 33
