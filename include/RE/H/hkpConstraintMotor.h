@@ -22,6 +22,9 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkpConstraintMotor;
 		inline static constexpr auto VTABLE = VTABLE_hkpConstraintMotor;
 
+		// add
+		virtual hkpConstraintMotor* Clone() const = 0;  // 03
+
 		// members
 		REX::TEnumSet<MotorType, uint8_t> type;  // 10
 	};
@@ -45,6 +48,9 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkpPositionConstraintMotor;
 		inline static constexpr auto VTABLE = VTABLE_hkpPositionConstraintMotor;
 
+		// override (hkpConstraintMotor)
+		hkpConstraintMotor* Clone() const override;  // 03
+
 		// members
 		float tau;                           // 20
 		float damping;                       // 24
@@ -59,6 +65,9 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkpVelocityConstraintMotor;
 		inline static constexpr auto VTABLE = VTABLE_hkpVelocityConstraintMotor;
 
+		// override (hkpConstraintMotor)
+		hkpConstraintMotor* Clone() const override;  // 03
+
 		// members
 		float tau;                  // 20
 		float targetVelocity;       // 24
@@ -71,6 +80,9 @@ namespace RE
 	public:
 		inline static constexpr auto RTTI = RTTI_hkpSpringDamperConstraintMotor;
 		inline static constexpr auto VTABLE = VTABLE_hkpSpringDamperConstraintMotor;
+
+		// override (hkpConstraintMotor)
+		hkpConstraintMotor* Clone() const override;  // 03
 
 		// members
 		float springConstant;  // 20
@@ -96,6 +108,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_hkpCallbackConstraintMotor;
 
 		using CallbackFunction = void(const hkpCallbackConstraintMotor& motor, const void* unk0, void* unk1);
+
+		// override (hkpConstraintMotor)
+		hkpConstraintMotor* Clone() const override;  // 03
 
 		// members
 		CallbackFunction*                          func;          // 20

@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class hkbContext;
+
 	// Ported from https://github.com/adamhynek/activeragdoll (GPL-3.0). Total size
 	// isn't asserted there either; left to natural compiler alignment.
 	class hkbBlendingTransitionEffect : public hkbTransitionEffect
@@ -13,6 +15,21 @@ namespace RE
 	public:
 		inline static constexpr auto RTTI = RTTI_hkbBlendingTransitionEffect;
 		inline static constexpr auto VTABLE = VTABLE_hkbBlendingTransitionEffect;
+
+		// override (hkbTransitionEffect)
+		bool  IsDone() override;                                     // 1C
+		void  SetFromGenerator(hkbGenerator* a_generator) override;  // 1D
+		void  SetToGenerator(hkbGenerator* a_generator) override;    // 1E
+		float Unk_1F() override;                                     // 1F
+		float Unk_20() override;                                     // 20
+
+		// add
+		virtual bool  Unk_21(const hkbContext& a_context);  // 21
+		virtual bool  Unk_22();                             // 22
+		virtual bool  Unk_23();                             // 23
+		virtual void* Unk_24(const hkbContext& a_context);  // 24
+		virtual float Unk_25();                             // 25
+		virtual bool  Unk_26();                             // 26
 
 		// members
 		float                  duration;                      // 50

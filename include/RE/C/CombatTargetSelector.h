@@ -16,6 +16,10 @@ namespace RE
 
 		~CombatTargetSelector() override;  // 00
 
+		// add
+		virtual void        Update();            // 05
+		virtual ActorHandle SelectTarget() = 0;  // 06
+
 		// members
 		CombatController* combatController;  // 10
 		ActorHandle       targetHandle;      // 18
@@ -31,6 +35,10 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatTargetSelectorFixed;
 
 		~CombatTargetSelectorFixed() override;  // 00
+
+		// override (CombatTargetSelector)
+		void        Update() override;        // 05
+		ActorHandle SelectTarget() override;  // 06
 	};
 	static_assert(sizeof(CombatTargetSelectorFixed) == 0x28);
 
@@ -41,6 +49,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatTargetSelectorStandard;
 
 		~CombatTargetSelectorStandard() override;  // 00
+
+		// override (CombatTargetSelector)
+		ActorHandle SelectTarget() override;  // 06
 
 		// members
 		AITimer unk28;  // 28
