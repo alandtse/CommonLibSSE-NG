@@ -1,10 +1,6 @@
 #include "catch2/catch_all.hpp"
 
-#include "RE/B/BSFaceGenKeyframe.h"
-#include "RE/B/BSMultiBoundShape.h"
-#include "RE/G/GMemoryHeap.h"
-#include "RE/H/hkpMotion.h"
-#include "RE/T/TESBoundObject.h"
+#include "RE/Skyrim.h"
 
 namespace
 {
