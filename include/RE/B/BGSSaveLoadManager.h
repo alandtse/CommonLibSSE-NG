@@ -217,7 +217,7 @@ namespace RE
 		std::uint32_t                   unk24C;                   // 24C
 		std::int32_t                    unk250;                   // 250
 		std::uint32_t                   pad254;                   // 254
-		std::uint64_t                   unk258;                   // 258
+		void*                           openSaveFile;             // 258 - anonymous Win32FileType
 		std::uint16_t                   unk260;                   // 260
 		std::uint16_t                   unk262;                   // 262
 		std::uint32_t                   unk264;                   // 264
