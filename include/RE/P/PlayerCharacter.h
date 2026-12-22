@@ -829,7 +829,7 @@ namespace RE
 		// override (IAnimationGraphManagerHolder)
 		bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) override;                             // 04
 		bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override;                       // 05
-		void Unk_07(void) override;                                                                               // 07
+		bool Unk_07(void) override;                                                                               // 07
 		void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) override;  // 0B
 
 		// override (MagicTarget)

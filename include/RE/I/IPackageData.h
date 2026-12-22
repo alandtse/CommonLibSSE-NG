@@ -29,7 +29,7 @@ namespace RE
 		virtual void                               Unk_09(void);                                 // 09 - { return; }
 		virtual bool                               GetDataAsString(BSString* a_dst) const = 0;   // 0A
 		[[nodiscard]] virtual const BSFixedString& GetTypeName() const = 0;                      // 0B
-		virtual void                               Unk_0C(void);                                 // 0C - { return 0; }
+		virtual bool                               Unk_0C(void);                                 // 0C - { return 0; }
 	};
 	static_assert(sizeof(IPackageData) == 0x8);
 }

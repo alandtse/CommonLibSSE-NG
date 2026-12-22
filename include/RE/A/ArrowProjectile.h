@@ -38,8 +38,8 @@ namespace RE
 		bool        ShouldBeLimited() override;                                                                                                                                                 // B9 - { return (unk1CC >> 22) & 1; }
 		ImpactData* AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override;  // BD
 		void        Handle3DLoaded() override;                                                                                                                                                  // C0
-		void        Unk_C2(void) override;                                                                                                                                                      // C2 - { return 1; }
-		void        Unk_C3(void) override;                                                                                                                                                      // C3 - { return 1; }
+		bool        Unk_C2(void) override;                                                                                                                                                      // C2 - { return 1; }
+		bool        Unk_C3(void) override;                                                                                                                                                      // C3 - { return 1; }
 #endif
 
 		struct ARROW_RUNTIME_DATA

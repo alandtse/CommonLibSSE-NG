@@ -29,7 +29,7 @@ namespace RE
 		virtual bool                        PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes);                                                                      // 04 - { return false; }
 		virtual bool                        ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) = 0;                                                            // 05
 		virtual bool                        Unk_06(void);                                                                                                                        // 06 - { return 1; }
-		virtual void                        Unk_07(void);                                                                                                                        // 07 - { return 1; }
+		virtual bool                        Unk_07(void);                                                                                                                        // 07 - { return 1; }
 		virtual bool                        SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& a_animGraph);                                                        // 08 - { return true; } - sinks the holder to the the source passed in
 		virtual void                        Unk_09(void);                                                                                                                        // 09 - { return; }
 		virtual bool                        CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel>>& animGraphChannels);                                  // 0A - { return 0; }
