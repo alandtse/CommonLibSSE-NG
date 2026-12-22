@@ -165,12 +165,12 @@ namespace RE
 		virtual void         SetLimit(UPInt newLimit) = 0;                                        // 06
 		virtual void         AddRef() = 0;                                                        // 07
 		virtual void         Release() = 0;                                                       // 08
-		virtual void*        Alloc(UPInt a_size) = 0;                                             // 09
-		virtual void*        Alloc(UPInt a_size, UPInt a_align) = 0;                              // 0A
+		virtual void*        Alloc(UPInt a_size) = 0;                                             // 0A
+		virtual void*        Alloc(UPInt a_size, UPInt a_align) = 0;                              // 09
 		virtual void*        Realloc(void* a_oldPtr, UPInt a_newSize) = 0;                        // 0B
 		virtual void         Free(void* a_ptr) = 0;                                               // 0C
-		virtual void*        AllocAutoHeap(const void* a_this, UPInt a_size) = 0;                 // 0D
-		virtual void*        AllocAutoHeap(const void* a_this, UPInt a_size, UPInt a_align) = 0;  // 0E
+		virtual void*        AllocAutoHeap(const void* a_this, UPInt a_size) = 0;                 // 0E
+		virtual void*        AllocAutoHeap(const void* a_this, UPInt a_size, UPInt a_align) = 0;  // 0D
 		virtual GMemoryHeap* GetAllocHeap(const void* a_this) = 0;                                // 0F
 		virtual UPInt        GetUsableSize(const void* a_ptr) = 0;                                // 10
 		virtual void*        AllocSysDirect(UPInt a_size) = 0;                                    // 11
