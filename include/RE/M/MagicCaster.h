@@ -6,6 +6,8 @@
 #include "RE/B/bhkPickData.h"
 #include "RE/M/MagicSystem.h"
 #include "RE/M/MagicTarget.h"
+#include "RE/N/NiMatrix3.h"
+#include "RE/N/NiPoint3.h"
 
 namespace RE
 {
@@ -89,11 +91,11 @@ namespace RE
 		virtual void                       PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);                                                                                                                                  // 1B
 		virtual void                       AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3);                                                                                                                    // 1C
 #if defined(EXCLUSIVE_SKYRIM_VR)
-		virtual void Unk_VR_1D(void);  // 1D - VR only
-		virtual void Unk_VR_1E(void);  // 1E - VR only
+		virtual NiPoint3  GetAimOrigin();    // 1D - VR only
+		virtual NiMatrix3 GetAimRotation();  // 1E - VR only
 #elif defined(SKYRIM_CROSS_VR)
-		SKYRIM_REL_VR_VIRTUAL void Unk_VR_1D(void);  // 1D - VR only
-		SKYRIM_REL_VR_VIRTUAL void Unk_VR_1E(void);  // 1E - VR only
+		NiPoint3  GetAimOrigin();    // 1D - VR only, zero on other runtimes
+		NiMatrix3 GetAimRotation();  // 1E - VR only, default on other runtimes
 #endif
 
 		MagicTarget* FindPickTarget(NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);
