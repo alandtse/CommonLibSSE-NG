@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class hkpWorld;
 	class hkpToiResourceMgr;
 
 	struct hkpToiEvent
@@ -39,7 +40,7 @@ namespace RE
 		// add
 		virtual void CollideEntitiesNarrowPhaseToi(hkpEntity** a_entities, std::int32_t a_numEntities, void* a_arg3, void* a_arg4);  // 13
 		virtual void ReCollidePsi(void* a_arg1, void* a_arg2, void* a_arg3);                                                         // 14
-		virtual void Unk_15();                                                                                                       // 15
+		virtual void Unk_15(hkpWorld* a_world, float* a_arg2, float a_arg3, std::uint32_t a_arg4);                                   // 15
 
 		// members
 		hkArray<hkpToiEvent> toiEvents;       // 40

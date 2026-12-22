@@ -36,7 +36,7 @@ namespace RE
 		virtual float                GetAngleTolerance() = 0;                       // 0E
 		virtual void                 Unk_0F(void) = 0;                              // 0F
 		virtual void                 Unk_10(void) = 0;                              // 10
-		virtual void                 Unk_11(void) = 0;                              // 11
+		virtual ObjectRefHandle      Unk_11() = 0;                                  // 11
 		virtual bool                 IsValid() = 0;                                 // 12
 		virtual const BSFixedString* GetTypeName() = 0;                             // 13
 		virtual void                 SaveGame(BGSSaveGameBuffer* a_buf) = 0;        // 14
