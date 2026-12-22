@@ -26,7 +26,7 @@ namespace RE
 		void          Unk_2C(void) override;                              // 2C
 		void          Unk_2D(void) override;                              // 2D
 		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		bool          Unk_2F(void) override;                              // 2F
 
 		[[nodiscard]] bhkRigidBody* GetRigidBody() const
 		{

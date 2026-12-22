@@ -16,14 +16,14 @@ namespace RE
 		~IAITarget() override;  // 00
 
 		// add
-		virtual void Unk_04(void) = 0;  // 04
-		virtual void Unk_05(void) = 0;  // 05
-		virtual void Unk_06(void) = 0;  // 06
-		virtual void Unk_07(void) = 0;  // 07
-		virtual void Unk_08(void) = 0;  // 08
-		virtual void Unk_09(void) = 0;  // 09
-		virtual void Unk_0A(void) = 0;  // 0A
-		virtual void Unk_0B(void);      // 0B - { return 0; }
+		virtual void          Unk_04(void) = 0;        // 04
+		virtual void          TargetUnk_05(void) = 0;  // 05
+		virtual std::uint32_t TargetUnk_06(void) = 0;  // 06
+		virtual void          TargetUnk_07(void) = 0;  // 07
+		virtual bool          Unk_08(void) = 0;        // 08
+		virtual void          TargetUnk_09(void) = 0;  // 09
+		virtual std::uint32_t Unk_0A(void) = 0;        // 0A
+		virtual void*         Unk_0B(void);            // 0B - { return 0; }
 	};
 	static_assert(sizeof(IAITarget) == 0x10);
 }

@@ -48,8 +48,8 @@ namespace RE
 		virtual void Unk_2C(void) = 0;  // 2C
 		virtual void Unk_2D(void) = 0;  // 2D
 		virtual void Unk_2E(void) = 0;  // 2E
-		virtual void Unk_2F(void);      // 2F
-		virtual void Unk_30(void);      // 30 - { return 1; }
+		virtual bool Unk_2F(void);      // 2F
+		virtual bool Unk_30(void);      // 30 - { return 1; }
 
 		// members
 		REX::TEnumSet<Flag, std::uint32_t> flags;  // 18

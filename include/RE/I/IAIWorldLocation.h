@@ -30,12 +30,12 @@ namespace RE
 		virtual TESObjectCELL*       GetCell() = 0;                                 // 08
 		virtual TESWorldSpace*       GetWorldSpace() = 0;                           // 09
 		virtual float                GetRadius() = 0;                               // 0A
-		virtual void                 Unk_0B(void) = 0;                              // 0B
+		virtual bool                 Unk_0B(void) = 0;                              // 0B
 		virtual bool                 HasFacing() = 0;                               // 0C
 		virtual bool                 IsMinimumRadius() = 0;                         // 0D
 		virtual float                GetAngleTolerance() = 0;                       // 0E
 		virtual void                 Unk_0F(void) = 0;                              // 0F
-		virtual void                 Unk_10(void) = 0;                              // 10
+		virtual bool                 Unk_10(void) = 0;                              // 10
 		virtual ObjectRefHandle      Unk_11() = 0;                                  // 11
 		virtual bool                 IsValid() = 0;                                 // 12
 		virtual const BSFixedString* GetTypeName() = 0;                             // 13

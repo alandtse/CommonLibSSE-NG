@@ -22,7 +22,7 @@ namespace RE
 		virtual void                               LoadPackage(TESFile* a_mod) = 0;              // 02
 		virtual void                               Assign(IPackageData* a_other) = 0;            // 03
 		virtual bool                               IsNotEqual(IPackageData* a_other) const = 0;  // 04
-		virtual void                               Unk_05(void) = 0;                             // 05
+		virtual bool                               Unk_05(void) = 0;                             // 05
 		virtual void                               Unk_06(void);                                 // 06 - { return; }
 		virtual void                               Unk_07(void);                                 // 07 - { return; }
 		virtual void                               LoadBuffer(BGSLoadFormBuffer* a_buf);         // 08 - { return; }
