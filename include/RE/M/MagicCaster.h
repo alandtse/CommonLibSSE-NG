@@ -30,15 +30,16 @@ namespace RE
 		enum class State
 		{
 			kNone = 0,
-			kUnk01,  // Start?
-			kUnk02,  // StartCharge?
+			kRequested,
+			kCharge,
 			kReady,
-			kUnk04,  // PreStart?
-			kCharging,
+			kStartCast,
+			kFiring,
 			kCasting,
-			kUnk07,  // Unknown
-			kUnk08,  // Interrupt
-			kUnk09,  // Interrupt/Deselect
+			kRejectedEffectFlag,
+			kRejectedBusy,
+			kInterrupted,
+			kCharging [[deprecated("the value is kFiring; a spell charges in kCharge")]] = kFiring,
 		};
 
 		class PostCreationCallback : public MagicTarget::IPostCreationModification
