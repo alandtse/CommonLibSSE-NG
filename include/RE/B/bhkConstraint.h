@@ -20,11 +20,12 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_bhkConstraint;
 
 		// add
-		virtual void       SetEntityA(hkpEntity* a_entity);              // 32
-		virtual void       SetEntityB(hkpEntity* a_entity);              // 33
-		virtual hkpEntity* GetEntityA();                                 // 34
-		virtual hkpEntity* GetEntityB();                                 // 35
-		virtual bool       MoveToWorld(bhkWorld* a_world, bool a_arg2);  // 36
+		virtual void       SetEntityA(hkpEntity* a_entity);  // 32
+		virtual void       SetEntityB(hkpEntity* a_entity);  // 33
+		virtual hkpEntity* GetEntityA();                     // 34
+		virtual hkpEntity* GetEntityB();                     // 35
+		using bhkSerializable::MoveToWorld;
+		virtual bool MoveToWorld(bhkWorld* a_world, bool a_arg2);  // 36
 	};
 	static_assert(sizeof(bhkConstraint) == 0x20);
 }

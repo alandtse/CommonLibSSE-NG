@@ -6,6 +6,7 @@
 namespace RE
 {
 	class bhkWorldObject;
+	class NiPoint3;
 
 	class bhkNiCollisionObject : public NiCollisionObject
 	{
