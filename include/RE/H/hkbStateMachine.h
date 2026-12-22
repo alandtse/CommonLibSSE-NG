@@ -72,7 +72,7 @@ namespace RE
 		// override (hkbGenerator)
 		hkClass*            GetClassType() const override;                                                                                                                         // 01
 		void                CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                      // 02
-		void                Unk_03(void) override;                                                                                                                                 // 03
+		void                Unk_03(void* a_visitor) override;                                                                                                                      // 03
 		void                Activate(const hkbContext& a_context) override;                                                                                                        // 04
 		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                        // 05
 		void                handleEvent(const hkbContext& context, const hkbEvent e) override;                                                                                     // 06

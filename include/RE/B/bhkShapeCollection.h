@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class NiCloningProcess;
 	class bhkShapeCollection : public bhkShape
 	{
 	public:
@@ -14,9 +15,9 @@ namespace RE
 		~bhkShapeCollection() override;  // 00
 
 		// override (bhkShape)
-		const NiRTTI* GetRTTI() const override;  // 02
-		void          Unk_34(void) override;     // 34 - { return this; }
-		void          Unk_35(void) override;     // 35
+		const NiRTTI* GetRTTI() const override;                      // 02
+		bhkShape*     Unk_34() override;                             // 34 - { return this; }
+		bool          Unk_35(NiCloningProcess& a_cloning) override;  // 35
 
 		// add
 		virtual MATERIAL_ID GetSubShapeMaterialID(hkpShapeKey a_key) = 0;  // 36
