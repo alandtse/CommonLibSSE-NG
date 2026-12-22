@@ -1890,9 +1890,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::Unk_C4)>(0x0C4, 0x0C6, this);
 	}
 
-	void Actor::Unk_C5()
+	bool Actor::Unk_C5()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
+		return RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
 	}
 
 	std::int32_t Actor::Unk_C6()
@@ -2070,14 +2070,14 @@ namespace RE
 		return RelocateVirtual<decltype(&Actor::CalcUnarmedDamage)>(0x0E8, 0x0EA, this);
 	}
 
-	void Actor::Unk_E9()
+	bool Actor::Unk_E9()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_E9)>(0x0E9, 0x0EB, this);
+		return RelocateVirtual<decltype(&Actor::Unk_E9)>(0x0E9, 0x0EB, this);
 	}
 
-	void Actor::Unk_EA()
+	bool Actor::Unk_EA()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_EA)>(0x0EA, 0x0EC, this);
+		return RelocateVirtual<decltype(&Actor::Unk_EA)>(0x0EA, 0x0EC, this);
 	}
 
 	float Actor::GetRunSpeed()
@@ -2215,9 +2215,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::Unk_105)>(0x105, 0x107, this);
 	}
 
-	void Actor::Unk_106()
+	bool Actor::Unk_106()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_106)>(0x106, 0x108, this);
+		return RelocateVirtual<decltype(&Actor::Unk_106)>(0x106, 0x108, this);
 	}
 
 	bool Actor::QSpeakingDone() const

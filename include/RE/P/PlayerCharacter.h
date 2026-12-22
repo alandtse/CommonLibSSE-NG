@@ -823,7 +823,7 @@ namespace RE
 		float                CheckClampDamageModifier(ActorValue a_av, float a_delta) override;                                                                                                   // 127
 
 		// override (Character)
-		void Unk_129(void) override;  // 129 - { return Is3rdPersonVisible(); }
+		bool Unk_129(void) override;  // 129 - { return Is3rdPersonVisible(); }
 #endif
 
 		// override (IAnimationGraphManagerHolder)
