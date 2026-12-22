@@ -43,16 +43,16 @@ namespace RE
 		bool          Unk_32(bhkWorld* a_world) override;                 // 32
 
 		// add
-		virtual void GetPosition(hkVector4& a_outPosition);                                    // 33
-		virtual void GetRotation(hkQuaternion& a_outRotation);                                 // 34
-		virtual void SetPosition(hkVector4& a_position);                                       // 35
-		virtual void SetRotation(hkQuaternion& a_rotation);                                    // 36
-		virtual void SetPositionAndRotation(hkVector4& a_position, hkQuaternion& a_rotation);  // 37
-		virtual void GetCenterOfMassLocal(hkVector4& a_outCenterOfMassLocal);                  // 38
-		virtual void GetCenterOfMassWorld(hkVector4& a_outCenterOfMassWorld);                  // 39
-		virtual void GetTransform(hkTransform& a_outTransform);                                // 3A
-		virtual void GetAabbWorldspace(hkAabb& a_outAabb);                                     // 3B
-		virtual void Unk_3C(void);                                                             // 3C
+		virtual hkVector4&    GetPosition(hkVector4& a_outPosition);                                    // 33
+		virtual hkQuaternion& GetRotation(hkQuaternion& a_outRotation);                                 // 34
+		virtual void          SetPosition(hkVector4& a_position);                                       // 35
+		virtual void          SetRotation(hkQuaternion& a_rotation);                                    // 36
+		virtual void          SetPositionAndRotation(hkVector4& a_position, hkQuaternion& a_rotation);  // 37
+		virtual hkVector4&    GetCenterOfMassLocal(hkVector4& a_outCenterOfMassLocal);                  // 38
+		virtual hkVector4&    GetCenterOfMassWorld(hkVector4& a_outCenterOfMassWorld);                  // 39
+		virtual hkTransform&  GetTransform(hkTransform& a_outTransform);                                // 3A
+		virtual void          GetAabbWorldspace(hkAabb& a_outAabb);                                     // 3B
+		virtual void          Unk_3C(void);                                                             // 3C
 
 		hkpRigidBody* GetRigidBody() const;
 		void          SetAngularImpulse(const hkVector4& a_impulse);

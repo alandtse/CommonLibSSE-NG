@@ -87,7 +87,7 @@ namespace RE
 		virtual void          SetTransformImpl(const hkTransform& a_tranform) = 0;                                      // 05
 		virtual void          GetLinearVelocityImpl(hkVector4& a_velocity) const = 0;                                   // 06
 		virtual void          SetLinearVelocityImpl(const hkVector4& a_velocity) = 0;                                   // 07
-		virtual void          GetCollisionFilterInfo(CFilter& a_collisionFilterInfo) const = 0;                         // 08
+		virtual CFilter&      GetCollisionFilterInfo(CFilter& a_collisionFilterInfo) const = 0;                         // 08
 		virtual void          Unk_09(std::uint32_t a_filterInfo) = 0;                                                   // 09
 		virtual bool          Unk_0A(void) = 0;                                                                         // 0A
 		virtual bool          Unk_0B(void) = 0;                                                                         // 0B

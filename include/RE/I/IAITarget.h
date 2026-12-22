@@ -18,7 +18,7 @@ namespace RE
 		~IAITarget() override;  // 00
 
 		// add
-		virtual void          Unk_04(void) = 0;                                       // 04
+		virtual void*         Unk_04(void* a_out) = 0;                                // 04
 		virtual void*         TargetUnk_05(void* a_owner) = 0;                        // 05
 		virtual std::uint32_t TargetUnk_06(void) = 0;                                 // 06
 		virtual bool          TargetUnk_07(void* a_owner, TESObjectREFR* a_ref) = 0;  // 07

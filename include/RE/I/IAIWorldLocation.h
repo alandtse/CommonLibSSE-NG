@@ -20,7 +20,7 @@ namespace RE
 		virtual ~IAIWorldLocation() = default;  // 00
 
 		// add
-		virtual void                 Unk_01(void) = 0;                              // 01
+		virtual void*                Unk_01(void* a_out) = 0;                       // 01
 		virtual void                 Unk_02(void) = 0;                              // 02
 		virtual bool                 IsInSameSpace(TESObjectREFR* a_ref) = 0;       // 03
 		virtual float                GetDistanceSquared(TESObjectREFR* a_ref) = 0;  // 04

@@ -43,13 +43,13 @@ namespace RE
 		void                  Unk_27(void) override;                               // 27 - { return; }
 
 		// add
-		virtual void Unk_2A(void);      // 2A
-		virtual void Unk_2B(void) = 0;  // 2B
-		virtual void Unk_2C(void) = 0;  // 2C
-		virtual void Unk_2D(void) = 0;  // 2D
-		virtual void Unk_2E(void) = 0;  // 2E
-		virtual bool Unk_2F(void);      // 2F
-		virtual bool Unk_30(void);      // 30 - { return 1; }
+		virtual NiPoint3& Unk_2A(NiPoint3& a_out);  // 2A
+		virtual void      Unk_2B(void) = 0;         // 2B
+		virtual void      Unk_2C(void) = 0;         // 2C
+		virtual void      Unk_2D(void) = 0;         // 2D
+		virtual void      Unk_2E(void) = 0;         // 2E
+		virtual bool      Unk_2F(void);             // 2F
+		virtual bool      Unk_30(void);             // 30 - { return 1; }
 
 		// members
 		REX::TEnumSet<Flag, std::uint32_t> flags;  // 18
