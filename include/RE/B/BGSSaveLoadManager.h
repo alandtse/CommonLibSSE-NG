@@ -46,7 +46,7 @@ namespace RE
 		float                                  requiredExperience;  // 40
 		std::uint32_t                          screenshotWidth;     // 44
 		std::uint32_t                          screenshotHeight;    // 48
-		std::uint32_t                          unk4C;               // 4C
+		std::uint32_t                          screenshotOffset;    // 4C
 		REX::W32::FILETIME                     fileTime;            // 50
 		REX::W32::FILETIME                     saveTime;            // 58
 		std::int32_t                           deviceID;            // 60
