@@ -57,11 +57,11 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(BARRIER_RUNTIME_DATA, GetBarrierRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x1D8, 0x1E0);
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		BARRIER_RUNTIME_DATA_CONTENT;
 #endif
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(BarrierProjectile) == 0x1F8);
 #endif
 }
