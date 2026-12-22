@@ -81,26 +81,28 @@ namespace RE
 		bool HasKeyword(const BGSKeyword* a_keyword) const override;  // 04
 
 		// add
-		[[nodiscard]] virtual MagicSystem::SpellType   GetSpellType() const = 0;                                     // 53
-		virtual void                                   SetCastingType(MagicSystem::CastingType a_type);              // 54 - { return; }
-		[[nodiscard]] virtual MagicSystem::CastingType GetCastingType() const = 0;                                   // 55
-		virtual void                                   SetDelivery(MagicSystem::Delivery a_delivery);                // 56 - { return; }
-		[[nodiscard]] virtual MagicSystem::Delivery    GetDelivery() const = 0;                                      // 57
-		[[nodiscard]] virtual bool                     IsValidDelivery(MagicSystem::Delivery a_delivery);            // 58 - { return true; }
-		[[nodiscard]] virtual float                    GetFixedCastDuration() const;                                 // 59 - { return 0.0; }
-		[[nodiscard]] virtual float                    GetRange() const;                                             // 5A - { return 0.0; }
-		[[nodiscard]] virtual bool                     IgnoresResistance() const;                                    // 5B - { return false; }
-		[[nodiscard]] virtual bool                     IgnoreLOS() const;                                            // 5C - { return false; }
-		[[nodiscard]] virtual bool                     IsFood() const;                                               // 5D - { return false; }
-		[[nodiscard]] virtual bool                     GetNoAbsorb() const;                                          // 5E - { return false; }
-		[[nodiscard]] virtual bool                     GetNoDualCastModifications() const;                           // 5F - { return false; }
-		virtual bool                                   GetSkillUsageData(SkillUsageData& a_data) const;              // 60 - { return false; }
-		[[nodiscard]] virtual bool                     IsPoison() const;                                             // 61 - { return GetSpellType() == MagicSystem::SpellType::kPoison; }
-		[[nodiscard]] virtual bool                     IsMedicine() const;                                           // 62 - { return false; }
-		virtual void                                   AdjustCost(float& a_cost, Actor* a_actor) const;              // 63 - { return; }
-		[[nodiscard]] virtual float                    GetChargeTime() const;                                        // 64 - { return 0.0; }
-		[[nodiscard]] virtual std::uint32_t            GetMaxEffectCount() const;                                    // 65 - { return 0; }
-		[[nodiscard]] virtual ActorValue               GetAssociatedSkill() const;                                   // 66 - { return ActorValue::kNone; }
+		[[nodiscard]] virtual MagicSystem::SpellType   GetSpellType() const = 0;                           // 53
+		virtual void                                   SetCastingType(MagicSystem::CastingType a_type);    // 54 - { return; }
+		[[nodiscard]] virtual MagicSystem::CastingType GetCastingType() const = 0;                         // 55
+		virtual void                                   SetDelivery(MagicSystem::Delivery a_delivery);      // 56 - { return; }
+		[[nodiscard]] virtual MagicSystem::Delivery    GetDelivery() const = 0;                            // 57
+		[[nodiscard]] virtual bool                     IsValidDelivery(MagicSystem::Delivery a_delivery);  // 58 - { return true; }
+		[[nodiscard]] virtual float                    GetFixedCastDuration() const;                       // 59 - { return 0.0; }
+		[[nodiscard]] virtual float                    GetRange() const;                                   // 5A - { return 0.0; }
+		[[nodiscard]] virtual bool                     IgnoresResistance() const;                          // 5B - { return false; }
+		[[nodiscard]] virtual bool                     IgnoreLOS() const;                                  // 5C - { return false; }
+		[[nodiscard]] virtual bool                     IsFood() const;                                     // 5D - { return false; }
+		[[nodiscard]] virtual bool                     GetNoAbsorb() const;                                // 5E - { return false; }
+		[[nodiscard]] virtual bool                     GetNoDualCastModifications() const;                 // 5F - { return false; }
+		virtual bool                                   GetSkillUsageData(SkillUsageData& a_data) const;    // 60 - { return false; }
+		[[nodiscard]] virtual bool                     IsPoison() const;                                   // 61 - { return GetSpellType() == MagicSystem::SpellType::kPoison; }
+		[[nodiscard]] virtual bool                     IsMedicine() const;                                 // 62 - { return false; }
+		virtual void                                   AdjustCost(float& a_cost, Actor* a_actor) const;    // 63 - { return; }
+		[[nodiscard]] virtual float                    GetChargeTime() const;                              // 64 - { return 0.0; }
+		[[nodiscard]] virtual std::uint32_t            GetMaxEffectCount() const;                          // 65 - { return 0; }
+		[[nodiscard]] virtual ActorValue               GetAssociatedSkill() const;                         // 66 - { return ActorValue::kNone; }
+		[[nodiscard]] bool                             IsSpellPlayable() const;
+		[[nodiscard]] bool                             IsSelfTargeted() const;
 		[[nodiscard]] virtual bool                     IsTwoHanded() const;                                          // 67 - { return false; }
 		[[nodiscard]] virtual std::uint32_t            GetChunkID() = 0;                                             // 68
 		virtual void                                   CopyMagicItemData(MagicItem* a_src) = 0;                      // 69
