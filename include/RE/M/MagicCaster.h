@@ -36,10 +36,16 @@ namespace RE
 			kStartCast,
 			kFiring,
 			kCasting,
-			kRejectedEffectFlag,
+			kRejectedDisabledEffect,
 			kRejectedBusy,
 			kInterrupted,
 			kCharging [[deprecated("the value is kFiring; a spell charges in kCharge")]] = kFiring,
+			kUnk01 [[deprecated("use kRequested")]] = kRequested,
+			kUnk02 [[deprecated("use kCharge")]] = kCharge,
+			kUnk04 [[deprecated("use kStartCast")]] = kStartCast,
+			kUnk07 [[deprecated("use kRejectedDisabledEffect")]] = kRejectedDisabledEffect,
+			kUnk08 [[deprecated("use kRejectedBusy")]] = kRejectedBusy,
+			kUnk09 [[deprecated("use kInterrupted")]] = kInterrupted,
 		};
 
 		class PostCreationCallback : public MagicTarget::IPostCreationModification
