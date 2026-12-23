@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class ActorKnowledge;
+
 	class DetectionListener : public NiRefObject
 	{
 	public:
@@ -13,9 +15,9 @@ namespace RE
 		~DetectionListener() override;  // 00
 
 		// add
-		virtual void Unk_02(void) = 0;  // 02
-		virtual void Unk_03(void);      // 03 - { return; }
-		virtual void Unk_04(void);      // 04 - { return; }
+		virtual std::int32_t UpdateKnowledge(ActorKnowledge* a_knowledge) = 0;  // 02
+		virtual void         Unk_03(void);                                      // 03 - { return; }
+		virtual void         Unk_04(void);                                      // 04 - { return; }
 	};
 	static_assert(sizeof(DetectionListener) == 0x10);
 }

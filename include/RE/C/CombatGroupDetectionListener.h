@@ -13,7 +13,7 @@ namespace RE
 		~CombatGroupDetectionListener() override;  // 00
 
 		// override (DetectionListener)
-		void Unk_02(void) override;  // 02
+		std::int32_t UpdateKnowledge(ActorKnowledge* a_knowledge) override;  // 02
 
 		// add
 		virtual void Unk_05(void);  // 05 - { unk10 = 0; }
