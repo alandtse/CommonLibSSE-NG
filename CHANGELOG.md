@@ -1,3 +1,26 @@
+## [22.4.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.3.0...v22.4.0) (2026-12-23)
+
+### Features
+
+* name save content check fields ([#666](https://github.com/alandtse/CommonLibSSE-NG/issues/666)) ([0f0b460](https://github.com/alandtse/CommonLibSSE-NG/commit/0f0b46018fb5b1747bf8865e18477016716fce9d))
+* name the save change form header ([#667](https://github.com/alandtse/CommonLibSSE-NG/issues/667)) ([bed3941](https://github.com/alandtse/CommonLibSSE-NG/commit/bed39412ada7f7a31c483b6b470a578b5c8f10a4))
+* **re:** name the VR magic aim virtuals ([#656](https://github.com/alandtse/CommonLibSSE-NG/issues/656)) ([7de4474](https://github.com/alandtse/CommonLibSSE-NG/commit/7de4474379e3b8cd1cc76ff81d766af846b7224b))
+* sync powerof3 dev helpers ([dc9cb81](https://github.com/alandtse/CommonLibSSE-NG/commit/dc9cb8172e8749d9a8f436009275bb3ebc9f0092))
+* sync powerof3 dev helpers ([#664](https://github.com/alandtse/CommonLibSSE-NG/issues/664)) ([827542c](https://github.com/alandtse/CommonLibSSE-NG/commit/827542cae24580384bb3d207d00ae96f09f79578))
+
+### Bug Fixes
+
+* **cmake:** set CMP0135 for FetchContent ([#652](https://github.com/alandtse/CommonLibSSE-NG/issues/652)) ([45261d8](https://github.com/alandtse/CommonLibSSE-NG/commit/45261d8e1eea1c482d25f9cc515ec9dead08c656))
+* correct BGSTerrainNode children type ([#669](https://github.com/alandtse/CommonLibSSE-NG/issues/669)) ([a78c97f](https://github.com/alandtse/CommonLibSSE-NG/commit/a78c97fa064bdbe54b635fc6ae744d5abcb6549b))
+* **re:** name detection and movement slots ([#661](https://github.com/alandtse/CommonLibSSE-NG/issues/661)) ([497d813](https://github.com/alandtse/CommonLibSSE-NG/commit/497d8135bc9dd74b212d222e1f59373622902c77))
+* **re:** name the MagicCaster states ([#655](https://github.com/alandtse/CommonLibSSE-NG/issues/655)) ([4b81186](https://github.com/alandtse/CommonLibSSE-NG/commit/4b81186e6614c7844dc23acce15ff52fe9cebe04))
+* **re:** pass the arguments of four Actor slots ([#658](https://github.com/alandtse/CommonLibSSE-NG/issues/658)) ([571ad53](https://github.com/alandtse/CommonLibSSE-NG/commit/571ad53439ae986a04e7557898a110e90f3b87a2))
+* **re:** type placeholder and stub virtuals ([#665](https://github.com/alandtse/CommonLibSSE-NG/issues/665)) ([ad05da5](https://github.com/alandtse/CommonLibSSE-NG/commit/ad05da5ba2d1e5c01d726a3a7245fa951888e03e))
+* **re:** type the ActorPackageData virtuals ([#662](https://github.com/alandtse/CommonLibSSE-NG/issues/662)) ([3eb6223](https://github.com/alandtse/CommonLibSSE-NG/commit/3eb62239a5e09853f1bdbeed57db9af7880dc5cf))
+* **re:** type the BGSSceneAction virtuals ([#660](https://github.com/alandtse/CommonLibSSE-NG/issues/660)) ([0f8815e](https://github.com/alandtse/CommonLibSSE-NG/commit/0f8815ead5716a2427dcd49b6785f9cc11f10ec5))
+* **re:** type the IProcedureTreeItem virtuals ([#659](https://github.com/alandtse/CommonLibSSE-NG/issues/659)) ([b198706](https://github.com/alandtse/CommonLibSSE-NG/commit/b198706cfdb35282073776eb22efef55becc0be4))
+* use the runtime-correct Actor bases ([0249495](https://github.com/alandtse/CommonLibSSE-NG/commit/0249495f7140649385ede745cb1c06aff90e77bb))
+
 ## [22.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.2.0...v22.3.0) (2026-12-22)
 
 ### Features
