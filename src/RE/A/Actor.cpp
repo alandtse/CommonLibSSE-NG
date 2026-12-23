@@ -2050,9 +2050,9 @@ namespace RE
 		return RelocateVirtual<decltype(&Actor::Unk_B3)>(0x0B3, 0x0B5, this);
 	}
 
-	void Actor::Unk_B4()
+	void Actor::Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_B4)>(0x0B4, 0x0B6, this);
+		RelocateVirtual<decltype(&Actor::Unk_B4)>(0x0B4, 0x0B6, this, a_weapon, a_arg2, a_arg3);
 	}
 
 	void Actor::SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount)
@@ -2130,14 +2130,14 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::SetRefraction)>(0x0C3, 0x0C5, this, a_enable, a_refraction);
 	}
 
-	void Actor::Unk_C4()
+	void Actor::Unk_C4(std::uint8_t a_value)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_C4)>(0x0C4, 0x0C6, this);
+		RelocateVirtual<decltype(&Actor::Unk_C4)>(0x0C4, 0x0C6, this, a_value);
 	}
 
-	void Actor::Unk_C5()
+	std::uint8_t Actor::Unk_C5()
 	{
-		RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
+		return RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
 	}
 
 	std::int32_t Actor::Unk_C6()
@@ -2455,9 +2455,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::HandleHealthDamage)>(0x104, 0x106, this, a_attacker, a_damage);
 	}
 
-	void Actor::Unk_105()
+	void Actor::Unk_105(TESBoundObject* a_object)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_105)>(0x105, 0x107, this);
+		RelocateVirtual<decltype(&Actor::Unk_105)>(0x105, 0x107, this, a_object);
 	}
 
 	void Actor::Unk_106()

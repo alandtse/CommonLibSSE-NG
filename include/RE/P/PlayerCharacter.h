@@ -751,7 +751,7 @@ namespace RE
 		void                 PotentiallyFixRagdollState() override;                                                                                                                               // 0B0 - { return; }
 		void                 OnItemEquipped(bool a_playAnim) override;                                                                                                                            // 0B2
 		bool                 Unk_B3(void) override;                                                                                                                                               // 0B3
-		void                 Unk_B4(void) override;                                                                                                                                               // 0B4
+		void                 Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3) override;                                                                                                  // 0B4
 		void                 SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount) override;                                                                           // 0B5
 		std::int32_t         ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount) override;                                                                            // 0B6
 		void                 RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount) override;                                                                         // 0B7
@@ -802,7 +802,7 @@ namespace RE
 		void                 ApplyPerksFromBase() override;                                                                                                                                       // 101
 		void                 StartPowerAttackCoolDown() override;                                                                                                                                 // 102
 		bool                 IsPowerAttackCoolingDown() const override;                                                                                                                           // 103
-		void                 Unk_105(void) override;                                                                                                                                              // 105
+		void                 Unk_105(TESBoundObject* a_object) override;                                                                                                                          // 105
 		void                 CreateMovementController() override;                                                                                                                                 // 109
 		void                 KillImpl(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant) override;                                                                       // 10E
 		bool                 DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist) override;                                                                                             // 10F

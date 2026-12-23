@@ -57,6 +57,7 @@ namespace RE
 	class NiRefObject;
 	class PackageLocation;
 	class PerkEntryVisitor;
+	class TESObjectWEAP;
 	class TESWorldSpace;
 	class TrespassPackage;
 	struct ActorMotionFeedbackData;
@@ -486,7 +487,7 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void UpdateNonRenderSafe(float a_delta);                                                                          // 0B1
 		SKYRIM_REL_VR_VIRTUAL void OnItemEquipped(bool a_playAnim);                                                                             // 0B2
 		SKYRIM_REL_VR_VIRTUAL bool Unk_B3(void);                                                                                                // 0B3 - { return 1; }
-		SKYRIM_REL_VR_VIRTUAL void Unk_B4(void);                                                                                                // 0B4
+		SKYRIM_REL_VR_VIRTUAL void Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3);                                                   // 0B4
 		SKYRIM_REL_VR_VIRTUAL void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);                            // 0B5
 		SKYRIM_REL_VR_VIRTUAL std::int32_t  ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                    // 0B6
 		SKYRIM_REL_VR_VIRTUAL void          RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                 // 0B7
@@ -502,8 +503,8 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void                        InitiateCannibalPackage(Actor* a_target);                                             // 0C1 - { return; }
 		SKYRIM_REL_VR_VIRTUAL void                        GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_includeCameraOffset);  // 0C2
 		SKYRIM_REL_VR_VIRTUAL void                        SetRefraction(bool a_enable, float a_refraction);                                     // 0C3
-		SKYRIM_REL_VR_VIRTUAL void                        Unk_C4(void);                                                                         // 0C4 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        Unk_C5(void);                                                                         // 0C5 - { return 1; }
+		SKYRIM_REL_VR_VIRTUAL void                        Unk_C4(std::uint8_t a_value);                                                         // 0C4 - { return; }
+		SKYRIM_REL_VR_VIRTUAL std::uint8_t Unk_C5(void);                                                                                        // 0C5 - { return 1; }
 		SKYRIM_REL_VR_VIRTUAL std::int32_t            Unk_C6(void);                                                                             // 0C6
 		void                                          FullyHealAllAttributes();
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float     GetAcrobatics() const;                                                                                                                                                              // 0C7 - { return 1.0; }
@@ -571,7 +572,7 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void                       StartPowerAttackCoolDown();                                                                                                                 // 102 / VR 104 - { return; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsPowerAttackCoolingDown() const;                                                                                                           // 103 / VR 105 - { return false; }
 		SKYRIM_REL_VR_VIRTUAL void                       HandleHealthDamage(Actor* a_attacker, float a_damage);                                                                                      // 104
-		SKYRIM_REL_VR_VIRTUAL void                       Unk_105(void);                                                                                                                              // 105
+		SKYRIM_REL_VR_VIRTUAL void                       Unk_105(TESBoundObject* a_object);                                                                                                          // 105
 		SKYRIM_REL_VR_VIRTUAL void                       Unk_106(void);                                                                                                                              // 106 - { return; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         QSpeakingDone() const;                                                                                                                      // 107 - { return ~(unk0E0 >> 5) & 1; }
 		SKYRIM_REL_VR_VIRTUAL void                       SetSpeakingDone(bool a_set);                                                                                                                // 108
