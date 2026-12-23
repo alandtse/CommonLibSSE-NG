@@ -23,8 +23,8 @@ namespace RE
 
 		// add
 		virtual bool               Unk_01(BSTArray<BSFaceGenKeyframe*>& a_arr) = 0;                                                // 01
-		virtual bool               Interpolate(BSFaceGenKeyframe* a_keyframe1, BSFaceGenKeyframe* a_keyframe2, float a_k) = 0;     // 02 - Linear interpolation between keyframes
 		virtual bool               Interpolate(BSFaceGenKeyframe* a_keyframe, float a_k, bool a_ignoreSmall, bool a_copyBig) = 0;  // 03 - Linear interpolation between keyframes
+		virtual bool               Interpolate(BSFaceGenKeyframe* a_keyframe1, BSFaceGenKeyframe* a_keyframe2, float a_k) = 0;     // 02 - Linear interpolation between keyframes
 		virtual void               Reset(bool a_initToZero) = 0;                                                                   // 04
 		virtual BSFaceGenKeyframe* Clone() = 0;                                                                                    // 05
 		virtual void               Copy(BSFaceGenKeyframe* a_keyframe) = 0;                                                        // 06

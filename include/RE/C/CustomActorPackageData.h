@@ -15,9 +15,9 @@ namespace RE
 		~CustomActorPackageData() override;  // 00
 
 		// override (ActorPackageData)
-		void Unk_01(void) override;  // 01
-		void Unk_05(void) override;  // 05
-		void Unk_06(void) override;  // 06
+		void Unk_01(void) override;                        // 01
+		void SaveGame(BGSSaveGameBuffer* a_buf) override;  // 05
+		void LoadGame(BGSLoadGameBuffer* a_buf) override;  // 06
 
 		// members
 		BGSPackageDataList data;   // 08

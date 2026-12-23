@@ -11,7 +11,7 @@ namespace RE
 {
 	// AE-enabled builds truncate Projectile, so the event bases are only reachable through the accessors there.
 	class BeamProjectile :
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		public Projectile,                                 // 000
 		public BSTEventSource<BeamProjectileImpactEvent>,  // 1E0
 		public BSTEventSink<BSProceduralGeomEvent>         // 1D8
@@ -49,7 +49,7 @@ namespace RE
 		bool        ShouldUseDesiredTarget() override;                                                                                                                                          // C1
 #endif
 
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		// override (BSTEventSink<BSProceduralGeomEvent>)
 		BSEventNotifyControl ProcessEvent(const BSProceduralGeomEvent* a_event, BSTEventSource<BSProceduralGeomEvent>* a_eventSource) override;  // 01
 #endif
@@ -66,14 +66,14 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(BEAM_RUNTIME_DATA, GetBeamRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x238, 0x240);
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		BEAM_RUNTIME_DATA_CONTENT;
 #endif
 
 	private:
 		TES_HEAP_REDEFINE_NEW();
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(BeamProjectile) == 0x240);
 #endif
 }

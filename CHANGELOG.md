@@ -1,3 +1,14 @@
+## [22.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.2.0...v22.3.0) (2026-12-22)
+
+### Features
+
+* add BGSListForm::RemoveAddedForm ([#654](https://github.com/alandtse/CommonLibSSE-NG/issues/654)) ([103634b](https://github.com/alandtse/CommonLibSSE-NG/commit/103634b68ad39cb731fe7dc347fa0ce74d8c0aa9)), closes [#617](https://github.com/alandtse/CommonLibSSE-NG/issues/617)
+
+### Bug Fixes
+
+* build SE plus VR without AE ([#663](https://github.com/alandtse/CommonLibSSE-NG/issues/663)) ([e5646ba](https://github.com/alandtse/CommonLibSSE-NG/commit/e5646ba4ceed85822c0e77a825f4e51fcb466b5a)), closes [#617](https://github.com/alandtse/CommonLibSSE-NG/issues/617)
+* **re:** call the right slots for overloads ([#653](https://github.com/alandtse/CommonLibSSE-NG/issues/653)) ([8fa9a3f](https://github.com/alandtse/CommonLibSSE-NG/commit/8fa9a3f9da6a70480eaa63b8c0239e7e87348f07)), closes [#145](https://github.com/alandtse/CommonLibSSE-NG/issues/145) [#166](https://github.com/alandtse/CommonLibSSE-NG/issues/166)
+
 ## [22.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.1.0...v22.2.0) (2026-12-21)
 
 ### Features

@@ -18,17 +18,17 @@ namespace RE
 		~BGSSceneActionPackage() override;  // 00
 
 		// override (BGSSceneAction)
-		bool LoadSceneAction(TESFile* a_mod) override;                     // 01
-		void Unk_02(void) override;                                        // 02
-		Type GetType() const override;                                     // 07 - { return kPackage; }
-		void Unk_08(void) override;                                        // 08
-		void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override;  // 09
-		void SaveBuffer(BGSSaveFormBuffer* a_buf) override;                // 0A
-		void ClearActiveFlags() override;                                  // 0B
-		void Unk_10(void) override;                                        // 10
-		void Unk_11(void) override;                                        // 11
-		void Unk_12(void) override;                                        // 12
-		void Unk_13(void) override;                                        // 13
+		bool LoadSceneAction(TESFile* a_mod) override;                                         // 01
+		void InitItem(BGSScene* a_scene) override;                                             // 02
+		Type GetType() const override;                                                         // 07 - { return kPackage; }
+		bool Unk_08(BGSScene* a_scene, TESPackage* a_package, TESObjectREFR* a_ref) override;  // 08
+		void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override;                      // 09
+		void SaveBuffer(BGSSaveFormBuffer* a_buf) override;                                    // 0A
+		void ClearActiveFlags() override;                                                      // 0B
+		void StartAction(BGSScene* a_scene) override;                                          // 10
+		void EndAction(BGSScene* a_scene) override;                                            // 11
+		void Unk_12(BGSScene* a_scene) override;                                               // 12
+		void Update(BGSScene* a_scene) override;                                               // 13
 
 		static BSContainer::ForEachResult TryStartPackage(void* a_context, TESPackage* a_package)
 		{

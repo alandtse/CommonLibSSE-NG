@@ -36,8 +36,8 @@ namespace RE
 		// add
 		virtual std::uint32_t GetType() = 0;                                        // 25
 		virtual float         GetLength() = 0;                                      // 26
-		virtual bool          CheckBound(BSMultiBound const&) = 0;                  // 27
 		virtual bool          CheckBound(NiBound const&) = 0;                       // 28
+		virtual bool          CheckBound(BSMultiBound const&) = 0;                  // 27
 		virtual bool          WithinFrustum(NiFrustumPlanes const&) = 0;            // 29
 		virtual bool          CompletelyWithinFrustum(NiFrustumPlanes const&) = 0;  // 2A
 		virtual void          GetNiBound(NiBound*) = 0;                             // 2B

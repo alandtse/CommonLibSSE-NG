@@ -43,7 +43,7 @@ namespace RE
 		std::uint32_t                       changeFlags;       // 18
 		std::uint32_t                       oldChangeFlags;    // 1C
 		REX::TEnumSet<Flags, std::uint16_t> flags;             // 20
-		std::uint8_t                        pad22;             // 22
+		std::uint8_t                        typeAndSizeClass;  // 22 - type in the low 6 bits, length width in the high 2
 		std::uint8_t                        version;           // 23
 	};
 	static_assert(offsetof(BGSLoadFormData, form) == 0x10);

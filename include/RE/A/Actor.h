@@ -29,6 +29,7 @@
 #include "RE/T/TESNPC.h"
 #include "RE/T/TESObjectREFR.h"
 
+#include "RE/I/InventoryChanges.h"
 #include "REL/RuntimeDataAccessors.h"
 #include "REX/W32/BASE.h"
 
@@ -364,7 +365,8 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void               DoMoveToHigh();                                               // SE/AE 0x91, VR 0x92
 		SKYRIM_REL_VR_VIRTUAL void               TryMoveToMiddleLow();                                         // SE/AE 0x92, VR 0x93
 		SKYRIM_REL_VR_VIRTUAL bool               TryChangeSkyCellActorsProcessLevel();                         // SE/AE 0x93, VR 0x94
-		SKYRIM_REL_VR_VIRTUAL void               TryUpdateActorLastSeenTime();                                 // SE/AE 0x95, VR 0x96
+		void                                     TryStagger(float a_staggerMult, Actor* a_attacker);
+		SKYRIM_REL_VR_VIRTUAL void               TryUpdateActorLastSeenTime();  // SE/AE 0x95, VR 0x96
 #ifndef SKYRIM_CROSS_VR
 		void Unk_96(void) override;  // SE/AE 0x96, VR 0x97
 #endif
@@ -414,7 +416,8 @@ namespace RE
 		bool  CheckAbsorb(Actor* a_actor, MagicItem* a_magicItem, const Effect* a_effect) override;          // 00B
 
 		// override (ActorValueOwner)
-		float GetActorValue(ActorValue a_akValue) const override;                                            // 01
+		float GetActorValue(ActorValue a_akValue) const override;  // 01
+		void  GetPerksFromBaseActor(std::vector<BGSPerk*>& a_perksOut);
 		float GetPermanentActorValue(ActorValue a_akValue) const override;                                   // 02
 		float GetBaseActorValue(ActorValue a_akValue) const override;                                        // 03
 		void  SetBaseActorValue(ActorValue a_akValue, float a_value) override;                               // 04
@@ -467,40 +470,43 @@ namespace RE
 			}
 		}
 #endif
-		SKYRIM_REL_VR_VIRTUAL void SetAvoidanceDisabled(bool a_set);                                                                                                                                                                      // 0A5 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void DrawWeaponMagicHands(bool a_draw);                                                                                                                                                                     // 0A6
-		SKYRIM_REL_VR_VIRTUAL bool DetachCharController();                                                                                                                                                                                // 0A7
-		SKYRIM_REL_VR_VIRTUAL bool RemoveCharController();                                                                                                                                                                                // 0A8
-		SKYRIM_REL_VR_VIRTUAL void SetPosition(const NiPoint3& a_pos, bool a_updateCharController);                                                                                                                                       // 0A9
-		SKYRIM_REL_VR_VIRTUAL void KillDying();                                                                                                                                                                                           // 0AA
-		SKYRIM_REL_VR_VIRTUAL void Resurrect(bool a_resetInventory, bool a_attach3D);                                                                                                                                                     // 0AB
-		SKYRIM_REL_VR_VIRTUAL bool PutActorOnMountQuick();                                                                                                                                                                                // 0AC
-		SKYRIM_REL_VR_VIRTUAL void Update(float a_delta);                                                                                                                                                                                 // 0AD
-		SKYRIM_REL_VR_VIRTUAL void UpdateNoAI(float a_delta);                                                                                                                                                                             // 0AE - { return UpdateActor3DPosition(); }
-		SKYRIM_REL_VR_VIRTUAL void UpdateCharacterControllerSimulationSettings(bhkCharacterController& a_controller);                                                                                                                     // 0AF
-		SKYRIM_REL_VR_VIRTUAL void PotentiallyFixRagdollState();                                                                                                                                                                          // 0B0
-		SKYRIM_REL_VR_VIRTUAL void UpdateNonRenderSafe(float a_delta);                                                                                                                                                                    // 0B1
-		SKYRIM_REL_VR_VIRTUAL void OnItemEquipped(bool a_playAnim);                                                                                                                                                                       // 0B2
-		SKYRIM_REL_VR_VIRTUAL bool Unk_B3(void);                                                                                                                                                                                          // 0B3 - { return 1; }
-		SKYRIM_REL_VR_VIRTUAL void Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3);                                                                                                                                             // 0B4
-		SKYRIM_REL_VR_VIRTUAL void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);                                                                                                                      // 0B5
-		SKYRIM_REL_VR_VIRTUAL std::int32_t  ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                                                                                                              // 0B6
-		SKYRIM_REL_VR_VIRTUAL void          RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                                                                                                           // 0B7
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetCrimeGoldValue(const TESFaction* a_faction) const;                                                                                                                           // 0B8
-		SKYRIM_REL_VR_VIRTUAL void                        GoToPrison(TESFaction* a_faction, bool a_removeInventory, bool a_realJail);                                                                                                     // 0B9 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        ServePrisonTime();                                                                                                                                                              // 0BA - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        PayFine(TESFaction* a_faction, bool a_goToJail, bool a_removeStolenItems);                                                                                                      // 0BB - { return; }
-		SKYRIM_REL_VR_VIRTUAL bool                        GetCannibal();                                                                                                                                                                  // 0BC - { return false; }
-		SKYRIM_REL_VR_VIRTUAL void                        SetCannibal(bool a_set);                                                                                                                                                        // 0BD - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool          GetVampireFeed();                                                                                                                                                               // 0BE - { return false; }
-		SKYRIM_REL_VR_VIRTUAL void                        SetVampireFeed(bool a_set);                                                                                                                                                     // 0BF - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        InitiateVampireFeedPackage(Actor* a_target, TESObjectREFR* a_furniture);                                                                                                        // 0C0 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        InitiateCannibalPackage(Actor* a_target);                                                                                                                                       // 0C1 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                        GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_includeCameraOffset);                                                                                            // 0C2
-		SKYRIM_REL_VR_VIRTUAL void                        SetRefraction(bool a_enable, float a_refraction);                                                                                                                               // 0C3
-		SKYRIM_REL_VR_VIRTUAL void                        Unk_C4(std::uint8_t a_value);                                                                                                                                                   // 0C4 - { return; }
-		SKYRIM_REL_VR_VIRTUAL std::uint8_t Unk_C5(void);                                                                                                                                                                                  // 0C5 - { return 1; }
-		SKYRIM_REL_VR_VIRTUAL std::int32_t            Unk_C6(void);                                                                                                                                                                       // 0C6
+		SKYRIM_REL_VR_VIRTUAL void SetAvoidanceDisabled(bool a_set);                                 // 0A5 - { return; }
+		SKYRIM_REL_VR_VIRTUAL void DrawWeaponMagicHands(bool a_draw);                                // 0A6
+		SKYRIM_REL_VR_VIRTUAL bool DetachCharController();                                           // 0A7
+		SKYRIM_REL_VR_VIRTUAL bool RemoveCharController();                                           // 0A8
+		SKYRIM_REL_VR_VIRTUAL void SetPosition(const NiPoint3& a_pos, bool a_updateCharController);  // 0A9
+		[[nodiscard]] bool         IsUndead() const;
+		[[nodiscard]] bool         IsVampire() const;
+		SKYRIM_REL_VR_VIRTUAL void KillDying();                                                                                                 // 0AA
+		SKYRIM_REL_VR_VIRTUAL void Resurrect(bool a_resetInventory, bool a_attach3D);                                                           // 0AB
+		SKYRIM_REL_VR_VIRTUAL bool PutActorOnMountQuick();                                                                                      // 0AC
+		SKYRIM_REL_VR_VIRTUAL void Update(float a_delta);                                                                                       // 0AD
+		SKYRIM_REL_VR_VIRTUAL void UpdateNoAI(float a_delta);                                                                                   // 0AE - { return UpdateActor3DPosition(); }
+		SKYRIM_REL_VR_VIRTUAL void UpdateCharacterControllerSimulationSettings(bhkCharacterController& a_controller);                           // 0AF
+		SKYRIM_REL_VR_VIRTUAL void PotentiallyFixRagdollState();                                                                                // 0B0
+		SKYRIM_REL_VR_VIRTUAL void UpdateNonRenderSafe(float a_delta);                                                                          // 0B1
+		SKYRIM_REL_VR_VIRTUAL void OnItemEquipped(bool a_playAnim);                                                                             // 0B2
+		SKYRIM_REL_VR_VIRTUAL bool Unk_B3(void);                                                                                                // 0B3 - { return 1; }
+		SKYRIM_REL_VR_VIRTUAL void Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3);                                                   // 0B4
+		SKYRIM_REL_VR_VIRTUAL void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount);                            // 0B5
+		SKYRIM_REL_VR_VIRTUAL std::int32_t  ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                    // 0B6
+		SKYRIM_REL_VR_VIRTUAL void          RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount);                 // 0B7
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetCrimeGoldValue(const TESFaction* a_faction) const;                                 // 0B8
+		SKYRIM_REL_VR_VIRTUAL void                        GoToPrison(TESFaction* a_faction, bool a_removeInventory, bool a_realJail);           // 0B9 - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                        ServePrisonTime();                                                                    // 0BA - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                        PayFine(TESFaction* a_faction, bool a_goToJail, bool a_removeStolenItems);            // 0BB - { return; }
+		SKYRIM_REL_VR_VIRTUAL bool                        GetCannibal();                                                                        // 0BC - { return false; }
+		SKYRIM_REL_VR_VIRTUAL void                        SetCannibal(bool a_set);                                                              // 0BD - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool          GetVampireFeed();                                                                     // 0BE - { return false; }
+		SKYRIM_REL_VR_VIRTUAL void                        SetVampireFeed(bool a_set);                                                           // 0BF - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                        InitiateVampireFeedPackage(Actor* a_target, TESObjectREFR* a_furniture);              // 0C0 - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                        InitiateCannibalPackage(Actor* a_target);                                             // 0C1 - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                        GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_includeCameraOffset);  // 0C2
+		SKYRIM_REL_VR_VIRTUAL void                        SetRefraction(bool a_enable, float a_refraction);                                     // 0C3
+		SKYRIM_REL_VR_VIRTUAL void                        Unk_C4(std::uint8_t a_value);                                                         // 0C4 - { return; }
+		SKYRIM_REL_VR_VIRTUAL std::uint8_t Unk_C5(void);                                                                                        // 0C5 - { return 1; }
+		SKYRIM_REL_VR_VIRTUAL std::int32_t            Unk_C6(void);                                                                             // 0C6
+		void                                          FullyHealAllAttributes();
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float     GetAcrobatics() const;                                                                                                                                                              // 0C7 - { return 1.0; }
 		SKYRIM_REL_VR_VIRTUAL bhkCharacterController* Move(float a_arg2, const NiPoint3& a_position);                                                                                                                                     // 0C8
 		SKYRIM_REL_VR_VIRTUAL void                    Unk_C9(void);                                                                                                                                                                       // 0C9
@@ -538,66 +544,69 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void                       Unk_E9(void);                                                                                                                                                                    // 0E9 - { return 0; }
 		SKYRIM_REL_VR_VIRTUAL void                       Unk_EA(void);                                                                                                                                                                    // 0EA - { return 0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetRunSpeed();                                                                                                                                                                   // 0EB
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetJogSpeed();                                                                                                                                                                   // 0EC
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetFastWalkSpeed();                                                                                                                                                              // 0ED
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetWalkSpeed();                                                                                                                                                                  // 0EE
-		SKYRIM_REL_VR_VIRTUAL void                       WeaponSwingCallBack();                                                                                                                                                           // 0EF
-		SKYRIM_REL_VR_VIRTUAL void                       SetActorStartingPosition();                                                                                                                                                      // 0F0
-		SKYRIM_REL_VR_VIRTUAL bool                       MoveToHigh();                                                                                                                                                                    // 0F1
-		SKYRIM_REL_VR_VIRTUAL bool                       MovetoLow();                                                                                                                                                                     // 0F2
-		SKYRIM_REL_VR_VIRTUAL bool                       MovetoMiddleLow();                                                                                                                                                               // 0F3
-		SKYRIM_REL_VR_VIRTUAL bool                       MoveToMiddleHigh();                                                                                                                                                              // 0F4
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         HasBeenAttacked() const;                                                                                                                                                         // 0F5
-		SKYRIM_REL_VR_VIRTUAL void                       SetBeenAttacked(bool a_set);                                                                                                                                                     // 0F6
-		SKYRIM_REL_VR_VIRTUAL void                       UseSkill(ActorValue a_av, float a_points, TESForm* a_advanceObject = nullptr, SKILL_ACTION a_advanceAction = SKILL_ACTION::kNormalUse);                                          // 0F7 - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsAtPoint(const NiPoint3& a_point, float a_radius, bool a_expandRadius, bool a_alwaysTestHeight);                                                                                // 0F8
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsInFaction(const TESFaction* faction) const;                                                                                                                                    // 0F9
-		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerk(PerkEntryVisitor& a_visitor) const;                                                                                                                                  // 0FA
-		SKYRIM_REL_VR_VIRTUAL void                       AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);                                                                                                                              // 0FB - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                       RemovePerk(BGSPerk* a_perk);                                                                                                                                                     // 0FC - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                       ApplyTemporaryPerk(BGSPerk* a_perk);                                                                                                                                             // 0FD - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                       RemoveTemporaryPerk(BGSPerk* a_perk);                                                                                                                                            // 0FE - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         HasPerkEntries(EntryPoint a_entryType) const;                                                                                                                                    // 0FF / VR 101
-		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerkEntry(EntryPoint a_entryType, PerkEntryVisitor& a_visitor) const;                                                                                                     // 100 / VR 102
-		SKYRIM_REL_VR_VIRTUAL void                       ApplyPerksFromBase();                                                                                                                                                            // 101 / VR 103
-		SKYRIM_REL_VR_VIRTUAL void                       StartPowerAttackCoolDown();                                                                                                                                                      // 102 / VR 104 - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsPowerAttackCoolingDown() const;                                                                                                                                                // 103 / VR 105 - { return false; }
-		SKYRIM_REL_VR_VIRTUAL void                       HandleHealthDamage(Actor* a_attacker, float a_damage);                                                                                                                           // 104
-		SKYRIM_REL_VR_VIRTUAL void                       Unk_105(TESBoundObject* a_object);                                                                                                                                               // 105
-		SKYRIM_REL_VR_VIRTUAL void                       Unk_106(void);                                                                                                                                                                   // 106 - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         QSpeakingDone() const;                                                                                                                                                           // 107 - { return ~(unk0E0 >> 5) & 1; }
-		SKYRIM_REL_VR_VIRTUAL void                       SetSpeakingDone(bool a_set);                                                                                                                                                     // 108
-		SKYRIM_REL_VR_VIRTUAL void                       CreateMovementController();                                                                                                                                                      // 109
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL EmotionType  GetEmotionType();                                                                                                                                                                // 10A - { return unk16C; }
-		SKYRIM_REL_VR_VIRTUAL void                       SetEmotionType(EmotionType a_emotionType);                                                                                                                                       // 10B - { unk16C = a_arg1; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetEmotionValue();                                                                                                                                                              // 10C - { return unk170; }
-		SKYRIM_REL_VR_VIRTUAL void                        SetEmotionValue(std::uint32_t a_emotionValue);                                                                                                                                  // 10D - { unk170 = a_arg1; }
-		SKYRIM_REL_VR_VIRTUAL void                        KillImpl(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant);                                                                                           // 10E
-		SKYRIM_REL_VR_VIRTUAL bool                        DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist);                                                                                                                 // 10F
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool          CheckCast(MagicItem* a_spell, bool a_dualCast, MagicSystem::CannotCastReason* a_reason);                                                                                        // 110
-		SKYRIM_REL_VR_VIRTUAL void                        CheckTempModifiers();                                                                                                                                                           // 111 - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::int32_t         GetCurrentShoutLevel();                                                                                                                                                  // 112 - return -1 on error
-		SKYRIM_REL_VR_VIRTUAL void                               SetLastRiddenMount(ActorHandle a_mount);                                                                                                                                 // 113 - { return; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL ActorHandle          QLastRiddenMount() const;                                                                                                                                                // 114 - { return {}; }
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 CalculateCachedOwnerIsUndead() const;                                                                                                                                    // 115
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 CalculateCachedOwnerIsNPC() const;                                                                                                                                       // 116
-		SKYRIM_REL_VR_VIRTUAL void                               Unk_117(NiPoint3& a_origin);                                                                                                                                             // 117 - { return; }
-		SKYRIM_REL_VR_VIRTUAL void                               InitValues();                                                                                                                                                            // 118
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL const BSFixedString& GetResponseString() const;                                                                                                                                               // 119 - { return "ActorResponse"; }
-		SKYRIM_REL_VR_VIRTUAL void                               ModifyMovementData(float a_delta, NiPoint3& a_arg3, NiPoint3& a_arg4);                                                                                                   // 11A
-		SKYRIM_REL_VR_VIRTUAL void                               UpdateCombatControllerSettings();                                                                                                                                        // 11B
-		SKYRIM_REL_VR_VIRTUAL void                               UpdateFadeSettings(bhkCharacterController* a_controller);                                                                                                                // 11C
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData& a_data, float a_delta, ActorMotionFeedbackOutput& a_output);                                       // 11D
-		SKYRIM_REL_VR_VIRTUAL bool                               UpdateFeedbackGraphSpeedAndDirection(const ActorMotionFeedbackOutput& a_output);                                                                                         // 11E
-		SKYRIM_REL_VR_VIRTUAL void                               UpdateActor3DPosition();                                                                                                                                                 // 11F
-		SKYRIM_REL_VR_VIRTUAL void                               PrecacheData();                                                                                                                                                          // 120
-		SKYRIM_REL_VR_VIRTUAL void                               WornArmorChanged(TESBoundObject* a_item);                                                                                                                                // 121
-		SKYRIM_REL_VR_VIRTUAL void                               ProcessTracking(float a_delta, NiAVObject* a_obj3D);                                                                                                                     // 122
-		SKYRIM_REL_VR_VIRTUAL void                               Unk_123(void);                                                                                                                                                           // 123
-		SKYRIM_REL_VR_VIRTUAL void                               CreateActorMover();                                                                                                                                                      // 124
-		SKYRIM_REL_VR_VIRTUAL void                               DestroyActorMover();                                                                                                                                                     // 125
-		SKYRIM_REL_VR_VIRTUAL bool                               ShouldRespondToActorCollision(const MovementMessageActorCollision& a_msg, const ActorHandlePtr& a_target);                                                               // 126
-		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float                CheckClampDamageModifier(ActorValue a_av, float a_delta);                                                                                                                // 127
+		[[nodiscard]] std::int32_t                       GetItemCount(TESBoundObject* a_item);
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetJogSpeed();                                                                                                                           // 0EC
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetFastWalkSpeed();                                                                                                                      // 0ED
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float        GetWalkSpeed();                                                                                                                          // 0EE
+		SKYRIM_REL_VR_VIRTUAL void                       WeaponSwingCallBack();                                                                                                                   // 0EF
+		SKYRIM_REL_VR_VIRTUAL void                       SetActorStartingPosition();                                                                                                              // 0F0
+		SKYRIM_REL_VR_VIRTUAL bool                       MoveToHigh();                                                                                                                            // 0F1
+		SKYRIM_REL_VR_VIRTUAL bool                       MovetoLow();                                                                                                                             // 0F2
+		SKYRIM_REL_VR_VIRTUAL bool                       MovetoMiddleLow();                                                                                                                       // 0F3
+		SKYRIM_REL_VR_VIRTUAL bool                       MoveToMiddleHigh();                                                                                                                      // 0F4
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         HasBeenAttacked() const;                                                                                                                 // 0F5
+		SKYRIM_REL_VR_VIRTUAL void                       SetBeenAttacked(bool a_set);                                                                                                             // 0F6
+		SKYRIM_REL_VR_VIRTUAL void                       UseSkill(ActorValue a_av, float a_points, TESForm* a_advanceObject = nullptr, SKILL_ACTION a_advanceAction = SKILL_ACTION::kNormalUse);  // 0F7 - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsAtPoint(const NiPoint3& a_point, float a_radius, bool a_expandRadius, bool a_alwaysTestHeight);                                        // 0F8
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsInFaction(const TESFaction* faction) const;                                                                                            // 0F9
+		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerk(PerkEntryVisitor& a_visitor) const;                                                                                          // 0FA
+		SKYRIM_REL_VR_VIRTUAL void                       AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);                                                                                      // 0FB - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                       RemovePerk(BGSPerk* a_perk);                                                                                                             // 0FC - { return; }
+		void                                             ApplySpell(Actor* a_target, SpellItem* a_spell);
+		void                                             ApplySpellToSelf(SpellItem* a_spell);
+		SKYRIM_REL_VR_VIRTUAL void                       ApplyTemporaryPerk(BGSPerk* a_perk);                                                                                                        // 0FD - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                       RemoveTemporaryPerk(BGSPerk* a_perk);                                                                                                       // 0FE - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         HasPerkEntries(EntryPoint a_entryType) const;                                                                                               // 0FF / VR 101
+		SKYRIM_REL_VR_VIRTUAL void                       ForEachPerkEntry(EntryPoint a_entryType, PerkEntryVisitor& a_visitor) const;                                                                // 100 / VR 102
+		SKYRIM_REL_VR_VIRTUAL void                       ApplyPerksFromBase();                                                                                                                       // 101 / VR 103
+		SKYRIM_REL_VR_VIRTUAL void                       StartPowerAttackCoolDown();                                                                                                                 // 102 / VR 104 - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         IsPowerAttackCoolingDown() const;                                                                                                           // 103 / VR 105 - { return false; }
+		SKYRIM_REL_VR_VIRTUAL void                       HandleHealthDamage(Actor* a_attacker, float a_damage);                                                                                      // 104
+		SKYRIM_REL_VR_VIRTUAL void                       Unk_105(TESBoundObject* a_object);                                                                                                          // 105
+		SKYRIM_REL_VR_VIRTUAL void                       Unk_106(void);                                                                                                                              // 106 - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool         QSpeakingDone() const;                                                                                                                      // 107 - { return ~(unk0E0 >> 5) & 1; }
+		SKYRIM_REL_VR_VIRTUAL void                       SetSpeakingDone(bool a_set);                                                                                                                // 108
+		SKYRIM_REL_VR_VIRTUAL void                       CreateMovementController();                                                                                                                 // 109
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL EmotionType  GetEmotionType();                                                                                                                           // 10A - { return unk16C; }
+		SKYRIM_REL_VR_VIRTUAL void                       SetEmotionType(EmotionType a_emotionType);                                                                                                  // 10B - { unk16C = a_arg1; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetEmotionValue();                                                                                                                         // 10C - { return unk170; }
+		SKYRIM_REL_VR_VIRTUAL void                        SetEmotionValue(std::uint32_t a_emotionValue);                                                                                             // 10D - { unk170 = a_arg1; }
+		SKYRIM_REL_VR_VIRTUAL void                        KillImpl(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant);                                                      // 10E
+		SKYRIM_REL_VR_VIRTUAL bool                        DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist);                                                                            // 10F
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool          CheckCast(MagicItem* a_spell, bool a_dualCast, MagicSystem::CannotCastReason* a_reason);                                                   // 110
+		SKYRIM_REL_VR_VIRTUAL void                        CheckTempModifiers();                                                                                                                      // 111 - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::int32_t         GetCurrentShoutLevel();                                                                                                             // 112 - return -1 on error
+		SKYRIM_REL_VR_VIRTUAL void                               SetLastRiddenMount(ActorHandle a_mount);                                                                                            // 113 - { return; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL ActorHandle          QLastRiddenMount() const;                                                                                                           // 114 - { return {}; }
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 CalculateCachedOwnerIsUndead() const;                                                                                               // 115
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 CalculateCachedOwnerIsNPC() const;                                                                                                  // 116
+		SKYRIM_REL_VR_VIRTUAL void                               Unk_117(NiPoint3& a_origin);                                                                                                        // 117 - { return; }
+		SKYRIM_REL_VR_VIRTUAL void                               InitValues();                                                                                                                       // 118
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL const BSFixedString& GetResponseString() const;                                                                                                          // 119 - { return "ActorResponse"; }
+		SKYRIM_REL_VR_VIRTUAL void                               ModifyMovementData(float a_delta, NiPoint3& a_arg3, NiPoint3& a_arg4);                                                              // 11A
+		SKYRIM_REL_VR_VIRTUAL void                               UpdateCombatControllerSettings();                                                                                                   // 11B
+		SKYRIM_REL_VR_VIRTUAL void                               UpdateFadeSettings(bhkCharacterController* a_controller);                                                                           // 11C
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool                 ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData& a_data, float a_delta, ActorMotionFeedbackOutput& a_output);  // 11D
+		SKYRIM_REL_VR_VIRTUAL bool                               UpdateFeedbackGraphSpeedAndDirection(const ActorMotionFeedbackOutput& a_output);                                                    // 11E
+		SKYRIM_REL_VR_VIRTUAL void                               UpdateActor3DPosition();                                                                                                            // 11F
+		SKYRIM_REL_VR_VIRTUAL void                               PrecacheData();                                                                                                                     // 120
+		SKYRIM_REL_VR_VIRTUAL void                               WornArmorChanged(TESBoundObject* a_item);                                                                                           // 121
+		SKYRIM_REL_VR_VIRTUAL void                               ProcessTracking(float a_delta, NiAVObject* a_obj3D);                                                                                // 122
+		SKYRIM_REL_VR_VIRTUAL void                               Unk_123(void);                                                                                                                      // 123
+		SKYRIM_REL_VR_VIRTUAL void                               CreateActorMover();                                                                                                                 // 124
+		SKYRIM_REL_VR_VIRTUAL void                               DestroyActorMover();                                                                                                                // 125
+		SKYRIM_REL_VR_VIRTUAL bool                               ShouldRespondToActorCollision(const MovementMessageActorCollision& a_msg, const ActorHandlePtr& a_target);                          // 126
+		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float                CheckClampDamageModifier(ActorValue a_av, float a_delta);                                                                           // 127
 
 		static NiPointer<Actor> LookupByHandle(RefHandle a_refHandle);
 		static bool             LookupByHandle(RefHandle a_refHandle, NiPointer<Actor>& a_refrOut);
@@ -661,6 +670,7 @@ namespace RE
 		[[nodiscard]] TESFaction*                                                 GetCrimeFaction();
 		[[nodiscard]] const TESFaction*                                           GetCrimeFaction() const;
 		[[nodiscard]] TESPackage*                                                 GetCurrentPackage();
+		[[nodiscard]] float                                                       GetCurrentLightLevel() const;
 		[[nodiscard]] const TESPackage*                                           GetCurrentPackage() const;
 		[[nodiscard]] TESShout*                                                   GetCurrentShout();
 		[[nodiscard]] const TESShout*                                             GetCurrentShout() const;
@@ -677,6 +687,9 @@ namespace RE
 		[[nodiscard]] HighProcessData*                                            GetHighProcess() const;
 		[[nodiscard]] Actor*                                                      GetKiller() const;
 		[[nodiscard]] std::uint16_t                                               GetLevel() const;
+		[[nodiscard]] float                                                       GetMaxHealth() const;
+		[[nodiscard]] float                                                       GetMaxMagicka() const;
+		[[nodiscard]] float                                                       GetMaxStamina() const;
 		[[nodiscard]] MiddleHighProcessData*                                      GetMiddleHighProcess() const;
 		[[nodiscard]] bool                                                        GetMount(NiPointer<Actor>& a_outMount);
 		[[nodiscard]] bool                                                        GetMountedBy(NiPointer<Actor>& a_outRider);
@@ -699,15 +712,22 @@ namespace RE
 		[[nodiscard]] float                                                       GetVoiceRecoveryTime();
 		[[nodiscard]] float                                                       GetWarmthRating() const;
 		[[nodiscard]] TESObjectARMO*                                              GetWornArmor(BGSBipedObjectForm::BipedObjectSlot a_slot, bool a_noInit = false);
+		[[nodiscard]] TESObjectWEAP*                                              GetWieldingWeapon();
 		[[nodiscard]] TESObjectARMO*                                              GetWornArmor(FormID a_formID, bool a_noInit = false);
+		[[nodiscard]] bool                                                        HasEffectActive(const EffectSetting* a_effect);
+		[[nodiscard]] bool                                                        HasEffectOfArchetypeActive(EffectArchetypes::ArchetypeID a_type);
+		[[nodiscard]] bool                                                        HasEffectWithKeywordActive(const std::string_view a_keyword);
+		[[nodiscard]] bool                                                        HasItem(TESBoundObject* a_item);
 		[[nodiscard]] bool                                                        HasKeyword(const BGSKeyword* a_keyword) const;
 		[[nodiscard]] bool                                                        HasLineOfSight(TESObjectREFR* a_ref, bool& a_arg2);
 		[[nodiscard]] bool                                                        HasMagicEffectWithKeyword(RE::BGSKeyword* a_kywd);
 		[[nodiscard]] bool                                                        HasOutfitItems(BGSOutfit* a_outfit);
 		[[nodiscard]] bool                                                        HasPerk(BGSPerk* a_perk) const;
+		[[nodiscard]] bool                                                        HasQuestItemInAnyHand() const;
 		[[nodiscard]] bool                                                        HasShout(TESShout* a_shout) const;
 		[[nodiscard]] bool                                                        HasSpell(SpellItem* a_spell) const;
 		void                                                                      InitiateDoNothingPackage();
+		void                                                                      InterruptAttack();
 		void                                                                      InterruptCast(bool a_restoreMagicka) const;
 		[[nodiscard]] bool                                                        IsAttacking() const;
 		[[nodiscard]] bool                                                        IsAIEnabled() const;
@@ -716,6 +736,7 @@ namespace RE
 		[[nodiscard]] bool                                                        IsAngryWithPlayer() const { return GetActorRuntimeData().boolFlags.all(BOOL_FLAGS::kAngryWithPlayer); };
 		[[nodiscard]] bool                                                        IsAnimationDriven() const;
 		[[nodiscard]] bool                                                        IsAllowRotation() const;
+		[[nodiscard]] bool                                                        IsBashing() const;
 		[[nodiscard]] bool                                                        IsBeingRidden() const;
 		[[nodiscard]] bool                                                        IsBlocking() const;
 		[[nodiscard]] bool                                                        IsCasting(MagicItem* a_spell) const;
@@ -723,6 +744,7 @@ namespace RE
 		[[nodiscard]] bool                                                        IsCommandedActor() const;
 		[[nodiscard]] bool                                                        IsCurrentShout(SpellItem* a_power);
 		[[nodiscard]] bool                                                        IsDoingFavor() const;
+		[[nodiscard]] bool                                                        IsDragon() const;
 		[[nodiscard]] bool                                                        IsDualCasting() const;
 		[[nodiscard]] bool                                                        IsEssential() const;
 		[[nodiscard]] bool                                                        IsEssentialDown() const;
@@ -740,6 +762,7 @@ namespace RE
 		[[nodiscard]] bool                                                        IsLimbGone(std::uint32_t a_limb);
 		[[nodiscard]] bool                                                        IsMovementAnimationDriven() const;
 		[[nodiscard]] bool                                                        IsMoving() const;
+		[[nodiscard]] bool                                                        IsNearbyPlayer(float a_area) const;
 		[[nodiscard]] bool                                                        IsOnMount() const;
 		[[nodiscard]] bool                                                        IsOnWaterTriangle() const;
 		[[nodiscard]] bool                                                        IsOverEncumbered() const;
@@ -777,6 +800,7 @@ namespace RE
 		bool                                                                      StartCombat(Actor* a_target, CombatGroup* a_combatGroup = nullptr);
 		// Does not check whether resting is currently allowed -- callers must gate that themselves.
 		void                       StartSleeping(std::int32_t a_hours);
+		[[nodiscard]] bool         StartsDead() const;
 		void                       StealAlarm(TESObjectREFR* a_ref, TESForm* a_object, std::int32_t a_num, std::int32_t a_total, TESForm* a_owner, bool a_allowWarning);
 		void                       StopAlarmOnActor();
 		void                       StopInteractingQuick(bool a_unk02);
@@ -1085,6 +1109,6 @@ namespace RE
 		float       CalcEquippedWeight();
 		TESFaction* GetCrimeFactionImpl() const;
 	};
-	STATIC_ASSERT_SIZE(Actor, 0x2B0, 0x2B8, 0x2B0, 0xD8, 0xD8);
+	STATIC_ASSERT_SIZE(Actor, 0x2B0, 0x2B8, 0x2B0, 0xB8 + sizeof(ExtraDataList), 0xD8);
 }
 #undef RUNTIME_DATA_CONTENT
