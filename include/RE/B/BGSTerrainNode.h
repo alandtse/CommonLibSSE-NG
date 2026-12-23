@@ -171,13 +171,13 @@ namespace RE
 		}
 
 		// members
-		BGSTerrainManager*            manager;          // 00
-		Layer<BGSTerrainChunk>*       terrain;          // 08
-		Layer<BGSDistantObjectBlock>* objects;          // 10
-		Layer<BGSDistantTreeBlock>*   trees;            // 18
-		Layer<BGSTerrainChunk>*       mapTerrain;       // 20
-		Layer<BGSDistantObjectBlock>* mapObjects;       // 28
-		BGSTerrainNode* (*children)[4];                 // 30
+		BGSTerrainManager*                 manager;     // 00
+		Layer<BGSTerrainChunk>*            terrain;     // 08
+		Layer<BGSDistantObjectBlock>*      objects;     // 10
+		Layer<BGSDistantTreeBlock>*        trees;       // 18
+		Layer<BGSTerrainChunk>*            mapTerrain;  // 20
+		Layer<BGSDistantObjectBlock>*      mapObjects;  // 28
+		BGSTerrainNode*                    children;    // 30 - array of 4
 		BGSTerrainNode*                    parent;      // 38
 		REX::TEnumSet<Flag, std::uint32_t> nodeState;   // 40
 		std::uint32_t                      nodeNumber;  // 44
