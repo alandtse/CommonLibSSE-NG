@@ -20,9 +20,9 @@ namespace RE
 		void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override;  // 09
 		void SaveBuffer(BGSSaveFormBuffer* a_buf) override;                // 0A
 		void ClearActiveFlags() override;                                  // 0B
-		void Unk_0D(void) override;                                        // 0D
-		void Unk_11(void) override;                                        // 11
-		void Unk_13(void) override;                                        // 13
+		void ResetActionData(BGSScene* a_scene) override;                  // 0D
+		void EndAction(BGSScene* a_scene) override;                        // 11
+		void Update(BGSScene* a_scene) override;                           // 13
 
 		// members
 		float         timerSeconds;  // 20 - SNAM
