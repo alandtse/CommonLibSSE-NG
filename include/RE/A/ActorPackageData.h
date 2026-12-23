@@ -6,6 +6,11 @@ namespace RE
 	// EscortActorPackageData, GuardActorPackageData, PatrolActorPackageData, SandBoxActorPackageData,
 	// UseWeaponActorPackageData, CustomActorPackageData). Holds only the vtable pointer -- derived
 	// classes append their own fields starting immediately at offset 08.
+	class ActorPackage;
+	class BGSLoadGameBuffer;
+	class BGSSaveGameBuffer;
+	class TESPackage;
+
 	class ActorPackageData
 	{
 	public:
@@ -15,14 +20,14 @@ namespace RE
 		virtual ~ActorPackageData();  // 00
 
 		// add
-		virtual void Unk_01(void) = 0;  // 01
-		virtual void Unk_02(void);      // 02
-		virtual void Unk_03(void);      // 03
-		virtual void Unk_04(void);      // 04
-		virtual void Unk_05(void) = 0;  // 05
-		virtual void Unk_06(void) = 0;  // 06
-		virtual void Unk_07(void);      // 07
-		virtual void Unk_08(void);      // 08
+		virtual void Unk_01(void) = 0;                        // 01
+		virtual void Unk_02(void);                            // 02
+		virtual void Unk_03(void);                            // 03
+		virtual void Unk_04(void);                            // 04
+		virtual void SaveGame(BGSSaveGameBuffer* a_buf) = 0;  // 05
+		virtual void LoadGame(BGSLoadGameBuffer* a_buf) = 0;  // 06
+		virtual void Unk_07(ActorPackage* a_package);         // 07
+		virtual void Unk_08(TESPackage* a_package);           // 08
 	};
 	static_assert(sizeof(ActorPackageData) == 0x8);
 }
