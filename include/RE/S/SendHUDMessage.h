@@ -2,6 +2,7 @@
 
 namespace RE
 {
+	class BGSMessage;
 	class TESBoundObject;
 
 	namespace SendHUDMessage
@@ -12,5 +13,6 @@ namespace RE
 		void SetHUDMode(const char* a_mode, bool a_push);
 		void PushHUDMode(const char* a_mode);
 		void PopHUDMode(const char* a_mode);
+		void ShowNotificationFromForm(BGSMessage* a_message, const char* a_soundToPlay = nullptr, bool a_cancelIfAlreadyQueued = true);
 	}
 }

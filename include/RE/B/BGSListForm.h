@@ -47,8 +47,10 @@ namespace RE
 		void               ForEachForm(std::function<BSContainer::ForEachResult(TESForm*)> a_callback) const;
 		[[nodiscard]] bool HasForm(const TESForm* a_form) const;
 		[[nodiscard]] bool HasForm(FormID a_formID) const;
+		void               RemoveAddedForm(TESForm* a_form);
 
 		// members
+		// Change script-added entries only through AddForm/RemoveAddedForm: saving trusts scriptAddedFormCount.
 		BSTArray<TESForm*> forms;                 // 20 - LNAM
 		BSTArray<FormID>*  scriptAddedTempForms;  // 38
 		std::uint32_t      scriptAddedFormCount;  // 40

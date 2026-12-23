@@ -1,6 +1,8 @@
 #include "RE/T/TESObjectCELL.h"
 
 #include "RE/B/BGSEncounterZone.h"
+#include "RE/B/BGSKeyword.h"
+#include "RE/B/BGSLocation.h"
 #include "RE/E/ExtraNorthRotation.h"
 #include "RE/N/NiMath.h"
 #include "RE/T/TESFaction.h"
@@ -36,6 +38,19 @@ namespace RE
 	{
 		auto owner = GetOwner();
 		return owner && owner->Is(FormType::NPC) ? static_cast<TESNPC*>(owner) : nullptr;
+	}
+
+	std::vector<Actor*> TESObjectCELL::GetAllActorsInCell()
+	{
+		std::vector<Actor*> result{};
+
+		ForEachReference([&](TESObjectREFR* a_ref) {
+			if (const auto actor = a_ref->As<Actor>()) {
+				result.push_back(actor);
+			}
+			return BSContainer::ForEachResult::kContinue;
+		});
+		return result;
 	}
 
 	bhkWorld* TESObjectCELL::GetbhkWorld() const
@@ -147,6 +162,24 @@ namespace RE
 	bool TESObjectCELL::IsInteriorCell() const
 	{
 		return cellFlags.all(Flag::kIsInteriorCell);
+	}
+
+	bool TESObjectCELL::IsJail() const
+	{
+		if (const auto loc = GetLocation(); loc) {
+			static const auto jail_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypeJail");
+			return jail_keyword && loc->HasKeyword(jail_keyword);
+		}
+		return false;
+	}
+
+	bool TESObjectCELL::IsPlayerHome() const
+	{
+		if (const auto loc = GetLocation(); loc) {
+			static const auto home_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypePlayerHouse");
+			return home_keyword && loc->HasKeyword(home_keyword);
+		}
+		return false;
 	}
 
 	BSTempEffectParticle* TESObjectCELL::PlaceParticleEffect(float a_lifetime, const char* a_modelName, const NiMatrix3& a_normal, const NiPoint3& a_pos, float a_scale, std::uint32_t a_flags, NiAVObject* a_target)

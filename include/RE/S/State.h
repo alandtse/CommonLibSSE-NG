@@ -403,7 +403,7 @@ namespace RE
 			std::uint32_t              unk040;                             // 040
 			float                      projectionPosScaleX;                // 044
 			float                      projectionPosScaleY;                // 048
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 			// AE >= 1.7.99 relocates these into FRAME_STATE_1799 above -- use the GetXxx()
 			// accessors on ENABLE_SKYRIM_AE builds instead.
 			std::uint32_t frameCount;               // 04C

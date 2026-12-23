@@ -1,5 +1,9 @@
 include(FetchContent)
 
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/ports/commonlib-shared/pin.cmake")
 
 FetchContent_Declare(

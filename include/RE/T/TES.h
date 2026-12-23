@@ -297,7 +297,7 @@ namespace RE
 		BSSimpleList<NiPointer<ImageSpaceModifierInstance>> activeImageSpaceModifiers;  // 108
 		std::uint64_t                                       unk118;                     // 118
 		std::uint64_t                                       unk120;                     // 120
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		RUNTIME_DATA_CONTENT;   // 128
 		RUNTIME_DATA2_CONTENT;  // 140
 #elif !defined(ENABLE_SKYRIM_VR) && !defined(ENABLE_SKYRIM_SE)
