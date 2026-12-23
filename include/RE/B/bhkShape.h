@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class NiCloningProcess;
 	class bhkShape : public bhkSerializable
 	{
 	public:
@@ -25,10 +26,10 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;         // 26
 
 		// add
-		virtual void Unk_32(void);  // 32
-		virtual void Unk_33(void);  // 33
-		virtual void Unk_34(void);  // 34 - { return 0; }
-		virtual void Unk_35(void);  // 35
+		virtual void          Unk_32(bhkShape* a_dest, NiCloningProcess& a_cloning);  // 32
+		virtual std::uint32_t Unk_33(void* a_arg);                                    // 33
+		virtual bhkShape*     Unk_34();                                               // 34 - { return 0; }
+		virtual bool          Unk_35(NiCloningProcess& a_cloning);                    // 35
 
 		[[nodiscard]] MATERIAL_ID GetMaterialID(hkpShapeKey a_key) const
 		{

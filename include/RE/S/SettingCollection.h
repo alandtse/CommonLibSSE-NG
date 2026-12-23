@@ -17,7 +17,7 @@ namespace RE
 		virtual bool ReadSetting(T* a_setting) = 0;    // 04
 		virtual bool OpenHandle(bool a_create);        // 05 - { return false; }
 		virtual bool CloseHandle();                    // 06 - { return true; }
-		virtual void Unk_07(void);                     // 07 - { return 0; }
+		virtual bool Unk_07(void);                     // 07 - { return 0; }
 		virtual bool WriteAllSettings();               // 08 - { return handle != 0; }
 		virtual bool ReadAllSettings();                // 09 - { return handle != 0; }
 

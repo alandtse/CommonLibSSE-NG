@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class hkpWorld;
 	class hkpToiResourceMgr;
 
 	struct hkpToiEvent
@@ -27,19 +28,19 @@ namespace RE
 		void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
 
 		// override (hkpSimulation)
-		hkpStepResult AdvanceTime() override;  // 06
-		void          Unk_0C() override;       // 0C
-		void          Unk_0D() override;       // 0D - { return; }
-		void          Unk_0E() override;       // 0E
-		void          Unk_0F() override;       // 0F - { return; }
-		void          Unk_10() override;       // 10
-		void          Unk_11() override;       // 11
-		void          Unk_12() override;       // 12
+		hkpStepResult AdvanceTime() override;                                                                                                                           // 06
+		void          ResetCollisionInformationForEntities(hkpEntity** a_entities, std::int32_t a_numEntities, hkpWorld* a_world, std::uint8_t a_resetFlags) override;  // 0C
+		void          Unk_0D() override;                                                                                                                                // 0D - { return; }
+		void          RemoveToiEvents(void* a_agentEntry) override;                                                                                                     // 0E
+		void          Unk_0F() override;                                                                                                                                // 0F - { return; }
+		void          ReintegrateAndRecollideEntities(hkpEntity** a_entities, std::int32_t a_numEntities, hkpWorld* a_world, std::uint32_t a_mode) override;            // 10
+		void          Unk_11() override;                                                                                                                                // 11
+		void          WarpTime(float a_deltaTime) override;                                                                                                             // 12
 
 		// add
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
+		virtual void CollideEntitiesNarrowPhaseToi(hkpEntity** a_entities, std::int32_t a_numEntities, void* a_arg3, void* a_arg4);  // 13
+		virtual void ReCollidePsi(void* a_arg1, void* a_arg2, void* a_arg3);                                                         // 14
+		virtual void Unk_15(hkpWorld* a_world, float* a_arg2, float a_arg3, std::uint32_t a_arg4);                                   // 15
 
 		// members
 		hkArray<hkpToiEvent> toiEvents;       // 40

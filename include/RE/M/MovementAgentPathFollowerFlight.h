@@ -16,7 +16,7 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_MovementAgentPathFollowerFlight;
 
 		// add
-		virtual void FinishLoadGame();  // 0D
+		virtual bool FinishLoadGame();  // 0D
 
 		// members
 		void*              vptr_IMovementPlannerAgent;        // 18

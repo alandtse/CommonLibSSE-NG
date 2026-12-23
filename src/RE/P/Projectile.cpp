@@ -29,9 +29,9 @@ namespace RE
 		return RelocateVirtual<bool(Projectile*)>(0xA5, 0xA6, this);
 	}
 
-	void Projectile::Unk_A6()
+	bool Projectile::Unk_A6()
 	{
-		RelocateVirtual<void(Projectile*)>(0xA6, 0xA7, this);
+		return RelocateVirtual<bool(Projectile*)>(0xA6, 0xA7, this);
 	}
 
 	bool Projectile::IsBarrierProjectile()
@@ -69,9 +69,9 @@ namespace RE
 		RelocateVirtual<void(Projectile*)>(0xAD, 0xAE, this);
 	}
 
-	void Projectile::Unk_AE()
+	bool Projectile::Unk_AE()
 	{
-		RelocateVirtual<void(Projectile*)>(0xAE, 0xAF, this);
+		return RelocateVirtual<bool(Projectile*)>(0xAE, 0xAF, this);
 	}
 
 	float Projectile::GetPowerSpeedMult() const

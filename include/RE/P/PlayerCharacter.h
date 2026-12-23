@@ -823,13 +823,13 @@ namespace RE
 		float                CheckClampDamageModifier(ActorValue a_av, float a_delta) override;                                                                                                   // 127
 
 		// override (Character)
-		void Unk_129(void) override;  // 129 - { return Is3rdPersonVisible(); }
+		bool Unk_129(void) override;  // 129 - { return Is3rdPersonVisible(); }
 #endif
 
 		// override (IAnimationGraphManagerHolder)
 		bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) override;                             // 04
 		bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override;                       // 05
-		void Unk_07(void) override;                                                                               // 07
+		bool Unk_07(void) override;                                                                               // 07
 		void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) override;  // 0B
 
 		// override (MagicTarget)
@@ -861,7 +861,7 @@ namespace RE
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetViolentCrimeGoldValue(const TESFaction* a_faction) const;     // 12B
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetNonViolentCrimeGoldValue(const TESFaction* a_faction) const;  // 12C
 		SKYRIM_REL_VR_VIRTUAL void                        ClearAllCrimeGold(TESFaction* a_faction);                        // 12D
-		SKYRIM_REL_VR_VIRTUAL void                        Unk_12E(void);                                                   // 12E - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool                        Unk_12E(void);                                                   // 12E - { return 0; }
 
 		static PlayerCharacter* GetSingleton();
 		static bool             IsGodMode();

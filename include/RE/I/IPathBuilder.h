@@ -10,7 +10,7 @@ namespace RE
 
 		virtual ~IPathBuilder();  // 00
 
-		virtual void Build() = 0;  // 01
+		virtual bool Build() = 0;  // 01
 	};
 	STATIC_ASSERT_SIZE(IPathBuilder, 0x8);
 }

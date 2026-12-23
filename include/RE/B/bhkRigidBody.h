@@ -32,27 +32,27 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
 		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          MoveToWorld(bhkWorld* a_world) override;            // 29
-		void          RemoveFromCurrentWorld() override;                  // 2A
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C - { return 0x110; }
-		void          Unk_2D(void) override;                              // 2D
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		bool          MoveToWorld(bhkWorld* a_world) override;            // 29
+		bool          RemoveFromCurrentWorld() override;                  // 2A
+		void          FreeCinfo(bool a_free) override;                    // 2B
+		std::uint32_t GetCinfoSize() override;                            // 2C - { return 0x110; }
+		std::uint32_t SaveCinfo(NiStream& a_stream) override;             // 2D
+		void          Init(void* a_cinfo) override;                       // 2E
+		void*         CreateCinfo(bool& a_created) override;              // 2F
 		void          Unk_30(void) override;                              // 30
-		void          Unk_32(void) override;                              // 32
+		bool          Unk_32(bhkWorld* a_world) override;                 // 32
 
 		// add
-		virtual void GetPosition(hkVector4& a_outPosition);                                    // 33
-		virtual void GetRotation(hkQuaternion& a_outRotation);                                 // 34
-		virtual void SetPosition(hkVector4& a_position);                                       // 35
-		virtual void SetRotation(hkQuaternion& a_rotation);                                    // 36
-		virtual void SetPositionAndRotation(hkVector4& a_position, hkQuaternion& a_rotation);  // 37
-		virtual void GetCenterOfMassLocal(hkVector4& a_outCenterOfMassLocal);                  // 38
-		virtual void GetCenterOfMassWorld(hkVector4& a_outCenterOfMassWorld);                  // 39
-		virtual void GetTransform(hkTransform& a_outTransform);                                // 3A
-		virtual void GetAabbWorldspace(hkAabb& a_outAabb);                                     // 3B
-		virtual void Unk_3C(void);                                                             // 3C
+		virtual hkVector4&    GetPosition(hkVector4& a_outPosition);                                    // 33
+		virtual hkQuaternion& GetRotation(hkQuaternion& a_outRotation);                                 // 34
+		virtual void          SetPosition(hkVector4& a_position);                                       // 35
+		virtual void          SetRotation(hkQuaternion& a_rotation);                                    // 36
+		virtual void          SetPositionAndRotation(hkVector4& a_position, hkQuaternion& a_rotation);  // 37
+		virtual hkVector4&    GetCenterOfMassLocal(hkVector4& a_outCenterOfMassLocal);                  // 38
+		virtual hkVector4&    GetCenterOfMassWorld(hkVector4& a_outCenterOfMassWorld);                  // 39
+		virtual hkTransform&  GetTransform(hkTransform& a_outTransform);                                // 3A
+		virtual void          GetAabbWorldspace(hkAabb& a_outAabb);                                     // 3B
+		virtual void          Unk_3C(void);                                                             // 3C
 
 		hkpRigidBody* GetRigidBody() const;
 		void          SetAngularImpulse(const hkVector4& a_impulse);

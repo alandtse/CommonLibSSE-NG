@@ -27,7 +27,7 @@ namespace RE
 		virtual float         GetScreenHeight() = 0;        // 0A
 		virtual bool          IsRendererInsideFrame() = 0;  // 0B
 		virtual std::uint64_t GetMainThreadID() = 0;        // 0C
-		virtual void          Unk_0D(void);                 // 0D
+		virtual bool          Unk_0D(void);                 // 0D
 
 		// members
 		void*         movieLoadingThreadHandle;       // 08

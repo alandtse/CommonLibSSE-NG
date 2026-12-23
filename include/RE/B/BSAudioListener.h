@@ -14,11 +14,11 @@ namespace RE
 		virtual ~BSAudioListener();  // 00
 
 		// add
-		virtual void Unk_01(void) = 0;  // 01
-		virtual void Unk_02(void) = 0;  // 02
-		virtual void Unk_03(void);      // 03
-		virtual void Unk_04(void) = 0;  // 04
-		virtual void Unk_05(void);      // 05
+		virtual void Unk_01(void) = 0;                                                     // 01
+		virtual void Unk_02(const NiPoint3& a_position) = 0;                               // 02
+		virtual void Unk_03(void);                                                         // 03
+		virtual void SetOrientation(const NiPoint3& a_forward, const NiPoint3& a_up) = 0;  // 04
+		virtual void Unk_05(const NiPoint3& a_position);                                   // 05
 
 		TES_HEAP_REDEFINE_NEW();
 

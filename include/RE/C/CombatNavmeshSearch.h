@@ -21,7 +21,14 @@ namespace RE
 			kNoGoal = 2
 		};
 
-		virtual ~CombatNavmeshSearch();  // 00
+		virtual ~CombatNavmeshSearch();                                                                                     // 00
+		virtual void  ExpandNode(AStarNode* a_node, void* a_arg2);                                                          // 01
+		virtual bool  IsGoalNode(AStarNode* a_node);                                                                        // 02
+		virtual void  QueueStartNode(BSFastNavmeshTriLocation* a_location, float a_cost);                                   // 03
+		virtual void  QueueSuccessorNode(BSFastNavmeshTriLocation* a_location, void* a_arg2, float* a_arg3, float a_arg4);  // 04
+		virtual bool  RunToCompletion();                                                                                    // 05
+		virtual void* GetGoalPolicyByTypeId(std::uint32_t a_typeId);                                                        // 06
+		virtual void* GetSearchPolicyByTypeId(std::uint32_t a_typeId);                                                      // 07
 
 		// members
 		std::uint8_t                      pad08[0x118 - 0x08];    // 008

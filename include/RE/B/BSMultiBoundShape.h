@@ -43,7 +43,7 @@ namespace RE
 		virtual void          GetNiBound(NiBound*) = 0;                             // 2B
 		virtual bool          GetWithinPoint(const NiPoint3& a_pos);                // 2C
 		virtual void          SetCenter(const NiPoint3& a_center);                  // 2D
-		virtual void          MoveToWorld(NiTransform const&);                      // 2E
+		virtual bool          MoveToWorld(NiTransform const&);                      // 2E
 
 		// members
 		std::uint32_t unk10;  // 10

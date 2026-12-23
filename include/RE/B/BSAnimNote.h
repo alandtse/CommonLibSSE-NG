@@ -30,7 +30,7 @@ namespace RE
 		bool          IsEqual(NiObject* a_object) override;               // 1C
 
 		// add
-		virtual void Unk_25(void);  // 25
+		virtual bool Unk_25(const std::uint32_t& a_value);  // 25
 	};
 	//static_assert(sizeof(BSAnimNote) == 0x);
 }

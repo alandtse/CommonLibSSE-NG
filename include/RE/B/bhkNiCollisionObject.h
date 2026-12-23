@@ -6,6 +6,7 @@
 namespace RE
 {
 	class bhkWorldObject;
+	class NiPoint3;
 
 	class bhkNiCollisionObject : public NiCollisionObject
 	{
@@ -31,25 +32,25 @@ namespace RE
 		~bhkNiCollisionObject() override;  // 00
 
 		// override (NiCollisionObject)
-		const NiRTTI*         GetRTTI() const override;                          // 02
-		bhkNiCollisionObject* AsBhkNiCollisionObject() override;                 // 12 - { return this; }
-		void                  LoadBinary(NiStream& a_stream) override;           // 18
-		void                  LinkObject(NiStream& a_stream) override;           // 19
-		bool                  RegisterStreamables(NiStream& a_stream) override;  // 1A
-		void                  SaveBinary(NiStream& a_stream) override;           // 1B
-		bool                  IsEqual(NiObject* a_object) override;              // 1C
-		void                  Unk_25(void) override;                             // 25
-		void                  Unk_26(void) override;                             // 26
-		void                  Unk_27(void) override;                             // 27 - { return; }
+		const NiRTTI*         GetRTTI() const override;                            // 02
+		bhkNiCollisionObject* AsBhkNiCollisionObject() override;                   // 12 - { return this; }
+		void                  LoadBinary(NiStream& a_stream) override;             // 18
+		void                  LinkObject(NiStream& a_stream) override;             // 19
+		bool                  RegisterStreamables(NiStream& a_stream) override;    // 1A
+		void                  SaveBinary(NiStream& a_stream) override;             // 1B
+		bool                  IsEqual(NiObject* a_object) override;                // 1C
+		void                  SetSceneGraphObject(NiAVObject* a_object) override;  // 25
+		void                  UpdateWorldData(NiUpdateData& a_data) override;      // 26
+		void                  Unk_27(void) override;                               // 27 - { return; }
 
 		// add
-		virtual void Unk_2A(void);      // 2A
-		virtual void Unk_2B(void) = 0;  // 2B
-		virtual void Unk_2C(void) = 0;  // 2C
-		virtual void Unk_2D(void) = 0;  // 2D
-		virtual void Unk_2E(void) = 0;  // 2E
-		virtual void Unk_2F(void);      // 2F
-		virtual void Unk_30(void);      // 30 - { return 1; }
+		virtual NiPoint3& Unk_2A(NiPoint3& a_out);  // 2A
+		virtual void      Unk_2B(void) = 0;         // 2B
+		virtual void      Unk_2C(void) = 0;         // 2C
+		virtual void      Unk_2D(void) = 0;         // 2D
+		virtual void      Unk_2E(void) = 0;         // 2E
+		virtual bool      Unk_2F(void);             // 2F
+		virtual bool      Unk_30(void);             // 30 - { return 1; }
 
 		// members
 		REX::TEnumSet<Flag, std::uint32_t> flags;  // 18

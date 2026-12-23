@@ -23,7 +23,7 @@ namespace RE
 		bool Save3(const char* a_path) override;                   // 06
 		bool RegisterSaveObject(NiObject* a_object) override;      // 09
 		bool LoadStream() override;                                // 0F
-		void SaveStream() override;                                // 10
+		bool SaveStream() override;                                // 10
 
 		// members
 		void*                       objectRefMap;    // 620 - BSTHashMap<const char*,NiObjectNET *>* ?

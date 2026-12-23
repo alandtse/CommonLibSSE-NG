@@ -68,6 +68,10 @@ namespace RE
 				func(this, a_collidable);
 			}
 
+			// override (hkpPhantomCallbackShape)
+			void PhantomEnterEvent(const hkpCollidable* a_phantom, const hkpCollidable* a_other) override;  // 0B
+			void PhantomLeaveEvent(const hkpCollidable* a_phantom, const hkpCollidable* a_other) override;  // 0C
+
 			// members
 			BGSWaterUpdateI updateI;     // 20
 			bhkRigidBody*   body;        // 60

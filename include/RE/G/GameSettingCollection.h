@@ -20,7 +20,7 @@ namespace RE
 		bool CloseHandle() override;                     // 06 - { handle = 0; return true; }
 
 		// add
-		virtual void Unk_0A(void);  // 0A
+		virtual bool Unk_0A(void* a_handle, const char* a_name);  // 0A
 
 		static GameSettingCollection* GetSingleton();
 

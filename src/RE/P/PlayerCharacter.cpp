@@ -362,7 +362,7 @@ namespace RE
 		RelocateVirtual<decltype(&PlayerCharacter::ClearAllCrimeGold)>(0x12D, 0x12F, this, a_faction);
 	}
 
-	void PlayerCharacter::Unk_12E()
+	bool PlayerCharacter::Unk_12E()
 	{
 		return RelocateVirtual<decltype(&PlayerCharacter::Unk_12E)>(0x12E, 0x130, this);
 	}

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSAudioListener.h"
+#include "RE/N/NiPoint3.h"
 
 namespace RE
 {
@@ -13,12 +14,12 @@ namespace RE
 		~BSXAudio2AudioListener() override;  // 00
 
 		// override (BSAudioListener)
-		void Unk_01(void) override;  // 01
-		void Unk_02(void) override;  // 02
-		void Unk_04(void) override;  // 04
+		void Unk_01(void) override;                                                     // 01
+		void Unk_02(const NiPoint3& a_position) override;                               // 02
+		void SetOrientation(const NiPoint3& a_forward, const NiPoint3& a_up) override;  // 04
 
 		// add
-		virtual void Unk_06(void);  // 06
+		virtual void Unk_06(const NiPoint3& a_position);  // 06
 
 		// members
 		std::uint64_t unk40;  // 40

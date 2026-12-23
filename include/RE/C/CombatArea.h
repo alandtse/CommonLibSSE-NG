@@ -4,6 +4,7 @@
 #include "RE/B/BGSWorldLocation.h"
 #include "RE/B/BSPointerHandle.h"
 #include "RE/C/CombatObject.h"
+#include "RE/N/NiPoint3.h"
 
 namespace RE
 {
@@ -17,6 +18,15 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatArea;
 
 		~CombatArea() override;  // 00
+
+		// add
+		virtual bool            Unk_05(const void* a_location, float a_margin) = 0;        // 05
+		virtual bool            IsInside(const NiPoint3& a_position, float a_margin) = 0;  // 06
+		virtual bool            Unk_07(const NiPoint3& a_from, NiPoint3& a_to) = 0;        // 07
+		virtual const NiPoint3& GetCenter() = 0;                                           // 08
+		virtual float           GetRadius() = 0;                                           // 09
+		virtual void            Unk_0A(void* a_arg) = 0;                                   // 0A
+		virtual void            Unk_0B();                                                  // 0B
 
 		// members
 		CombatController* combatController;  // 10
@@ -36,6 +46,14 @@ namespace RE
 
 		~CombatAreaRadius() override;  // 00
 
+		// override (CombatArea)
+		bool            Unk_05(const void* a_location, float a_margin) override;        // 05
+		bool            IsInside(const NiPoint3& a_position, float a_margin) override;  // 06
+		bool            Unk_07(const NiPoint3& a_from, NiPoint3& a_to) override;        // 07
+		const NiPoint3& GetCenter() override;                                           // 08
+		float           GetRadius() override;                                           // 09
+		void            Unk_0A(void* a_arg) override;                                   // 0A
+
 		// members
 		BGSWorldLocation center;  // 30
 		float            radius;  // 48
@@ -49,6 +67,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatAreaStandard;
 
 		~CombatAreaStandard() override;  // 00
+
+		// override (CombatArea)
+		void Unk_0B() override;  // 0B
 	};
 	static_assert(sizeof(CombatAreaStandard) == 0x50);
 
@@ -59,6 +80,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatAreaReference;
 
 		~CombatAreaReference() override;  // 00
+
+		// override (CombatArea)
+		void Unk_0B() override;  // 0B
 
 		// members
 		ObjectRefHandle refHandle;  // 50
@@ -73,6 +97,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_CombatAreaHoldPosition;
 
 		~CombatAreaHoldPosition() override;  // 00
+
+		// override (CombatArea)
+		void Unk_0B() override;  // 0B
 	};
 	static_assert(sizeof(CombatAreaHoldPosition) == 0x60);
 }

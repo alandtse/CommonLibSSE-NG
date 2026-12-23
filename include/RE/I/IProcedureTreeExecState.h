@@ -22,8 +22,8 @@ namespace RE
 		// add
 		virtual void           Cleanup(void* a_context) = 0;                                  // 01 - a_context is IProcedureTreeItem::ProcedureExecContext*
 		virtual void           RecycleChildren() = 0;                                         // 02
-		virtual void           Unk_03(void) = 0;                                              // 03
-		virtual void           Unk_04(void) = 0;                                              // 04
+		virtual void*          Unk_03(void) = 0;                                              // 03
+		virtual void*          Unk_04(void) = 0;                                              // 04
 		virtual BSFixedString* GetPoolKey() = 0;                                              // 05 - used by ValidateExecState
 		virtual void           SaveGame(BGSSaveGameBuffer* a_buffer, void* a_forwarded) = 0;  // 06
 		virtual void           LoadGame(BGSLoadGameBuffer* a_buffer, void* a_forwarded);      // 07

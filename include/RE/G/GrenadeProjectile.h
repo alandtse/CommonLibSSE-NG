@@ -37,7 +37,7 @@ namespace RE
 		void                         OnKill() override;                                           // A8
 		void                         Process3D() override;                                        // A9
 		void                         UpdateImpl(float a_delta) override;                          // AB
-		void                         Unk_AE(void) override;                                       // AE
+		bool                         Unk_AE(void) override;                                       // AE
 		void                         ReportHavokDeactivation() override;                          // B2
 		bool                         TurnOff(Actor* a_owner, bool a_noDeactivateSound) override;  // B3
 		[[nodiscard]] bool           IsPermanent() const override;

@@ -16,7 +16,7 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_BSPathBuilder;
 
 		~BSPathBuilder() override;  // 00
-		void Build() override;      // 01
+		bool Build() override;      // 01
 
 		bool TryFindEdgeGoalLocation(std::uint32_t a_nodeIndex, void* a_edgeRef, void* a_outLocations)
 		{

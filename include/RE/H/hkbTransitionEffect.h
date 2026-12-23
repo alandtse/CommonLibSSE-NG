@@ -14,6 +14,13 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkbTransitionEffect;
 		inline static constexpr auto VTABLE = VTABLE_hkbTransitionEffect;
 
+		// add
+		virtual bool  IsDone() = 0;                                     // 1C
+		virtual void  SetFromGenerator(hkbGenerator* a_generator) = 0;  // 1D
+		virtual void  SetToGenerator(hkbGenerator* a_generator) = 0;    // 1E
+		virtual float Unk_1F() = 0;                                     // 1F
+		virtual float Unk_20() = 0;                                     // 20
+
 		// members
 		std::uint8_t selfTransitionMode;  // 48
 		std::uint8_t eventMode;           // 49

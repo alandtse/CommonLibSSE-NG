@@ -31,17 +31,17 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;                   // 26
 		hkpWorld*     GetWorld1() override;                                        // 27 - { return referencedObject.ptr; }
 		ahkpWorld*    GetWorld2() override;                                        // 28 - { return referencedObject.ptr; }
-		void          Unk_2B(void) override;                                       // 2B
-		void          Unk_2C(void) override;                                       // 2C - { return 1; }
-		void          Unk_2E(void) override;                                       // 2E
-		void          Unk_2F(void) override;                                       // 2F
+		void          FreeCinfo(bool a_free) override;                             // 2B
+		std::uint32_t GetCinfoSize() override;                                     // 2C - { return 1; }
+		void          Init(void* a_cinfo) override;                                // 2E
+		void*         CreateCinfo(bool& a_created) override;                       // 2F
 
 		// add
 		virtual bool StepSimulation(std::uint32_t a_flags);                     // 32
 		virtual bool PickObject(bhkPickData& a_pickData);                       // 33
 		virtual void Unk_34(void);                                              // 34
-		virtual void Unk_35(void);                                              // 35
-		virtual void InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);  // 36
+		virtual bool Unk_35(void);                                              // 35
+		virtual bool InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);  // 36
 
 		static float GetWorldScale()
 		{

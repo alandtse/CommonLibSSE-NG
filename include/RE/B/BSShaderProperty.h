@@ -220,7 +220,7 @@ namespace RE
 		[[nodiscard]] virtual bool             AcceptsEffectData() const;                                                                                                // 39 - { return false; }
 		virtual void                           PrecacheTextures(void);                                                                                                   // 3A - { return; }
 		virtual void                           Unk_3B(void);                                                                                                             // 3B - { return; }
-		virtual void                           Unk_3C(void);                                                                                                             // 3C - { return 0; }
+		virtual bool                           Unk_3C(void);                                                                                                             // 3C - { return 0; }
 		virtual std::uint32_t                  DetermineUtilityShaderDecl();                                                                                             // 3D - { return 0; }
 		virtual BSShaderMaterial::Type         GetMaterialType();                                                                                                        // 3E - { return 0; }
 

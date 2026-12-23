@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class bhkCharacterController;
 	class bhkCharacterStateSwimming : public bhkCharacterState
 	{
 	public:
@@ -13,8 +14,8 @@ namespace RE
 		~bhkCharacterStateSwimming() override;  // 00
 
 		// override (bhkCharacterState)
-		hkpCharacterStateType GetType() const override;  // 03 - { return kSwimming; }
-		void                  Unk_08(void) override;     // 08
+		hkpCharacterStateType GetType() const override;                               // 03 - { return kSwimming; }
+		void                  Unk_08(bhkCharacterController* a_controller) override;  // 08
 	};
 	static_assert(sizeof(bhkCharacterStateSwimming) == 0x10);
 }

@@ -8,34 +8,13 @@
 
 namespace RE
 {
+	class hkbBehaviorGraph;
+
 	class hkbNode : public hkbBindable
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_hkbNode;
 		inline static constexpr auto VTABLE = VTABLE_hkbNode;
-
-		~hkbNode() override;  // 00
-
-		// add
-		virtual void Activate(const hkbContext& a_context);                     // 04 - { return; }
-		virtual void Update(const hkbContext& a_context, float a_timestep);     // 05 - { userData |= 1; }
-		virtual void handleEvent(const hkbContext& context, const hkbEvent e);  // 06 - { return; }
-		virtual void Deactivate(const hkbContext& a_context);                   // 07 - { return; }
-		virtual void Unk_08(void);                                              // 08 - { return 2; }
-		virtual void Unk_09(void);                                              // 09 - { return; }
-		virtual void Unk_0A(void);                                              // 0A - { return 1; }
-		virtual void Unk_0B(void);                                              // 0B - { return; }
-		virtual void Unk_0C(void);                                              // 0C
-		virtual void Unk_0D(void);                                              // 0D - { return 0; }
-		virtual void Unk_0E(void);                                              // 0E - { return; }
-		virtual void Unk_0F(void);                                              // 0F - { return; }
-		virtual void Unk_10(void);                                              // 10 - { return; }
-		virtual void Unk_11(void);                                              // 11 - { return; }
-		virtual void Unk_12(void);                                              // 12 - { return; }
-		virtual void Unk_13(void);                                              // 13 - { return 0; }
-		virtual void Unk_14(void);                                              // 14 - { return; }
-		virtual void Unk_15(void);                                              // 15 - { return 0; }
-		virtual void Unk_16(void);                                              // 16 - { return 0; }
 
 		enum class GetChildrenFlagBits
 		{
@@ -43,6 +22,29 @@ namespace RE
 			kGeneratorsOnly = 1 << 1,
 			kIgnoreReferencedBehaviour = 1 << 2
 		};
+
+		~hkbNode() override;  // 00
+
+		// add
+		virtual void                              Activate(const hkbContext& a_context);                                                // 04 - { return; }
+		virtual void                              Update(const hkbContext& a_context, float a_timestep);                                // 05 - { userData |= 1; }
+		virtual void                              handleEvent(const hkbContext& context, const hkbEvent e);                             // 06 - { return; }
+		virtual void                              Deactivate(const hkbContext& a_context);                                              // 07 - { return; }
+		[[nodiscard]] virtual std::int32_t        GetMaxNumChildren(GetChildrenFlagBits a_flags);                                       // 08 - { return 2; }
+		virtual void                              GetChildren(GetChildrenFlagBits a_flags, void* a_children);                           // 09 - { return; }
+		[[nodiscard]] virtual bool                IsValid(hkStringPtr& a_errorString);                                                  // 0A - { return 1; }
+		virtual void                              Unk_0B(void);                                                                         // 0B - { return; }
+		[[nodiscard]] virtual hkbNode*            Clone(hkbBehaviorGraph& a_rootBehavior);                                              // 0C
+		[[nodiscard]] virtual hkReferencedObject* CreateInternalState();                                                                // 0D - { return 0; }
+		virtual void                              GetInternalState(hkReferencedObject& a_state);                                        // 0E - { return; }
+		virtual void                              Unk_0F(hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_state);                // 0F - { return; }
+		virtual void                              SetInternalState(const hkReferencedObject& a_state);                                  // 10 - { return; }
+		virtual void                              Unk_11(const hkbContext& a_context, const hkReferencedObject& a_state, void* a_map);  // 11 - { return; }
+		virtual void                              CollectReferencedEventIds(void* a_ids);                                               // 12 - { return; }
+		[[nodiscard]] virtual bool                IsTransitionEffect();                                                                 // 13 - { return 0; }
+		virtual void                              CollectReferencedVariableIds(void* a_ids);                                            // 14 - { return; }
+		[[nodiscard]] virtual bool                IsGenerator();                                                                        // 15 - { return 0; }
+		[[nodiscard]] virtual bool                IsBehaviorGraph();                                                                    // 16 - { return 0; }
 
 		enum class CloneState
 		{
