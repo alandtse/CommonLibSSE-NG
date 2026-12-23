@@ -46,15 +46,15 @@ namespace RE
 		float                                  requiredExperience;  // 40
 		std::uint32_t                          screenshotWidth;     // 44
 		std::uint32_t                          screenshotHeight;    // 48
-		std::uint32_t                          unk4C;               // 4C
+		std::uint32_t                          screenshotOffset;    // 4C
 		REX::W32::FILETIME                     fileTime;            // 50
 		REX::W32::FILETIME                     saveTime;            // 58
-		std::int32_t                           unk60;               // 60
+		std::int32_t                           deviceID;            // 60
 		bool                                   loaded;              // 64
 		bool                                   unk65;               // 65
 		bool                                   unk66;               // 66
 		std::uint8_t                           unk67;               // 67
-		std::uint8_t                           unk68;               // 68
+		std::uint8_t                           openFailed;          // 68 - the save file could not be opened
 		bool                                   modded;              // 69
 		std::uint16_t                          pad6A;               // 6A
 		std::uint32_t                          characterID;         // 6C
@@ -135,6 +135,7 @@ namespace RE
 		void GenerateCharacterID();
 		void Save(const char* a_fileName);
 		void Load(const char* a_fileName);
+		/** @param a_checkForMods inverted: true skips the engine's mod and missing content checks */
 		void Load(const char* a_fileName, bool a_checkForMods);
 		bool LoadMostRecentSaveGame();
 		bool PopulateSaveList();
@@ -158,16 +159,16 @@ namespace RE
 		// 1130 and later
 		struct AE_RUNTIME_DATA
 		{
-#define AE_RUNTIME_DATA_CONTENT                                                                                                                                   \
-	std::uint8_t                                                            unk2B0;           /* 2B0 */                                                           \
-	std::uint8_t                                                            unk2B1;           /* 2B1 */                                                           \
-	std::uint8_t                                                            unk2B2;           /* 2B2 */                                                           \
-	BGSSaveLoadFileEntry*                                                   pendingSaveEntry; /* 2B8 - single cached/pending entry, separate from saveGameList */ \
-	BSTArray<BSFixedString>                                                 unk2C0;           /* 2C0 */                                                           \
-	BSTArray<BSFixedString>                                                 unk2D8;           /* 2D8 */                                                           \
-	std::uint8_t                                                            unk2F0;           /* 2F0 */                                                           \
-	Thread                                                                  thread;           /* 2F8 */                                                           \
-	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370;           /* 370, 3B8 */
+#define AE_RUNTIME_DATA_CONTENT                                                                                                                                        \
+	std::uint8_t                                                            skipLoadOrderPrompt;   /* 2B0 */                                                           \
+	std::uint8_t                                                            reloadPending;         /* 2B1 */                                                           \
+	std::uint8_t                                                            keepPendingSaveEntry;  /* 2B2 */                                                           \
+	BGSSaveLoadFileEntry*                                                   pendingSaveEntry;      /* 2B8 - single cached/pending entry, separate from saveGameList */ \
+	BSTArray<BSFixedString>                                                 saveLoadOrder;         /* 2C0 */                                                           \
+	BSTArray<BSFixedString>                                                 contentToDownload;     /* 2D8 */                                                           \
+	std::uint8_t                                                            enablePluginsOnReload; /* 2F0 */                                                           \
+	Thread                                                                  thread;                /* 2F8 */                                                           \
+	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370;                /* 370, 3B8 */
 			AE_RUNTIME_DATA_CONTENT
 		};
 		static_assert(offsetof(AE_RUNTIME_DATA, thread) == 0x48);
@@ -216,7 +217,7 @@ namespace RE
 		std::uint32_t                   unk24C;                   // 24C
 		std::int32_t                    unk250;                   // 250
 		std::uint32_t                   pad254;                   // 254
-		std::uint64_t                   unk258;                   // 258
+		void*                           openSaveFile;             // 258 - anonymous Win32FileType
 		std::uint16_t                   unk260;                   // 260
 		std::uint16_t                   unk262;                   // 262
 		std::uint32_t                   unk264;                   // 264
@@ -233,13 +234,13 @@ namespace RE
 		std::uint32_t                   unk2A4;                   // 2A4
 		std::uint64_t                   unk2A8;                   // 2A8
 #if defined(EXCLUSIVE_SKYRIM_AE)                                  // AE 1130 specific change
-		std::uint8_t            unk2B0;                           // 2B0
-		std::uint8_t            unk2B1;                           // 2B1
-		std::uint8_t            unk2B2;                           // 2B2
+		std::uint8_t            skipLoadOrderPrompt;              // 2B0
+		std::uint8_t            reloadPending;                    // 2B1
+		std::uint8_t            keepPendingSaveEntry;             // 2B2
 		BGSSaveLoadFileEntry*   pendingSaveEntry;                 // 2B8
-		BSTArray<BSFixedString> unk2C0;                           // 2C0
-		BSTArray<BSFixedString> unk2D8;                           // 2D8
-		std::uint8_t            unk2F0;                           // 2F0
+		BSTArray<BSFixedString> saveLoadOrder;                    // 2C0
+		BSTArray<BSFixedString> contentToDownload;                // 2D8
+		std::uint8_t            enablePluginsOnReload;            // 2F0
 #endif
 #if !defined(SKYRIM_CROSS_VR)
 		RUNTIME_DATA_CONTENT;

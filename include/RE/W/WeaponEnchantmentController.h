@@ -29,7 +29,7 @@ namespace RE
 		bool                 GetUseRootWorldRotate() override;       // 14
 		bool                 GetIsRootActor() override;              // 15
 		bool                 GetShaderUseParentCell() override;      // 19
-		bool                 GetAllowTargetRoot() override;          // 2C
+		bool                 GetAllowTargetRoot() override;          // 1C
 		bool                 IsReadyForAttach() override;            // 1D
 
 		void SetAttachRoot()

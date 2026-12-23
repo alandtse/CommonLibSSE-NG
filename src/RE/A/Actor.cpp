@@ -2,6 +2,7 @@
 
 #include "RE/A/AIProcess.h"
 #include "RE/A/ActorMagicCaster.h"
+#include "RE/A/ActorValues.h"
 #include "RE/B/BGSAttackData.h"
 #include "RE/B/BGSColorForm.h"
 #include "RE/B/BGSDefaultObjectManager.h"
@@ -18,6 +19,7 @@
 #include "RE/F/FormTraits.h"
 #include "RE/H/HighProcessData.h"
 #include "RE/I/InventoryEntryData.h"
+#include "RE/M/MagicSystem.h"
 #include "RE/M/MiddleHighProcessData.h"
 #include "RE/M/Misc.h"
 #include "RE/M/MovementControllerNPC.h"
@@ -25,17 +27,248 @@
 #include "RE/N/NiMath.h"
 #include "RE/N/NiNode.h"
 #include "RE/N/NiPoint3.h"
+#include "RE/P/PlayerCharacter.h"
 #include "RE/P/ProcessLists.h"
 #include "RE/T/TESFaction.h"
 #include "RE/T/TESNPC.h"
 #include "RE/T/TESObjectMISC.h"
 #include "RE/T/TESRace.h"
 #include "RE/T/TESWorldSpace.h"
+#include <vector>
 
 using namespace REL;
 
 namespace RE
 {
+	void Actor::ApplySpell(Actor* a_target, SpellItem* a_spell)
+	{
+		if (!a_target || !a_spell) {
+			return;
+		}
+		if (a_spell->IsPermanent()) {
+			a_target->AddSpell(a_spell);
+		} else {
+			GetMagicCaster(MagicSystem::CastingSource::kInstant)->CastSpellImmediate(a_spell, false, a_target, 1.0, false, 0.0, nullptr);
+		}
+	}
+
+	void Actor::ApplySpellToSelf(SpellItem* a_spell)
+	{
+		ApplySpell(this, a_spell);
+	}
+
+	void Actor::FullyHealAllAttributes()
+	{
+		const auto owner = AsActorValueOwner();
+		owner->RestoreActorValue(ActorValue::kHealth, GetMaxHealth());
+		owner->RestoreActorValue(ActorValue::kStamina, GetMaxStamina());
+		owner->RestoreActorValue(ActorValue::kMagicka, GetMaxMagicka());
+	}
+
+	float Actor::GetCurrentLightLevel() const
+	{
+		const auto proc = GetHighProcess();
+		return proc ? proc->lightLevel : 0.0f;
+	}
+
+	std::int32_t Actor::GetItemCount(TESBoundObject* a_item)
+	{
+		if (!a_item) {
+			return 0;
+		}
+		const auto& inv = GetInventory();
+
+		const auto it = inv.find(a_item);
+		if (it != inv.end()) {
+			return it->second.first;
+		}
+		return 0;
+	}
+
+	float Actor::GetMaxHealth() const
+	{
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kHealth) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kHealth);
+	}
+
+	float Actor::GetMaxMagicka() const
+	{
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kMagicka) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kMagicka);
+	}
+
+	float Actor::GetMaxStamina() const
+	{
+		return GetActorValueModifier(ACTOR_VALUE_MODIFIER::kTemporary, ActorValue::kStamina) + AsActorValueOwner()->GetPermanentActorValue(ActorValue::kStamina);
+	}
+
+	void Actor::GetPerksFromBaseActor(std::vector<BGSPerk*>& a_perksOut)
+	{
+		const auto base = GetActorBase();
+		if (!base) {
+			return;
+		}
+		const uint32_t perkCount = base->perkCount;
+		for (uint32_t i = 0; i < perkCount; ++i) {
+			BGSPerk* perk = base->perks[i].perk;
+			if (!perk) {
+				continue;
+			}
+			a_perksOut.push_back(perk);
+		}
+	}
+
+	TESObjectWEAP* Actor::GetWieldingWeapon()
+	{
+		if (const auto atkweap = GetAttackingWeapon()) {
+			const auto obj = atkweap->object;
+			return obj ? obj->As<TESObjectWEAP>() : nullptr;
+		}
+
+		if (const auto rweap = GetEquippedObject(false); rweap && rweap->IsWeapon()) {
+			return rweap->As<TESObjectWEAP>();
+		}
+
+		if (const auto lweap = GetEquippedObject(true); lweap && lweap->IsWeapon()) {
+			return lweap->As<TESObjectWEAP>();
+		}
+
+		return nullptr;
+	}
+
+	bool Actor::HasEffectActive(const EffectSetting* a_effect)
+	{
+		if (!a_effect) {
+			return false;
+		}
+
+		bool found = false;
+		AsMagicTarget()->VisitActiveEffects([&](ActiveEffect* a_active) {
+			if (!a_active || a_active->flags.any(ActiveEffect::Flag::kInactive)) {
+				return BSContainer::ForEachResult::kContinue;
+			}
+			const auto base = a_active->GetBaseObject();
+			found = base == a_effect;
+			return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
+		});
+		return found;
+	}
+
+	bool Actor::HasEffectOfArchetypeActive(EffectArchetypes::ArchetypeID a_type)
+	{
+		bool found = false;
+		AsMagicTarget()->VisitActiveEffects([&](ActiveEffect* a_active) {
+			if (!a_active || a_active->flags.any(ActiveEffect::Flag::kInactive)) {
+				return BSContainer::ForEachResult::kContinue;
+			}
+			const auto base = a_active->GetBaseObject();
+			found = base && base->HasArchetype(a_type);
+			return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
+		});
+		return found;
+	}
+
+	bool Actor::HasEffectWithKeywordActive(const std::string_view a_keyword)
+	{
+		if (a_keyword.empty()) {
+			return false;
+		}
+
+		const auto key = TESForm::LookupByEditorID<BGSKeyword>(a_keyword);
+		bool       found = false;
+		AsMagicTarget()->VisitActiveEffects([&](ActiveEffect* a_active) {
+			if (!a_active || a_active->flags.any(ActiveEffect::Flag::kInactive)) {
+				return BSContainer::ForEachResult::kContinue;
+			}
+			const auto base = a_active->GetBaseObject();
+			found = base && (key ? base->HasKeyword(key) : base->HasKeywordString(a_keyword));
+			return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
+		});
+		return found;
+	}
+
+	bool Actor::HasItem(TESBoundObject* a_item)
+	{
+		if (!a_item) {
+			return false;
+		}
+		const auto& inv = GetInventory();
+		const auto  it = inv.find(a_item);
+		return it != inv.end() && it->second.first > 0;
+	}
+
+	bool Actor::HasQuestItemInAnyHand() const
+	{
+		if (const auto* rightHandItem = GetEquippedEntryData(false)) {
+			if (rightHandItem->IsQuestObject()) {
+				return true;
+			}
+		}
+		if (const auto* leftHandItem = GetEquippedEntryData(true)) {
+			if (leftHandItem->IsQuestObject()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void Actor::InterruptAttack()
+	{
+		NotifyAnimationGraph("attackStop");
+		NotifyAnimationGraph("blockStop");
+	}
+
+	bool Actor::IsBashing() const
+	{
+		const auto high = GetHighProcess();
+
+		if (!high) {
+			return false;
+		}
+
+		if (GetAttackState() == ATTACK_STATE_ENUM::kNone) {
+			return false;
+		}
+
+		const auto& atkdata = high->attackData;
+
+		if (!atkdata) {
+			return false;
+		}
+
+		return atkdata->data.flags.any(AttackData::AttackFlag::kBashAttack);
+	}
+
+	bool Actor::IsDragon() const
+	{
+		// Default object is not filled in in skyrim.esm, but if another mod fills it this is probably preferable
+		if (HasKeywordWithType(DefaultObjectID::kKeywordDragon)) {
+			return true;
+		}
+
+		static const auto dragon_keyword = TESForm::LookupByEditorID<BGSKeyword>("ActorTypeDragon");
+		if (!dragon_keyword) {
+			return false;
+		}
+		return HasKeyword(dragon_keyword);
+	}
+
+	bool Actor::IsNearbyPlayer(float a_area) const
+	{
+		auto player = PlayerCharacter::GetSingleton();
+
+		auto dist = GetPosition().GetSquaredDistance(player->GetPosition());
+		return dist <= a_area * a_area;
+	}
+
+	bool Actor::IsUndead() const
+	{
+		return HasKeywordWithType(DefaultObjectID::kKeywordUndead);
+	}
+
+	bool Actor::IsVampire() const
+	{
+		return HasKeywordWithType(DefaultObjectID::kKeywordVampire);
+	}
+
 	NiPointer<Actor> Actor::LookupByHandle(RefHandle a_refHandle)
 	{
 		NiPointer<Actor> ref;
@@ -1369,6 +1602,11 @@ namespace RE
 		return func(this, a_hours);
 	}
 
+	bool Actor::StartsDead() const
+	{
+		return formFlags & RecordFlags::kStartsDead;
+	}
+
 	void Actor::StealAlarm(TESObjectREFR* a_ref, TESForm* a_object, std::int32_t a_num, std::int32_t a_total, TESForm* a_owner, bool a_allowWarning)
 	{
 		using func_t = decltype(&Actor::StealAlarm);
@@ -1412,6 +1650,13 @@ namespace RE
 		using func_t = decltype(&Actor::TrespassAlarm);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(36432, 37427) };
 		return func(this, a_ref, a_ownership, a_crime);
+	}
+
+	void Actor::TryStagger(float a_staggerMult, Actor* a_attacker)
+	{
+		using func_t = decltype(&Actor::TryStagger);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(36700, 37710) };
+		func(this, a_staggerMult, a_attacker);
 	}
 
 	void Actor::UpdateArmorAbility(TESForm* a_armor, ExtraDataList* a_extraData)
@@ -1805,9 +2050,9 @@ namespace RE
 		return RelocateVirtual<decltype(&Actor::Unk_B3)>(0x0B3, 0x0B5, this);
 	}
 
-	void Actor::Unk_B4()
+	void Actor::Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_B4)>(0x0B4, 0x0B6, this);
+		RelocateVirtual<decltype(&Actor::Unk_B4)>(0x0B4, 0x0B6, this, a_weapon, a_arg2, a_arg3);
 	}
 
 	void Actor::SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount)
@@ -1885,12 +2130,12 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::SetRefraction)>(0x0C3, 0x0C5, this, a_enable, a_refraction);
 	}
 
-	void Actor::Unk_C4()
+	void Actor::Unk_C4(std::uint8_t a_value)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_C4)>(0x0C4, 0x0C6, this);
+		RelocateVirtual<decltype(&Actor::Unk_C4)>(0x0C4, 0x0C6, this, a_value);
 	}
 
-	bool Actor::Unk_C5()
+	std::uint8_t Actor::Unk_C5()
 	{
 		return RelocateVirtual<decltype(&Actor::Unk_C5)>(0x0C5, 0x0C7, this);
 	}
@@ -2210,9 +2455,9 @@ namespace RE
 		RelocateVirtual<decltype(&Actor::HandleHealthDamage)>(0x104, 0x106, this, a_attacker, a_damage);
 	}
 
-	void Actor::Unk_105()
+	void Actor::Unk_105(TESBoundObject* a_object)
 	{
-		RelocateVirtual<decltype(&Actor::Unk_105)>(0x105, 0x107, this);
+		RelocateVirtual<decltype(&Actor::Unk_105)>(0x105, 0x107, this, a_object);
 	}
 
 	bool Actor::Unk_106()

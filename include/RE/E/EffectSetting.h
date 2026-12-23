@@ -60,6 +60,7 @@ namespace RE
 				kNoRecast = 1 << 17,
 				kPowerAffectsMagnitude = 1 << 21,
 				kPowerAffectsDuration = 1 << 22,
+				kDisabled = 1 << 24,
 				kPainless = 1 << 26,
 				kNoHitEffect = 1 << 27,
 				kNoDeathDispel = 1 << 28
