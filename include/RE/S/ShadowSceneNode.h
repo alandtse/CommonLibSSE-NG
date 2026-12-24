@@ -136,6 +136,12 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(99728, 106365) };
 			func(this, a_light, a_startIndex, a_count);
 		}
+		void ClearShadowCasterArray()
+		{
+			using func_t = decltype(&ShadowSceneNode::ClearShadowCasterArray);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(99730, 106367) };
+			func(this);
+		}
 
 		// Convenience overload for a non-shadow, non-portal-strict, never-fading light.
 		void AddLight(NiLight* a_light)
