@@ -1,3 +1,11 @@
+## [22.4.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.0...v22.4.1) (2026-12-25)
+
+### Bug Fixes
+
+* **actor:** count gold without the default object ([#673](https://github.com/alandtse/CommonLibSSE-NG/issues/673)) ([091c2cd](https://github.com/alandtse/CommonLibSSE-NG/commit/091c2cd0264fc55654510ee85e493aa4118316ee))
+* **re:** store batch renderer groups inline ([#670](https://github.com/alandtse/CommonLibSSE-NG/issues/670)) ([788350e](https://github.com/alandtse/CommonLibSSE-NG/commit/788350e9346d07a0493ed9f04b3de402648e46d8))
+* **re:** type MapMenuMarker::customMarker as BSFixedString ([#671](https://github.com/alandtse/CommonLibSSE-NG/issues/671)) ([b89e10d](https://github.com/alandtse/CommonLibSSE-NG/commit/b89e10d0471ff6d53623383f200de043018ef73d))
+
 ## [22.4.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.3.0...v22.4.0) (2026-12-23)
 
 ### Features
