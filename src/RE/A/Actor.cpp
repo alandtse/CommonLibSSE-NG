@@ -31,7 +31,6 @@
 #include "RE/P/ProcessLists.h"
 #include "RE/T/TESFaction.h"
 #include "RE/T/TESNPC.h"
-#include "RE/T/TESObjectMISC.h"
 #include "RE/T/TESRace.h"
 #include "RE/T/TESWorldSpace.h"
 #include <vector>
@@ -809,14 +808,11 @@ namespace RE
 		},
 			a_noInit);
 
-		const auto dobj = BGSDefaultObjectManager::GetSingleton();
-		if (!dobj) {
-			return 0;
+		std::int32_t gold = 0;
+		for (const auto& entry : inv) {
+			gold += entry.second.first;
 		}
-
-		const auto gold = dobj->GetObject<TESObjectMISC>(DefaultObjectID::kGold);
-		const auto it = inv.find(*gold);
-		return it != inv.end() ? it->second.first : 0;
+		return gold;
 	}
 
 	ActorHandle Actor::GetHandle()
