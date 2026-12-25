@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSFixedString.h"
 #include "RE/T/TESForm.h"
 #include "RE/T/TESFullName.h"
 
@@ -10,7 +11,7 @@ namespace RE
 		TESFullName*  fullName;      // 00
 		RefHandle     ref;           // 08
 		std::uint32_t pad0C;         // 0C
-		const char*   customMarker;  // 10
+		BSFixedString customMarker;  // 10
 		std::uint32_t type;          // 18
 		std::uint32_t door;          // 1C
 		std::int32_t  index;         // 20
