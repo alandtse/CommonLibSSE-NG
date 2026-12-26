@@ -1098,6 +1098,83 @@ namespace RE
 			func(this);
 		}
 
+		void UpdateHealthRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37509, 38451) };
+			func(this, a_delta);
+		}
+
+		void UpdateStaminaRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37510, 38452) };
+			func(this, a_delta);
+		}
+
+		void UpdateMagickaRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37511, 38453) };
+			func(this, a_delta);
+		}
+
+		void UpdateVoiceRecoveryTime(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37512, 38454) };
+			func(this, a_delta);
+		}
+
+		void UpdateBleedout(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37678, 38632) };
+			func(this, a_delta);
+		}
+
+		bool CanRegenerateMagicka()
+		{
+			using func_t = bool(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37812, 38761) };
+			return func(this);
+		}
+
+		bool IsOverlapping3D(NiAVObject* a_object)
+		{
+			using func_t = bool(Actor*, NiAVObject*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39351, 40423) };
+			return func(this, a_object);
+		}
+
+		void HideRefIfOverlapping(TESObjectREFR* a_ref)
+		{
+			using func_t = void(Actor*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39353, 40425) };
+			func(this, a_ref);
+		}
+
+		void RestoreHiddenRefsIfClear()
+		{
+			using func_t = void(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39355, 40427) };
+			func(this);
+		}
+
+		void StopCurrentVoice()
+		{
+			using func_t = void(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37859, 38813) };
+			func(this);
+		}
+
+		bool HideLimbNode(std::uint32_t a_limb)
+		{
+			using func_t = bool(Actor*, std::uint32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(36637, 37645) };
+			return func(this, a_limb);
+		}
+
 		// members
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		RUNTIME_DATA_CONTENT  // inlined for single-runtime builds; multi-runtime uses GetActorRuntimeData()

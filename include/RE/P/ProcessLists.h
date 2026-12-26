@@ -82,6 +82,13 @@ namespace RE
 			func(this);
 		}
 
+		void UpdateHighActorsElapsedTime()
+		{
+			using func_t = void(ProcessLists*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(40359, 41372) };
+			func(this);
+		}
+
 		void ToggleAI()
 		{
 			using func_t = void(ProcessLists*);

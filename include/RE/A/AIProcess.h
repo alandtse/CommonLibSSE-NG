@@ -1384,6 +1384,13 @@ namespace RE
 		bool                                         escortingPlayer;                // 13B
 		std::uint32_t                                pad13C;                         // 13C
 
+		void StopVoice(bool a_clear)
+		{
+			using func_t = void(AIProcess*, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(38514, 39524) };
+			func(this, a_clear);
+		}
+
 	protected:
 		void Update3DModel_Impl(Actor* a_actor);
 	};

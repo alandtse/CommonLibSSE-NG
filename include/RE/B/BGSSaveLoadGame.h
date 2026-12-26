@@ -170,6 +170,13 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(34657, 35579) };
 			return func(this, a_outIterator, a_form);
 		}
+
+		void SyncCharacterFromSaveFile(void* a_file, Actor* a_actor)
+		{
+			using func_t = void(BGSSaveLoadGame*, void*, Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34652, 35574) };
+			func(this, a_file, a_actor);
+		}
 	};
 	STATIC_ASSERT_SIZE(BGSSaveLoadGame, 0x348, 0x348, 0x518, 0x1);
 }

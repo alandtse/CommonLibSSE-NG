@@ -90,6 +90,27 @@ namespace RE
 			return func(this);
 		}
 
+		void FinishAttachCastingArt()
+		{
+			using func_t = void(ActorMagicCaster*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33370, 34151) };
+			func(this);
+		}
+
+		void CreateWeaponEnchantmentController()
+		{
+			using func_t = void(ActorMagicCaster*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33373, 34154) };
+			func(this);
+		}
+
+		void DetachCastingArt(bool a_clear)
+		{
+			using func_t = void(ActorMagicCaster*, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33371, 34152) };
+			func(this, a_clear);
+		}
+
 		// members
 		RefAttachTechniqueInput             castingArtData;               // 64
 		NiPointer<BGSArtObjectCloneTask>    cloneTask;                    // B0
