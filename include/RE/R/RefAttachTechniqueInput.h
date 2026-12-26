@@ -19,6 +19,13 @@ namespace RE
 		// override (BSAttachTechniques::AttachTechniqueInput)
 		void Clear() override;  // 01
 
+		bool AttachArt()
+		{
+			using func_t = bool(RefAttachTechniqueInput*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14860, 15029) };
+			return func(this);
+		}
+
 		// members
 		TESObjectREFR* actor;            // 20
 		TESRace*       actorRace;        // 28

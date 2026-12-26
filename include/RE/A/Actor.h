@@ -1098,6 +1098,27 @@ namespace RE
 			func(this);
 		}
 
+		void UpdateHealthRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37509, 38451) };
+			func(this, a_delta);
+		}
+
+		void UpdateStaminaRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37510, 38452) };
+			func(this, a_delta);
+		}
+
+		void UpdateMagickaRegen(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37511, 38453) };
+			func(this, a_delta);
+		}
+
 		// members
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		RUNTIME_DATA_CONTENT  // inlined for single-runtime builds; multi-runtime uses GetActorRuntimeData()
