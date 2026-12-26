@@ -120,6 +120,9 @@ namespace RE
 				if (flags & Vertex::VF_SKINNED) {
 					vertexSize += sizeof(std::uint16_t) * 4 + sizeof(std::uint8_t) * 4;
 				}
+				if (flags & Vertex::VF_LANDDATA) {
+					vertexSize += sizeof(std::uint8_t) * 8;
+				}
 				if (flags & Vertex::VF_EYEDATA) {
 					vertexSize += sizeof(float);
 				}

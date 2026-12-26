@@ -19,6 +19,7 @@ set(TESTS
     tests/RE/R/RaceSexMenu.test.cpp
     tests/RE/S/Sky.test.cpp
     tests/RE/S/State.test.cpp
+    tests/RE/V/VertexDesc.test.cpp
     tests/REL/Relocation.test.cpp
     tests/REL/RuntimeDataAccessors.test.cpp
     tests/REL/StaticAssertSize.test.cpp
