@@ -58,7 +58,9 @@ namespace RE
 		result += 0.9998660F;
 		result *= z;
 
-		result = offset - result;
+		if (offset != 0.0F) {
+			result = offset - result;
+		}
 
 		if (a_y < 0.0F && a_x < 0.0F) {
 			result -= NI_PI;
