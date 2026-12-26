@@ -55,6 +55,20 @@ namespace RE
 		// override (BSTEventSink<BSAnimationGraphEvent>)
 		BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01
 
+		bool AttachLoadedArt()
+		{
+			using func_t = bool(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33870, 34666) };
+			return func(this);
+		}
+
+		void DetachLoadedArt()
+		{
+			using func_t = void(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33871, 34667) };
+			func(this);
+		}
+
 		// members
 		RefAttachTechniqueInput                hitEffectArtData;   // 68
 		BGSLoadGameSubBuffer                   loadGameSubBuffer;  // B0

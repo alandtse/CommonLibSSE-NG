@@ -26,6 +26,13 @@ namespace RE
 			return func(this);
 		}
 
+		bool DetachArt()
+		{
+			using func_t = bool(RefAttachTechniqueInput*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14861, 15030) };
+			return func(this);
+		}
+
 		// members
 		TESObjectREFR* actor;            // 20
 		TESRace*       actorRace;        // 28

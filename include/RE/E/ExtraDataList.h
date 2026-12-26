@@ -257,6 +257,13 @@ namespace RE
 			return func(this);
 		}
 
+		void RemoveFollower()
+		{
+			using func_t = void(ExtraDataList*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11506, 11652) };
+			func(this);
+		}
+
 	private:
 		[[nodiscard]] BSExtraData*     GetByTypeImpl(ExtraDataType a_type) const;
 		void                           MarkType(std::uint32_t a_type, bool a_cleared);

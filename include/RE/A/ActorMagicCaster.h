@@ -104,6 +104,13 @@ namespace RE
 			func(this);
 		}
 
+		void DetachCastingArt(bool a_clear)
+		{
+			using func_t = void(ActorMagicCaster*, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33371, 34152) };
+			func(this, a_clear);
+		}
+
 		// members
 		RefAttachTechniqueInput             castingArtData;               // 64
 		NiPointer<BGSArtObjectCloneTask>    cloneTask;                    // B0

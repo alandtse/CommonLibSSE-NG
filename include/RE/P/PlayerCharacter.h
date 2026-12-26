@@ -1288,6 +1288,20 @@ namespace RE
 		VR_PLAYER_RUNTIME_DATA_CONTENT
 #endif
 
+		void UpdateInFreeCamera(float a_delta, bool a_freezeTime)
+		{
+			using func_t = void(PlayerCharacter*, float, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39378, 40450) };
+			func(this, a_delta, a_freezeTime);
+		}
+
+		void UpdateActiveEffectsWhilePaused()
+		{
+			using func_t = void(PlayerCharacter*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39618, 40704) };
+			func(this);
+		}
+
 	private:
 		bool CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell);
 	};

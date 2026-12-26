@@ -1119,6 +1119,48 @@ namespace RE
 			func(this, a_delta);
 		}
 
+		void UpdateVoiceRecoveryTime(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37512, 38454) };
+			func(this, a_delta);
+		}
+
+		void UpdateBleedout(float a_delta)
+		{
+			using func_t = void(Actor*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37678, 38632) };
+			func(this, a_delta);
+		}
+
+		bool CanRegenerateMagicka()
+		{
+			using func_t = bool(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37812, 38761) };
+			return func(this);
+		}
+
+		bool IsOverlapping3D(NiAVObject* a_object)
+		{
+			using func_t = bool(Actor*, NiAVObject*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39351, 40423) };
+			return func(this, a_object);
+		}
+
+		void HideRefIfOverlapping(TESObjectREFR* a_ref)
+		{
+			using func_t = void(Actor*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39353, 40425) };
+			func(this, a_ref);
+		}
+
+		void RestoreHiddenRefsIfClear()
+		{
+			using func_t = void(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39355, 40427) };
+			func(this);
+		}
+
 		// members
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		RUNTIME_DATA_CONTENT  // inlined for single-runtime builds; multi-runtime uses GetActorRuntimeData()
