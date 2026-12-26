@@ -330,6 +330,13 @@ namespace RE
 			return func(this);
 		}
 
+		void SetRelationshipRank(TESNPC* a_other, std::int32_t a_level)
+		{
+			using func_t = void(TESNPC*, TESNPC*, std::int32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(23623, 24075) };
+			func(this, a_other, a_level);
+		}
+
 		// members
 		Skills                                   playerSkills;     // 190 - DNAM
 		TESClass*                                npcClass;         // 1C0 - CNAM

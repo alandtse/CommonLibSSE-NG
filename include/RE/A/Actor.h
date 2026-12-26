@@ -1161,6 +1161,20 @@ namespace RE
 			func(this);
 		}
 
+		void StopCurrentVoice()
+		{
+			using func_t = void(Actor*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37859, 38813) };
+			func(this);
+		}
+
+		bool HideLimbNode(std::uint32_t a_limb)
+		{
+			using func_t = bool(Actor*, std::uint32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(36637, 37645) };
+			return func(this, a_limb);
+		}
+
 		// members
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		RUNTIME_DATA_CONTENT  // inlined for single-runtime builds; multi-runtime uses GetActorRuntimeData()

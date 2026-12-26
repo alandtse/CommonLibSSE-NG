@@ -69,6 +69,13 @@ namespace RE
 			func(this);
 		}
 
+		void ReattachArtOnPerspectiveChange()
+		{
+			using func_t = void(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33872, 34668) };
+			func(this);
+		}
+
 		// members
 		RefAttachTechniqueInput                hitEffectArtData;   // 68
 		BGSLoadGameSubBuffer                   loadGameSubBuffer;  // B0

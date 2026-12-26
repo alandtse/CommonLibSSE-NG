@@ -1302,6 +1302,20 @@ namespace RE
 			func(this);
 		}
 
+		void UpdateCameraAndAudioListener()
+		{
+			using func_t = void(PlayerCharacter*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39377, 40449) };
+			func(this);
+		}
+
+		void UpdateCombatState(float a_delta)
+		{
+			using func_t = void(PlayerCharacter*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(40235, 41238) };
+			func(this, a_delta);
+		}
+
 	private:
 		bool CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell);
 	};
