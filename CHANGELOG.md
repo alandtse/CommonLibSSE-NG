@@ -1,3 +1,12 @@
+## [22.4.2](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.1...v22.4.2) (2026-12-26)
+
+### Bug Fixes
+
+* correct ShadowSceneNode::AddLight signature ([#676](https://github.com/alandtse/CommonLibSSE-NG/issues/676)) ([7e352e5](https://github.com/alandtse/CommonLibSSE-NG/commit/7e352e5cbff202ae8a11ab434da3d8627530ef03))
+* **re:** correct NiFastATan2 near the main axis ([#677](https://github.com/alandtse/CommonLibSSE-NG/issues/677)) ([33ba882](https://github.com/alandtse/CommonLibSSE-NG/commit/33ba882a7cc99c92742d46ce809c23305bb3d93f))
+* **re:** type MapMenuMarker data correctly ([#675](https://github.com/alandtse/CommonLibSSE-NG/issues/675)) ([c11dddd](https://github.com/alandtse/CommonLibSSE-NG/commit/c11dddda543d94056f48af134701e2392d755944))
+* **re:** type the projectile light as NiLight ([#674](https://github.com/alandtse/CommonLibSSE-NG/issues/674)) ([0b9dcbc](https://github.com/alandtse/CommonLibSSE-NG/commit/0b9dcbc9c540ada5e17ddd20b45095eeeb71141d))
+
 ## [22.4.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.0...v22.4.1) (2026-12-25)
 
 ### Bug Fixes
