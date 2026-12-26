@@ -726,7 +726,9 @@ namespace RE
 		[[nodiscard]] bool                                                        HasQuestItemInAnyHand() const;
 		[[nodiscard]] bool                                                        HasShout(TESShout* a_shout) const;
 		[[nodiscard]] bool                                                        HasSpell(SpellItem* a_spell) const;
+		void                                                                      InitAnimationDrivenMovement();
 		void                                                                      InitiateDoNothingPackage();
+		void                                                                      InitMotionDrivenMovement();
 		void                                                                      InterruptAttack();
 		void                                                                      InterruptCast(bool a_restoreMagicka) const;
 		[[nodiscard]] bool                                                        IsAttacking() const;
@@ -786,6 +788,7 @@ namespace RE
 		void                                                                      RefreshEquippedActorValueCharge(TESForm* a_object, ExtraDataList* a_extraList, bool a_isLeft);
 		void                                                                      RemoveExtraArrows3D();
 		void                                                                      RemoveFromFaction(TESFaction* a_faction);
+		void                                                                      ReleaseMovementController();
 		void                                                                      RemoveOutfitItems(BGSOutfit* a_outfit);
 		bool                                                                      RemoveSpell(SpellItem* a_spell);
 		[[nodiscard]] std::int32_t                                                RequestDetectionLevel(Actor* a_target, DETECTION_PRIORITY a_priority = DETECTION_PRIORITY::kNormal);
@@ -813,6 +816,7 @@ namespace RE
 		void                       UpdateHairColor();
 		[[nodiscard]] bool         UpdateNavPos(const NiPoint3& a_start, NiPoint3& a_end, float a_speed, float a_distance) const;  // same function as CanNavigateToPosition; only a_end is written
 		void                       UpdateRegenDelay(ActorValue a_actorValue, float a_regenDelay);
+		void                       UpdateMovementController(bool a_animationDriven);
 		void                       UpdateSkinColor();
 		void                       UpdateVoiceTimer(bool a_forceEnd);
 		void                       VisitArmorAddon(TESObjectARMO* a_armor, TESObjectARMA* a_arma, std::function<void(bool a_firstPerson, NiAVObject& a_obj)> a_visitor);

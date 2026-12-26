@@ -1119,10 +1119,24 @@ namespace RE
 		return func(this, a_spell);
 	}
 
+	void Actor::InitAnimationDrivenMovement()
+	{
+		using func_t = decltype(&Actor::InitAnimationDrivenMovement);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(36779, 37795) };
+		return func(this);
+	}
+
 	void Actor::InitiateDoNothingPackage()
 	{
 		using func_t = decltype(&Actor::InitiateDoNothingPackage);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(36408, 37402) };
+		return func(this);
+	}
+
+	void Actor::InitMotionDrivenMovement()
+	{
+		using func_t = decltype(&Actor::InitMotionDrivenMovement);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(36780, 37796) };
 		return func(this);
 	}
 
@@ -1709,6 +1723,13 @@ namespace RE
 		}
 	}
 
+	void Actor::UpdateMovementController(bool a_animationDriven)
+	{
+		using func_t = decltype(&Actor::UpdateMovementController);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(37037, 38065) };
+		return func(this, a_animationDriven);
+	}
+
 	void Actor::UpdateSkinColor()
 	{
 		const auto* npc = GetActorBase();
@@ -1846,6 +1867,13 @@ namespace RE
 		using func_t = decltype(&Actor::AddWornOutfit);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(19266, 19692) };
 		return func(this, a_outfit, a_forceUpdate);
+	}
+
+	void Actor::ReleaseMovementController()
+	{
+		using func_t = decltype(&Actor::ReleaseMovementController);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(36778, 37794) };
+		return func(this);
 	}
 
 	void Actor::RemoveOutfitItems(BGSOutfit* a_outfit)
