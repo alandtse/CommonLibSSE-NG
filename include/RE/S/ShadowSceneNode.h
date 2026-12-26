@@ -144,7 +144,7 @@ namespace RE
 		}
 
 		// Convenience overload for a non-shadow, non-portal-strict, never-fading light.
-		BSLight* AddLight(NiLight* a_light, bool a_dynamic = false)
+		BSLight* AddLight(NiLight* a_light, bool a_dynamic = true)
 		{
 			using func_t = BSLight* (*)(ShadowSceneNode*, NiLight*, bool);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(99691, 106325) };
