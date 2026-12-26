@@ -288,6 +288,13 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(46045, 47309) };
 			func(this, a_time, a_outLocation);
 		}
+
+		void UpdateElapsedTime(float a_delta)
+		{
+			using func_t = void(Character*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(37831, 38785) };
+			func(this, a_delta);
+		}
 	};
 	STATIC_ASSERT_SIZE(Character, 0x2B0, 0x2B8, 0x2B0, 0xB8 + sizeof(ExtraDataList), 0xD8);
 }

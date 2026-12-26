@@ -207,6 +207,13 @@ namespace RE
 			std::function<BSContainer::ForEachResult(ActiveEffect*)> m_functor;
 		};
 
+		void ProcessPostUpdateDispelList()
+		{
+			using func_t = void(MagicTarget*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33767, 34552) };
+			func(this);
+		}
+
 		/**
 		 * @brief Call a_func for each active effect, on every runtime (return kStop to end early).
 		 *

@@ -557,6 +557,13 @@ namespace RE
 			return func(this);
 		}
 
+		void SetExtraHealth(float a_health)
+		{
+			using func_t = void(TESObjectREFR*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(19776, 20171) };
+			func(this, a_health);
+		}
+
 		// members
 		OBJ_REFR         data;        // 40
 		TESObjectCELL*   parentCell;  // 60

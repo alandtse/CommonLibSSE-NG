@@ -126,6 +126,7 @@ namespace RE
 		[[nodiscard]] bool                HasShaderType(BSShaderMaterial::Feature a_type);
 		void                              RemoveDecals();
 		void                              SetAppCulled(bool a_cull);
+		bool                              SetCollisionEnabled(bool a_enable, bool a_recursive, bool a_ignoreBSXFlags);
 		void                              SetCollisionLayer(COL_LAYER a_collisionLayer);
 		void                              SetCollisionLayerAndGroup(COL_LAYER a_collisionLayer, std::uint32_t a_group);
 		bool                              SetMotionType(hkpMotion::MotionType a_motionType, bool a_recurse = true, bool a_force = false, bool a_allowActivate = true);

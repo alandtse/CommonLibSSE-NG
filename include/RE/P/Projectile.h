@@ -301,6 +301,13 @@ namespace RE
 			return func(this);
 		}
 
+		void Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)
+		{
+			using func_t = void(Projectile*, bool, bool, NiAVObject*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43020, 44211) };
+			func(this, a_updateRotation, a_applyExtraRotation, a_object);
+		}
+
 		// members
 #if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		PROJECTILE_RUNTIME_DATA_CONTENT;
