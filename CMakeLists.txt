@@ -25,7 +25,7 @@ endif()
 project(
 	CommonLibSSE
 	LANGUAGES CXX
-	VERSION 22.4.2
+	VERSION 22.5.0
 )
 
 include(CheckIPOSupported)

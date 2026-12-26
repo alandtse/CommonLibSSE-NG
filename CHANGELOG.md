@@ -1,3 +1,15 @@
+## [22.5.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.2...v22.5.0) (2026-12-26)
+
+### Features
+
+* add Actor movement controller methods ([#678](https://github.com/alandtse/CommonLibSSE-NG/issues/678)) ([8b403f7](https://github.com/alandtse/CommonLibSSE-NG/commit/8b403f71f20effe0e610a38b0127a025eff2a12c))
+* add terrain quad texture methods ([#681](https://github.com/alandtse/CommonLibSSE-NG/issues/681)) ([514bebc](https://github.com/alandtse/CommonLibSSE-NG/commit/514bebc75349885c6ab3919ac8aacc528b2b9ad0))
+* add timed update and casting methods ([#679](https://github.com/alandtse/CommonLibSSE-NG/issues/679)) ([5aeb3a5](https://github.com/alandtse/CommonLibSSE-NG/commit/5aeb3a5d9ec44bed63a12e615e18c6ec59292c16))
+
+### Bug Fixes
+
+* **re:** count land data in VertexDesc::GetSize ([#680](https://github.com/alandtse/CommonLibSSE-NG/issues/680)) ([bfdd5d8](https://github.com/alandtse/CommonLibSSE-NG/commit/bfdd5d851aac46732e4627dbf6afb8fdf21467b6))
+
 ## [22.4.2](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.1...v22.4.2) (2026-12-26)
 
 ### Bug Fixes
