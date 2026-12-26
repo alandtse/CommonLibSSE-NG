@@ -23,9 +23,9 @@ namespace RE
 	class bhkShape;
 	class bhkSimpleShapePhantom;
 	class BGSMaterialType;
-	class BSLight;
 	class CombatController;
 	class MagicItem;
+	class NiLight;
 	class QueuedFile;
 	class CombatController;
 	class MagicItem;
@@ -253,7 +253,7 @@ namespace RE
 	mutable BSSpinLock                  unk0E8;              /* 0E8 */                               \
 	NiPoint3                            velocity;            /* 0F0 */                               \
 	NiPoint3                            linearVelocity;      /* 0FC */                               \
-	NiPointer<BSLight>                  light;               /* 108 - smart ptr */                   \
+	NiPointer<NiLight>                  light;               /* 108 - smart ptr */                   \
 	void*                               unk110;              /* 110 - smart ptr */                   \
 	NiPointer<ActorCause>               actorCause;          /* 118 */                               \
 	ObjectRefHandle                     shooter;             /* 120 */                               \
