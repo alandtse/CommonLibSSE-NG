@@ -144,7 +144,11 @@ namespace RE
 		}
 
 		// Convenience overload for a non-shadow, non-portal-strict, never-fading light.
-		BSLight* AddLight(NiLight* a_light, bool a_dynamic = true)
+		BSLight* AddLight(NiLight* a_light) { return AddLight(a_light, true); }
+
+		// Constrained so that AddLight(light, {}) keeps selecting the LIGHT_CREATE_PARAMS overload.
+		template <std::same_as<bool> T>
+		BSLight* AddLight(NiLight* a_light, T a_dynamic)
 		{
 			using func_t = BSLight* (*)(ShadowSceneNode*, NiLight*, bool);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(99691, 106325) };
