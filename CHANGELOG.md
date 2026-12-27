@@ -1,3 +1,13 @@
+## [22.6.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.5.0...v22.6.0) (2026-12-27)
+
+### Features
+
+* add faction attack and murder flags ([#683](https://github.com/alandtse/CommonLibSSE-NG/issues/683)) ([140435e](https://github.com/alandtse/CommonLibSSE-NG/commit/140435eeb341ce6f14f35e0049151522abc59352))
+
+### Bug Fixes
+
+* **re:** include FormTraits in TESObjectCELL ([#682](https://github.com/alandtse/CommonLibSSE-NG/issues/682)) ([031b407](https://github.com/alandtse/CommonLibSSE-NG/commit/031b40717ab7cfbeeb99111a9dd0993a9832baf6))
+
 ## [22.5.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.2...v22.5.0) (2026-12-26)
 
 ### Features
