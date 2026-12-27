@@ -4,6 +4,7 @@
 #include "RE/B/BGSKeyword.h"
 #include "RE/B/BGSLocation.h"
 #include "RE/E/ExtraNorthRotation.h"
+#include "RE/F/FormTraits.h"
 #include "RE/N/NiMath.h"
 #include "RE/T/TESFaction.h"
 #include "RE/T/TESNPC.h"
