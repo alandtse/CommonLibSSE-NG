@@ -25,6 +25,8 @@ namespace RE
 			kSpecialCombat = 1 << 1,
 			kPlayerIsExpelled = 1 << 2,
 			kPlayerIsEnemy = 1 << 3,
+			kPlayerHasAttacked = 1 << 4,
+			kPlayerHasMurdered = 1 << 5,
 			kTrackCrime = 1 << 6,
 			kIgnoresCrimes_Murder = 1 << 7,
 			kIgnoresCrimes_Assult = 1 << 8,
