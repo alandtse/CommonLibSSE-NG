@@ -38,6 +38,17 @@ namespace RE
 		}
 	}
 
+	const TESFile* TESForm::GetOwnerFile() const
+	{
+		const auto dataHandler = TESDataHandler::GetSingleton();
+		const auto index = static_cast<std::uint8_t>(formID >> 24);
+		// Without SkyrimVRESL, VR has no light plugins and 0xFE is a regular index
+		if (index == 0xFE && (!REL::Module::IsVR() || TESDataHandler::HasValidVRCompiledFileCollection(TESDataHandler::GetVRCompiledFileCollection(false)))) {
+			return dataHandler->LookupLoadedLightModByIndex(static_cast<std::uint16_t>((formID >> 12) & 0xFFF));
+		}
+		return dataHandler->LookupLoadedModByIndex(index);
+	}
+
 	float TESForm::GetWeight() const
 	{
 		using func_t = decltype(&TESForm::GetWeight);
@@ -158,11 +169,7 @@ namespace RE
 			return 0;
 		}
 
-		const auto* expectedFile = (formID & 0xFF000000) == 0xFE000000 ?
-		                               TESDataHandler::GetSingleton()->LookupLoadedLightModByIndex(
-										   static_cast<uint16_t>((0x00FFF000 & formID) >> 12)) :
-		                               TESDataHandler::GetSingleton()->LookupLoadedModByIndex(
-										   static_cast<uint8_t>((0xFF000000 & formID) >> 24));
+		const auto* expectedFile = GetOwnerFile();
 
 		std::uint32_t fullMasters = 0;
 

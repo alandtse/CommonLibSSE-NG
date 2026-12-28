@@ -286,6 +286,10 @@ namespace RE
 			}
 		}
 
+		// The plugin that the form ID belongs to. GetFile(0) is the first plugin that has the record, which can be a
+		// later one that adds it with a master's form ID. Null for forms created at runtime (0xFF).
+		[[nodiscard]] const TESFile* GetOwnerFile() const;
+
 		[[nodiscard]] std::uint32_t GetFormFlags() const noexcept { return formFlags; }
 		[[nodiscard]] FormID        GetFormID() const noexcept { return formID; }
 		[[nodiscard]] FormType      GetFormType() const noexcept { return *formType; }
