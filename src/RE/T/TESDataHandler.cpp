@@ -3,6 +3,8 @@
 #include "RE/T/TESFile.h"
 #include "RE/T/TESForm.h"
 
+#include "FormIDMap.h"
+
 #include "REX/W32/BASE.h"
 #include <atomic>
 #include <chrono>
@@ -129,6 +131,10 @@ namespace RE
 			return 0;
 		}
 
+		if (const auto map = detail::GetFormIDMap()) {
+			return map->GetFormID(file->fileName, a_localFormID);
+		}
+
 		if (REL::Module::IsVR() && !HasValidVRCompiledFileCollection(GetVRCompiledFileCollection(false))) {
 			// Use SkyrimVR lookup logic, ignore light plugin index which doesn't exist in VR
 			return (a_localFormID & 0xFFFFFF) | (file->compileIndex << 24);
@@ -165,6 +171,9 @@ namespace RE
 			}
 			if (!owner || owner->compileIndex == 0xFF) {
 				return 0;
+			}
+			if (const auto map = detail::GetFormIDMap()) {
+				return map->GetFormID(owner->fileName, a_rawFormID & (owner->IsLight() ? 0xFFF : 0xFFFFFF));
 			}
 			if (owner->compileIndex == 0xFE) {
 				return 0xFE000000 | (static_cast<FormID>(owner->smallFileCompileIndex) << 12) | (a_rawFormID & 0x00000FFF);

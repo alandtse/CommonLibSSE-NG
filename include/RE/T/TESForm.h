@@ -296,18 +296,7 @@ namespace RE
 		[[nodiscard]] std::int32_t  GetGoldValue() const;
 
 		[[nodiscard]] FormID GetRawFormID() const;
-		[[nodiscard]] FormID GetLocalFormID() const
-		{
-			auto file = GetFile(0);
-			if (!file) {
-				return formID;
-			}
-
-			RE::FormID fileIndex = file->compileIndex << (3 * 8);
-			fileIndex += file->smallFileCompileIndex << ((1 * 8) + 4);
-
-			return formID & ~fileIndex;
-		}
+		[[nodiscard]] FormID GetLocalFormID() const;
 
 		[[nodiscard]] const char* GetName() const;
 		[[nodiscard]] float       GetWeight() const;

@@ -1,5 +1,7 @@
 #include "RE/T/TESFile.h"
 
+#include "FormIDMap.h"
+
 namespace RE
 {
 	bool TESFile::CloseTES(bool a_force)
@@ -32,6 +34,12 @@ namespace RE
 
 	bool TESFile::IsFormInMod(FormID a_formID) const
 	{
+		if (const auto map = detail::GetFormIDMap()) {
+			// By name: this can be a duplicate of the loaded file
+			const auto owner = map->GetFile(a_formID);
+			return owner && owner->GetFilename() == GetFilename();
+		}
+
 		if (!IsLight() && (a_formID >> 24) == compileIndex) {
 			return true;
 		}
@@ -119,6 +127,9 @@ namespace RE
 		const auto     masterIndex = a_rawFormID >> 24;
 		if (masterIndex < masterCount && masterPtrs)
 			owner = masterPtrs[masterIndex];
+
+		if (const auto map = detail::GetFormIDMap())
+			return map->GetFormID(owner->fileName, a_rawFormID & (owner->IsLight() ? 0xFFF : 0xFFFFFF));
 
 		if (owner->recordFlags.any(RecordFlag::kSmallFile))
 			return (a_rawFormID & 0xFFF) | 0xFE000000 | owner->smallFileCompileIndex << 12;

@@ -14,6 +14,8 @@
 #include "RE/T/TESRace.h"
 #include "RE/V/VirtualMachine.h"
 
+#include "FormIDMap.h"
+
 namespace RE
 {
 	std::int32_t TESForm::GetGoldValue() const
@@ -25,6 +27,23 @@ namespace RE
 		} else {
 			return -1;
 		}
+	}
+
+	FormID TESForm::GetLocalFormID() const
+	{
+		auto file = GetFile(0);
+		if (!file) {
+			return formID;
+		}
+
+		if (const auto map = detail::GetFormIDMap()) {
+			return map->GetLocalFormID(formID);
+		}
+
+		RE::FormID fileIndex = file->compileIndex << (3 * 8);
+		fileIndex += file->smallFileCompileIndex << ((1 * 8) + 4);
+
+		return formID & ~fileIndex;
 	}
 
 	const char* TESForm::GetName() const
@@ -40,6 +59,10 @@ namespace RE
 
 	const TESFile* TESForm::GetOwnerFile() const
 	{
+		if (const auto map = detail::GetFormIDMap()) {
+			return map->GetFile(formID);
+		}
+
 		const auto dataHandler = TESDataHandler::GetSingleton();
 		const auto index = static_cast<std::uint8_t>(formID >> 24);
 		// Without SkyrimVRESL, VR has no light plugins and 0xFE is a regular index
@@ -195,7 +218,8 @@ namespace RE
 				}
 			}
 			const auto localMask = owner->compileIndex == 0xFE ? 0x00000FFFu : 0x00FFFFFFu;
-			return (masterIndex << 24) | (formID & localMask);
+			const auto map = detail::GetFormIDMap();
+			return (masterIndex << 24) | (map ? map->GetLocalFormID(formID) : formID & localMask);
 		}
 	}
 

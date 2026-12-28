@@ -2906,6 +2906,7 @@ set(SOURCES
 	src/RE/S/StreamBase.cpp
 	src/RE/S/Sun.cpp
 	src/RE/Skyrim.cpp
+	src/RE/T/FormIDMap.h
 	src/RE/T/TES.cpp
 	src/RE/T/TESAIForm.cpp
 	src/RE/T/TESActorBase.cpp
