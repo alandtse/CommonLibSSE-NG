@@ -193,10 +193,11 @@ namespace RE
 		}
 
 		const auto* expectedFile = GetOwnerFile();
+		const auto  map = detail::GetFormIDMap();
 
 		std::uint32_t fullMasters = 0;
 
-		if (REL::Module::IsVR() && !TESDataHandler::HasValidVRCompiledFileCollection(TESDataHandler::GetVRCompiledFileCollection(false))) {
+		if (!map && REL::Module::IsVR() && !TESDataHandler::HasValidVRCompiledFileCollection(TESDataHandler::GetVRCompiledFileCollection(false))) {
 			for (std::uint32_t i = 0; i < modFile->masterCount; ++i) {
 				const auto* master = modFile->masterPtrs[i];
 				if (master == expectedFile) {
@@ -218,7 +219,6 @@ namespace RE
 				}
 			}
 			const auto localMask = owner->compileIndex == 0xFE ? 0x00000FFFu : 0x00FFFFFFu;
-			const auto map = detail::GetFormIDMap();
 			return (masterIndex << 24) | (map ? map->GetLocalFormID(formID) : formID & localMask);
 		}
 	}
