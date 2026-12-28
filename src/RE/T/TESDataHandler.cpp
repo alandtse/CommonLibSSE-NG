@@ -153,8 +153,9 @@ namespace RE
 			return 0;
 		}
 
-		auto rawIndex = (a_rawFormID & 0xFF000000) >> 24;
-		if (REL::Module::IsVR() && !HasValidVRCompiledFileCollection(GetVRCompiledFileCollection(false))) {
+		const auto map = detail::GetFormIDMap();
+		auto       rawIndex = (a_rawFormID & 0xFF000000) >> 24;
+		if (!map && REL::Module::IsVR() && !HasValidVRCompiledFileCollection(GetVRCompiledFileCollection(false))) {
 			if (rawIndex >= file->masterCount) {
 				return 0;
 			}
@@ -172,7 +173,7 @@ namespace RE
 			if (!owner || owner->compileIndex == 0xFF) {
 				return 0;
 			}
-			if (const auto map = detail::GetFormIDMap()) {
+			if (map) {
 				return map->GetFormID(owner->fileName, a_rawFormID & (owner->IsLight() ? 0xFFF : 0xFFFFFF));
 			}
 			if (owner->compileIndex == 0xFE) {
