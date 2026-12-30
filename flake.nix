@@ -52,8 +52,8 @@
       vcpkgPorts = pkgs.fetchFromGitHub {
         owner = "microsoft";
         repo = "vcpkg";
-        rev = "ee12231b20c95013c6638d845d04c91559a1d1ff";
-        hash = "sha256-cCsiADfk1P0iRLIM55IkEkCEFjDLcLaKtXTzqdAONEo=";
+        rev = "00c5775211f45cd08b37fce0484b4cb940e422ab";
+        hash = "sha256-KiJQ821sB89xwsSqM8PRee9mb6QzbQFVEIA1P+v+7xY=";
       };
 
       # CMakeLists.txt vendors MinHook's hde64 via FetchContent (GIT_TAG
@@ -213,7 +213,8 @@
         overlay="$PWD/examples/linux-cross-compile"
         # Overlay ports are searched in order: the repo's directxtk (patched
         # to run fxc2 under Wine) must come before the baseline ports.
-        export VCPKG_OVERLAY_PORTS="$overlay/custom-ports:${vcpkgPorts}/ports"
+        # cmake/ports holds the ports that exist only in this repository.
+        export VCPKG_OVERLAY_PORTS="$overlay/custom-ports:$PWD/cmake/ports:${vcpkgPorts}/ports"
         export VCPKG_OVERLAY_TRIPLETS="$overlay/custom-triplets"
       '';
 
@@ -276,7 +277,7 @@
           # Keep only the archives; drop vcpkg's scratch directories.
           rm -rf "$out/temp" "$out/tools"
         '';
-      } // fixedOutput "sha256-i5/z2kaBDKlWafb21dpuRfnC9ZadkH7F04fieubvB1A=");
+      } // fixedOutput "sha256-xa2qO1Iv5jCVsvI09fvZ2004gqSZKhWs3+svhhatY9g=");
 
       # Step 2 (offline): build all dependencies from those archives.
       vcpkgDeps = pkgs.stdenv.mkDerivation (commonAttrs // {
