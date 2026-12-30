@@ -85,6 +85,8 @@ namespace RE
 	public:
 		// Takes a navmesh by value: the engine releases the argument before returning.
 		void                                   AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
+		void                                   RemoveNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
+		void                                   RemoveNavMeshAt(std::uint32_t a_index);
 		[[nodiscard]] BSTSmartPointer<NavMesh> FindNavMesh(FormID a_formID);
 
 		// members
@@ -238,6 +240,7 @@ namespace RE
 		[[nodiscard]] bool                  IsInteriorCell() const;
 		[[nodiscard]] static bool           IsFormCellChild(FORM* a_form);
 		bool                                LoadTempDataImpl(TESFile* a_file);
+		bool                                ReplaceNavMesh(const BSTSmartPointer<NavMesh>& a_old, const BSTSmartPointer<NavMesh>& a_new);
 		void                                SetCellCoordinates(std::int32_t a_x, std::int32_t a_y);
 		void                                SetHasTempData(bool a_hasTempData);
 		void                                SetInterior(bool a_interior);
