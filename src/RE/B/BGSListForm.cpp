@@ -63,4 +63,11 @@ namespace RE
 			}
 		}
 	}
+
+	void BGSListForm::RemoveAddedForm(TESForm* a_form)
+	{
+		using func_t = decltype(&BGSListForm::RemoveAddedForm);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(20471, 20914) };
+		return func(this, a_form);
+	}
 }

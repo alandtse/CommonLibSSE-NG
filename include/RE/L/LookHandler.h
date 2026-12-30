@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/N/NiPoint2.h"
 #include "RE/P/PlayerInputHandler.h"
 #include "REL/RuntimeDataAccessors.h"
 
@@ -30,7 +31,7 @@ namespace RE
 			std::uint32_t unk10;         // 10 - ctor default 5; consumer unknown
 			std::uint32_t pad14;         // 14
 			SixaxisEvent  sixaxisEvent;  // 18
-			std::uint64_t unkA8;         // A8
+			NiPoint2      unkA8;         // A8
 			std::int32_t  unkB0;         // B0 - ctor default -1
 			std::uint32_t unkB4;         // B4 - ctor default 0
 		};
@@ -42,9 +43,9 @@ namespace RE
 		// VR-only members; nullptr from the accessor on SE/AE
 		struct VR_RUNTIME_DATA
 		{
-			std::uint64_t unk10;     // 10
-			std::uint8_t  unk18;     // 18
-			std::uint8_t  pad19[7];  // 19
+			NiPoint2     unk10;     // 10 - thumbstick x, y
+			std::uint8_t unk18;     // 18
+			std::uint8_t pad19[7];  // 19
 		};
 		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x10);
 #ifdef EXCLUSIVE_SKYRIM_VR

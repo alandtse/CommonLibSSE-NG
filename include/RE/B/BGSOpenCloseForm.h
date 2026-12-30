@@ -3,6 +3,7 @@
 namespace RE
 {
 	class Actor;
+	class ProcessLists;
 	class TESObjectREFR;
 
 	class BGSOpenCloseForm
@@ -25,10 +26,17 @@ namespace RE
 		// add
 		virtual void HandleOpen(TESObjectREFR* a_target, TESObjectREFR* a_activator);   // 01 - { return; }
 		virtual void HandleClose(TESObjectREFR* a_target, TESObjectREFR* a_activator);  // 02 - { return; }
-		virtual void Unk_03(void);                                                      // 03 - { return 0; }
+		virtual bool Unk_03(void);                                                      // 03 - { return 0; }
 
 		[[nodiscard]] static OPEN_STATE GetOpenState(const TESObjectREFR* a_ref);
 		static void                     SetOpenState(TESObjectREFR* a_ref, bool a_open, bool a_snap);
+
+		static void NotifyActorsOfOpenedDoor(ProcessLists* a_processLists, TESObjectREFR* a_door)
+		{
+			using func_t = void(ProcessLists*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(40398, 41412) };
+			func(a_processLists, a_door);
+		}
 	};
 	static_assert(sizeof(BGSOpenCloseForm) == 0x8);
 }

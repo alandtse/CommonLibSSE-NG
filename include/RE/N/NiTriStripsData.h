@@ -29,6 +29,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;  // 70, 88
 #endif
 	};
-	STATIC_ASSERT_SIZE(NiTriStripsData, 0x88, 0x88, 0xA0, 0x68);
+	STATIC_ASSERT_SIZE(NiTriStripsData, 0x88, 0x88, 0xA0, 0x28);
 }
 #undef RUNTIME_DATA_CONTENT

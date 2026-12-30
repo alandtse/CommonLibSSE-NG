@@ -16,7 +16,7 @@ namespace RE
 		// override (bhkContactListener)
 		void ContactPointCallback(const hkpContactPointEvent&) override;  // 00
 
-		~bhkTelekinesisListener() override;  // 04
+		~bhkTelekinesisListener() override;  // 03
 
 		static bhkTelekinesisListener* GetSingleton()
 		{

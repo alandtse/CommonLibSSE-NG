@@ -13,7 +13,7 @@ namespace RE
 			virtual ~IFreezeQuery();  // 00
 
 			// add
-			virtual bool GetIsFrozen();  // 00
+			virtual bool GetIsFrozen();  // 01
 		};
 		static_assert(sizeof(IFreezeQuery) == 0x8);
 	}

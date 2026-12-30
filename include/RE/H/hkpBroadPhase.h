@@ -94,8 +94,8 @@ namespace RE
 		virtual void                 GetOffsetLowHigh32bit(hkVector4& a_offsetLow32bit, hkVector4& a_offsetHigh32bit) const = 0;                                                                                                                         // 18
 		virtual void                 CastRay(const hkpCastRayInput& a_input, hkpBroadPhaseCastCollector* a_collectorBase, std::int32_t a_collectorStriding) const = 0;                                                                                   // 19
 		virtual std::int32_t         GetAabbCacheSize() const = 0;                                                                                                                                                                                       // 1A
-		virtual void                 CalcAabbCache1(const hkAabb& a_aabb, hkpBroadPhaseAabbCache* a_aabbCacheOut) const = 0;                                                                                                                             // 1B
-		virtual void                 CalcAabbCache2(const hkArrayBase<hkpCollidable*>& a_overlappingCollidables, hkpBroadPhaseAabbCache* a_aabbCacheOut) const = 0;                                                                                      // 1C
+		virtual void                 CalcAabbCache1(const hkArrayBase<hkpCollidable*>& a_overlappingCollidables, hkpBroadPhaseAabbCache* a_aabbCacheOut) const = 0;                                                                                      // 1B
+		virtual void                 CalcAabbCache2(const hkAabb& a_aabb, hkpBroadPhaseAabbCache* a_aabbCacheOut) const = 0;                                                                                                                             // 1C
 		virtual void                 CastAabb(const hkpCastAabbInput& a_input, hkpBroadPhaseCastCollector& a_collector) const = 0;                                                                                                                       // 1D
 		virtual void                 Set32BitOffsetAndScale(const hkVector4& a_offsetLow, const hkVector4& a_offsetHigh, const hkVector4& a_scale) = 0;                                                                                                  // 1E
 
@@ -105,12 +105,12 @@ namespace RE
 		void CalcAabbCache(const hkArrayBase<hkpCollidable*>& a_overlappingCollidables, hkpBroadPhaseAabbCache* a_aabbCacheOut) const;
 
 		// members
-		const REX::EnumSet<BroadPhaseType, std::uint16_t> type;              // 10
-		const std::uint16_t                               size{ 0 };         // 12
-		const REX::EnumSet<Capabilities, std::uint32_t>   caps;              // 14
-		mutable hkMultiThreadCheck                        multiThreadCheck;  // 18
-		std::uint32_t                                     pad24;             // 24
-		hkCriticalSection*                                criticalSection;   // 28
+		const REX::TEnumSet<BroadPhaseType, std::uint16_t> type;              // 10
+		const std::uint16_t                                size{ 0 };         // 12
+		const REX::TEnumSet<Capabilities, std::uint32_t>   caps;              // 14
+		mutable hkMultiThreadCheck                         multiThreadCheck;  // 18
+		std::uint32_t                                      pad24;             // 24
+		hkCriticalSection*                                 criticalSection;   // 28
 	};
 	static_assert(sizeof(hkpBroadPhase) == 0x30);
 }

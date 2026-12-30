@@ -3,6 +3,7 @@
 #include "RE/B/BSIntrusiveRefCounted.h"
 #include "RE/B/BSTArray.h"
 #include "RE/B/BSTSmartPointer.h"
+#include "RE/I/IMemoryPagePolicy.h"
 #include "RE/M/MemoryPage.h"
 #include "RE/V/Variable.h"
 
@@ -10,6 +11,8 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class IFunction;
+
 		namespace Internal
 		{
 			class CodeTasklet;
@@ -61,30 +64,33 @@ namespace RE
 			};
 			static_assert(sizeof(MemoryPageData) == 0x10);
 
+			explicit Stack(IMemoryPagePolicy* a_memoryPagePolicy, IProfilePolicy* a_profilePolicy, VMStackID a_stackID, StackType a_type, BSTSmartPointer<IStackCallbackFunctor>& a_callback);
+
 			~Stack();
 
 			std::uint32_t GetPageForFrame(const StackFrame* a_frame) const;
 			Variable&     GetStackFrameVariable(const StackFrame* a_frame, std::uint32_t a_index, std::uint32_t a_pageHint);
 
-			// members
-			std::uint32_t                            pad04;          // 04
-			IMemoryPagePolicy*                       policy;         // 08
-			IProfilePolicy*                          profilePolicy;  // 10
-			BSTSmallArray<MemoryPageData, 3>         pages;          // 18
-			std::uint32_t                            frames;         // 58
-			std::uint32_t                            pad5C;          // 5C
-			StackFrame*                              top;            // 60
-			REX::EnumSet<State, std::uint32_t>       state;          // 68
-			REX::EnumSet<FreezeState, std::uint32_t> freezeState;    // 6C
-			Variable                                 returnValue;    // 70
-			VMStackID                                stackID;        // 80
-			REX::EnumSet<StackType, std::uint32_t>   stackType;      // 84
-			BSTSmartPointer<Internal::CodeTasklet>   owningTasklet;  // 88
-			BSTSmartPointer<IStackCallbackFunctor>   callback;       // 90
-			BSTSmartPointer<Stack>                   nextStack;      // 98
+			IMemoryPagePolicy::AllocationStatus PushFrame(BSTSmartPointer<IFunction>& a_function, BSTSmartPointer<ObjectTypeInfo>& a_type, Variable& a_functionSelf, BSScrapArray<Variable>& a_args);
+			IMemoryPagePolicy::AllocationStatus PushBlankFrame(std::uint32_t a_frameSize, bool a_ignoreMemoryLimit);
+			bool                                PopFrame();
 
-		private:
-			void Dtor();
+			// members
+			std::uint32_t                             pad04;          // 04
+			IMemoryPagePolicy*                        policy;         // 08
+			IProfilePolicy*                           profilePolicy;  // 10
+			BSTSmallArray<MemoryPageData, 3>          pages;          // 18
+			std::uint32_t                             frames;         // 58
+			std::uint32_t                             pad5C;          // 5C
+			StackFrame*                               top;            // 60
+			REX::TEnumSet<State, std::uint32_t>       state;          // 68
+			REX::TEnumSet<FreezeState, std::uint32_t> freezeState;    // 6C
+			Variable                                  returnValue;    // 70
+			VMStackID                                 stackID;        // 80
+			REX::TEnumSet<StackType, std::uint32_t>   stackType;      // 84
+			BSTSmartPointer<Internal::CodeTasklet>    owningTasklet;  // 88
+			BSTSmartPointer<IStackCallbackFunctor>    callback;       // 90
+			BSTSmartPointer<Stack>                    nextStack;      // 98
 		};
 		static_assert(sizeof(Stack) == 0xA0);
 	}

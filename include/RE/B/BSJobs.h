@@ -2,6 +2,7 @@
 
 #include "RE/B/BSTArray.h"
 #include "RE/B/BSThread.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -119,17 +120,31 @@ namespace RE
 			std::uint32_t ThreadProc(void) override;  // 01
 			void          Unk_02(void) override;      // 02
 
+			struct JOB_THREAD_RUNTIME_DATA
+			{
+#define JOB_THREAD_RUNTIME_DATA_CONTENT                   \
+	ThreadJobListState stateArray[64];          /* 00 */  \
+	std::uint32_t      linkArray[64][2];        /* 800 */ \
+	BSSemaphore*       semaphore;               /* A00 */ \
+	SubmitRingBuffer*  ringBuffer;              /* A08 */ \
+	std::uint64_t      nextRingFetch;           /* A10 */ \
+	std::uint32_t      nextAvailableStateIndex; /* A18 */ \
+	std::uint32_t      activeStateList;         /* A1C */ \
+	std::uint32_t      threadNumber;            /* A20 */ \
+	volatile bool      shutDown;                /* A24 */
+
+				JOB_THREAD_RUNTIME_DATA_CONTENT
+			};
+			static_assert(sizeof(JOB_THREAD_RUNTIME_DATA) == 0xA28);
+
+			RUNTIME_DATA_ACCESSOR_EX(JOB_THREAD_RUNTIME_DATA, GetJobThreadRuntimeData, 0x50, 0x58);
+
 			// members
-			ThreadJobListState stateArray[64];           // 50, 58
-			std::uint32_t      linkArray[64][2];         // 850, 858
-			BSSemaphore*       semaphore;                // A50, A58
-			SubmitRingBuffer*  ringBuffer;               // A58, A60
-			std::uint64_t      nextRingFetch;            // A60, A68
-			std::uint32_t      nextAvailableStateIndex;  // A68, A70
-			std::uint32_t      activeStateList;          // A6C, A74
-			std::uint32_t      threadNumber;             // A70, A78
-			volatile bool      shutDown;                 // A74, A7C
+#ifndef SKYRIM_CROSS_VR
+			JOB_THREAD_RUNTIME_DATA_CONTENT;  // 50, 58
+#endif
 		};
-		STATIC_ASSERT_SIZE(JobThread, 0xA78, 0xA80);
+		STATIC_ASSERT_SIZE(JobThread, 0xA78, 0xA78, 0xA80, 0x50, 0xA78);
 	};
 }
+#undef JOB_THREAD_RUNTIME_DATA_CONTENT

@@ -25,11 +25,11 @@ namespace RE
 		};
 
 		// members
-		std::int8_t                      loopMin;                  // 0
-		std::int8_t                      loopMax;                  // 1
-		REX::EnumSet<Flag, std::uint8_t> flags;                    // 2
-		std::uint8_t                     animationGroupSelection;  // 3
-		std::uint16_t                    replayDelay;              // 4
+		std::int8_t                       loopMin;                  // 0
+		std::int8_t                       loopMax;                  // 1
+		REX::TEnumSet<Flag, std::uint8_t> flags;                    // 2
+		std::uint8_t                      animationGroupSelection;  // 3
+		std::uint16_t                     replayDelay;              // 4
 	};
 	static_assert(sizeof(IDLE_DATA) == 0x6);
 
@@ -65,6 +65,20 @@ namespace RE
 			using func_t = decltype(&TESIdleForm::CheckConditions);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(24069, 24572) };
 			return func(this, a_actor, a_target, a_checkParentIdle);
+		}
+
+		bool LinkIntoIdleTree()
+		{
+			using func_t = bool(TESIdleForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(24062, 24565) };
+			return func(this);
+		}
+
+		NiFormArray* GetOrCreateChildIdles()
+		{
+			using func_t = NiFormArray*(TESIdleForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(24083, 24584) };
+			return func(this);
 		}
 
 		// members

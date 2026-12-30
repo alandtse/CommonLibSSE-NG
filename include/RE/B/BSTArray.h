@@ -156,6 +156,7 @@ namespace RE
 	{
 	public:
 		using size_type = std::uint32_t;
+		static constexpr std::size_t inline_buffer_size = N;
 
 		constexpr BSTSmallArrayHeapAllocator() noexcept :
 			_capacity(0),
@@ -225,11 +226,12 @@ namespace RE
 
 		constexpr void set_allocator_traits(void* a_data, std::uint32_t a_capacity, std::size_t a_typeSize) noexcept
 		{
-			_capacity = a_capacity;
-			if (a_capacity * a_typeSize > N) {
+			if (static_cast<std::size_t>(a_capacity) * a_typeSize > N) {
+				_capacity = a_capacity;
 				_local = 0;
 				_data.heap = a_data;
 			} else {
+				_capacity = static_cast<std::uint32_t>(N / a_typeSize);
 				_local = 1;
 				if (a_data && a_data != _data.local) {
 					std::memmove(_data.local, a_data, static_cast<std::size_t>(a_capacity) * a_typeSize);
@@ -260,7 +262,7 @@ namespace RE
 				}
 			}
 
-			std::memcpy(data(), a_rhs.data(), capacity());
+			std::memcpy(data(), a_rhs.data(), local() ? N : capacity());
 		}
 
 		inline void copy(BSTSmallArrayHeapAllocator&& a_rhs)
@@ -326,7 +328,12 @@ namespace RE
 			a_rhs._capacity = 0;
 		}
 
-		~BSScrapArrayAllocator();
+		~BSScrapArrayAllocator()
+		{
+			if (_data) {
+				deallocate(_data);
+			}
+		}
 
 		inline BSScrapArrayAllocator& operator=(const BSScrapArrayAllocator& a_rhs)
 		{
@@ -370,9 +377,37 @@ namespace RE
 
 		[[nodiscard]] constexpr size_type capacity() const noexcept { return _capacity; }
 
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+		[[nodiscard]] ScrapHeap* GetAllocator() const noexcept
+		{
+			return _allocator;
+		}
+		void SetAllocator(ScrapHeap* a_heap) noexcept { _allocator = a_heap; }
+#endif
+
 	protected:
+#ifdef ENABLE_COMMONLIBSSE_TESTING
+		void* allocate(std::size_t a_size)
+		{
+			assert(_allocator);
+			auto mem = std::malloc(a_size);
+			assert(mem != nullptr);
+			std::memset(mem, 0, a_size);
+			return mem;
+		}
+
+		void deallocate(void* a_ptr)
+		{
+			if (_allocator) {
+				std::free(a_ptr);
+			} else {
+				assert(false);
+			}
+		}
+#else
 		void* allocate(std::size_t a_size);
 		void  deallocate(void* a_ptr);
+#endif
 
 		constexpr void set_allocator_traits(void* a_data, std::uint32_t a_capacity, std::size_t) noexcept
 		{
@@ -484,16 +519,8 @@ namespace RE
 		{
 			if (this != std::addressof(a_rhs)) {
 				release();
-
-				const auto newCapacity = a_rhs.capacity();
-				const auto newSize = a_rhs.size();
-				const auto newData = a_rhs.data();
-
-				set_allocator_traits(newData, newCapacity);
-				a_rhs.set_allocator_traits(0, 0);
-
-				set_size(newSize);
-				a_rhs.set_size(0);
+				allocator_type::operator=(std::move(static_cast<allocator_type&>(a_rhs)));
+				BSTArrayBase::operator=(std::move(static_cast<BSTArrayBase&>(a_rhs)));
 			}
 			return *this;
 		}
@@ -579,14 +606,22 @@ namespace RE
 		template <class... Args>
 		inline reference emplace_back(Args&&... a_args)
 		{
-			if (size() == capacity()) {
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				if (size() == capacity()) {
+					// a_args may refer to an element that growing frees or overwrites
+					value_type temp(std::forward<Args>(a_args)...);
+					grow_capacity();
+					auto* elem = std::construct_at(data() + size(), std::move(temp));
+					set_size(size() + 1);
+					return *elem;
+				}
+			} else if (size() == capacity()) {
 				grow_capacity();
 			}
 
+			auto* elem = std::construct_at(data() + size(), std::forward<Args>(a_args)...);
 			set_size(size() + 1);
-			auto& elem = back();
-			std::construct_at(std::addressof(elem), std::forward<Args>(a_args)...);
-			return elem;
+			return *elem;
 		}
 
 		inline void insert(const_iterator position, const value_type& a_value) { emplace(position, a_value); }
@@ -602,6 +637,12 @@ namespace RE
 
 			if (position == cend()) {
 				return emplace_back(std::forward<Args>(a_args)...);
+			}
+
+			// a_args may refer to an element that the shift below moves
+			[[maybe_unused]] std::conditional_t<kStageBeforeRelocating<Args...>, std::optional<value_type>, std::nullopt_t> temp{ std::nullopt };
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				temp.emplace(std::forward<Args>(a_args)...);
 			}
 
 			pointer   oldData;
@@ -621,10 +662,14 @@ namespace RE
 			const auto headPartToCopy = position - cbegin();
 			const auto tailPartToCopy = cend() - position;
 			const auto tailBytesToCopy = tailPartToCopy * sizeof(T);
-			std::memcpy(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
-			std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			std::memmove(newData + headPartToCopy + 1, cend() - tailPartToCopy, tailBytesToCopy);
+			if constexpr (kStageBeforeRelocating<Args...>) {
+				std::construct_at(newData + headPartToCopy, std::move(*temp));
+			} else {
+				std::construct_at(newData + headPartToCopy, std::forward<Args>(a_args)...);
+			}
 			const auto headBytesToCopy = headPartToCopy * sizeof(T);
-			std::memcpy(newData, cbegin(), headBytesToCopy);
+			std::memmove(newData, cbegin(), headBytesToCopy);
 
 			if (oldData) {
 				deallocate(oldData);
@@ -660,6 +705,21 @@ namespace RE
 	private:
 		static constexpr size_type DF_CAP = 4;           // beth default
 		static constexpr float     GROWTH_FACTOR = 2.0;  // not part of native type
+
+		// staging must not add a throw that direct construction could not
+		template <class... Args>
+		static constexpr bool kStageBeforeRelocating =
+			std::is_nothrow_move_constructible_v<value_type> ||
+			(std::is_move_constructible_v<value_type> && !std::is_nothrow_constructible_v<value_type, Args...>);
+
+		[[nodiscard]] static constexpr size_type inline_capacity() noexcept
+		{
+			if constexpr (requires { allocator_type::inline_buffer_size; }) {
+				return static_cast<size_type>(allocator_type::inline_buffer_size / sizeof(value_type));
+			} else {
+				return 0;
+			}
+		}
 
 		[[nodiscard]] inline pointer allocate(size_type a_num)
 		{
@@ -726,6 +786,10 @@ namespace RE
 		/// Capacity grows exponentially: hint * 2^level, where level is the number of times the capacity has grown.
 		inline size_type next_capacity(size_type a_hint) const
 		{
+			if (const auto inlineCap = inline_capacity(); capacity() == 0 && inlineCap > 0 && a_hint <= inlineCap) {
+				return inlineCap;
+			}
+
 			auto cap = a_hint;
 			cap = cap > 0 ? static_cast<size_type>(std::ceil(static_cast<float>(cap) * GROWTH_FACTOR)) : DF_CAP;
 			return cap;

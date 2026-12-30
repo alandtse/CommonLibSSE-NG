@@ -22,7 +22,7 @@ namespace RE
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
 		void          Unk_2B() override;                                  // 2B
 		void          Unk_2C() override;                                  // 2C
-		void          Unk_2F() override;                                  // 2F
+		bool          Unk_2F() override;                                  // 2F
 	};
 	static_assert(sizeof(bhkPCollisionObject) == 0x28);
 }

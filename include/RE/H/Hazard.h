@@ -22,6 +22,11 @@ namespace RE
 
 		enum class Flags
 		{
+			kNone = 0,
+			kShuttingDown = 1 << 0,
+			kExpired = 1 << 1,
+			kInit3DDone = 1 << 2,
+			kRemovalQueued = 1 << 3
 		};
 
 		struct RecordFlags
@@ -53,18 +58,18 @@ namespace RE
 
 		struct HAZARD_RUNTIME_DATA
 		{
-#define HAZARD_RUNTIME_DATA_CONTENT                                 \
-	void*                              hazardDBHandle; /* 98, A0 */ \
-	ActorHandle                        ownerActor;     /* A0 */     \
-	float                              age;            /* A4 */     \
-	float                              lifetime;       /* A8 */     \
-	float                              targetTimer;    /* AC */     \
-	float                              radius;         /* B0 */     \
-	float                              magnitude;      /* B4 */     \
-	BGSHazard*                         hazard;         /* B8 */     \
-	NiPointer<NiLight>                 light;          /* C0 */     \
-	BSSoundHandle                      sound;          /* C8 */     \
-	REX::EnumSet<Flags, std::uint32_t> flags;          /* D4 */
+#define HAZARD_RUNTIME_DATA_CONTENT                                  \
+	void*                               hazardDBHandle; /* 98, A0 */ \
+	ActorHandle                         ownerActor;     /* A0 */     \
+	float                               age;            /* A4 */     \
+	float                               lifetime;       /* A8 */     \
+	float                               targetTimer;    /* AC */     \
+	float                               radius;         /* B0 */     \
+	float                               magnitude;      /* B4 */     \
+	BGSHazard*                          hazard;         /* B8 */     \
+	NiPointer<NiLight>                  light;          /* C0 */     \
+	BSSoundHandle                       sound;          /* C8 */     \
+	REX::TEnumSet<Flags, std::uint32_t> flags;          /* D4 */
 
 			HAZARD_RUNTIME_DATA_CONTENT
 		};
@@ -75,6 +80,6 @@ namespace RE
 		HAZARD_RUNTIME_DATA_CONTENT;
 #endif
 	};
-	STATIC_ASSERT_SIZE(Hazard, 0xD8, 0xE0, 0xD8);
+	STATIC_ASSERT_SIZE(Hazard, 0xD8, 0xE0, 0xD8, 0x70 + sizeof(ExtraDataList), 0x90);
 }
 #undef HAZARD_RUNTIME_DATA_CONTENT

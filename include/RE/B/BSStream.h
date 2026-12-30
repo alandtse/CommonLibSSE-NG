@@ -23,12 +23,11 @@ namespace RE
 		bool Save3(const char* a_path) override;                   // 06
 		bool RegisterSaveObject(NiObject* a_object) override;      // 09
 		bool LoadStream() override;                                // 0F
-		void SaveStream() override;                                // 10
+		bool SaveStream() override;                                // 10
 
 		// members
 		void*                       objectRefMap;    // 620 - BSTHashMap<const char*,NiObjectNET *>* ?
 		NiPointer<BSNodeReferences> nodeReferences;  // 628
-		std::uint64_t               unk630;          // 630
 	};
-	static_assert(sizeof(BSStream) == 0x638);
+	static_assert(sizeof(BSStream) == 0x630);
 }

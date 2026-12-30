@@ -46,7 +46,7 @@ namespace RE
 #endif
 
 		// add
-		SKYRIM_REL_VR_VIRTUAL void Unk_C2(void);  // SE/AE 0xC2, VR 0xC3 - { return 1; }
+		SKYRIM_REL_VR_VIRTUAL bool Unk_C2(void);  // SE/AE 0xC2, VR 0xC3 - { return 1; }
 
 		inline float GetHeight() const
 		{
@@ -70,11 +70,11 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(CONE_RUNTIME_DATA, GetConeRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x1D8, 0x1E0);
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		CONE_RUNTIME_DATA_CONTENT
 #endif
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(ConeProjectile) == 0x218);
 #endif
 }

@@ -3,7 +3,7 @@
 #include <array>
 #include <cstdint>
 
-#include "RE/B/BSTasklet.h"
+#include "RE/B/BSWin32TaskletData.h"
 #include "RE/H/hkRefPtr.h"
 #include "RE/H/hkReferencedObject.h"
 #include "RE/N/NiRefObject.h"
@@ -20,7 +20,7 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_CellMopp;
 		inline static constexpr auto VTABLE = VTABLE_CellMopp;
 
-		class HeightFieldWeldingTasklet : public BSTasklet
+		class HeightFieldWeldingTasklet : public BSWin32TaskletData
 		{
 		public:
 			inline static constexpr auto RTTI = RTTI_CellMopp__HeightFieldWeldingTasklet;
@@ -29,12 +29,7 @@ namespace RE
 			~HeightFieldWeldingTasklet() override;  // 00
 
 			// members
-			bool                         unk08;     // 08 - false at construction
-			void*                        unk10;     // 10 - null at construction
-			bool                         unk18;     // 18 - true at construction
-			std::uint32_t                unk1C;     // 1C - 0 at construction
-			std::uint8_t                 unk20[8];  // 20 - not yet identified
-			hkRefPtr<hkReferencedObject> target;    // 28 - released via RemoveReference in the dtor
+			hkRefPtr<hkReferencedObject> target;  // 28 - released via RemoveReference in the dtor
 		};
 		static_assert(sizeof(HeightFieldWeldingTasklet) == 0x30);
 

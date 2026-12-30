@@ -11,6 +11,13 @@ namespace RE
 		return func(this, a_level, a_count, a_calcedObjects, a_arg5, a_usePlayerLevel);
 	}
 
+	void AddCalcedObjectsToRef(BSScrapArray<CALCED_OBJECT>& a_calcedObjects, TESObjectREFR* a_ref, bool a_silent)
+	{
+		using func_t = decltype(&AddCalcedObjectsToRef);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(15887, 16127) };
+		return func(a_calcedObjects, a_ref, a_silent);
+	}
+
 	std::vector<TESForm*> TESLeveledList::GetContainedForms() const
 	{
 		std::vector<TESForm*>             results;

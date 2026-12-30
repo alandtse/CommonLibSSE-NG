@@ -31,7 +31,7 @@ namespace RE
 		std::int32_t           QShader() override;                                                                                                                // 35 - { return 1; }
 		NiSourceTexture*       GetBaseTexture() override;                                                                                                         // 37 - { return material->sourceTexture }
 		void                   Unk_3B(void) override;                                                                                                             // 3B - { return; }
-		void                   Unk_3C(void) override;                                                                                                             // 3C - { return 1; }
+		bool                   Unk_3C(void) override;                                                                                                             // 3C - { return 1; }
 		BSShaderMaterial::Type GetMaterialType() override;                                                                                                        // 3E - { return 1; }
 
 		BSEffectShaderMaterial* GetMaterial() { return static_cast<BSEffectShaderMaterial*>(GetBaseMaterial()); }

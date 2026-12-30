@@ -12,15 +12,10 @@ namespace SKSE
 {
 	namespace Impl
 	{
-		class API
+		class API :
+			public REX::TSingleton<API>
 		{
 		public:
-			[[nodiscard]] static API* GetSingleton()
-			{
-				static API singleton;
-				return std::addressof(singleton);
-			}
-
 			void Init(InitInfo, const SKSE::QueryInterface* a_intfc);
 			void InitLog();
 			void InitTrampoline();
@@ -125,9 +120,11 @@ namespace SKSE
 					spdlog::set_default_logger(std::move(logger));
 					spdlog::set_pattern(info.logPattern ? info.logPattern : "[%T.%e] [%=5t] [%L] %v");
 
-#ifdef ENABLE_SKYRIM_AE
-					log::info("{} v{}", GetPluginName(), GetPluginVersion());
-#endif
+					if (const auto version = GetPluginVersion(); version != REL::Version{}) {
+						log::info("{} v{}", GetPluginName(), version);
+					} else {
+						log::info("{}", GetPluginName());
+					}
 				});
 			}
 		}

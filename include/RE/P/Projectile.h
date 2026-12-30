@@ -23,9 +23,9 @@ namespace RE
 	class bhkShape;
 	class bhkSimpleShapePhantom;
 	class BGSMaterialType;
-	class BSLight;
 	class CombatController;
 	class MagicItem;
+	class NiLight;
 	class QueuedFile;
 	class CombatController;
 	class MagicItem;
@@ -118,19 +118,19 @@ namespace RE
 		{
 		public:
 			// members
-			NiPoint3                              desiredTargetLoc;    // 00
-			NiPoint3                              negativeVelocity;    // 0C
-			ObjectRefHandle                       collidee;            // 18
-			NiPointer<bhkCollisionObject>         colObj;              // 20
-			BGSMaterialType*                      material;            // 28
-			std::int32_t                          damageRootNodeType;  // 30
-			REX::EnumSet<COL_LAYER, std::int32_t> collidedLayer;       // 34
-			NiNode*                               damageRootNode;      // 38
-			ImpactResult                          impactResult;        // 40
-			std::uint16_t                         unk44;               // 44
-			std::uint16_t                         unk46;               // 46
-			std::uint8_t                          unk48;               // 48
-			std::uint8_t                          unk49;               // 49
+			NiPoint3                               desiredTargetLoc;    // 00
+			NiPoint3                               negativeVelocity;    // 0C
+			ObjectRefHandle                        collidee;            // 18
+			NiPointer<bhkCollisionObject>          colObj;              // 20
+			BGSMaterialType*                       material;            // 28
+			std::int32_t                           damageRootNodeType;  // 30
+			REX::TEnumSet<COL_LAYER, std::int32_t> collidedLayer;       // 34
+			NiNode*                                damageRootNode;      // 38
+			ImpactResult                           impactResult;        // 40
+			std::uint16_t                          unk44;               // 44
+			std::uint16_t                          unk46;               // 46
+			std::uint8_t                           unk48;               // 48
+			std::uint8_t                           unk49;               // 49
 		};
 		static_assert(sizeof(ImpactData) == 0x50);
 
@@ -203,7 +203,7 @@ namespace RE
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool  IsGrenadeProjectile();                                                                                                                                                     // SE/AE 0xA3, VR 0xA4 - { return 0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool  IsFlameProjectile();                                                                                                                                                       // SE/AE 0xA4, VR 0xA5 - { return 0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool  IsBeamProjectile();                                                                                                                                                        // SE/AE 0xA5, VR 0xA6 - { return 0; }
-		SKYRIM_REL_VR_VIRTUAL void                Unk_A6(void);                                                                                                                                                              // SE/AE 0xA6, VR 0xA7 - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool                Unk_A6(void);                                                                                                                                                              // SE/AE 0xA6, VR 0xA7 - { return 0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool  IsBarrierProjectile();                                                                                                                                                     // SE/AE 0xA7, VR 0xA8 - { return 0; }
 		SKYRIM_REL_VR_VIRTUAL void                OnKill();                                                                                                                                                                  // SE/AE 0xA8, VR 0xA9 - { return; }
 		SKYRIM_REL_VR_VIRTUAL void                Process3D();                                                                                                                                                               // SE/AE 0xA9, VR 0xAA - { return; }
@@ -211,7 +211,7 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void                UpdateImpl(float a_delta);                                                                                                                                                 // SE/AE 0xAB, VR 0xAC
 		SKYRIM_REL_VR_VIRTUAL bool                ProcessImpacts();                                                                                                                                                          // SE/AE 0xAC, VR 0xAD
 		SKYRIM_REL_VR_VIRTUAL void                Update3D();                                                                                                                                                                // SE/AE 0xAD, VR 0xAE
-		SKYRIM_REL_VR_VIRTUAL void                Unk_AE(void);                                                                                                                                                              // SE/AE 0xAE, VR 0xAF - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool                Unk_AE(void);                                                                                                                                                              // SE/AE 0xAE, VR 0xAF - { return 0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float GetPowerSpeedMult() const;                                                                                                                                                 // SE/AE 0xAF, VR 0xB0 - { if (unk158) return 1.0; else return unk188; } - "float GetSpeed()"?
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL float GetWeaponSpeedMult() const;                                                                                                                                                // SE/AE 0xB0, VR 0xB1 - { return 1.0; }
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool  GetStopMainSoundAfterImpact();                                                                                                                                             // SE/AE 0xB1, VR 0xB2 - { return 0; }
@@ -245,61 +245,75 @@ namespace RE
 
 		struct PROJECTILE_RUNTIME_DATA
 		{
-#define PROJECTILE_RUNTIME_DATA_CONTENT                                                             \
-	BSSimpleList<ImpactData*>          impacts;             /* 098, 0A0 */                          \
-	NiTransform                        unk0A8;              /* 0A8 */                               \
-	float                              unk0DC;              /* 0DC */                               \
-	bhkSimpleShapePhantom*             unk0E0;              /* 0E0 - smart ptr */                   \
-	mutable BSSpinLock                 unk0E8;              /* 0E8 */                               \
-	NiPoint3                           velocity;            /* 0F0 */                               \
-	NiPoint3                           linearVelocity;      /* 0FC */                               \
-	NiPointer<BSLight>                 light;               /* 108 - smart ptr */                   \
-	void*                              unk110;              /* 110 - smart ptr */                   \
-	NiPointer<ActorCause>              actorCause;          /* 118 */                               \
-	ObjectRefHandle                    shooter;             /* 120 */                               \
-	ObjectRefHandle                    desiredTarget;       /* 124 */                               \
-	BSSoundHandle                      sndHandle;           /* 128 */                               \
-	BSSoundHandle                      sndCountdown;        /* 134 */                               \
-	std::uint32_t*                     unk140;              /* 140 */                               \
-	InventoryEntryData*                unk148;              /* 148 */                               \
-	BGSExplosion*                      explosion;           /* 150 */                               \
-	MagicItem*                         spell;               /* 158 */                               \
-	MagicSystem::CastingSource         castingSource;       /* 160 */                               \
-	std::uint32_t                      pad164;              /* 164 */                               \
-	EffectSetting*                     avEffect;            /* 168 */                               \
-	NiPointer<QueuedFile>              projectileDBFiles;   /* 170 */                               \
-	ModelDBHandle                      muzzleFlashDBHandle; /* 178 */                               \
-	std::uint64_t                      unk180;              /* 180 */                               \
-	float                              power;               /* 188 - 14074B774 */                   \
-	float                              speedMult;           /* 18C - 1407501B2 */                   \
-	float                              range;               /* 190 */                               \
-	float                              livingTime;          /* 194 */                               \
-	float                              weaponDamage;        /* 198 */                               \
-	float                              transparency;        /* 19C - for beam disappearing */       \
-	float                              explosionTimer;      /* 1A0 */                               \
-	std::uint32_t                      unk1A4;              /* 1A4 */                               \
-	float                              unk1A8;              /* 1A8 */                               \
-	float                              unk1AC;              /* 1AC */                               \
-	TESObjectWEAP*                     weaponSource;        /* 1B0 */                               \
-	TESAmmo*                           ammoSource;          /* 1B8 */                               \
-	float                              distanceMoved;       /* 1C0 */                               \
-	float                              decidedDecalWidth;   /* 1C4 */                               \
-	float                              scale;               /* 1C8 - for double cast model scale */ \
-	REX::EnumSet<Flags, std::uint32_t> flags;               /* 1CC */                               \
-	bool                               unk1D0;              /* 1D0 */                               \
-	bool                               unk1D1;              /* 1D1 */                               \
-	std::uint8_t                       unk1D2[6];           /* 1D2 */
+#define PROJECTILE_RUNTIME_DATA_CONTENT                                                              \
+	BSSimpleList<ImpactData*>           impacts;             /* 098, 0A0 */                          \
+	NiTransform                         unk0A8;              /* 0A8 */                               \
+	float                               unk0DC;              /* 0DC */                               \
+	bhkSimpleShapePhantom*              unk0E0;              /* 0E0 - smart ptr */                   \
+	mutable BSSpinLock                  unk0E8;              /* 0E8 */                               \
+	NiPoint3                            velocity;            /* 0F0 */                               \
+	NiPoint3                            linearVelocity;      /* 0FC */                               \
+	NiPointer<NiLight>                  light;               /* 108 - smart ptr */                   \
+	void*                               unk110;              /* 110 - smart ptr */                   \
+	NiPointer<ActorCause>               actorCause;          /* 118 */                               \
+	ObjectRefHandle                     shooter;             /* 120 */                               \
+	ObjectRefHandle                     desiredTarget;       /* 124 */                               \
+	BSSoundHandle                       sndHandle;           /* 128 */                               \
+	BSSoundHandle                       sndCountdown;        /* 134 */                               \
+	std::uint32_t*                      unk140;              /* 140 */                               \
+	InventoryEntryData*                 unk148;              /* 148 */                               \
+	BGSExplosion*                       explosion;           /* 150 */                               \
+	MagicItem*                          spell;               /* 158 */                               \
+	MagicSystem::CastingSource          castingSource;       /* 160 */                               \
+	std::uint32_t                       pad164;              /* 164 */                               \
+	EffectSetting*                      avEffect;            /* 168 */                               \
+	NiPointer<QueuedFile>               projectileDBFiles;   /* 170 */                               \
+	ModelDBHandle                       muzzleFlashDBHandle; /* 178 */                               \
+	std::uint64_t                       unk180;              /* 180 */                               \
+	float                               power;               /* 188 - 14074B774 */                   \
+	float                               speedMult;           /* 18C - 1407501B2 */                   \
+	float                               range;               /* 190 */                               \
+	float                               livingTime;          /* 194 */                               \
+	float                               weaponDamage;        /* 198 */                               \
+	float                               transparency;        /* 19C - for beam disappearing */       \
+	float                               explosionTimer;      /* 1A0 */                               \
+	std::uint32_t                       unk1A4;              /* 1A4 */                               \
+	float                               unk1A8;              /* 1A8 */                               \
+	float                               unk1AC;              /* 1AC */                               \
+	TESObjectWEAP*                      weaponSource;        /* 1B0 */                               \
+	TESAmmo*                            ammoSource;          /* 1B8 */                               \
+	float                               distanceMoved;       /* 1C0 */                               \
+	float                               decidedDecalWidth;   /* 1C4 */                               \
+	float                               scale;               /* 1C8 - for double cast model scale */ \
+	REX::TEnumSet<Flags, std::uint32_t> flags;               /* 1CC */                               \
+	bool                                unk1D0;              /* 1D0 */                               \
+	bool                                unk1D1;              /* 1D1 */                               \
+	std::uint8_t                        unk1D2[6];           /* 1D2 */
 
 			PROJECTILE_RUNTIME_DATA_CONTENT
 		};
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(PROJECTILE_RUNTIME_DATA, GetProjectileRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x98, 0xA0);
+		bool InitializeProjectile()
+		{
+			using func_t = bool(Projectile*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43030, 44222) };
+			return func(this);
+		}
+
+		void Update3DTransform(bool a_updateRotation, bool a_applyExtraRotation, NiAVObject* a_object)
+		{
+			using func_t = void(Projectile*, bool, bool, NiAVObject*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43020, 44211) };
+			func(this, a_updateRotation, a_applyExtraRotation, a_object);
+		}
+
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		PROJECTILE_RUNTIME_DATA_CONTENT;
 #endif
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(Projectile) == 0x1D8);
 #endif
 }

@@ -18,10 +18,10 @@ namespace RE
 		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;  // 17
 		void          LoadBinary(NiStream& a_stream) override;            // 18
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C
-		virtual void  Unk_2E(void) override;                              // 2E
-		virtual void  Unk_2F(void) override;                              // 2F
+		void          FreeCinfo(bool a_free) override;                    // 2B
+		std::uint32_t GetCinfoSize() override;                            // 2C
+		virtual void  Init(void* a_cinfo) override;                       // 2E
+		virtual void* CreateCinfo(bool& a_created) override;              // 2F
 	};
 	static_assert(sizeof(bhkMouseSpringAction) == 0x20);
 }

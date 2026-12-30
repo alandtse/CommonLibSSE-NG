@@ -14,7 +14,7 @@ namespace RE
 
 		// override (BSImagespaceShader)
 #if !defined(SKYRIM_CROSS_VR)
-		void GetShaderMacros(ShaderMacro* a_macros) override;  // 0D, VR 0E
+		ShaderMacro* GetShaderMacros(ShaderMacro* a_macros) override;  // 0D, VR 0E
 #endif
 
 #ifdef SKYRIM_CROSS_VR

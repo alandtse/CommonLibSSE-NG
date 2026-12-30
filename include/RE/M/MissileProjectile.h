@@ -40,8 +40,8 @@ namespace RE
 #endif
 
 		// add
-		SKYRIM_REL_VR_VIRTUAL void Unk_C2(void);  // SE/AE 0xC2, VR 0xC3 - { return 0; }
-		SKYRIM_REL_VR_VIRTUAL void Unk_C3(void);  // SE/AE 0xC3, VR 0xC4 - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool Unk_C2(void);  // SE/AE 0xC2, VR 0xC3 - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool Unk_C3(void);  // SE/AE 0xC3, VR 0xC4 - { return 0; }
 
 		struct MISSILE_RUNTIME_DATA
 		{
@@ -56,11 +56,11 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(MISSILE_RUNTIME_DATA, GetMissileRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x1D8, 0x1E0);
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		MISSILE_RUNTIME_DATA_CONTENT;
 #endif
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(MissileProjectile) == 0x1E0);
 #endif
 }

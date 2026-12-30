@@ -357,7 +357,8 @@ namespace RE
 		void Variable::SetString(std::string_view a_val)
 		{
 			ChangeType(TypeInfo::RawType::kString);
-			value.str = a_val;
+			// An empty view would leave a null string; the engine always holds the interned empty one.
+			value.str = a_val.empty() ? BSFixedString("") : BSFixedString(a_val);
 		}
 
 		void Variable::ChangeType(TypeInfo::RawType a_type)
@@ -407,7 +408,7 @@ namespace RE
 				value.obj = a_rhs.value.obj;
 				break;
 			case Type::kString:
-				value.str = a_rhs.value.str;
+				value.str = a_rhs.value.str.empty() ? "" : a_rhs.value.str.c_str();
 				break;
 			case Type::kNone:
 			case Type::kInt:

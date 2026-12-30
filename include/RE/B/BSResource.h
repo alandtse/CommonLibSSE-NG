@@ -6,6 +6,13 @@ namespace RE
 	{
 		class Location;
 
+		inline bool UseQueuedLoading()
+		{
+			using func_t = decltype(&UseQueuedLoading);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(68460, 69813) };
+			return func();
+		}
+
 		inline void RegisterGlobalPath(const char* a_path)
 		{
 			using func_t = decltype(&RegisterGlobalPath);

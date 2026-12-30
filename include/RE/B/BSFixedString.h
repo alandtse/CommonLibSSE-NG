@@ -163,11 +163,17 @@ namespace RE
 
 			[[nodiscard]] inline bool contains(std::basic_string_view<value_type> a_rhs) const
 			{
-				if (a_rhs.length() > length()) {
+				if (a_rhs.empty()) {
+					return true;
+				}
+				const auto len = length();
+				const auto rhsLen = a_rhs.length();
+				if (rhsLen > len) {
 					return false;
 				}
-				for (size_type i = 0; i < length(); ++i) {
-					if (strncmp(&c_str()[i], a_rhs.data(), a_rhs.length()) == 0) {
+				const auto maxStart = len - rhsLen;
+				for (size_type i = 0; i <= maxStart; ++i) {
+					if (strncmp(c_str() + i, a_rhs.data(), rhsLen) == 0) {
 						return true;
 					}
 				}
@@ -248,10 +254,19 @@ namespace RE
 	public:
 		[[nodiscard]] inline std::uint32_t operator()(const detail::BSFixedString<CharT>& a_key) const noexcept
 		{
-			return BSCRC32_<const void*>()(a_key.data());
+			return BSCRC32_<const void*>()(a_key.underlying());  // the game hashes the raw pointer, null included
 		}
 	};
 }
+
+template <class CharT>
+struct std::hash<RE::detail::BSFixedString<CharT>>
+{
+	[[nodiscard]] std::size_t operator()(const RE::detail::BSFixedString<CharT>& a_key) const noexcept
+	{
+		return a_key.empty() ? std::size_t{ 0 } : std::hash<const void*>()(a_key.underlying());
+	}
+};
 
 #ifdef FMT_VERSION
 template <>

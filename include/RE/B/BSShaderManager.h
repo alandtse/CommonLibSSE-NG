@@ -185,11 +185,24 @@ namespace RE
 			std::uint32_t        textureTransformFlipMode;                // 124
 			std::uint32_t        cameraInWaterState;                      // 128
 			NiBound              cachedPlayerBound;                       // 12C
-			std::uint32_t        pad13C;                                  // 13C
-			std::uint32_t        pad140;                                  // 140
-			float                waterIntersect;                          // 144
+#if defined(EXCLUSIVE_SKYRIM_VR)
+			NiPoint3      unkVr13C;        // 13C
+			NiPoint3      unkVr148;        // 148
+			std::uint32_t unkVr154;        // 154
+			std::uint32_t unkVr158;        // 158
+			float         waterIntersect;  // 15C
+#elif !defined(SKYRIM_CROSS_VR)
+			std::uint32_t pad13C;          // 13C
+			std::uint32_t pad140;          // 140
+			float         waterIntersect;  // 144
+#endif
+
+			[[nodiscard]] float& GetWaterIntersect() noexcept
+			{
+				return REL::RelocateMember<float>(this, 0x144, 0x15C);
+			}
 		};
-		static_assert(sizeof(State) == 0x148);
+		STATIC_ASSERT_SIZE(State, 0x148, 0x148, 0x160, 0x140, 0x148);
 
 		static void GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_textureOut, bool a_isHeightMap)
 		{

@@ -3,10 +3,12 @@
 #include "RE/B/BSTArray.h"
 #include "RE/G/GFxValue.h"
 #include "RE/I/IMenu.h"
+#include "RE/M/MenuEventHandler.h"
 #include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
+	class InventoryEntryData;
 	class TESObjectREFR;
 
 	struct BottomBar;
@@ -16,7 +18,13 @@ namespace RE
 	// menuDepth = 0
 	// flags = kPausesGame | kUsesMenuContext | kDisablePauseMenu | kUpdateUsesCursor | kInventoryItemMenu | kCustomRendering
 	// context = kItemMenu
-	class ContainerMenu : public IMenu
+	class ContainerMenu :
+#ifdef EXCLUSIVE_SKYRIM_VR
+		public IMenu,            // 00
+		public MenuEventHandler  // 40
+#else
+		public IMenu  // 00
+#endif
 	{
 	public:
 		inline static constexpr auto      RTTI = RTTI_ContainerMenu;
@@ -65,6 +73,12 @@ namespace RE
 		UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;    // 04
 		void               PostDisplay() override;                           // 06
 
+#ifdef EXCLUSIVE_SKYRIM_VR
+		// override (MenuEventHandler)
+		bool CanProcess(InputEvent* a_event) override;                                      // 01
+		bool ProcessVrWandTouchpadPosition(VrWandTouchpadPositionEvent* a_event) override;  // 03
+#endif
+
 		[[nodiscard]] static ContainerMode GetContainerMode();
 		[[nodiscard]] static RefHandle     GetTargetRefHandle();
 		static void                        OpenMenu(TESObjectREFR* a_target, ContainerMode a_mode);  // If target is owned, kSteal is used instead of kLoot
@@ -72,12 +86,20 @@ namespace RE
 		[[nodiscard]] GFxValue  GetRoot() const noexcept;
 		[[nodiscard]] ItemList* GetItemList() const noexcept;
 
-		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x30, 0x40);
+		VR_ONLY_POINTER_ACCESSOR(MenuEventHandler, AsMenuEventHandler, 0x40);
+		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x30, 0x50);
+		bool TransferItem(InventoryEntryData* a_entry, std::int32_t a_count, bool a_fromContainer)
+		{
+			using func_t = bool(ContainerMenu*, InventoryEntryData*, std::int32_t, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(50212, 51141) };
+			return func(this, a_entry, a_count, a_fromContainer);
+		}
+
 		// members
 #ifndef SKYRIM_CROSS_VR
-		RUNTIME_DATA_CONTENT;  // 30, 40
+		RUNTIME_DATA_CONTENT;  // 30, 50
 #endif
 	};
-	STATIC_ASSERT_SIZE(ContainerMenu, 0xC0, 0xC0, 0xD0, 0x30);
+	STATIC_ASSERT_SIZE(ContainerMenu, 0xC0, 0xC0, 0xE0, 0x30);
 }
 #undef RUNTIME_DATA_CONTENT

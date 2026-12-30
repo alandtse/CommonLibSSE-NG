@@ -11,7 +11,9 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class ErrorLogger;
 		class IFunction;
+		class LinkContext;
 
 		class ObjectTypeInfo : public BSIntrusiveRefCounted
 		{
@@ -114,6 +116,7 @@ namespace RE
 				[[nodiscard]] constexpr std::uint32_t GetNumFuncs() const noexcept { return memberFunctionCount; }
 				Func*                                 GetFuncIter();
 				[[nodiscard]] const Func*             GetFuncIter() const;
+				std::span<const Func>                 GetFuncSpan() const;
 
 				// members
 				BSFixedString name;                      // 00
@@ -163,38 +166,52 @@ namespace RE
 			[[nodiscard]] constexpr std::uint32_t GetNumUserFlags() const noexcept { return userFlagCount; }
 			UserFlagInfo*                         GetUserFlagIter();
 			const UserFlagInfo*                   GetUserFlagIter() const;
+			std::span<const UserFlagInfo>         GetUserFlagSpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumVariables() const noexcept { return variableCount; }
 			std::uint32_t                         GetTotalNumVariables() const;
 			VariableInfo*                         GetVariableIter();
 			const VariableInfo*                   GetVariableIter() const;
+			std::span<const VariableInfo>         GetVariableSpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumInitalValues() const noexcept { return initialValueCount; }
 			InitialValueInfo*                     GetInitialValueIter();
 			const InitialValueInfo*               GetInitialValueIter() const;
+			std::span<const InitialValueInfo>     GetInitialValueSpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumProperties() const noexcept { return propertyCount; }
 			PropertyInfo*                         GetPropertyIter();
 			const PropertyInfo*                   GetPropertyIter() const;
+			std::span<const PropertyInfo>         GetPropertySpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumGlobalFuncs() const noexcept { return staticFunctionCount; }
 			GlobalFuncInfo*                       GetGlobalFuncIter();
 			const GlobalFuncInfo*                 GetGlobalFuncIter() const;
+			std::span<const GlobalFuncInfo>       GetGlobalFuncSpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumMemberFuncs() const noexcept { return emptyStateMemberFunctionCount; }
 			MemberFuncInfo*                       GetMemberFuncIter();
 			const MemberFuncInfo*                 GetMemberFuncIter() const;
+			std::span<const MemberFuncInfo>       GetMemberFuncSpan() const;
 
 			[[nodiscard]] constexpr std::uint32_t GetNumNamedStates() const noexcept { return namedStateCount; }
 			NamedStateInfo*                       GetNamedStateIter();
 			const NamedStateInfo*                 GetNamedStateIter() const;
+			std::span<const NamedStateInfo>       GetNamedStateSpan() const;
 
 			std::uint32_t GetPropertyIndex(const BSFixedString& a_name) const;
+
+			void LookupMemberVariableName(BSFixedString& a_nameOut, std::uint32_t a_slot);
+			// Does not traverse parents
+			bool LookupDeclaredMemberFunction(const BSFixedString& a_stateName, const BSFixedString& a_fnName, BSTSmartPointer<IFunction>& a_outFunc, bool requireLinked);
+			bool LookupDeclaredStaticFunction(const BSFixedString& a_fnName, BSTSmartPointer<IFunction>& a_outFunc, bool requireLinked);
 
 			[[nodiscard]] bool  HasAutoState() const noexcept;
 			const BSFixedString GetInitialStateName() const;
 
 			void ReleaseData(bool a_keepNativeFunctions);
+			bool BindNativeFunction(IFunction* a_func, ErrorLogger* a_logger);
+			bool FinishLinking(LinkContext& a_context, ErrorLogger* a_logger);
 
 			// members
 			BSFixedString                   name;                               // 08

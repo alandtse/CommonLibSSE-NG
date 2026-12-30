@@ -15,7 +15,6 @@ namespace RE
 
 	namespace BSGraphics
 	{
-		//WARNING: Structs containing ViewData appear to break when returned via RelocateMember due to incorrect offsets.
 		struct alignas(16) ViewData
 		{
 			Vector4  viewUp;                            // 00
@@ -48,59 +47,142 @@ namespace RE
 		static_assert(offsetof(ViewData, viewPort) == 0x230);
 		static_assert(offsetof(ViewData, viewDepthRange) == 0x240);
 
-		// NOTE: alignas(16) on ViewData causes padding when embedded in structs.
-		// This affects FLATRIM builds where ViewData is embedded directly.
 #pragma warning(push)
-#pragma warning(disable: 4324)  // structure was padded due to alignment specifier
-		struct CAMERASTATE_RUNTIME_DATA
-		{
-#if !defined(ENABLE_SKYRIM_VR)  // Non-VR
-#	define CAMERASTATE_RUNTIME_DATA_CONTENT                                                               \
-		ViewData camViewData;       /* 08 VR is BSTArray, Each array has 2 elements (one for each eye?) */ \
-		NiPoint3 posAdjust;         /* 20 */                                                               \
-		NiPoint3 currentPosAdjust;  /* 38 */                                                               \
-		NiPoint3 previousPosAdjust; /* 50 */
-#elif defined(EXCLUSIVE_SKYRIM_VR)  // VR
-#	define CAMERASTATE_RUNTIME_DATA_CONTENT                                                                         \
-		BSTArray<ViewData> camViewData;       /* 08 VR is BSTArray, Each array has 2 elements (one for each eye?) */ \
-		BSTArray<NiPoint3> posAdjust;         /* 20 */                                                               \
-		BSTArray<NiPoint3> currentPosAdjust;  /* 38 */                                                               \
-		BSTArray<NiPoint3> previousPosAdjust; /* 50 */
+#pragma warning(disable: 4324)  // The flat layout embeds a 16-byte-aligned ViewData.
+#define FLAT_CAMERASTATE_RUNTIME_DATA_CONTENT \
+	ViewData camViewData;                     \
+	NiPoint3 posAdjust;                       \
+	NiPoint3 currentPosAdjust;                \
+	NiPoint3 previousPosAdjust;
+#define VR_CAMERASTATE_RUNTIME_DATA_CONTENT \
+	BSTArray<ViewData> camViewData;         \
+	BSTArray<NiPoint3> posAdjust;           \
+	BSTArray<NiPoint3> currentPosAdjust;    \
+	BSTArray<NiPoint3> previousPosAdjust;
+#define CAMERASTATE_RUNTIME_DATA_TAIL \
+	bool          useJitter;          \
+	std::uint32_t numData;
+
+#if !defined(ENABLE_SKYRIM_VR)
+#	define CAMERASTATE_RUNTIME_DATA_CONTENT FLAT_CAMERASTATE_RUNTIME_DATA_CONTENT
+#elif defined(EXCLUSIVE_SKYRIM_VR)
+#	define CAMERASTATE_RUNTIME_DATA_CONTENT VR_CAMERASTATE_RUNTIME_DATA_CONTENT
 #else
 #	define CAMERASTATE_RUNTIME_DATA_CONTENT
 #endif
-			//members
-			CAMERASTATE_RUNTIME_DATA_CONTENT;  // 08
-			bool     useJitter;                /* 68 */
-			uint32_t numData;                  /* 6c */
+
+		struct CAMERASTATE_RUNTIME_DATA
+		{
+			CAMERASTATE_RUNTIME_DATA_CONTENT
+			CAMERASTATE_RUNTIME_DATA_TAIL
 		};
 
 		class CameraStateData
 		{
+			static constexpr std::ptrdiff_t kFlatRuntimeDataOffset = 0x10;
+			static constexpr std::ptrdiff_t kVRRuntimeDataOffset = 0x08;
+
 		public:
-			[[nodiscard]] CAMERASTATE_RUNTIME_DATA& GetCameraStateRuntimeData() noexcept
+#if !defined(ENABLE_SKYRIM_VR)
+			using FLAT_RUNTIME_DATA = CAMERASTATE_RUNTIME_DATA;
+#else
+			struct FLAT_RUNTIME_DATA
 			{
-				return REL::RelocateMember<CAMERASTATE_RUNTIME_DATA>(this, 0x8, 0x8);
+				FLAT_CAMERASTATE_RUNTIME_DATA_CONTENT
+				CAMERASTATE_RUNTIME_DATA_TAIL
+			};
+#endif
+			static_assert(sizeof(FLAT_RUNTIME_DATA) == 0x280);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, camViewData) == 0x0);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, posAdjust) == 0x250);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, currentPosAdjust) == 0x25C);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, previousPosAdjust) == 0x268);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, useJitter) == 0x274);
+			static_assert(offsetof(FLAT_RUNTIME_DATA, numData) == 0x278);
+
+#if defined(EXCLUSIVE_SKYRIM_VR)
+			using VR_RUNTIME_DATA = CAMERASTATE_RUNTIME_DATA;
+#else
+			struct VR_RUNTIME_DATA
+			{
+				VR_CAMERASTATE_RUNTIME_DATA_CONTENT
+				CAMERASTATE_RUNTIME_DATA_TAIL
+			};
+#endif
+			static_assert(sizeof(VR_RUNTIME_DATA) == 0x68);
+			static_assert(offsetof(VR_RUNTIME_DATA, camViewData) == 0x0);
+			static_assert(offsetof(VR_RUNTIME_DATA, posAdjust) == 0x18);
+			static_assert(offsetof(VR_RUNTIME_DATA, currentPosAdjust) == 0x30);
+			static_assert(offsetof(VR_RUNTIME_DATA, previousPosAdjust) == 0x48);
+			static_assert(offsetof(VR_RUNTIME_DATA, useJitter) == 0x60);
+			static_assert(offsetof(VR_RUNTIME_DATA, numData) == 0x64);
+
+			SE_ONLY_POINTER_ACCESSOR(FLAT_RUNTIME_DATA, GetFlatRuntimeData, kFlatRuntimeDataOffset);
+			VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, kVRRuntimeDataOffset);
+
+#if defined(SKYRIM_CROSS_VR)
+			// Only the trailing useJitter and numData have a shared layout across flat and VR.
+			RUNTIME_DATA_ACCESSOR_EX(CAMERASTATE_RUNTIME_DATA, GetCameraStateRuntimeData,
+				kFlatRuntimeDataOffset + offsetof(FLAT_RUNTIME_DATA, useJitter),
+				kVRRuntimeDataOffset + offsetof(VR_RUNTIME_DATA, useJitter));
+#else
+			RUNTIME_DATA_ACCESSOR_EX(CAMERASTATE_RUNTIME_DATA, GetCameraStateRuntimeData, kFlatRuntimeDataOffset, kVRRuntimeDataOffset);
+#endif
+
+			// Element stride of State::RUNTIME_DATA::cameraDataCacheA
+			[[nodiscard]] static std::size_t GetRuntimeSize() noexcept
+			{
+				return REL::Relocate<std::size_t>(0x290, 0x290, 0x70);
 			}
 
-			[[nodiscard]] inline const CAMERASTATE_RUNTIME_DATA& GetCameraStateRuntimeData() const noexcept
+			// VR stores these as BSTArrays indexed by a_eye; nullptr when a_eye is out of range
+			[[nodiscard]] ViewData* GetViewData(std::uint32_t a_eye = 0) noexcept
 			{
-				return REL::RelocateMember<CAMERASTATE_RUNTIME_DATA>(this, 0x8, 0x8);
+				return GetEyeMember<ViewData>(
+					kFlatRuntimeDataOffset + offsetof(FLAT_RUNTIME_DATA, camViewData),
+					kVRRuntimeDataOffset + offsetof(VR_RUNTIME_DATA, camViewData),
+					a_eye);
+			}
+
+			[[nodiscard]] NiPoint3* GetPosAdjust(std::uint32_t a_eye = 0) noexcept
+			{
+				return GetEyeMember<NiPoint3>(
+					kFlatRuntimeDataOffset + offsetof(FLAT_RUNTIME_DATA, posAdjust),
+					kVRRuntimeDataOffset + offsetof(VR_RUNTIME_DATA, posAdjust),
+					a_eye);
 			}
 
 			// members
-			NiCamera* referenceCamera;         /* 00 */
-			CAMERASTATE_RUNTIME_DATA_CONTENT;  // 08
+			NiCamera* referenceCamera;  // 00
+			CAMERASTATE_RUNTIME_DATA_CONTENT
+#ifndef SKYRIM_CROSS_VR
+			CAMERASTATE_RUNTIME_DATA_TAIL
+#endif
+
+		private:
+			template <class T>
+			[[nodiscard]] T* GetEyeMember(std::ptrdiff_t a_seAndAE, std::ptrdiff_t a_vr, std::uint32_t a_eye) noexcept
+			{
+				if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
+					auto& eyes = REL::RelocateMember<BSTArray<T>>(this, a_vr);
+					return a_eye < eyes.size() ? std::addressof(eyes[a_eye]) : nullptr;
+				} else {
+					return a_eye == 0 ? std::addressof(REL::RelocateMember<T>(this, a_seAndAE)) : nullptr;
+				}
+			}
 		};
+#undef CAMERASTATE_RUNTIME_DATA_CONTENT
+#undef CAMERASTATE_RUNTIME_DATA_TAIL
+#undef VR_CAMERASTATE_RUNTIME_DATA_CONTENT
+#undef FLAT_CAMERASTATE_RUNTIME_DATA_CONTENT
 #pragma warning(pop)
-#if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_AE)  // SE/AE only
+#if defined(EXCLUSIVE_SKYRIM_FLAT)
 		static_assert(sizeof(CameraStateData) == 0x290);
-#elif defined(EXCLUSIVE_SKYRIM_VR)  // VR only
-		static_assert(sizeof(CameraStateData) == 0x68);
-#elif defined(SKYRIM_CROSS_VR)      // Multi-runtime (ALL)
+#elif defined(EXCLUSIVE_SKYRIM_VR)
+		static_assert(sizeof(CameraStateData) == 0x70);
+#elif defined(SKYRIM_CROSS_VR)
 		static_assert(sizeof(CameraStateData) == 0x8);
 #endif
-		// FLATRIM: Size check skipped - alignas(16) padding causes indeterminate size
 		class State
 		{
 		public:
@@ -254,10 +336,13 @@ namespace RE
 
 			CameraStateData* FindCameraDataCache(const NiCamera* a_camera, bool a_useJitter)
 			{
-				for (uint32_t i = 0; i < GetRuntimeData().cameraDataCacheA.size(); i++) {
-					if (GetRuntimeData().cameraDataCacheA[i].referenceCamera == a_camera &&
-						GetRuntimeData().cameraDataCacheA[i].GetCameraStateRuntimeData().useJitter == a_useJitter)
-						return &GetRuntimeData().cameraDataCacheA[i];
+				auto&      cache = GetRuntimeData().cameraDataCacheA;
+				const auto data = reinterpret_cast<std::uintptr_t>(cache.data());
+				for (std::uint32_t i = 0; i < cache.size(); i++) {
+					const auto entry = reinterpret_cast<CameraStateData*>(data + i * CameraStateData::GetRuntimeSize());
+					if (entry->referenceCamera == a_camera &&
+						entry->GetCameraStateRuntimeData().useJitter == a_useJitter)
+						return entry;
 				}
 				return nullptr;
 			}
@@ -318,7 +403,7 @@ namespace RE
 			std::uint32_t              unk040;                             // 040
 			float                      projectionPosScaleX;                // 044
 			float                      projectionPosScaleY;                // 048
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 			// AE >= 1.7.99 relocates these into FRAME_STATE_1799 above -- use the GetXxx()
 			// accessors on ENABLE_SKYRIM_AE builds instead.
 			std::uint32_t frameCount;               // 04C

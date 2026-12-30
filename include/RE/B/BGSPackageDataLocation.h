@@ -23,7 +23,7 @@ namespace RE
 		void LoadBuffer(BGSLoadFormBuffer* a_buf) override;    // 08
 		void Unk_09(void) override;                            // 09 - { return; }
 		bool GetDataAsString(BSString* a_dst) const override;  // 0A
-		void Unk_0C(void) override;                            // 0C - { return pointer->type == PackageLocation::Type::kNearPackageStartLocation; }
+		bool Unk_0C(void) override;                            // 0C - { return pointer->type == PackageLocation::Type::kNearPackageStartLocation; }
 	};
 	static_assert(sizeof(BGSPackageDataLocation) == 0x20);
 }

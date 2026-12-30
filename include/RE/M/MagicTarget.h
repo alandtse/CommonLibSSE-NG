@@ -58,11 +58,12 @@ namespace RE
 		{
 		public:
 			inline static constexpr auto RTTI = RTTI_MagicTarget__IPostCreationModification;
+			inline static constexpr auto VTABLE = VTABLE_MagicTarget__IPostCreationModification;
 
 			virtual ~IPostCreationModification();  // 00
 
 			// add
-			virtual void ModifyActiveEffect(ActiveEffect* a_effect) = 0;  // 01
+			virtual bool ModifyActiveEffect(ActiveEffect* a_effect) = 0;  // 01
 		};
 		static_assert(sizeof(IPostCreationModification) == 0x8);
 
@@ -205,6 +206,13 @@ namespace RE
 		protected:
 			std::function<BSContainer::ForEachResult(ActiveEffect*)> m_functor;
 		};
+
+		void ProcessPostUpdateDispelList()
+		{
+			using func_t = void(MagicTarget*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33767, 34552) };
+			func(this);
+		}
 
 		/**
 		 * @brief Call a_func for each active effect, on every runtime (return kStop to end early).

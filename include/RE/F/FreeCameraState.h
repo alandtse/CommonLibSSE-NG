@@ -5,6 +5,8 @@
 #include "RE/P/PlayerInputHandler.h"
 #include "RE/T/TESCameraState.h"
 
+#include "REL/Common.h"
+
 namespace RE
 {
 	class NiNode;
@@ -22,10 +24,17 @@ namespace RE
 		// override (TESCameraState)
 		void Begin() override;  // 01
 		void End() override;    // 02
+#if defined(EXCLUSIVE_SKYRIM_FLAT)
+		// Function doesn't exist in SE/AE-only builds
+#elif defined(EXCLUSIVE_SKYRIM_VR)
+		void Unk_03() override;  // 03 - VR only
+#else
+		void Unk_03();  // 03 - Multi-runtime
+#endif
 #ifndef SKYRIM_CROSS_VR
-		void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03
-		void GetRotation(NiQuaternion& a_rotation) override;                 // 04
-		void GetTranslation(NiPoint3& a_translation) override;               // 05
+		void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03/04
+		void GetRotation(NiQuaternion& a_rotation) override;                 // 04/05
+		void GetTranslation(NiPoint3& a_translation) override;               // 05/06
 #endif
 
 		// override (PlayerInputHandler)

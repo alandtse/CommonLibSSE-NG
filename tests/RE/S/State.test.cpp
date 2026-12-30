@@ -7,7 +7,10 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
+#include <cstring>
 #include <tuple>
+#include <utility>
 
 namespace
 {
@@ -52,4 +55,66 @@ TEST_CASE("BSGraphics::State/InsideFrame", "[unit][graphics-state]")
 		CAPTURE(index);
 		CHECK(storage[index] == (index == offset ? std::byte{ 1 } : std::byte{ 0 }));
 	}
+}
+
+namespace
+{
+	constexpr std::array kCameraCases{
+#ifdef ENABLE_SKYRIM_SE
+		std::tuple{ SKSE::RUNTIME_SSE_1_5_97, Runtime::SE },
+#endif
+#ifdef ENABLE_SKYRIM_AE
+		std::tuple{ SKSE::RUNTIME_SSE_1_6_1170, Runtime::AE },
+		std::tuple{ REL::Version{ 1, 7, 104, 0 }, Runtime::AE },
+#endif
+#ifdef ENABLE_SKYRIM_VR
+		std::tuple{ SKSE::RUNTIME_VR_1_4_15, Runtime::VR },
+#endif
+	};
+
+	// BSTArray is { T* data; uint32 capacity; uint32 size; } starting at 0x00 regardless
+	// of T, so the cache header can be built without a typed element view.
+	static_assert(sizeof(RE::BSTArray<RE::BSGraphics::CameraStateData>) == 0x18);
+	constexpr std::size_t kArrayData = 0x00;
+	constexpr std::size_t kArraySize = 0x10;
+}
+
+TEST_CASE("BSGraphics::State/FindCameraDataCacheStride", "[unit][graphics-state]")
+{
+	const auto [version, runtime] = GENERATE(Catch::Generators::from_range(kCameraCases));
+	CAPTURE(version.string());
+	REQUIRE(REL::Module::mock(version, runtime, L"StateTest.exe", 0x1000));
+	const SKSE::stl::scope_exit reset{ [] { REL::Module::reset(); } };
+
+	const bool isVR = runtime == Runtime::VR;
+	CHECK(RE::BSGraphics::CameraStateData::GetRuntimeSize() == (isVR ? 0x70 : 0x290));
+
+	// Buffer sized for the largest layout so one allocation covers every runtime.
+	alignas(16) std::array<std::byte, 2 * 0x290>                entries{};
+	alignas(RE::BSGraphics::State) std::array<std::byte, 0x400> storage{};
+	auto*                                                       state = reinterpret_cast<RE::BSGraphics::State*>(storage.data());
+
+	auto&               cache = state->GetRuntimeData().cameraDataCacheA;
+	const auto          cacheData = reinterpret_cast<std::uintptr_t>(entries.data());
+	const std::uint32_t cacheCount = 2;
+	std::memcpy(reinterpret_cast<std::byte*>(&cache) + kArrayData, &cacheData, sizeof(cacheData));
+	std::memcpy(reinterpret_cast<std::byte*>(&cache) + kArraySize, &cacheCount, sizeof(cacheCount));
+
+	auto* const first = reinterpret_cast<RE::NiCamera*>(std::uintptr_t{ 0x1000 });
+	auto* const second = reinterpret_cast<RE::NiCamera*>(std::uintptr_t{ 0x2000 });
+	const auto  entrySize = RE::BSGraphics::CameraStateData::GetRuntimeSize();
+	for (const auto& [index, camera] : { std::pair{ 0, first }, std::pair{ 1, second } }) {
+		auto* entry = reinterpret_cast<RE::BSGraphics::CameraStateData*>(entries.data() + index * entrySize);
+		entry->referenceCamera = camera;
+		entry->GetCameraStateRuntimeData().useJitter = index == 0;
+	}
+
+	// The second entry is only reachable when the walk strides by the full runtime size
+	// instead of sizeof(CameraStateData), which is 8 bytes in multi-runtime builds.
+	CHECK(state->FindCameraDataCache(first, true) == reinterpret_cast<RE::BSGraphics::CameraStateData*>(entries.data()));
+	CHECK(state->FindCameraDataCache(second, false) == reinterpret_cast<RE::BSGraphics::CameraStateData*>(entries.data() + entrySize));
+
+	CHECK(state->FindCameraDataCache(first, false) == nullptr);
+	CHECK(state->FindCameraDataCache(second, true) == nullptr);
+	CHECK(state->FindCameraDataCache(reinterpret_cast<const RE::NiCamera*>(std::uintptr_t{ 0x3000 }), true) == nullptr);
 }

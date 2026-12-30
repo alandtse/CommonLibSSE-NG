@@ -40,6 +40,13 @@ namespace RE
 		virtual bool        GetAttached();                           // 3D - { return 1; }
 		virtual void        DetachImpl();                            // 3E - { return; }
 
+		Actor* GetTargetActor()
+		{
+			using func_t = Actor*(ReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33968, 34768) };
+			return func(this);
+		}
+
 		// members
 		ReferenceEffectController* controller;     // 30
 		ObjectRefHandle            target;         // 38

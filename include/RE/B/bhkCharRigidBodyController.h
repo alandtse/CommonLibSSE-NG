@@ -1,11 +1,14 @@
 #pragma once
 
 #include "RE/B/bhkCharacterController.h"
+#include "RE/B/bhkCharacterPointCollector.h"
 #include "RE/B/bhkCharacterRigidBody.h"
 #include "RE/H/hkpCharacterRigidBodyListener.h"
 
 namespace RE
 {
+	class bhkRigidBody;
+
 	class bhkCharRigidBodyController :
 		public bhkCharacterController,        // 00
 		public hkpCharacterRigidBodyListener  // 330
@@ -31,7 +34,12 @@ namespace RE
 			return func(this);
 		}
 
-		bhkCharacterRigidBody charRigidBody;  // 340
+		bhkCharacterRigidBody      charRigidBody;                   // 340
+		bhkRigidBody*              rigidBody;                       // 360
+		std::uint64_t              pad368;                          // 368
+		bhkCharacterPointCollector ignoredCollisionStartCollector;  // 370
 	};
 	static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340);
+	static_assert(offsetof(bhkCharRigidBodyController, ignoredCollisionStartCollector) == 0x370);
+	static_assert(sizeof(bhkCharRigidBodyController) == 0x5B0);
 }

@@ -30,18 +30,11 @@ namespace RE
 			}
 
 			// members
-			REX::EnumSet<EntryBitfieldConstants, std::uint32_t> handleEntryBits;  // 00
-			std::uint32_t                                       pad04;            // 04
-			NiPointer<BSHandleRefObject>                        pointer;          // 08
+			REX::TEnumSet<EntryBitfieldConstants, std::uint32_t> handleEntryBits;  // 00
+			std::uint32_t                                        pad04;            // 04
+			NiPointer<BSHandleRefObject>                         pointer;          // 08
 		};
 		static_assert(sizeof(Entry) == 0x10);
-
-		[[nodiscard]] static bool IsValid(const ObjectRefHandle& a_handle)
-		{
-			using func_t = decltype(&BSPointerHandleManager<TESObjectREFR>::IsValid);
-			static REL::Relocation<func_t> func{ RELOCATION_ID(75454, 77239) };
-			return func(a_handle);
-		}
 
 		[[nodiscard]] static std::uint32_t GetFreeListHead()
 		{

@@ -191,9 +191,8 @@ namespace REL
 	}
 
 // Generates GetXXX() pointer accessor for AE-only inline data present since AE's
-// initial release (returns nullptr on SE/VR). For AE data reached via a stored
-// pointer member and added partway through AE's own version lifecycle, use
-// AE_ONLY_POINTER_ACCESSOR_VERSIONED instead.
+// initial release (returns nullptr on SE/VR). For AE data added partway through
+// AE's own version lifecycle, use AE_ONLY_POINTER_ACCESSOR_VERSIONED instead.
 // Params: StructType, FuncName, AEOffset
 #define AE_ONLY_POINTER_ACCESSOR(StructType, FuncName, AEOffset)     \
 	[[nodiscard]] inline StructType* FuncName() noexcept             \
@@ -213,10 +212,9 @@ namespace REL
 		}                                                            \
 	}
 
-// Generates GetXXX() pointer accessor for AE-only data reached via a stored
-// pointer member, present only from a given SKSE runtime version onward within
-// AE itself (returns nullptr on SE/VR, and on AE before Version). For AE data
-// inline-embedded at a fixed offset with no version gate, use
+// Generates GetXXX() pointer accessor for AE-only inline data present only from
+// a given SKSE runtime version onward within AE itself (returns nullptr on SE/VR,
+// and on AE before Version). For data with no version gate, use
 // AE_ONLY_POINTER_ACCESSOR instead.
 // Params: StructType, FuncName, Version, AEOffset
 #define AE_ONLY_POINTER_ACCESSOR_VERSIONED(StructType, FuncName, Version, AEOffset)                       \
@@ -224,7 +222,7 @@ namespace REL
 	{                                                                                                     \
 		if SKYRIM_REL_CONSTEXPR (REL::Module::IsAE()) {                                                   \
 			if (REL::Module::get().version().compare(Version) != std::strong_ordering::less) {            \
-				return REL::RelocateMember<StructType*>(this, AEOffset);                                  \
+				return &REL::RelocateMember<StructType>(this, AEOffset);                                  \
 			}                                                                                             \
 		}                                                                                                 \
 		return nullptr;                                                                                   \
@@ -287,13 +285,13 @@ namespace REL
 // Accessor for members with different offsets in SE, AE, and VR
 // Usage: RUNTIME_MEMBER_ACCESSOR_VERSIONED(DepthStencilRuntimeData, GetDepthStencilData, SKSE::RUNTIME_SSE_1_6_1130, 0x1FB8, 0x21D0, 0x2018)
 // Parameters: (StructType, FuncName, Version, SEOffset, VROffset, AEOffset)
-// NOTE: If the first parameter (StructType) is a template type containing commas (e.g. `REX::EnumSet<Flag, std::uint32_t>`),
+// NOTE: If the first parameter (StructType) is a template type containing commas (e.g. `REX::TEnumSet<Flag, std::uint32_t>`),
 //       the preprocessor will split the commas into separate macro arguments. Two easy workarounds:
 //         1) Define a short `using` alias before the macro call and pass the alias (recommended):
-//              using FooFlags = REX::EnumSet<Flag, std::uint32_t>;
+//              using FooFlags = REX::TEnumSet<Flag, std::uint32_t>;
 //              RUNTIME_MEMBER_ACCESSOR_VERSIONED(FooFlags, GetFooFlags, ...)
 //         2) Wrap the type in parentheses and use a small unwrapping helper (more intrusive change to macros):
-//              RUNTIME_MEMBER_ACCESSOR_VERSIONED((REX::EnumSet<Flag, std::uint32_t>), GetFooFlags, ...)
+//              RUNTIME_MEMBER_ACCESSOR_VERSIONED((REX::TEnumSet<Flag, std::uint32_t>), GetFooFlags, ...)
 //       We recommend option 1 for clarity and minimal churn.
 #define RUNTIME_MEMBER_ACCESSOR_VERSIONED(StructType, FuncName, Version, SEOffset, VROffset, AEOffset) \
 	[[nodiscard]] inline StructType& FuncName() noexcept                                               \

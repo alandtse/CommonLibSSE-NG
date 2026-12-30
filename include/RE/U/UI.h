@@ -135,32 +135,49 @@ namespace RE
 		std::uint32_t                          numDontHideCursorWhenTopmost;  // 170 (= 0) += 1 if (imenu->flags & 0x04000)
 		std::uint32_t                          numCustomRendering;            // 174 (= 0) += 1 if (imenu->flags & 0x08000)
 		std::uint32_t                          numApplicationMenus;           // 178 (= 0) += 1 if (imenu->flags & 0x20000)
-		bool                                   modal;                         // 17C (= 0)  = 1 if (imenu->flags & 0x00010)
-		std::uint8_t                           pad17D;                        // 17D
-		std::uint16_t                          pad17E;                        // 17E
-		BSTimer                                uiTimer;                       // 180
-		bool                                   menuSystemVisible;             // 1C0
-		bool                                   closingAllMenus;               // 1C1
-		std::uint16_t                          pad1C2;                        // 1C2
-		std::uint32_t                          pad1C4;                        // 1C4
+
+#pragma pack(push, 4)
+		struct RUNTIME_DATA
+		{
+#define RUNTIME_DATA_CONTENT                                                                              \
+	bool          modal;             /* 00 (17C, VR 184) - = 1 if (imenu->flags & 0x00010) */             \
+	std::uint8_t  pad01;             /* 01 */                                                             \
+	std::uint16_t pad02;             /* 02 */                                                             \
+	BSTimer       uiTimer;           /* 04 (180, VR 188) */                                               \
+	bool          menuSystemVisible; /* 44 (1C0, VR 1C8) */                                               \
+	bool          closingAllMenus;   /* 45 (1C1, VR 1C9) */                                               \
+	std::uint8_t  unk46;             /* 46 (VR 1CA) - cleared by VR AdvanceMenuMovies; padding on flat */ \
+	std::uint8_t  pad47;             /* 47 */                                                             \
+	std::uint32_t pad48;             /* 48 */
+
+			RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(RUNTIME_DATA) == 0x4C);
+#pragma pack(pop)
 
 		struct VR_RUNTIME_DATA
 		{
-#define VR_RUNTIME_DATA_CONTENT                                                                                                    \
-	std::uint32_t consoleMenuFlags; /* 1C8 - byte 0 gates a Console/Debug-Text render-to-texture pass; byte 1 clears each frame */ \
-	std::uint32_t unk1CC;           // 1CC - real offset (unk1C8 is a full 4-byte field, not 2)
+#define VR_RUNTIME_DATA_CONTENT                                                            \
+	std::uint32_t numUpdateUsesCursor;       /* 17C - += 1 if (imenu->flags & 0x000400) */ \
+	std::uint32_t numAdvancesUnderPauseMenu; /* 180 - += 1 if (imenu->flags & 0x100000) */
+
 			VR_RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(VR_RUNTIME_DATA) == 0x8);
 
-		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x1C8);
+		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x17C, 0x184);
+		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x17C);
 
-#if defined(EXCLUSIVE_SKYRIM_VR)
-		VR_RUNTIME_DATA_CONTENT;
+#ifndef SKYRIM_CROSS_VR
+#	ifdef EXCLUSIVE_SKYRIM_VR
+		VR_RUNTIME_DATA_CONTENT;  // 17C
+#	endif
+		RUNTIME_DATA_CONTENT;  // 17C, VR 184
 #endif
 	};
+#undef RUNTIME_DATA_CONTENT
 #undef VR_RUNTIME_DATA_CONTENT
-	STATIC_ASSERT_SIZE(UI, 0x1C8, 0x1C8, 0x1D0, 0x1C8);
+	STATIC_ASSERT_SIZE(UI, 0x1C8, 0x1C8, 0x1D0, 0x180, 0x1C8);
 
 	template <class T>
 	void UI::AddEventSink(BSTEventSink<T>* a_sink)

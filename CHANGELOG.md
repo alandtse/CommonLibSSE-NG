@@ -1,3 +1,362 @@
+## [22.6.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.5.0...v22.6.0) (2026-12-27)
+
+### Features
+
+* add faction attack and murder flags ([#683](https://github.com/alandtse/CommonLibSSE-NG/issues/683)) ([140435e](https://github.com/alandtse/CommonLibSSE-NG/commit/140435eeb341ce6f14f35e0049151522abc59352))
+
+### Bug Fixes
+
+* **re:** include FormTraits in TESObjectCELL ([#682](https://github.com/alandtse/CommonLibSSE-NG/issues/682)) ([031b407](https://github.com/alandtse/CommonLibSSE-NG/commit/031b40717ab7cfbeeb99111a9dd0993a9832baf6))
+
+## [22.5.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.2...v22.5.0) (2026-12-26)
+
+### Features
+
+* add Actor movement controller methods ([#678](https://github.com/alandtse/CommonLibSSE-NG/issues/678)) ([8b403f7](https://github.com/alandtse/CommonLibSSE-NG/commit/8b403f71f20effe0e610a38b0127a025eff2a12c))
+* add terrain quad texture methods ([#681](https://github.com/alandtse/CommonLibSSE-NG/issues/681)) ([514bebc](https://github.com/alandtse/CommonLibSSE-NG/commit/514bebc75349885c6ab3919ac8aacc528b2b9ad0))
+* add timed update and casting methods ([#679](https://github.com/alandtse/CommonLibSSE-NG/issues/679)) ([5aeb3a5](https://github.com/alandtse/CommonLibSSE-NG/commit/5aeb3a5d9ec44bed63a12e615e18c6ec59292c16))
+
+### Bug Fixes
+
+* **re:** count land data in VertexDesc::GetSize ([#680](https://github.com/alandtse/CommonLibSSE-NG/issues/680)) ([bfdd5d8](https://github.com/alandtse/CommonLibSSE-NG/commit/bfdd5d851aac46732e4627dbf6afb8fdf21467b6))
+
+## [22.4.2](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.1...v22.4.2) (2026-12-26)
+
+### Bug Fixes
+
+* correct ShadowSceneNode::AddLight signature ([#676](https://github.com/alandtse/CommonLibSSE-NG/issues/676)) ([7e352e5](https://github.com/alandtse/CommonLibSSE-NG/commit/7e352e5cbff202ae8a11ab434da3d8627530ef03))
+* **re:** correct NiFastATan2 near the main axis ([#677](https://github.com/alandtse/CommonLibSSE-NG/issues/677)) ([33ba882](https://github.com/alandtse/CommonLibSSE-NG/commit/33ba882a7cc99c92742d46ce809c23305bb3d93f))
+* **re:** type MapMenuMarker data correctly ([#675](https://github.com/alandtse/CommonLibSSE-NG/issues/675)) ([c11dddd](https://github.com/alandtse/CommonLibSSE-NG/commit/c11dddda543d94056f48af134701e2392d755944))
+* **re:** type the projectile light as NiLight ([#674](https://github.com/alandtse/CommonLibSSE-NG/issues/674)) ([0b9dcbc](https://github.com/alandtse/CommonLibSSE-NG/commit/0b9dcbc9c540ada5e17ddd20b45095eeeb71141d))
+
+## [22.4.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.4.0...v22.4.1) (2026-12-25)
+
+### Bug Fixes
+
+* **actor:** count gold without the default object ([#673](https://github.com/alandtse/CommonLibSSE-NG/issues/673)) ([091c2cd](https://github.com/alandtse/CommonLibSSE-NG/commit/091c2cd0264fc55654510ee85e493aa4118316ee))
+* **re:** store batch renderer groups inline ([#670](https://github.com/alandtse/CommonLibSSE-NG/issues/670)) ([788350e](https://github.com/alandtse/CommonLibSSE-NG/commit/788350e9346d07a0493ed9f04b3de402648e46d8))
+* **re:** type MapMenuMarker::customMarker as BSFixedString ([#671](https://github.com/alandtse/CommonLibSSE-NG/issues/671)) ([b89e10d](https://github.com/alandtse/CommonLibSSE-NG/commit/b89e10d0471ff6d53623383f200de043018ef73d))
+
+## [22.4.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.3.0...v22.4.0) (2026-12-23)
+
+### Features
+
+* name save content check fields ([#666](https://github.com/alandtse/CommonLibSSE-NG/issues/666)) ([0f0b460](https://github.com/alandtse/CommonLibSSE-NG/commit/0f0b46018fb5b1747bf8865e18477016716fce9d))
+* name the save change form header ([#667](https://github.com/alandtse/CommonLibSSE-NG/issues/667)) ([bed3941](https://github.com/alandtse/CommonLibSSE-NG/commit/bed39412ada7f7a31c483b6b470a578b5c8f10a4))
+* **re:** name the VR magic aim virtuals ([#656](https://github.com/alandtse/CommonLibSSE-NG/issues/656)) ([7de4474](https://github.com/alandtse/CommonLibSSE-NG/commit/7de4474379e3b8cd1cc76ff81d766af846b7224b))
+* sync powerof3 dev helpers ([dc9cb81](https://github.com/alandtse/CommonLibSSE-NG/commit/dc9cb8172e8749d9a8f436009275bb3ebc9f0092))
+* sync powerof3 dev helpers ([#664](https://github.com/alandtse/CommonLibSSE-NG/issues/664)) ([827542c](https://github.com/alandtse/CommonLibSSE-NG/commit/827542cae24580384bb3d207d00ae96f09f79578))
+
+### Bug Fixes
+
+* **cmake:** set CMP0135 for FetchContent ([#652](https://github.com/alandtse/CommonLibSSE-NG/issues/652)) ([45261d8](https://github.com/alandtse/CommonLibSSE-NG/commit/45261d8e1eea1c482d25f9cc515ec9dead08c656))
+* correct BGSTerrainNode children type ([#669](https://github.com/alandtse/CommonLibSSE-NG/issues/669)) ([a78c97f](https://github.com/alandtse/CommonLibSSE-NG/commit/a78c97fa064bdbe54b635fc6ae744d5abcb6549b))
+* **re:** name detection and movement slots ([#661](https://github.com/alandtse/CommonLibSSE-NG/issues/661)) ([497d813](https://github.com/alandtse/CommonLibSSE-NG/commit/497d8135bc9dd74b212d222e1f59373622902c77))
+* **re:** name the MagicCaster states ([#655](https://github.com/alandtse/CommonLibSSE-NG/issues/655)) ([4b81186](https://github.com/alandtse/CommonLibSSE-NG/commit/4b81186e6614c7844dc23acce15ff52fe9cebe04))
+* **re:** pass the arguments of four Actor slots ([#658](https://github.com/alandtse/CommonLibSSE-NG/issues/658)) ([571ad53](https://github.com/alandtse/CommonLibSSE-NG/commit/571ad53439ae986a04e7557898a110e90f3b87a2))
+* **re:** type placeholder and stub virtuals ([#665](https://github.com/alandtse/CommonLibSSE-NG/issues/665)) ([ad05da5](https://github.com/alandtse/CommonLibSSE-NG/commit/ad05da5ba2d1e5c01d726a3a7245fa951888e03e))
+* **re:** type the ActorPackageData virtuals ([#662](https://github.com/alandtse/CommonLibSSE-NG/issues/662)) ([3eb6223](https://github.com/alandtse/CommonLibSSE-NG/commit/3eb62239a5e09853f1bdbeed57db9af7880dc5cf))
+* **re:** type the BGSSceneAction virtuals ([#660](https://github.com/alandtse/CommonLibSSE-NG/issues/660)) ([0f8815e](https://github.com/alandtse/CommonLibSSE-NG/commit/0f8815ead5716a2427dcd49b6785f9cc11f10ec5))
+* **re:** type the IProcedureTreeItem virtuals ([#659](https://github.com/alandtse/CommonLibSSE-NG/issues/659)) ([b198706](https://github.com/alandtse/CommonLibSSE-NG/commit/b198706cfdb35282073776eb22efef55becc0be4))
+* use the runtime-correct Actor bases ([0249495](https://github.com/alandtse/CommonLibSSE-NG/commit/0249495f7140649385ede745cb1c06aff90e77bb))
+
+## [22.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.2.0...v22.3.0) (2026-12-22)
+
+### Features
+
+* add BGSListForm::RemoveAddedForm ([#654](https://github.com/alandtse/CommonLibSSE-NG/issues/654)) ([103634b](https://github.com/alandtse/CommonLibSSE-NG/commit/103634b68ad39cb731fe7dc347fa0ce74d8c0aa9)), closes [#617](https://github.com/alandtse/CommonLibSSE-NG/issues/617)
+
+### Bug Fixes
+
+* build SE plus VR without AE ([#663](https://github.com/alandtse/CommonLibSSE-NG/issues/663)) ([e5646ba](https://github.com/alandtse/CommonLibSSE-NG/commit/e5646ba4ceed85822c0e77a825f4e51fcb466b5a)), closes [#617](https://github.com/alandtse/CommonLibSSE-NG/issues/617)
+* **re:** call the right slots for overloads ([#653](https://github.com/alandtse/CommonLibSSE-NG/issues/653)) ([8fa9a3f](https://github.com/alandtse/CommonLibSSE-NG/commit/8fa9a3f9da6a70480eaa63b8c0239e7e87348f07)), closes [#145](https://github.com/alandtse/CommonLibSSE-NG/issues/145) [#166](https://github.com/alandtse/CommonLibSSE-NG/issues/166)
+
+## [22.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.1.0...v22.2.0) (2026-12-21)
+
+### Features
+
+* add distant object block Load binding ([#650](https://github.com/alandtse/CommonLibSSE-NG/issues/650)) ([a270026](https://github.com/alandtse/CommonLibSSE-NG/commit/a270026ce15ce9d95b5beb8fb03a0539454b0d6e))
+
+## [22.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.0.0...v22.1.0) (2026-12-20)
+
+### Features
+
+* add pay fine and container functions ([#648](https://github.com/alandtse/CommonLibSSE-NG/issues/648)) ([cb09033](https://github.com/alandtse/CommonLibSSE-NG/commit/cb09033d61a308f1caf5a455f4f2c5d5c8af765f))
+* **renderer:** add DDS texture load bindings ([#649](https://github.com/alandtse/CommonLibSSE-NG/issues/649)) ([17f2ea1](https://github.com/alandtse/CommonLibSSE-NG/commit/17f2ea1c0eb751e234b5796407b1a3b74aa6cbfe))
+
+## [22.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.1.0...v22.0.0) (2026-12-19)
+
+### ⚠ BREAKING CHANGES
+
+* **vm:** IForEachScriptObjectFunctor::Visit now takes a second parameter, bool a_diskLoaded. Add it to any override of Visit and rebuild.
+
+### Features
+
+* add FaceGen tri morph data types ([#646](https://github.com/alandtse/CommonLibSSE-NG/issues/646)) ([e840025](https://github.com/alandtse/CommonLibSSE-NG/commit/e8400252cd7847d37f1706fbd5ba6f50d28fd4f9))
+* **vm:** RE VR vfuncs and fix script functor ([#642](https://github.com/alandtse/CommonLibSSE-NG/issues/642)) ([484ac0e](https://github.com/alandtse/CommonLibSSE-NG/commit/484ac0ee56653aab2dd3410b95ecf97e218efd88))
+
+### Bug Fixes
+
+* **bstarray:** keep aliased args valid ([#647](https://github.com/alandtse/CommonLibSSE-NG/issues/647)) ([d859c14](https://github.com/alandtse/CommonLibSSE-NG/commit/d859c14d5eef713e3677133d82b5a715b7aa08a9))
+* **bstarray:** Use local capacity for small array ([#643](https://github.com/alandtse/CommonLibSSE-NG/issues/643)) ([41f29b9](https://github.com/alandtse/CommonLibSSE-NG/commit/41f29b96c5ff19733f9b67701280c09aa43098d7))
+* **bstarray:** use memmove to shift in emplace ([#645](https://github.com/alandtse/CommonLibSSE-NG/issues/645)) ([b9ab7d0](https://github.com/alandtse/CommonLibSSE-NG/commit/b9ab7d01479f68d85a05158d4a2d8314a2ef1d5f))
+
+## [21.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v21.0.0...v21.1.0) (2026-12-19)
+
+### Features
+
+* **objecttypeinfo:** add spans and lookups ([#640](https://github.com/alandtse/CommonLibSSE-NG/issues/640)) ([eb109d5](https://github.com/alandtse/CommonLibSSE-NG/commit/eb109d5b89d581fce5eed15b92a6d52ddbed403f))
+
+### Bug Fixes
+
+* declare IsValidLight on BSShaderProperty ([#638](https://github.com/alandtse/CommonLibSSE-NG/issues/638)) ([8df2dff](https://github.com/alandtse/CommonLibSSE-NG/commit/8df2dff013033a43022bc8eb2198adb4ad3df4e3))
+* pass frame interval to menu Advance ([#644](https://github.com/alandtse/CommonLibSSE-NG/issues/644)) ([ad8a008](https://github.com/alandtse/CommonLibSSE-NG/commit/ad8a008073e473335084a5b351cb7f35b0ed4939)), closes [#639](https://github.com/alandtse/CommonLibSSE-NG/issues/639)
+
+## [21.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.3.0...v21.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* BGSFootIkRaycastInterfaceDB::raycastData is now a BSTArray and the class grows from 0x50 to 0x58. Replace any hkArray-specific use (naming the type or its private fields) with the BSTArray equivalent and rebuild.
+
+### Bug Fixes
+
+* correct raycast DB array and Hazard flags ([#637](https://github.com/alandtse/CommonLibSSE-NG/issues/637)) ([87f478b](https://github.com/alandtse/CommonLibSSE-NG/commit/87f478b75e4303dcf72f24a412140a362f18ea1c))
+
+## [20.3.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.2.0...v20.3.0) (2026-12-17)
+
+### Features
+
+* std hashing for BSFixedString ([#635](https://github.com/alandtse/CommonLibSSE-NG/issues/635)) ([739ea7d](https://github.com/alandtse/CommonLibSSE-NG/commit/739ea7d03fb4dd449d4f5d30693dcc8332672118))
+
+## [20.2.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.1.0...v20.2.0) (2026-12-17)
+
+### Features
+
+* add hazard flags, missing from sync with po3 ([#634](https://github.com/alandtse/CommonLibSSE-NG/issues/634)) ([87c5100](https://github.com/alandtse/CommonLibSSE-NG/commit/87c51006d52df693e19eedcf032005ea4d3f338a))
+
+## [20.1.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v20.0.0...v20.1.0) (2026-12-13)
+
+### Features
+
+* add HavokHitJob, HavokHitJobs, VRMeleeData ([#630](https://github.com/alandtse/CommonLibSSE-NG/issues/630)) ([a2167a1](https://github.com/alandtse/CommonLibSSE-NG/commit/a2167a146c15223aa2b4f263ce7eab2e2c6a7bb4))
+* add ShadowSceneNode light removal funcs ([#631](https://github.com/alandtse/CommonLibSSE-NG/issues/631)) ([de56ef9](https://github.com/alandtse/CommonLibSSE-NG/commit/de56ef97d19c6c9efec47c0c1309f099e7e71aa3))
+
+### Bug Fixes
+
+* **camera:** fix FreeCameraState and NiCamera VR ([#633](https://github.com/alandtse/CommonLibSSE-NG/issues/633)) ([eb953ae](https://github.com/alandtse/CommonLibSSE-NG/commit/eb953aee6a9cecdcb1816f2b900e1cb660395ef8))
+* **registration:** queue unique events by FormID ([#632](https://github.com/alandtse/CommonLibSSE-NG/issues/632)) ([1db7126](https://github.com/alandtse/CommonLibSSE-NG/commit/1db7126344c7d6d1d6c422a734020061148f4cfb))
+
+## [20.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v19.0.0...v20.0.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* ADDON_DATA::Flag::kAlwaysLoaded is now 1 << 1 (was 3) and kMasterParticleSystem is added as 1 << 0.
+* the three renamed manager members change type and name; any code reading them as BSMasterParticleSystem* was wrong. unk0D0 is a placeholder rename.
+
+### Features
+
+* add BSParticleShader ([#620](https://github.com/alandtse/CommonLibSSE-NG/issues/620)) ([84ef092](https://github.com/alandtse/CommonLibSSE-NG/commit/84ef09230142e05729a70d187f837dda5cb94ff8))
+* add BSParticleShaderGeometry ([#621](https://github.com/alandtse/CommonLibSSE-NG/issues/621)) ([def40bf](https://github.com/alandtse/CommonLibSSE-NG/commit/def40bf3ca9b8bf0becea8120381a47ad6def1fb))
+* add effect shader factory functions ([#626](https://github.com/alandtse/CommonLibSSE-NG/issues/626)) ([1706aa9](https://github.com/alandtse/CommonLibSSE-NG/commit/1706aa91636b035c83dd807f3f427f074d98900b))
+* add effect shader helper functions ([#625](https://github.com/alandtse/CommonLibSSE-NG/issues/625)) ([b63153e](https://github.com/alandtse/CommonLibSSE-NG/commit/b63153e406e6fc361223a526e4abd7ea7cef7ef6))
+* add emitter particle data init ([#627](https://github.com/alandtse/CommonLibSSE-NG/issues/627)) ([4435a4d](https://github.com/alandtse/CommonLibSSE-NG/commit/4435a4dec5682cacc8b389bb8637a135869b99d5))
+* add NiPSys modifier and emitter classes ([#618](https://github.com/alandtse/CommonLibSSE-NG/issues/618)) ([9079126](https://github.com/alandtse/CommonLibSSE-NG/commit/9079126910dc0d9bb84886775e318a26074f25c3))
+* add particle system manager functions ([#628](https://github.com/alandtse/CommonLibSSE-NG/issues/628)) ([c27ba37](https://github.com/alandtse/CommonLibSSE-NG/commit/c27ba37252b569081d4970cfc191b7109ea60ea7))
+* add shader effect attach functions ([#624](https://github.com/alandtse/CommonLibSSE-NG/issues/624)) ([fcb3c69](https://github.com/alandtse/CommonLibSSE-NG/commit/fcb3c6941a240b0f55f9cbf7f2c70d806f410d5a))
+* add shader particle emitters ([#619](https://github.com/alandtse/CommonLibSSE-NG/issues/619)) ([f01723f](https://github.com/alandtse/CommonLibSSE-NG/commit/f01723f5e16ad3da8e81eb5131d6d91bf7eb9cfe))
+
+### Bug Fixes
+
+* correct addon node flags and add wrappers ([#629](https://github.com/alandtse/CommonLibSSE-NG/issues/629)) ([8a4371a](https://github.com/alandtse/CommonLibSSE-NG/commit/8a4371a58d73d7440f4bb3c1bd1d64d7e2e2f0d4))
+
+## [19.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v18.0.0...v19.0.0) (2026-12-05)
+
+### ⚠ BREAKING CHANGES
+
+* **rel:** `STATIC_ASSERT_SIZE` without a Flat or All size now checks a lower bound in flatrim and all-runtime builds, and `ExtraDataList`, `TESObjectREFR`, `TESObjectCELL` and their subclasses are larger in those builds.
+
+### Features
+
+* port 1.6.1170 functions from powerof3 ([#616](https://github.com/alandtse/CommonLibSSE-NG/issues/616)) ([f41fad3](https://github.com/alandtse/CommonLibSSE-NG/commit/f41fad3df307ed3394086670a200a4fa63b08395))
+
+### Bug Fixes
+
+* build with fmt-based spdlog, gate bundle ([#614](https://github.com/alandtse/CommonLibSSE-NG/issues/614)) ([513987f](https://github.com/alandtse/CommonLibSSE-NG/commit/513987f6d01bd48d9792567be21b751c2f473cef))
+* **rel:** size multi-runtime types to largest ([#613](https://github.com/alandtse/CommonLibSSE-NG/issues/613)) ([7c115b4](https://github.com/alandtse/CommonLibSSE-NG/commit/7c115b49aea04046a9d394046d77941d0087af35))
+
+## [18.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v17.0.0...v18.0.0) (2026-12-05)
+
+### ⚠ BREAKING CHANGES
+
+* **unlinkedtypes:** UnlinkedTypes::Function::isPropertyFunction is now
+functionType (IFunction::FunctionType), FunctionDebugInfo::functionType
+is now IFunction::FunctionType, and UnlinkedTypes::Function can no
+longer be copied.
+
+### Features
+
+* **bhkWorld:** name bhkWorld::StepSimulation ([#600](https://github.com/alandtse/CommonLibSSE-NG/issues/600)) ([828f9d1](https://github.com/alandtse/CommonLibSSE-NG/commit/828f9d1bd42bb7494167055a33558bd17b692b2f))
+* BSTSmartPointer hashing ([#605](https://github.com/alandtse/CommonLibSSE-NG/issues/605)) ([43b826a](https://github.com/alandtse/CommonLibSSE-NG/commit/43b826ad3f53a44db156158b37a519c8d535314a))
+* **havok:** add Havok simulation classes ([#601](https://github.com/alandtse/CommonLibSSE-NG/issues/601)) ([97882b8](https://github.com/alandtse/CommonLibSSE-NG/commit/97882b8d560f2184a8b041ffdb3d943bc6fab58f))
+* name TESWaterSystem members ([#602](https://github.com/alandtse/CommonLibSSE-NG/issues/602)) ([285413d](https://github.com/alandtse/CommonLibSSE-NG/commit/285413d6ba6976faaff57848e35e05ebef840fe3))
+* **state:** add CameraStateData runtime accessors ([#603](https://github.com/alandtse/CommonLibSSE-NG/issues/603)) ([8825952](https://github.com/alandtse/CommonLibSSE-NG/commit/8825952e100da66d52028701b03591297cea61c5))
+* **unlinkedtypes:** concrete function ([#606](https://github.com/alandtse/CommonLibSSE-NG/issues/606)) ([de79c25](https://github.com/alandtse/CommonLibSSE-NG/commit/de79c25798978e1b92cc02d1fd85e52b9d768006))
+
+### Bug Fixes
+
+* **arma:** use native IsValidRace ([#608](https://github.com/alandtse/CommonLibSSE-NG/issues/608)) ([8cb94f9](https://github.com/alandtse/CommonLibSSE-NG/commit/8cb94f9352eafa49d48a59e010d7e1c1577c9643))
+* **variable:** intern empty string in SetString ([#612](https://github.com/alandtse/CommonLibSSE-NG/issues/612)) ([58b6289](https://github.com/alandtse/CommonLibSSE-NG/commit/58b628966c1729c4c2e80b561f97f92af8b295df))
+* **variable:** intern empty string when assigning ([#607](https://github.com/alandtse/CommonLibSSE-NG/issues/607)) ([7875036](https://github.com/alandtse/CommonLibSSE-NG/commit/78750360ba3945bb33eb074a446ecc61aed16102))
+
+## [17.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.13.0...v17.0.0) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* REX now comes from commonlib-shared, which consumers must provide (overlay ports are in cmake/ports; the CMake source build fetches it otherwise). SKSE::InitInfo::logLevel is REX::ELogLevel. Public types use REX::TEnum, TEnumSet and TSingleton; Enum, EnumSet and Singleton are only deprecated upstream types. REL::Version is an alias of VersionBase<VersionPackInfo>. D3DXMatrix is removed (TransformClipSpacePlanes takes D3DMATRIX*). REX/REX/Setting.h and TSettingStore are removed, ISettingStore::Register is Add, TSetting loses its Store parameter, setting formatters, REX::JSON::F32 and the sec_t, key_t and path_t aliases are removed, and REX::JSON uses glaze. CMake REX_OPTION_* options become COMMONLIB_* (defines COMMONLIB_OPTION_*; vcpkg features ini, json and toml) and xmake rex_* become commonlib_*. fmt, nlohmann-json, simpleini and toml11 are no longer default dependencies, and spdlog formats with std::format.
+* The upstream sync renames or retypes virtual functions on Actor, Character, ActorState, IMovementState (DoGetMovementRotation moves to slot 07), ActionInput and TESActionData (GetSourceSequencer is GetAnimationSequencer), BSTaskletManager (`DestroyTaskGroupData` takes BSTaskletGroupData*) and BSTaskletGroupData. Actor::UpdateWeaponAbility is removed and Actor::RefreshEquippedActorValueCharge takes non-const TESForm and ExtraDataList pointers. IMessageBoxCallback::Run is now operator(); IOManager derives from BSTaskManager and loses ResubmitTask and its old members; BSSemaphoreBase has no default constructor; BSTaskletGroupData members move to BSWin32TaskletGroupData in its own header; members change in BSTask, BSTaskletManager, BSWin32TaskletManager and hkbVariableBindingSet, whose BindingMode is removed; IMenu::depthPriority, MessageBoxData::warningType and menuDepth and the MessageBoxMenu::Create arguments are enum types; BSSoundHandle::SetPosition takes const NiPoint3&; TESWaterReflections::Dtor is removed; and IMenu.h no longer includes Setting.h. Update overrides, callers and includes.
+* **re:** MovementControllerAI::Unk_09 returns bool; it, the MovementArbiter virtuals from Kill onward, ActorMagicCaster::Update, save entry Read and, in builds with both VR and SE, the BSSystemUtility virtuals are not virtual in cross-VR builds. BSSystemUtility::Unk_11 and Unk_12 and the BSWin32SystemUtility::Unk_12 override are removed from SE-only and VR-only builds. ThirdPersonState::UpdateTranslation is removed, and MovementAgent::FinishLoadGame and ActorPackageData::Unk_09 move to derived classes. Builds mixing AE with SE or VR no longer derive LooseFileStream from Stream or LooseFileStreamBase (use AsStream, GetFileData and GetRuntimeData), AE-only builds change the LooseFileStream layout and size, and CCallback declares its virtual destructor only in AE-only builds. Update overrides and callers.
+* **refr:** BSPathing::GetPathingDoorFromCollision takes hkpCollidable* instead of NiAVObject*; update overrides and callers.
+* **re:** Virtual functions are named or retyped on TESObjectREFR (slots 0x75, 0x78 and UnequipItem, which gains a count and an extra list), Actor (slot 0xA2 is FreeRequestedModels, DetachCharController and RemoveCharController return bool, CalcUnarmedDamage returns std::int32_t), ActorState (slot 0x15 is SetWeaponMagicDrawn and returns bool), the IMovement interfaces, MovementControllerAI, MovementControllerNPC, BSPathingDoor, PathingDoor, BSPathSmootherPOVSearch, BGSQueuedTerrainUpdate (now abstract), BSNavmeshInfoMap::IRecursiveVisitor, BSPathingLockData, PathingLockData, CombatSearchLockData, IProcedureTreeExecState and IAnimationSetCallbackFunctor. Members or bases change in AStarNode, BSNavmeshSearch (now derives AStarSearch), CombatNavmeshSearch, CombatSearchLockData, BGSQueuedTerrainUpdate, BSNavmesh (coverArray is coverTriangles and BSNavmeshCoverEdge is removed), HighProcessData (Data190 is removed), TESObjectCELL, MovementControllerAI, MovementControllerNPC and PathingDoor; the VR size of BookMenu changes; UserEventEnabled and its header are renamed UserEventEnabledEvent; Actor::CanNavigateToPosition and UpdateNavPos take a non-const end position; and Pathing cell maps and lock are reached through accessors in cross-runtime builds, with unkVrB8 removed. Update overrides, callers and member references and rebuild.
+* **re:** Signatures change for PopulateGraphProjectsToLoad on TESObjectREFR and Actor; Actor::ModCrimeGoldValue (returns std::int32_t), InitiateDialogue (returns bool) and WornArmorChanged; ReceiveValuesFromRootMaterial on BSLightingShaderMaterialBase and subclasses; DoGetSpeakerBias; FinishAccumulating on the accumulators; NiProperty::Update; BSInputDeviceManager::ReinitializeMouse and the mouse device Reinitialize (take bool); CombatAimController and CombatProjectileAimController::CanFireNow; hkbGenerator Generate and UpdateSync; and hkpShape::CastRayImpl, hkpPhantom::IsOverlappingCollidableAdded and hkpConstraintData::IsValid (return hkBool, as does hkpShape::CastRayFunc). hkLocalFrame gains virtuals and changes GetName and GetParentFrame, and hkSimpleLocalFrame reorders and retypes parentFrame and group. Update overrides and callers.
+* UI, FirstPersonState (GetRuntimeData() replaces the SE and AE accessors), BSOpenVRControllerDevice (swipe is replaced), BSInputDeviceManager, NiGeometryData, NiParticlesData, BSOrderedNode, BSMultiIndexTriShape, BSTempEffectSimpleDecal, PlayerControls, UI3DSceneManager, Main, BSShaderManager::State, BSMultiBoundRoom, BSPortalSharedNode, NiBillboardNode, NiSwitchNode, BSCubeMapCamera, BSStripPSysData, BSGrassShaderProperty, BSAudioManagerThread, JobThread, ServingThread, BSLeafAnimNode, BSTreeNode, BSParticleSystemManager, BSTempNodeManager, WorldSpaceMenu, MenuCursor and save thread members move behind accessors, change type or move. UI3DSceneManager AttachChild and DetachChild take a VR list flag; Thread::pad54 is rejectRequests, the cross-runtime request queue uses GetRequestQueue() and Request::unk0C is type. Members are removed or retyped, or sizes change, in the hkb binding and character setup classes, several Havok shapes and constraint info, BSStream, BSTasklet, several extra data and callback classes, the rigid body controller classes, BSWin32KeyboardDevice (GetCapsLockOn) and map cursor positions (now float); bhkSimpleShapePhantom (use GetPhantom) and HeightFieldWeldingTasklet change base. BGSDefaultObjectManager::objectInit exists only in SE-only and VR-only builds, kHelpSwitchTarget is removed, some DefaultObject values change and cross-VR BSParabolicCullingProcess::lightCamera uses GetRuntimeData(). Update member access and rebuild.
+* **combat:** CombatBehaviorSearchLocation::unk10, unk1C and space20 are replaced by searchLocation (BGSWorldLocation). CombatBehaviorFlyingAttack::unk18 is targetPosition, CombatBehaviorLand and LandNearby unk10 is maxDistance, and CombatManager::unk30 to unk40 are coverLocationMap, targetLocationMap and debugData. Members of CombatTargetLocation, CombatTargetLocationSearch and CombatTargetLocationSearchResult are renamed or retyped, and CombatAimController now derives CombatAimControllerBase. Update member references and rebuild.
+* **havok:** BGSAcousticSpaceListener replaces Entry, numBuckets, entries, pad1C and unk28 with deferExits and pendingExits, BSAnimationUpdateData::unk2D is renamed useHavokJobQueue, and bhkWorld::unkC530 and unkC5A0 are now stepListeners (BSTArray<bhkIWorldStepListener*>) and stepListenerLock. Update member references and rebuild.
+* RE::BGSTerrainBlock is removed; use RE::BGSTerrainChunk, which is 0x28 bytes. node, land, water, loaded, unk23 and unk24 are now terrainNode, landMesh, waterNode, doneLoading, prepared and pad24, and unk28 to unk83 are removed. landMesh is NiPointer<BSGeometry>, waterNode and chunk are NiPointer, and BGSTerrainNode layers use BGSTerrainChunk and BGSDistantObjectBlock, replacing BGSObjectBlock. Update references and casts.
+* **menu:** Base classes, member offsets or sizes are corrected for DialogueMenu, StatsMenu, MainMenu, ContainerMenu, InventoryMenu, MagicMenu and CraftingMenu, which no longer derives MenuEventHandler in cross-VR builds (use AsMenuEventHandler). StatsMenu and RaceSexMenu GetRuntimeData() return pointers that are null on VR (use GetVRRuntimeData); MainMenu::AsGFxFunctionHandler() returns the base on flat and null on VR; DialogueMenu::AsHudModeChangeEventSink() is null on flat. LockpickingMenu members after damagePickAngle move to GetRuntimeData2() and AE1799_RUNTIME_DATA changes; MistMenu colors and flags move to GetAmbientColors() and GetFlagData() and VR unk150 is removed; RaceSexMenu::pad19F is unk19F and its VR flag members change; JournalMenu::unkE0 leaves RUNTIME_DATA; and the VR sizes of FaderMenu and JournalMenu grow. Update accessors and rebuild.
+* **water:** BGSWaterUpdateI::body is removed and sizeof(BGSWaterUpdateI) is 0x40; read body from bhkPlaceableWater or bhkWaterfall. sizeof(bshkAutoWater) is 0x170.
+* **re:** Console members change and GetRuntimeData2() is removed; AttackBlockHandler runtime data is split into three accessors and AttackType is 32-bit with new values; BSMemStorage members are replaced; the save and load storage wrappers derive BSStorage and handle readers take LoadStorageWrapper*; Renderer, RendererData and CameraStateData layouts and VR input context counts change; RenderTargetManager::GetDepthStencilTargetData() and cross-VR renderTargetData give way to indexed property accessors; AE_ONLY_POINTER_ACCESSOR_VERSIONED now addresses inline data; cross-VR ActivateHandler and TogglePOVHandler members move behind GetRuntimeData(); PlayerCharacter::GetInfoRuntimeData and GetPlayerRuntimeData are SE and AE only; and TES::AE_RUNTIME_DATA, BGSSaveLoadManager::unk2B0 to unk2B2, LookHandler, bhkWorld and VR BSShaderAccumulator unknown members change. Update code and rebuild.
+* **re:** In hkpConvexShape, slot 0D is now GetFirstVertexImpl, Unk_0E, Unk_0F and Unk_10 are GetSupportingVertexImpl, ConvertVertexIdsToVerticesImpl and WeldContactPointImpl (returning std::int32_t), and GetCentreImpl moves to slot 11, all with new const or parameter signatures. hkConstraintCinfo::CreateConstraintData takes the constraint data and a parameter pointer. Update overrides and callers.
+* **havok:** hkpBroadPhase::CalcAabbCache1 takes const hkArrayBase<hkpCollidable*>& and CalcAabbCache2 takes const hkAabb&. Swap the parameter types in overrides and direct calls and rebuild.
+* **re:** In affected builds BeamProjectile, ChainExplosion, BSQueuedResourceCollectionBase and CalibrationOptionMenu no longer derive their secondary bases; use the As* and runtime data accessors. hkbSynchronizedAnimationScene (size 0x10) is now the base of hkbDefaultSynchronizedScene. BeamProjectile unk238 is a bool followed by padding. BSQueuedResourceCollectionBase is abstract with new pure Unk_15 to Unk_17 and no longer has queue, which with Unk_18 belongs to the new BSQueuedResourceCollection template that TESQueuedHandles derives; Unk_17 now returns std::uint32_t. Update overrides and member access and rebuild.
+* **interface:** Builds that include AE no longer declare InterfaceStrings members after modManagerMenu, sizeof changes in non-VR builds and AE_RUNTIME_DATA members are reordered. Use the runtime data accessors: GetAERuntimeData() describes 1.6.1130 and later, and GetAE640RuntimeData() serves 1.6.640 up to 1.6.1130.
+* **bsscript:** BSScript::Object::GetOwningStack returns Stack* instead of BSTSmartPointer<Stack>, and LockPendingReset returns the previous owningStack value instead of void.
+* **bsscript:** BSScript::UnlinkedTypes::CountInstructionInfo::opcode is removed, argCount, argIndex, localBits and memberBits move to the engine offsets, the size is 0x20 and argCount excludes the jump target. InstructionStream::ForEachInstruction now passes only the argument count as the info value of InstructionFunctor::VisitInstruction. Update code that reads these values and rebuild.
+* **combat:** sizeof(CombatBehaviorFallback) changes from 0x8 to 0x18 with the new timer08 and timer10 members; rebuild plugins that embed, derive from or allocate it.
+* The BSPointerHandleManager::IsValid wrapper is removed because its relocation ids pointed to an unrelated function; remove calls to it.
+* **re:** AnimationObjects::animationObjects is now BSTArray<AnimationObject> instead of an array of smart pointers; update code to access the entries as values.
+* **RE:** HandlePolicy::unk08, unk10 and unk40 are now lock (BSSpinLock), handleRefCounts and promotionRequests, with new types.
+* **BSBatchRenderer:** BSBatchRenderer::alphaGroup, unk0F8 and unk100 are removed because VR stores them 0x18 later. Use GetAlphaGroup() instead of alphaGroup.
+* **RE:** CombatNavmeshSearch no longer derives from BSNavmeshSearch and its size changes from 0x1D8 to 0x1E8. pad08 is split into named members; replace any use of the base class or of pad08.
+* **menu:** sizeof(WorldSpaceMenu) in cross VR builds changes from 0x40 to 0x58, and WSActivateRollover from 0x58 to 0x70, and the added virtuals move to slots 0B-0D. Rebuild, and rebuild any subclass.
+* **tasklet:** BSTaskletManager::DestroyTaskGroupData takes
+BSTaskletGroupData* instead of BSTaskletData*.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+* **actor:** DoGetMovementRotation returns void.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+* the upstream sync renames or retypes virtual functions
+on Actor, ActorState, IMovementState, ActionInput, BSTaskletManager and
+BSTaskletGroupData; IMessageBoxCallback::Run is now operator();
+IOManager derives from BSTaskManager; BSTask, BSTaskletGroupData,
+BSWin32TaskletManager and hkbVariableBindingSet members change;
+IMenu::depthPriority and MessageBoxData::warningType and menuDepth are
+enum types; BSSoundHandle::SetPosition takes const NiPoint3&;
+TESWaterReflections::Dtor is removed.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+
+### Features
+
+* `TESRegion::UsesWeather` ([5b249c9](https://github.com/alandtse/CommonLibSSE-NG/commit/5b249c92471100a5838b37bc4204dff491f9c25d))
+* add `TESQuest::SetStage` ([3d42bfd](https://github.com/alandtse/CommonLibSSE-NG/commit/3d42bfdd72d23495557333e7fd818949c18d7c86))
+* add `TESQuestStage::GetStageItem` ([b15e004](https://github.com/alandtse/CommonLibSSE-NG/commit/b15e0044d5cf73bd8f9a25789aa4bdd23c915213))
+* add CFilter flag ([6801c1f](https://github.com/alandtse/CommonLibSSE-NG/commit/6801c1f677b05f691d297aa8c02e3e1fbf6f995d))
+* add CombatUtilities::CheckStraightPath ([24bbd41](https://github.com/alandtse/CommonLibSSE-NG/commit/24bbd4186d8cd47d2755ea93704654aacbee32dd))
+* add hkbVariableBindingSet ([bf527c1](https://github.com/alandtse/CommonLibSSE-NG/commit/bf527c1e8dd9f67ec68abb47c89df9dc55287e70))
+* add hkbVariableValueSet ([f67df97](https://github.com/alandtse/CommonLibSSE-NG/commit/f67df97e1e45099a51fcd66a47c97b0ca45c71b6))
+* add more RE ([5db540e](https://github.com/alandtse/CommonLibSSE-NG/commit/5db540e9ce51a7b4f6176683e1e0717f46537796))
+* add SE IDs for GetStageItem, SetStage ([c0d682e](https://github.com/alandtse/CommonLibSSE-NG/commit/c0d682e20551958a4175601d5277aa33e284e453))
+* add SubtitleManager::AddSubtitle, RemoveSubtitle and Actor::UpdateVoiceTimer ([#569](https://github.com/alandtse/CommonLibSSE-NG/issues/569)) ([db65227](https://github.com/alandtse/CommonLibSSE-NG/commit/db65227a3a3dc60431e919e5d282ee0b4ed3d729))
+* **bsscript:** add LinkContext and FinishLinking ([#558](https://github.com/alandtse/CommonLibSSE-NG/issues/558)) ([3b895f2](https://github.com/alandtse/CommonLibSSE-NG/commit/3b895f260c90c07f0c19b793343a20b7d7490eda))
+* **combat:** add behavior node layouts ([#576](https://github.com/alandtse/CommonLibSSE-NG/issues/576)) ([f25a891](https://github.com/alandtse/CommonLibSSE-NG/commit/f25a89185a6c3e8ebb78b5ab1e28f4cdbcac28bc)), closes [alandtse/skyrim_vr_address_library#379](https://github.com/alandtse/skyrim_vr_address_library/issues/379)
+* **combat:** add pathing and cover layouts ([#580](https://github.com/alandtse/CommonLibSSE-NG/issues/580)) ([5719c9f](https://github.com/alandtse/CommonLibSSE-NG/commit/5719c9fcfc98a503590f95cce2471fcfa75ec6ff)), closes [#576](https://github.com/alandtse/CommonLibSSE-NG/issues/576) [alandtse/skyrim_vr_address_library#379](https://github.com/alandtse/skyrim_vr_address_library/issues/379)
+* **events:** add the Amiibo event sources ([#585](https://github.com/alandtse/CommonLibSSE-NG/issues/585)) ([6fa50b5](https://github.com/alandtse/CommonLibSSE-NG/commit/6fa50b537f50e12760feeb0527a451f8076d2131))
+* finish SynchronizedMap and related ([4e2afb2](https://github.com/alandtse/CommonLibSSE-NG/commit/4e2afb219dfddc2a7a91fbb1fbe1b2ffc24467ad))
+* **havok:** add job queue and step listeners ([#593](https://github.com/alandtse/CommonLibSSE-NG/issues/593)) ([ef7a648](https://github.com/alandtse/CommonLibSSE-NG/commit/ef7a648b1411eaf786d2b1b180037b74f6b7de02))
+* **menu:** add the AE store menus ([#587](https://github.com/alandtse/CommonLibSSE-NG/issues/587)) ([3211f0a](https://github.com/alandtse/CommonLibSSE-NG/commit/3211f0a8feb61ddf3bf7ac379657c6fa45f2112e))
+* **menu:** add the VR world space menus ([#584](https://github.com/alandtse/CommonLibSSE-NG/issues/584)) ([cd87fce](https://github.com/alandtse/CommonLibSSE-NG/commit/cd87fce66e5772579a122e7e48a7919e047899a8))
+* misc stuff ([6d152ae](https://github.com/alandtse/CommonLibSSE-NG/commit/6d152aec3c74954e563eada34e66c8dde1661b8d))
+* more misc RE ([7e59442](https://github.com/alandtse/CommonLibSSE-NG/commit/7e5944242216096d0f651c1091058b7725e80677))
+* **navmesh:** add NavMeshObstacleManager ([#564](https://github.com/alandtse/CommonLibSSE-NG/issues/564)) ([2a9d891](https://github.com/alandtse/CommonLibSSE-NG/commit/2a9d891b664da7f4db668a5521741e5d8c6dc66b)), closes [alandtse/skyrim_vr_address_library#380](https://github.com/alandtse/skyrim_vr_address_library/issues/380)
+* RE CombatBehaviorTreeCreateContextNode and related ([682223d](https://github.com/alandtse/CommonLibSSE-NG/commit/682223dcccaad048ed8e7e2c4d19805ec37a2efb))
+* **re:** add actor, AI and form functions ([#565](https://github.com/alandtse/CommonLibSSE-NG/issues/565)) ([0d4f45c](https://github.com/alandtse/CommonLibSSE-NG/commit/0d4f45c981b8c184080f615a015dcf292ba53431))
+* **sky:** add the SkySound class ([#594](https://github.com/alandtse/CommonLibSSE-NG/issues/594)) ([041f379](https://github.com/alandtse/CommonLibSSE-NG/commit/041f379fd3b2a645d3d68b5c387ef5cd713b4f56)), closes [alandtse/skyrim_vr_address_library#384](https://github.com/alandtse/skyrim_vr_address_library/issues/384)
+* update commonlib-shared ([900dbe3](https://github.com/alandtse/CommonLibSSE-NG/commit/900dbe3f7f80816a0c30041f0bac24a6cf68deea))
+
+### Bug Fixes
+
+* Actor::RefreshEquippedActorValueCharge switched IDs ([870c3cc](https://github.com/alandtse/CommonLibSSE-NG/commit/870c3cc8a807afb24553373b26c710b513de4f4d))
+* **actor:** add Unk_D1 pointer argument ([b5a3350](https://github.com/alandtse/CommonLibSSE-NG/commit/b5a33501ba2fce7166cf2977894f66bf21835f16))
+* **actor:** match PlayerCharacter overrides ([c55b8d0](https://github.com/alandtse/CommonLibSSE-NG/commit/c55b8d0ce69d9b783c1efdb8080b0b7f6811b69a))
+* **actor:** return void from movement rotation ([abd56b3](https://github.com/alandtse/CommonLibSSE-NG/commit/abd56b3994ce6a5c96be016729320da992dcbfca))
+* **actor:** type return of five Actor virtuals ([fe215e5](https://github.com/alandtse/CommonLibSSE-NG/commit/fe215e57b78b8314c8a8e1bd394db01db5c31943))
+* AIProcess::ClearFurniture args ([c7bebfd](https://github.com/alandtse/CommonLibSSE-NG/commit/c7bebfd82892a31018d54db921fbb8c6b9b2d7b5))
+* **BSBatchRenderer:** correct VR layout ([#557](https://github.com/alandtse/CommonLibSSE-NG/issues/557)) ([93b56db](https://github.com/alandtse/CommonLibSSE-NG/commit/93b56db2df7b8e347fd0db7dcff453dd2ad1a62c)), closes [#461](https://github.com/alandtse/CommonLibSSE-NG/issues/461)
+* BSCubeMapCamera and TESWaterReflections dtors ([13114dd](https://github.com/alandtse/CommonLibSSE-NG/commit/13114dd22ec48ebe9120bd824c1c12b16e3079c1))
+* **bsscript:** keep object stack and variables ([#578](https://github.com/alandtse/CommonLibSSE-NG/issues/578)) ([1ccfe79](https://github.com/alandtse/CommonLibSSE-NG/commit/1ccfe79ecc680e1bc51fac8efab5de8c00eca453)), closes [#556](https://github.com/alandtse/CommonLibSSE-NG/issues/556)
+* **bsscript:** match engine instruction counter ([#577](https://github.com/alandtse/CommonLibSSE-NG/issues/577)) ([7dbe27f](https://github.com/alandtse/CommonLibSSE-NG/commit/7dbe27fea42d318090e82c43826fdcc63eaf3585)), closes [#549](https://github.com/alandtse/CommonLibSSE-NG/issues/549)
+* correct runtime data layouts ([#595](https://github.com/alandtse/CommonLibSSE-NG/issues/595)) ([b5eda39](https://github.com/alandtse/CommonLibSSE-NG/commit/b5eda3956473ce2984e2622b940fe6f15abf376e)), closes [alandtse/skyrim_vr_address_library#379](https://github.com/alandtse/skyrim_vr_address_library/issues/379)
+* correct wrong relocation ids ([#575](https://github.com/alandtse/CommonLibSSE-NG/issues/575)) ([70c45f9](https://github.com/alandtse/CommonLibSSE-NG/commit/70c45f9d840de75fe50dcd99fffa892c87851dc8))
+* **faction:** drop return of void call ([8f48a5f](https://github.com/alandtse/CommonLibSSE-NG/commit/8f48a5f8e465b3ce32a5883555653864d5136c61))
+* **havok:** guard size of null hkStringPtr ([4a70b08](https://github.com/alandtse/CommonLibSSE-NG/commit/4a70b088d156afa45fe233ede6305f61f625f5ae))
+* **havok:** swap CalcAabbCache parameters ([#597](https://github.com/alandtse/CommonLibSSE-NG/issues/597)) ([5b8d950](https://github.com/alandtse/CommonLibSSE-NG/commit/5b8d95068a861f2d4d77858e9fb20a6694e02a6a))
+* **interface:** correct AE interface strings ([#586](https://github.com/alandtse/CommonLibSSE-NG/issues/586)) ([6061c9c](https://github.com/alandtse/CommonLibSSE-NG/commit/6061c9c49b87469fe0ee9a7ae871c134081d0e34))
+* **menu:** align cross VR WorldSpaceMenu ([#598](https://github.com/alandtse/CommonLibSSE-NG/issues/598)) ([ec8340a](https://github.com/alandtse/CommonLibSSE-NG/commit/ec8340aa0c04a1c52baf516f621db555feadac0d)), closes [#583](https://github.com/alandtse/CommonLibSSE-NG/issues/583) [#584](https://github.com/alandtse/CommonLibSSE-NG/issues/584)
+* **menu:** correct menu class layouts ([#583](https://github.com/alandtse/CommonLibSSE-NG/issues/583)) ([2febd57](https://github.com/alandtse/CommonLibSSE-NG/commit/2febd57eee5cc13ad5984ab65be3c5732bcc043b))
+* misc fixes ([9ddd551](https://github.com/alandtse/CommonLibSSE-NG/commit/9ddd5515a2f107841bcec8ce6d4419ce4953a8f5))
+* misc ID fixes ([cbaa503](https://github.com/alandtse/CommonLibSSE-NG/commit/cbaa503cd0e56b61e2e670d4072fe8d1e8705c7b))
+* PlayerCharacter and related vtables ([24e253b](https://github.com/alandtse/CommonLibSSE-NG/commit/24e253b3f57c5bc46ac8f204b87dcf9185fb8b04))
+* **prebuilt:** accept newer MSVC toolsets ([#596](https://github.com/alandtse/CommonLibSSE-NG/issues/596)) ([471f447](https://github.com/alandtse/CommonLibSSE-NG/commit/471f447cbc8f30ff20d857f44c1c8437ef2d362c)), closes [#216](https://github.com/alandtse/CommonLibSSE-NG/issues/216) [#216](https://github.com/alandtse/CommonLibSSE-NG/issues/216) [#570](https://github.com/alandtse/CommonLibSSE-NG/issues/570)
+* **re:** correct engine virtual signatures ([#574](https://github.com/alandtse/CommonLibSSE-NG/issues/574)) ([696a6b1](https://github.com/alandtse/CommonLibSSE-NG/commit/696a6b1f3fb7ccd733f9784e0b944793af1c1059))
+* **re:** correct Havok virtual signatures ([#573](https://github.com/alandtse/CommonLibSSE-NG/issues/573)) ([7eb2cbb](https://github.com/alandtse/CommonLibSSE-NG/commit/7eb2cbb0b69c559a3523216eb4454853967b4e14))
+* **re:** correct overrides and anim array type ([#572](https://github.com/alandtse/CommonLibSSE-NG/issues/572)) ([a9bae31](https://github.com/alandtse/CommonLibSSE-NG/commit/a9bae317a563760fdd7226fd5cd9888b54bff443))
+* **re:** correct runtime accessor offsets ([#591](https://github.com/alandtse/CommonLibSSE-NG/issues/591)) ([44774e4](https://github.com/alandtse/CommonLibSSE-NG/commit/44774e47324d20bde1795a2796f925979bb01290))
+* **re:** correct runtime base class offsets ([#590](https://github.com/alandtse/CommonLibSSE-NG/issues/590)) ([fd604f9](https://github.com/alandtse/CommonLibSSE-NG/commit/fd604f9fbc008fbefb24387eccc0793c00a18f5f))
+* **re:** correct wrong virtual declarations ([#589](https://github.com/alandtse/CommonLibSSE-NG/issues/589)) ([4e7dcfa](https://github.com/alandtse/CommonLibSSE-NG/commit/4e7dcfa8b5e264c5d00b2a56f80b248a078850e5))
+* **RE:** fix CombatNavmeshSearch base and layout ([#555](https://github.com/alandtse/CommonLibSSE-NG/issues/555)) ([b1cc599](https://github.com/alandtse/CommonLibSSE-NG/commit/b1cc599cd1e69b6516ea85244f75603c506692a8)), closes [#565](https://github.com/alandtse/CommonLibSSE-NG/issues/565)
+* **re:** fix SendHUDMessage and TESActionData ([dde0faf](https://github.com/alandtse/CommonLibSSE-NG/commit/dde0faf93c4d3b3d6dc35331db9fbf98f9cf0a3f))
+* **refr:** correct slot comments and door arg ([#588](https://github.com/alandtse/CommonLibSSE-NG/issues/588)) ([33526aa](https://github.com/alandtse/CommonLibSSE-NG/commit/33526aa99c32a8f53298214c0b35012fcb8915c9))
+* Renderer::RequestWindowResize and TES::GetWaterHeight 1.7.99+ IDs ([b8ee261](https://github.com/alandtse/CommonLibSSE-NG/commit/b8ee261d45ffd7055b5c5587bac0c7474b1b2e01))
+* **RE:** type HandlePolicy lock and request map ([#560](https://github.com/alandtse/CommonLibSSE-NG/issues/560)) ([f59ce7d](https://github.com/alandtse/CommonLibSSE-NG/commit/f59ce7d37b50ff182bfc6d337a9afe832b0a1c89))
+* **sync:** add VR IDs and fix build issues ([3382fa8](https://github.com/alandtse/CommonLibSSE-NG/commit/3382fa85f3192037566cde0f642e76e542c6614c))
+* **tasklet:** destroy group data, not a task ([a597492](https://github.com/alandtse/CommonLibSSE-NG/commit/a597492ceb83b0dca9c8083c16ab9d85e7514a92))
+* undef makros ([adc13b4](https://github.com/alandtse/CommonLibSSE-NG/commit/adc13b40f1514fe72dc3b8f388ba69a3ec554f73))
+* **water:** correct water collision layouts ([#582](https://github.com/alandtse/CommonLibSSE-NG/issues/582)) ([cd6fe3f](https://github.com/alandtse/CommonLibSSE-NG/commit/cd6fe3fbd5e3ed18fdfa0368413ad56480ae39b4))
+
+### Miscellaneous Chores
+
+* flag breaking upstream sync ([db2f5e4](https://github.com/alandtse/CommonLibSSE-NG/commit/db2f5e4b9dabcbb858eb1e368307c4788f5841a6))
+* sync powerof3/CommonLibSSE dev ([#566](https://github.com/alandtse/CommonLibSSE-NG/issues/566)) ([3850cf2](https://github.com/alandtse/CommonLibSSE-NG/commit/3850cf24979a4d11b84528ea6894aff5e419cf62))
+
+### Code Refactoring
+
+* adopt REX from commonlib-shared ([#563](https://github.com/alandtse/CommonLibSSE-NG/issues/563)) ([42593f2](https://github.com/alandtse/CommonLibSSE-NG/commit/42593f2e0dfedc5497f46ffcf7e93dea3650a55d))
+* replace BGSTerrainBlock with chunk ([#571](https://github.com/alandtse/CommonLibSSE-NG/issues/571)) ([364efd9](https://github.com/alandtse/CommonLibSSE-NG/commit/364efd9023cdbd5a51246fafdd0de4a5c8a04a2a)), closes [#565](https://github.com/alandtse/CommonLibSSE-NG/issues/565) [#563](https://github.com/alandtse/CommonLibSSE-NG/issues/563)
+
+## [16.13.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.12.0...v16.13.0) (2026-11-27)
+
+### Features
+
+* **bsscript:** concrete Object ([#556](https://github.com/alandtse/CommonLibSSE-NG/issues/556)) ([278416a](https://github.com/alandtse/CommonLibSSE-NG/commit/278416a087ae709f74b15d9c0046b31a73c0cb99))
+* **unlinkedtypes:** concrete InstructionStream ([#549](https://github.com/alandtse/CommonLibSSE-NG/issues/549)) ([b33bd4b](https://github.com/alandtse/CommonLibSSE-NG/commit/b33bd4b5687360f9c8ed6f6c09951b6f4b050ff1))
+
+## [16.12.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.11.2...v16.12.0) (2026-11-24)
+
+### Features
+
+* **stack:** concrete Stack ([#550](https://github.com/alandtse/CommonLibSSE-NG/issues/550)) ([d825e83](https://github.com/alandtse/CommonLibSSE-NG/commit/d825e83205c4b48493ee10f72468a408bfc0a938))
+
+## [16.11.2](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.11.1...v16.11.2) (2026-11-24)
+
+### Bug Fixes
+
+* **array:** scrap array failing to move allocator ([#561](https://github.com/alandtse/CommonLibSSE-NG/issues/561)) ([d7e8a7b](https://github.com/alandtse/CommonLibSSE-NG/commit/d7e8a7be3ce52e839e09c6a592895126684bd37d))
+* **string:** hash BSFixedString pointer directly ([#559](https://github.com/alandtse/CommonLibSSE-NG/issues/559)) ([5e23be1](https://github.com/alandtse/CommonLibSSE-NG/commit/5e23be11560a05a6f83e8d5c9d01e5bdb4838e5e))
+
 ## [16.11.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v16.11.0...v16.11.1) (2026-11-22)
 
 ### Bug Fixes

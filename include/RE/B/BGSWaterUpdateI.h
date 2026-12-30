@@ -4,7 +4,6 @@
 
 namespace RE
 {
-	class bhkRigidBody;
 	class hkpCollidable;
 	class TESWaterForm;
 
@@ -73,15 +72,14 @@ namespace RE
 			}
 
 			// members
-			void*                             vftable;        // 00
-			REX::EnumSet<Flag, std::uint32_t> flags;          // 08
-			std::uint32_t                     pad0C;          // 0C
-			BSTArray<void*>                   trackedBodies;  // 10
-			BGSWaterUpdateI*                  next;           // 28
-			TESWaterForm*                     waterType;      // 30
-			void*                             context;        // 38
-			bhkRigidBody*                     body;           // 40
+			void*                              vftable;        // 00
+			REX::TEnumSet<Flag, std::uint32_t> flags;          // 08
+			std::uint32_t                      pad0C;          // 0C
+			BSTArray<void*>                    trackedBodies;  // 10
+			BGSWaterUpdateI*                   next;           // 28
+			TESWaterForm*                      waterType;      // 30
+			void*                              context;        // 38
 		};
-		static_assert(sizeof(BGSWaterUpdateI) == 0x48);
+		static_assert(sizeof(BGSWaterUpdateI) == 0x40);
 	}
 }

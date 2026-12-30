@@ -15,6 +15,8 @@
 
 namespace RE
 {
+	class CellMopp;
+	class DialogueItem;
 	class InventoryChanges;
 	class TESBoundObject;
 
@@ -40,8 +42,6 @@ namespace RE
 
 		[[nodiscard]] const PresenceBitfield*& GetPresence() const noexcept;
 
-		// Cross-runtime builds take the virtual-dtor branch below: members sit 8 bytes higher
-		// than on SE/VR, with the same total size.
 #if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR)
 		~BaseExtraList();  // 00
 
@@ -58,15 +58,17 @@ namespace RE
 		TES_HEAP_REDEFINE_NEW();
 
 		// members
-		BSExtraData*      data = nullptr;      // 08
-		PresenceBitfield* presence = nullptr;  // 10
+		BSExtraData*                                                                                                             data = nullptr;      // 08
+		PresenceBitfield*                                                                                                        presence = nullptr;  // 10
+#else
+		TES_HEAP_REDEFINE_NEW();
+
+	private:
+		// members
+		REL::RuntimeStorage<0x10, 0x18, 0x10> _storage;  // 00
 #endif
 	};
-#if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR)
-	static_assert(sizeof(BaseExtraList) == 0x10);
-#elif defined(EXCLUSIVE_SKYRIM_AE)
-	static_assert(sizeof(BaseExtraList) == 0x18);
-#endif
+	STATIC_ASSERT_SIZE(BaseExtraList, 0x10, 0x18, 0x10);
 
 	class ExtraDataList
 	{
@@ -217,12 +219,50 @@ namespace RE
 		void                  SetEnchantment(EnchantmentItem* a_enchantment, std::uint16_t a_chargeAmount, bool a_removeOnUnequip);
 		void                  SetEncounterZone(BGSEncounterZone* a_zone);
 		void                  SetExtraFlags(ExtraFlags::Flag a_flags, bool a_enable);
+		void                  SetHeadingTargetRefHandle(ObjectRefHandle& a_handle);
 		void                  SetInventoryChanges(InventoryChanges* a_changes);
 		void                  SetLevCreaModifier(LEV_CREA_MODIFIER a_modifier);
 		void                  SetLinkedRef(TESObjectREFR* a_targetRef, BGSKeyword* a_keyword);
 		void                  SetOverrideName(const char* a_name);
 		void                  SetOwner(TESForm* a_owner);
+		void                  SetGlobal(TESGlobal* a_global);
+		void                  SetRank(std::int32_t a_rank);
 		void                  SetStartingPosition(TESObjectREFR* a_refr, const NiPoint3& a_position, const NiPoint3& a_rotation, BGSLocation* a_location);
+
+		void RemoveSayToTopicInfo()
+		{
+			using func_t = void(ExtraDataList*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11808, 11948) };
+			func(this);
+		}
+
+		DialogueItem* GetSayToTopicInfoItem()
+		{
+			using func_t = DialogueItem*(ExtraDataList*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11766, 11912) };
+			return func(this);
+		}
+
+		void SetPackageStartLocation(TESWorldSpace* a_worldSpace, TESObjectCELL* a_cell, NiPoint3* a_position, float a_rotationZ)
+		{
+			using func_t = void(ExtraDataList*, TESWorldSpace*, TESObjectCELL*, NiPoint3*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11484, 11630) };
+			func(this, a_worldSpace, a_cell, a_position, a_rotationZ);
+		}
+
+		CellMopp* GetCellMopp()
+		{
+			using func_t = CellMopp*(ExtraDataList*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11816, 11956) };
+			return func(this);
+		}
+
+		void RemoveFollower()
+		{
+			using func_t = void(ExtraDataList*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(11506, 11652) };
+			func(this);
+		}
 
 	private:
 		[[nodiscard]] BSExtraData*     GetByTypeImpl(ExtraDataType a_type) const;
@@ -232,8 +272,10 @@ namespace RE
 
 		// members
 		BaseExtraList _extraData;  // 00
-#ifndef SKYRIM_CROSS_VR
+#if defined(EXCLUSIVE_SKYRIM_SE) || defined(EXCLUSIVE_SKYRIM_VR) || defined(EXCLUSIVE_SKYRIM_AE)
 		mutable BSReadWriteLock _lock;  // 10 / 18 (AE 1.6.629+)
+#else
+		REL::RuntimeStorage<sizeof(BSReadWriteLock), sizeof(BSReadWriteLock), sizeof(BSReadWriteLock), alignof(BSReadWriteLock)> _lock;               // 10 / 18 (AE 1.6.629+)
 #endif
 	};
 	// AE-exclusive (1.6.629+) has virtual BaseExtraList → 0x18 + lock = 0x20

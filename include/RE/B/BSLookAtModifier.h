@@ -15,6 +15,9 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_BSLookAtModifier;
 		inline static constexpr auto VTABLE = VTABLE_BSLookAtModifier;
 
+		// override (hkbModifier)
+		void Modify(const hkbContext& a_context, hkbGeneratorOutput& a_output) override;  // 17
+
 		// members
 		bool                              lookAtTarget;                // 50
 		std::uint8_t                      pad51[7];                    // 51

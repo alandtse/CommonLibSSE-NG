@@ -168,7 +168,20 @@ namespace RE
 		void               Accept(CallbackProcessor* a_processor) override;                       // 01
 		UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                         // 04
 		void               AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override;  // 05
+		void               PreDisplay() override;                                                 // 07
 		void               RefreshPlatform() override;                                            // 08
+
+#ifdef EXCLUSIVE_SKYRIM_VR
+		// override (WorldSpaceMenu)
+		void    PostCreate() override;         // 02
+		void    SetupMenuNode() override;      // 0B
+		NiNode* GetMenuParentNode() override;  // 0C
+		void    SetTransform() override;       // 0D
+
+		// add
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+#endif
 
 		// override (BSTEventSink<MenuOpenCloseEvent>)
 #ifndef SKYRIM_CROSS_VR
@@ -285,6 +298,56 @@ namespace RE
 				return &REL::RelocateMember<VR_RUNTIME_DATA2>(this, 0, 0x30530);
 			}
 		}
+
+		static void EnterMapTerrain()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52262, 53154) };
+			func();
+		}
+
+		static void ExitMapTerrain(bool a_flushUpdates)
+		{
+			using func_t = void(bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52263, 53155) };
+			func(a_flushUpdates);
+		}
+
+		static void ShutdownMapView(bool a_arg1)
+		{
+			using func_t = void(bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52253, 53143) };
+			func(a_arg1);
+		}
+
+		static void InitMapView()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52254, 53144) };
+			func();
+		}
+
+		static void CloseMapView(bool a_arg1)
+		{
+			using func_t = void(bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52255, 53145) };
+			func(a_arg1);
+		}
+
+		static void EnterMapView()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52256, 53146) };
+			func();
+		}
+
+		static void ExitMapView()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(52257, 53147) };
+			func();
+		}
+
 		// members
 #if defined(EXCLUSIVE_SKYRIM_FLAT)
 		RUNTIME_DATA_CONTENT;   // 40, 60

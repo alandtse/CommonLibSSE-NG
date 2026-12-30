@@ -55,13 +55,34 @@ namespace RE
 		// override (BSTEventSink<BSAnimationGraphEvent>)
 		BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override;  // 01
 
+		bool AttachLoadedArt()
+		{
+			using func_t = bool(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33870, 34666) };
+			return func(this);
+		}
+
+		void DetachLoadedArt()
+		{
+			using func_t = void(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33871, 34667) };
+			func(this);
+		}
+
+		void ReattachArtOnPerspectiveChange()
+		{
+			using func_t = void(ModelReferenceEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33872, 34668) };
+			func(this);
+		}
+
 		// members
 		RefAttachTechniqueInput                hitEffectArtData;   // 68
 		BGSLoadGameSubBuffer                   loadGameSubBuffer;  // B0
 		BGSArtObject*                          artObject;          // B8
 		BSTSmartPointer<BGSArtObjectCloneTask> cloneTask;          // C0
 		NiPointer<NiAVObject>                  artObject3D;        // C8
-		REX::EnumSet<Flags, std::uint32_t>     flags;              // D0
+		REX::TEnumSet<Flags, std::uint32_t>    flags;              // D0
 		std::uint32_t                          padD4;              // D4
 	};
 	static_assert(sizeof(ModelReferenceEffect) == 0xD8);

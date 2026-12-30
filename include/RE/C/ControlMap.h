@@ -13,11 +13,11 @@
 
 namespace RE
 {
-	class UserEventEnabled;
+	class UserEventEnabledEvent;
 
 	class ControlMap :
-		public BSTSingletonSDM<ControlMap>,      // 00
-		public BSTEventSource<UserEventEnabled>  // 08
+		public BSTSingletonSDM<ControlMap>,           // 00
+		public BSTEventSource<UserEventEnabledEvent>  // 08
 	{
 	public:
 		using InputContextID = UserEvents::INPUT_CONTEXT_ID;
@@ -32,35 +32,31 @@ namespace RE
 		{
 		public:
 			// members
-			BSFixedString                       eventID;             // 00
-			std::uint16_t                       inputKey;            // 08
-			std::uint16_t                       modifier;            // 08
-			std::int8_t                         indexInContext;      // 0C
-			bool                                remappable;          // 0D
-			bool                                linked;              // 0E
-			REX::EnumSet<UEFlag, std::uint32_t> userEventGroupFlag;  // 10
-			std::uint32_t                       pad14;               // 14
+			BSFixedString                        eventID;             // 00
+			std::uint16_t                        inputKey;            // 08
+			std::uint16_t                        modifier;            // 08
+			std::int8_t                          indexInContext;      // 0C
+			bool                                 remappable;          // 0D
+			bool                                 linked;              // 0E
+			REX::TEnumSet<UEFlag, std::uint32_t> userEventGroupFlag;  // 10
+			std::uint32_t                        pad14;               // 14
 		};
 		static_assert(sizeof(UserEventMapping) == 0x18);
 
 		struct InputContext
 		{
 		public:
-			[[nodiscard]] static SKYRIM_REL_VR std::size_t GetNumDeviceMappings() noexcept
+			[[nodiscard]] static SKYRIM_REL std::size_t GetNumDeviceMappings() noexcept
 			{
-#ifndef SKYRIM_CROSS_VR
-				return INPUT_DEVICES::kTotal;
-#else
-				if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
-					return INPUT_DEVICES::kTotal;
-				} else {
-					return INPUT_DEVICES::kFlatTotal;
-				}
-#endif
+				return INPUT_DEVICES::Total();
 			}
 
+			[[nodiscard]] std::span<BSTArray<UserEventMapping>> GetDeviceMappings() noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
+			[[nodiscard]] std::span<const BSTArray<UserEventMapping>> GetDeviceMappings() const noexcept { return { std::addressof(deviceMappings[0]), GetNumDeviceMappings() }; }
+
 			// members
-			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00
+			BSTArray<UserEventMapping> deviceMappings[INPUT_DEVICES::kTotal];  // 00 - AE 1.7.99+ has 6 (size 0x90); use GetDeviceMappings()
 		};
 #ifdef ENABLE_SKYRIM_VR
 		static_assert(sizeof(InputContext) == 0xF0);
@@ -114,16 +110,16 @@ namespace RE
 
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                                                    \
-	BSTArray<LinkedMapping>                      linkedMappings;               /* 0E8, VR 108*/ \
-	BSTArray<InputContextID>                     contextPriorityStack;         /* 100, VR 120*/ \
-	REX::EnumSet<UEFlag, std::uint32_t>          enabledControls;              /* 118, VR 138*/ \
-	REX::EnumSet<UEFlag, std::uint32_t>          storedControls;               /* 11C, VR 13C*/ \
-	std::int8_t                                  textEntryCount;               /* 120, VR 140*/ \
-	bool                                         ignoreKeyboardMouse;          /* 121, VR 141*/ \
-	bool                                         ignoreActivateDisabledEvents; /* 122, VR 142*/ \
-	std::uint8_t                                 pad123;                       /* 123, VR 143*/ \
-	REX::EnumSet<PC_GAMEPAD_TYPE, std::uint32_t> gamePadMapType;               /* 124, VR 144*/
+#define RUNTIME_DATA_CONTENT                                                                     \
+	BSTArray<LinkedMapping>                       linkedMappings;               /* 0E8, VR 108*/ \
+	BSTArray<InputContextID>                      contextPriorityStack;         /* 100, VR 120*/ \
+	REX::TEnumSet<UEFlag, std::uint32_t>          enabledControls;              /* 118, VR 138*/ \
+	REX::TEnumSet<UEFlag, std::uint32_t>          storedControls;               /* 11C, VR 13C*/ \
+	std::int8_t                                   textEntryCount;               /* 120, VR 140*/ \
+	bool                                          ignoreKeyboardMouse;          /* 121, VR 141*/ \
+	bool                                          ignoreActivateDisabledEvents; /* 122, VR 142*/ \
+	std::uint8_t                                  pad123;                       /* 123, VR 143*/ \
+	REX::TEnumSet<PC_GAMEPAD_TYPE, std::uint32_t> gamePadMapType;               /* 124, VR 144*/
 			RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x40);
@@ -146,6 +142,6 @@ namespace RE
 
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(RUNTIME_DATA, GetRuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0xE8, 0x108, 0xF0);
 	};
-	STATIC_ASSERT_SIZE(ControlMap, 0x128, 0x130, 0x128, 0xE8);
+	STATIC_ASSERT_SIZE(ControlMap, 0x128, 0x130, 0x148, 0xE8);
 }
 #undef RUNTIME_DATA_CONTENT

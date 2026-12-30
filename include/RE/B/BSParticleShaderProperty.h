@@ -27,6 +27,20 @@ namespace RE
 		std::int32_t     QShader() override;                                                                                          // 35 - { return 5; }
 		NiSourceTexture* GetBaseTexture() override;                                                                                   // 37 - { return particleShaderTexture; }
 
+		void AddEmitter(BSParticleShaderEmitter* a_emitter)
+		{
+			using func_t = decltype(&BSParticleShaderProperty::AddEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(100330, 107047) };
+			return func(this, a_emitter);
+		}
+
+		void RemoveEmitter(BSParticleShaderEmitter* a_emitter)
+		{
+			using func_t = decltype(&BSParticleShaderProperty::RemoveEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(100331, 107048) };
+			return func(this, a_emitter);
+		}
+
 		// members
 		bool                                         useWorldSpace;                    // 088
 		bool                                         particleGreyscaleAlpha;           // 08A
@@ -48,7 +62,7 @@ namespace RE
 		float                                        intialRotationVariance;           // 0C4
 		float                                        rotationSpeed;                    // 0C8
 		float                                        rotationSpeedVariance;            // 0CC
-		bool                                         unk0D0;                           // 0D0
+		bool                                         hasAnimatedTexture;               // 0D0
 		std::uint8_t                                 pad0D1;                           // 0D1
 		std::uint16_t                                pad0D2;                           // 0D2
 		float                                        animatedStartFrame;               // 0D4

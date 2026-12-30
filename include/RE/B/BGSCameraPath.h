@@ -21,7 +21,7 @@ namespace RE
 			kAllowNoShots = 1 << 7
 		};
 
-		REX::EnumSet<PathFlags, std::uint8_t> flags;  // 0
+		REX::TEnumSet<PathFlags, std::uint8_t> flags;  // 0
 	};
 	static_assert(sizeof(PATH_DATA) == 0x1);
 
@@ -60,6 +60,20 @@ namespace RE
 		bool     Load(TESFile* a_mod) override;                                                                      // 06
 		TESForm* CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap) override;  // 09
 		void     InitItemImpl() override;                                                                            // 13
+
+		bool ResolveParentPath()
+		{
+			using func_t = bool(BGSCameraPath*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(20212, 20640) };
+			return func(this);
+		}
+
+		NiFormArray* GetOrCreateChildPaths()
+		{
+			using func_t = NiFormArray*(BGSCameraPath*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(20215, 20643) };
+			return func(this);
+		}
 
 		// members
 		TESCondition                 conditions;  // 20

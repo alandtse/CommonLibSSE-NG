@@ -37,7 +37,8 @@ namespace RE
 	auto hkStringPtr::size() const
 		-> size_type
 	{
-		return static_cast<size_type>(std::strlen(data()));
+		const auto str = data();
+		return str ? static_cast<size_type>(std::strlen(str)) : 0;
 	}
 
 	auto hkStringPtr::length() const

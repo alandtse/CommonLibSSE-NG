@@ -5,7 +5,6 @@
 #include "RE/N/NiColor.h"
 #include "RE/N/NiSmartPointer.h"
 #include "REL/RuntimeDataAccessors.h"
-#include "REX/REX/EnumSet.h"
 
 namespace RE
 {
@@ -99,7 +98,7 @@ namespace RE
 
 		// override (NiAccumulator)
 		void                            StartAccumulating(NiCamera* a_camera) override;                        // 25
-		void                            FinishAccumulating() override;                                         // 26
+		void                            FinishAccumulating(std::uint32_t a_flags) override;                    // 26
 		BSBatchRenderer::GeometryGroup* StartGroupingAlphas(NiBound* a_bound) override;                        // 28
 		void                            StopGroupingAlphas(BSBatchRenderer::GeometryGroup* a_group) override;  // 29
 
@@ -217,7 +216,8 @@ namespace RE
 	std::uint32_t                  flagOverrideMask;         /* 18C */ \
 	std::uint32_t                  shadowMapIndex;           /* 190 */ \
 	NiPoint3                       eyePosition;              /* 194 */ \
-	std::uint8_t                   unk1A0[0x10];             /* 1A0 */
+	NiPoint3                       unk1A0;                   /* 1A0 */ \
+	std::uint8_t                   unk1AC[0x4];              /* 1AC */
 
 			VR_RUNTIME_DATA_CONTENT
 		};

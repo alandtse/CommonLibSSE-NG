@@ -11,7 +11,9 @@
 namespace RE
 {
 	class BSPathingLOSGridMap;
+	class Character;
 	class CombatSearchLocation;
+	class DetectionState;
 
 	class CombatTarget
 	{
@@ -24,24 +26,24 @@ namespace RE
 		};
 
 		// members
-		ActorHandle                        targetHandle;        // 00
-		std::int32_t                       detectLevel;         // 04
-		float                              stealthPoints;       // 08
-		float                              unk0C;               // 0C
-		BGSWorldLocation                   lastKnownLoc;        // 10
-		BGSWorldLocation                   unk28;               // 28
-		BGSWorldLocation                   unk40;               // 40
-		BGSWorldLocation                   searchLoc;           // 58
-		BGSWorldLocation                   unk70;               // 70
-		AITimeStamp                        unk88;               // 88 - unk40
-		AITimeStamp                        unk8C;               // 8C - unk28
-		AITimeStamp                        lastKnownTimeStamp;  // 90 - lastKnownLoc
-		AITimeStamp                        unk94;               // 94 - ??
-		AITimeStamp                        unk98;               // 98 - unk58
-		AITimeStamp                        unk9C;               // 9C - unk70
-		ActorHandle                        attackedMember;      // A0
-		std::uint16_t                      attackerCount;       // A4
-		REX::EnumSet<Flags, std::uint16_t> flags;               // A6
+		ActorHandle                         targetHandle;        // 00
+		std::int32_t                        detectLevel;         // 04
+		float                               stealthPoints;       // 08
+		float                               unk0C;               // 0C
+		BGSWorldLocation                    lastKnownLoc;        // 10
+		BGSWorldLocation                    unk28;               // 28
+		BGSWorldLocation                    unk40;               // 40
+		BGSWorldLocation                    searchLoc;           // 58
+		BGSWorldLocation                    unk70;               // 70
+		AITimeStamp                         unk88;               // 88 - unk40
+		AITimeStamp                         unk8C;               // 8C - unk28
+		AITimeStamp                         lastKnownTimeStamp;  // 90 - lastKnownLoc
+		AITimeStamp                         unk94;               // 94 - ??
+		AITimeStamp                         unk98;               // 98 - unk58
+		AITimeStamp                         unk9C;               // 9C - unk70
+		ActorHandle                         attackedMember;      // A0
+		std::uint16_t                       attackerCount;       // A4
+		REX::TEnumSet<Flags, std::uint16_t> flags;               // A6
 	};
 	static_assert(sizeof(CombatTarget) == 0xA8);
 
@@ -71,6 +73,25 @@ namespace RE
 	{
 	public:
 		bool IsSearching() const;
+
+		std::int32_t UpdateTargetFromDetection(Actor* a_member, Actor* a_target, DetectionState* a_state)
+		{
+			using func_t = std::int32_t(CombatGroup*, Actor*, Actor*, DetectionState*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43501, 44725) };
+			return func(this, a_member, a_target, a_state);
+		}
+		void RefreshMemberKnowledge(Character* a_member)
+		{
+			using func_t = void(CombatGroup*, Character*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43562, 44788) };
+			func(this, a_member);
+		}
+		void RefreshMembersKnowledgeOfTarget(TESObjectREFR* a_target)
+		{
+			using func_t = void(CombatGroup*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(43563, 44789) };
+			func(this, a_target);
+		}
 
 		// members
 		std::uint32_t                  groupID;                      // 000

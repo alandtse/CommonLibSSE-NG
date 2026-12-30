@@ -53,6 +53,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;  // 128, 150
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSFlattenedBoneTree, 0x168, 0x168, 0x190);
+	STATIC_ASSERT_SIZE(BSFlattenedBoneTree, 0x168, 0x168, 0x190, 0x110);
 }
 #undef RUNTIME_DATA_CONTENT

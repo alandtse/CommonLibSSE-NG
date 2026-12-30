@@ -4,12 +4,19 @@
 
 namespace RE
 {
+	class hkbContext;
+	struct hkbGeneratorOutput;
+
 	// Ported from https://github.com/adamhynek/activeragdoll (GPL-3.0)
 	class hkbModifier : public hkbNode
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_hkbModifier;
 		inline static constexpr auto VTABLE = VTABLE_hkbModifier;
+
+		// add
+		virtual void Modify(const hkbContext& a_context, hkbGeneratorOutput& a_output);  // 17
+		virtual void Unk_18(const hkbContext& a_context, void* a_arg);                   // 18
 
 		// members
 		bool          enable;  // 48

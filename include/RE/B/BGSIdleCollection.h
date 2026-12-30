@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class TESForm;
 	class TESIdleForm;
 
 	class BGSIdleCollection : public BaseFormComponent
@@ -34,14 +35,21 @@ namespace RE
 		std::optional<std::uint32_t> GetIndex(TESIdleForm* a_idle) const;
 		bool                         RemoveIdle(TESIdleForm* a_idle);
 
+		void InitComponent(TESForm* a_owner)
+		{
+			using func_t = void(BGSIdleCollection*, TESForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14132, 14232) };
+			func(this, a_owner);
+		}
+
 		// members
-		REX::EnumSet<IdleFlags, std::int8_t> idleFlags;          // 08 - IDLF
-		std::int8_t                          idleCount;          // 09 - IDLC
-		std::uint16_t                        pad0A;              // 0A
-		std::uint32_t                        pad0C;              // 0C
-		TESIdleForm**                        idles;              // 10 - IDLA
-		float                                timerCheckForIdle;  // 18 - IDLT
-		std::uint32_t                        pad1C;              // 1C
+		REX::TEnumSet<IdleFlags, std::int8_t> idleFlags;          // 08 - IDLF
+		std::int8_t                           idleCount;          // 09 - IDLC
+		std::uint16_t                         pad0A;              // 0A
+		std::uint32_t                         pad0C;              // 0C
+		TESIdleForm**                         idles;              // 10 - IDLA
+		float                                 timerCheckForIdle;  // 18 - IDLT
+		std::uint32_t                         pad1C;              // 1C
 
 	private:
 		BGSIdleCollection* Ctor()

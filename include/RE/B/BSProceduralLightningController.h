@@ -55,6 +55,7 @@ namespace RE
 
 		// geometry/cachedBounds are unshifted in VR; VR inserts extra fields
 		// right after cachedBounds, so interpolators onward shifts.
+#pragma pack(push, 4)
 		struct RUNTIME_DATA
 		{
 #define RUNTIME_DATA_CONTENT                                                                                                   \
@@ -74,7 +75,7 @@ namespace RE
 	std::uint8_t                  pad18A[6];               /* 18A */
             RUNTIME_DATA_CONTENT
 		};
-		static_assert(sizeof(RUNTIME_DATA) == 0xB0);
+		static_assert(sizeof(RUNTIME_DATA) == 0xAC);
 
 		// Compared via BSProceduralGeometry::Lightning::operator== in IsEqual and
 		// serialized as a pair in SaveBinary/LoadBinary; 4th field unconfirmed.
@@ -111,7 +112,8 @@ namespace RE
 	std::uint8_t                  pad1A2[6];               /* 1A2 */
             VR_RUNTIME_DATA_CONTENT
 		};
-		static_assert(sizeof(VR_RUNTIME_DATA) == 0xC8);
+		static_assert(sizeof(VR_RUNTIME_DATA) == 0xC4);
+#pragma pack(pop)
 
 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0xE4, 0x0);
 		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0xE4);

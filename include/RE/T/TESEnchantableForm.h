@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class TESForm;
 	class EnchantmentItem;
 
 	class TESEnchantableForm : public BaseFormComponent
@@ -23,11 +24,18 @@ namespace RE
 		// add
 		[[nodiscard]] virtual MagicSystem::CastingType GetCastingType() const;  // 04 - { return castingType; }
 
+		void InitComponent(TESForm* a_owner)
+		{
+			using func_t = void(TESEnchantableForm*, TESForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14409, 14561) };
+			func(this, a_owner);
+		}
+
 		// members
-		EnchantmentItem*                                      formEnchanting;       // 08 - EITM
-		REX::EnumSet<MagicSystem::CastingType, std::uint16_t> castingType;          // 10
-		std::uint16_t                                         amountofEnchantment;  // 12 - EAMT
-		std::uint32_t                                         pad14;                // 14
+		EnchantmentItem*                                       formEnchanting;       // 08 - EITM
+		REX::TEnumSet<MagicSystem::CastingType, std::uint16_t> castingType;          // 10
+		std::uint16_t                                          amountofEnchantment;  // 12 - EAMT
+		std::uint32_t                                          pad14;                // 14
 	};
 	static_assert(sizeof(TESEnchantableForm) == 0x18);
 }

@@ -16,11 +16,6 @@ namespace RE
 		struct PARTICLES_RUNTIME_DATA
 		{
 #define RUNTIME_DATA_CONTENT                                               \
-	bool          hasRotations;           /* 10, VR 28 */                  \
-	std::uint8_t  unk11;                  /* 11, VR 29 */                  \
-	std::uint16_t maxNumVertices;         /* 12, VR 2A */                  \
-	NiBound       bound;                  /* 14, VR 2C */                  \
-	std::uint32_t pad24;                  /* 24, VR 3C */                  \
 	NiQuaternion* rotations;              /* 28, VR 40 */                  \
 	NiPoint3*     positions;              /* 30, VR 48 */                  \
 	NiColorA*     color;                  /* 38, VR 50 */                  \
@@ -43,7 +38,7 @@ namespace RE
 	std::uint32_t pad8C;                  /* 8C, VR A4 */
 			RUNTIME_DATA_CONTENT
 		};
-		static_assert(sizeof(PARTICLES_RUNTIME_DATA) == 0x80);
+		static_assert(sizeof(PARTICLES_RUNTIME_DATA) == 0x68);
 
 		~NiParticlesData() override;  // 00
 
@@ -58,19 +53,27 @@ namespace RE
 		// add
 		virtual void          SetActiveVertexCount(std::uint16_t a_vertexCount);  // 25
 		virtual std::uint16_t GetActiveVertexCount();                             // 26
-		virtual void          RemoveParticle(std::uint16_t a_particleCount);      // 28
-		virtual void          CalculateNormals();                                 // 29 - { return; }
+		virtual void          RemoveParticle(std::uint16_t a_particleCount);      // 27
+		virtual void          CalculateNormals();                                 // 28 - { return; }
 
-		RUNTIME_DATA_ACCESSOR_EX(PARTICLES_RUNTIME_DATA, GetParticlesRuntimeData, 0x10, 0x28);
+		RUNTIME_DATA_ACCESSOR_EX(PARTICLES_RUNTIME_DATA, GetParticlesRuntimeData, 0x28, 0x40);
 
+		// members
+		bool          hasRotations;    // 10
+		std::uint8_t  unk11;           // 11
+		std::uint16_t maxNumVertices;  // 12
+		NiBound       bound;           // 14
 #ifndef SKYRIM_CROSS_VR
 #	ifdef EXCLUSIVE_SKYRIM_VR
-		// VR inserts its runtime data at 0x28, which is what the accessor above assumes.
-		std::uint8_t unkVr10[0x18];  // 10
+		NiPoint3      unkVr24;  // 24 - VR inserts a box after bound (compare BSGeometry::VR_MODEL_BOUND_BOX)
+		NiPoint3      unkVr30;  // 30
+		std::uint32_t padVr3C;  // 3C
+#	else
+		std::uint32_t pad24;  // 24
 #	endif
-		RUNTIME_DATA_CONTENT;
+		RUNTIME_DATA_CONTENT;  // 28, 40
 #endif
 	};
-	STATIC_ASSERT_SIZE(NiParticlesData, 0x90, 0x90, 0xA8, 0x10);
+	STATIC_ASSERT_SIZE(NiParticlesData, 0x90, 0x90, 0xA8, 0x28);
 }
 #undef RUNTIME_DATA_CONTENT

@@ -42,30 +42,33 @@ namespace RE
 			kWorldOrigin = 1 << 12
 		};
 
-		virtual ~TESWaterReflections() override { Dtor(); };  // 00
+		static TESWaterReflections* Create(const NiPlane& a_plane, BSWaterShaderMaterial* a_mat, std::uint16_t a_flags, const char* a_texture);
+
+		~TESWaterReflections() override = default;  // 00
 
 		// Returns whether this instance was actively processed this frame (== activeThisFrame),
 		// gated by a per-frame budget of cubeMapSides.size() (6).
 		bool UpdateActor();
 
 		// members
-		REX::EnumSet<Flags, std::uint16_t> flags;                  // 10
-		std::uint16_t                      pad12;                  // 12
-		NiPlane                            reflectPlane;           // 14
-		std::uint32_t                      pad24;                  // 24
-		NiPointer<BSCubeMapCamera>         cubeMapCamera;          // 28
-		NiPointer<BSShaderAccumulator>     sorter;                 // 30
-		BSCullingProcess*                  cullingProcess;         // 38
-		BSWaterShaderMaterial*             waterMaterial;          // 40
-		float                              reflectionUpdateTimer;  // 48
-		std::uint32_t                      currentCubeMapFace;     // 4C
-		CubeMapSide                        cubeMapSides[6];        // 50
-		bool                               activeThisFrame;        // 80
-		std::uint8_t                       pad81;                  // 81
-		std::uint16_t                      pad82;                  // 82
-		std::uint32_t                      pad84;                  // 84
+		REX::TEnumSet<Flags, std::uint16_t> flags;                  // 10
+		std::uint16_t                       pad12;                  // 12
+		NiPlane                             reflectPlane;           // 14
+		std::uint32_t                       pad24;                  // 24
+		NiPointer<BSCubeMapCamera>          cubeMapCamera;          // 28
+		NiPointer<BSShaderAccumulator>      sorter;                 // 30
+		BSCullingProcess*                   cullingProcess;         // 38
+		BSWaterShaderMaterial*              waterMaterial;          // 40 - non-owning, no ref held
+		float                               reflectionUpdateTimer;  // 48
+		std::uint32_t                       currentCubeMapFace;     // 4C
+		CubeMapSide                         cubeMapSides[6];        // 50
+		bool                                activeThisFrame;        // 80
+		std::uint8_t                        pad81;                  // 81
+		std::uint16_t                       pad82;                  // 82
+		std::uint32_t                       pad84;                  // 84
+
 	private:
-		void Dtor();
+		TESWaterReflections* Ctor(const NiPlane& a_plane, BSWaterShaderMaterial* a_mat, std::uint16_t a_flags, const char* a_texture);
 	};
 	static_assert(sizeof(TESWaterReflections) == 0x88);
 }

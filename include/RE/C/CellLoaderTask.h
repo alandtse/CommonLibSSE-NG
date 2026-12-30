@@ -51,5 +51,5 @@ namespace RE
 #endif
 	};
 #undef RUNTIME_DATA_CONTENT
-	STATIC_ASSERT_SIZE(CellLoaderTask, 0x40, 0x48);
+	STATIC_ASSERT_SIZE(CellLoaderTask, 0x40, 0x40, 0x48, 0x18, 0x40);
 }

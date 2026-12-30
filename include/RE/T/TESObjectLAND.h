@@ -26,7 +26,7 @@ namespace RE
 		};
 
 		// members
-		REX::EnumSet<Flag, std::uint32_t> flags;  // 0
+		REX::TEnumSet<Flag, std::uint32_t> flags;  // 0
 	};
 	static_assert(sizeof(OBJ_LAND) == 0x4);
 
@@ -98,6 +98,139 @@ namespace RE
 			using func_t = decltype(&TESObjectLAND::LoadVertices);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(18331, 18747) };
 			return func(this, a_load3D, a_createHavokData);
+		}
+
+		TESLandTexture* GetLandTexture(const NiPoint3* a_position)
+		{
+			using func_t = TESLandTexture*(TESObjectLAND*, const NiPoint3*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18310, 18714) };
+			return func(this, a_position);
+		}
+
+		float GetLandFade()
+		{
+			using func_t = float(TESObjectLAND*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18329, 18745) };
+			return func(this);
+		}
+
+		void SetLandFade(float a_fade)
+		{
+			using func_t = void(TESObjectLAND*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18330, 18746) };
+			func(this, a_fade);
+		}
+
+		void UpdateDistantTextureBlend()
+		{
+			using func_t = void(TESObjectLAND*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18366, 18789) };
+			func(this);
+		}
+
+		static BSTriShape* BuildQuadTriShape(LoadedLandData* a_data, std::uint32_t a_quad)
+		{
+			using func_t = BSTriShape*(LoadedLandData*, std::uint32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18380, 18806) };
+			return func(a_data, a_quad);
+		}
+
+		BSTriShape* RebuildQuadMeshes(std::uint8_t a_quad)
+		{
+			using func_t = BSTriShape*(TESObjectLAND*, std::uint8_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18369, 18792) };
+			return func(this, a_quad);
+		}
+
+		NiPoint3* GetCellCenter(NiPoint3* a_center)
+		{
+			using func_t = NiPoint3*(TESObjectLAND*, NiPoint3*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18362, 18785) };
+			return func(this, a_center);
+		}
+
+		std::uint32_t FindFreeQuadTextureLayer(std::uint8_t a_quad)
+		{
+			using func_t = std::uint32_t(TESObjectLAND*, std::uint8_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18313, 18720) };
+			return func(this, a_quad);
+		}
+
+		float GetQuadTextureOpacity(std::uint8_t a_quad, std::uint16_t a_vertex, std::uint16_t a_layer)
+		{
+			using func_t = float(TESObjectLAND*, std::uint8_t, std::uint16_t, std::uint16_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18315, 18724) };
+			return func(this, a_quad, a_vertex, a_layer);
+		}
+
+		void SetQuadTextureOpacity(std::uint8_t a_quad, std::uint16_t a_vertex, std::uint16_t a_layer, float a_opacity)
+		{
+			using func_t = void(TESObjectLAND*, std::uint8_t, std::uint16_t, std::uint16_t, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18316, 18725) };
+			func(this, a_quad, a_vertex, a_layer, a_opacity);
+		}
+
+		float GetQuadTextureCoverage(std::uint8_t a_quad, std::uint16_t a_layer)
+		{
+			using func_t = float(TESObjectLAND*, std::uint8_t, std::uint16_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18323, 18732) };
+			return func(this, a_quad, a_layer);
+		}
+
+		void PaintQuadTexture(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_opacity)
+		{
+			using func_t = void(TESObjectLAND*, std::uint8_t, std::uint16_t, TESLandTexture*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18320, 18729) };
+			func(this, a_quad, a_vertex, a_texture, a_opacity);
+		}
+
+		void PaintVertexTexture(std::uint8_t a_quad, std::uint16_t a_vertex, TESLandTexture* a_texture, float a_opacity)
+		{
+			using func_t = void(TESObjectLAND*, std::uint8_t, std::uint16_t, TESLandTexture*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18321, 18730) };
+			func(this, a_quad, a_vertex, a_texture, a_opacity);
+		}
+
+		void SwapBaseQuadTexture(std::uint8_t a_quad, std::uint16_t a_layer)
+		{
+			using func_t = void(TESObjectLAND*, std::uint8_t, std::uint16_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18319, 18728) };
+			func(this, a_quad, a_layer);
+		}
+
+		void RemoveQuadTexture(std::uint8_t a_quad, std::uint16_t a_layer)
+		{
+			using func_t = void(TESObjectLAND*, std::uint8_t, std::uint16_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18318, 18727) };
+			func(this, a_quad, a_layer);
+		}
+
+		bool RemoveQuadTexturesBelowCoverage(std::uint8_t a_quad, float a_threshold)
+		{
+			using func_t = bool(TESObjectLAND*, std::uint8_t, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18322, 18731) };
+			return func(this, a_quad, a_threshold);
+		}
+
+		void CleanupQuadTextures()
+		{
+			using func_t = void(TESObjectLAND*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18317, 18726) };
+			func(this);
+		}
+
+		static void RemoveQuadTextureLayer(std::uint8_t a_quad, std::uint16_t a_layer, LoadedLandData* a_data)
+		{
+			using func_t = void(std::uint8_t, std::uint16_t, LoadedLandData*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18381, 18807) };
+			func(a_quad, a_layer, a_data);
+		}
+
+		static void MergeQuadBlendWeights(TESLandTexture* a_baseTexture, TESLandTexture** a_layers, std::uint8_t* a_weights)
+		{
+			using func_t = void(TESLandTexture*, TESLandTexture**, std::uint8_t*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18367, 18790) };
+			func(a_baseTexture, a_layers, a_weights);
 		}
 
 		// members

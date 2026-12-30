@@ -31,7 +31,7 @@ namespace RE
 		void          GetNiBound(NiBound*) override;                             // 2B
 		bool          GetWithinPoint(const NiPoint3& a_pos) override;            // 2C
 		void          SetCenter(const NiPoint3& a_center) override;              // 2D
-		void          MoveToWorld(NiTransform const&) override;                  // 2E
+		bool          MoveToWorld(NiTransform const&) override;                  // 2E
 
 		// members
 		std::uint32_t pad18;   // 18

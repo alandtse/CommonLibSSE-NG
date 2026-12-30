@@ -36,14 +36,14 @@ namespace RE
 		// add
 		virtual std::uint32_t GetType() = 0;                                        // 25
 		virtual float         GetLength() = 0;                                      // 26
-		virtual bool          CheckBound(BSMultiBound const&) = 0;                  // 27
 		virtual bool          CheckBound(NiBound const&) = 0;                       // 28
+		virtual bool          CheckBound(BSMultiBound const&) = 0;                  // 27
 		virtual bool          WithinFrustum(NiFrustumPlanes const&) = 0;            // 29
 		virtual bool          CompletelyWithinFrustum(NiFrustumPlanes const&) = 0;  // 2A
 		virtual void          GetNiBound(NiBound*) = 0;                             // 2B
 		virtual bool          GetWithinPoint(const NiPoint3& a_pos);                // 2C
 		virtual void          SetCenter(const NiPoint3& a_center);                  // 2D
-		virtual void          MoveToWorld(NiTransform const&);                      // 2E
+		virtual bool          MoveToWorld(NiTransform const&);                      // 2E
 
 		// members
 		std::uint32_t unk10;  // 10

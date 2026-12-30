@@ -58,6 +58,14 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_EX(NiTObjectArray<NiPointer<NiAVObject>>, GetChildren, 0x110, 0x138);
 
+		// Registers each BSValueNode below this node whose addon record uses a master particle system.
+		bool RegisterAddonNodeEmitters()
+		{
+			using func_t = decltype(&NiNode::RegisterAddonNodeEmitters);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(19207, 19633) };
+			return func(this);
+		}
+
 		void DetachChild(NiAVObject* a_child);
 		void DetachChild(NiAVObject* a_child, NiPointer<NiAVObject>& a_childOut);
 		void DetachChildAt(std::uint32_t a_idx);
@@ -73,5 +81,5 @@ namespace RE
 	protected:
 		NiNode* Ctor(std::uint16_t a_arrBufLen);
 	};
-	STATIC_ASSERT_SIZE(NiNode, 0x128, 0x150);
+	STATIC_ASSERT_SIZE(NiNode, 0x128, 0x128, 0x150, 0x110, 0x128);
 }

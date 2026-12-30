@@ -21,7 +21,7 @@ namespace RE
 			virtual ~IForEachScriptObjectFunctor();  // 00
 
 			// add
-			virtual ForEachResult Visit(Object*) = 0;  // 01
+			virtual ForEachResult Visit(Object* object, bool a_diskLoaded) = 0;  // 01
 		};
 
 		static_assert(sizeof(IForEachScriptObjectFunctor) == 0x8);

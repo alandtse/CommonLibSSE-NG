@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstddef>
+#include <initializer_list>
+
 #if !defined(ENABLE_SKYRIM_VR) && !defined(ENABLE_SKYRIM_SE) && defined(ENABLE_SKYRIM_AE)
 /**
  * Defined to indicate that this build only supports AE
@@ -242,7 +245,7 @@
  * 
  * - STATIC_ASSERT_SIZE(ClassName, SESize, AESize, VRSize, AllSize, FlatSize)
  *     Full control - all sizes specified explicitly
- *     Use SIZE_UNDEFINED for any undefined size to skip assertion for that preset
+ *     Use SIZE_UNDEFINED for any size not yet known for that preset
  * 
  * @par Benefits
  * - Single line replaces conditional static_assert blocks
@@ -258,17 +261,62 @@
  * - SKYRIM_CROSS_VR (multi-runtime): Uses AllSize
  * - EXCLUSIVE_SKYRIM_FLAT (SE+AE, no VR): Uses FlatSize
  * 
- * If the expected size is SIZE_UNDEFINED, the assertion is skipped (size undefined for that preset).
+ * If the expected size is SIZE_UNDEFINED, the class must instead be at least REL::RuntimeSize of the
+ * known sizes, so a multi-runtime build never under-allocates a type the game writes in full.
  * Undefined sizes allow incremental migration - specify only known sizes, discover others later.
  */
 
 /**
  * @brief Special value to indicate an undefined size/offset in STATIC_ASSERT_SIZE and STATIC_ASSERT_OFFSET.
  *
- * Use this to skip assertions for presets where the size/offset is not yet known.
+ * Use this for presets where the size/offset is not yet known: offset assertions are skipped, and size
+ * assertions fall back to a lower bound (see STATIC_ASSERT_SIZE).
  * Uses a large impossible value so it cannot collide with valid offsets (including 0x0).
  */
 #define SIZE_UNDEFINED 0xDEAD
+
+namespace REL
+{
+	/**
+	 * @brief The largest of a type's per-runtime sizes among the runtimes this build supports.
+	 *
+	 * Exact in a single-runtime build. A multi-runtime build must reserve this much, since the game
+	 * may construct or copy its full layout into storage the plugin allocated.
+	 * Sizes given as SIZE_UNDEFINED are ignored.
+	 */
+	[[nodiscard]] constexpr std::size_t RuntimeSize([[maybe_unused]] std::size_t a_se, [[maybe_unused]] std::size_t a_ae, [[maybe_unused]] std::size_t a_vr) noexcept
+	{
+		std::size_t size = 0;
+		for (const auto candidate : {
+#ifdef ENABLE_SKYRIM_SE
+				 a_se,
+#endif
+#ifdef ENABLE_SKYRIM_AE
+				 a_ae,
+#endif
+#ifdef ENABLE_SKYRIM_VR
+				 a_vr,
+#endif
+				 std::size_t{ SIZE_UNDEFINED } }) {
+			if (candidate != SIZE_UNDEFINED && candidate > size) {
+				size = candidate;
+			}
+		}
+		return size;
+	}
+
+	/**
+	 * @brief Opaque storage, sized by RuntimeSize, for members whose layout differs by runtime.
+	 *
+	 * Use it where a multi-runtime build cannot declare the members, and reach them through
+	 * runtime-relocated accessors such as REL::RelocateMember.
+	 */
+	template <std::size_t SE, std::size_t AE, std::size_t VR, std::size_t Align = alignof(void*)>
+	struct RuntimeStorage
+	{
+		alignas(Align) std::byte data[RuntimeSize(SE, AE, VR)];
+	};
+}
 
 #define STATIC_ASSERT_SIZE(...)                                                                                                                                                         \
 	_STATIC_ASSERT_SIZE_DISPATCH(__VA_ARGS__, _STATIC_ASSERT_SIZE_6, _STATIC_ASSERT_SIZE_5, _STATIC_ASSERT_SIZE_4, _STATIC_ASSERT_SIZE_3, _STATIC_ASSERT_SIZE_2, _STATIC_ASSERT_SIZE_1) \
@@ -291,8 +339,8 @@
 	_STATIC_ASSERT_SIZE_6(ClassName, FlatSize, FlatSize, VRSize, SIZE_UNDEFINED, FlatSize)
 
 // 4 args: ClassName, SESize, AESize, VRSize
-// SE, AE and VR specified. Flat is left undefined (SIZE_UNDEFINED) unless explicitly provided via 6-arg.
-// All: undefined
+// SE, AE and VR specified. Flat and All are left undefined (SIZE_UNDEFINED) unless provided via 5 or 6 args,
+// so those builds check sizeof >= REL::RuntimeSize instead.
 #define _STATIC_ASSERT_SIZE_4(ClassName, SESize, AESize, VRSize) \
 	_STATIC_ASSERT_SIZE_6(ClassName, SESize, AESize, VRSize, SIZE_UNDEFINED, SIZE_UNDEFINED)
 
@@ -306,9 +354,11 @@
 	_STATIC_ASSERT_SIZE_IMPL(ClassName, SESize, AESize, VRSize, AllSize, FlatSize)
 
 // Implementation - generates the actual static_assert with detailed error message
-// If the expected size is SIZE_UNDEFINED, skip the assertion (size is undefined for this preset)
+// If the expected size is SIZE_UNDEFINED, the class must still hold the largest size of the runtimes
+// this build supports, or a game constructor or copy into it overruns.
 #define _STATIC_ASSERT_SIZE_IMPL(ClassName, SESize, AESize, VRSize, AllSize, FlatSize)                              \
-	static_assert(_STATIC_ASSERT_SIZE_EXPECTED(SESize, AESize, VRSize, AllSize, FlatSize) == SIZE_UNDEFINED ||      \
+	static_assert(_STATIC_ASSERT_SIZE_EXPECTED(SESize, AESize, VRSize, AllSize, FlatSize) == SIZE_UNDEFINED ?       \
+					  sizeof(ClassName) >= REL::RuntimeSize(SESize, AESize, VRSize) :                               \
 					  sizeof(ClassName) == _STATIC_ASSERT_SIZE_EXPECTED(SESize, AESize, VRSize, AllSize, FlatSize), \
 		#ClassName " size mismatch in " _STATIC_ASSERT_SIZE_RUNTIME_NAME()                                          \
 			": "                                                                                                    \

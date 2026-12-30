@@ -15,6 +15,7 @@
 function(_commonlib_prebuilt_complete dir out_var)
     if(IS_DIRECTORY "${dir}/include"
        AND EXISTS "${dir}/lib/CommonLibSSE.lib"
+       AND EXISTS "${dir}/lib/commonlib-shared.lib"
        AND EXISTS "${dir}/lib/openvr_api.lib"
        AND IS_DIRECTORY "${dir}/extern/openvr/headers")
         set(${out_var} TRUE PARENT_SCOPE)
@@ -36,12 +37,9 @@ function(_commonlib_toolchain_id out_var)
     endif()
 endfunction()
 
-# A CRT/config match doesn't guarantee the bundle links: MSVC STL internal dispatch helpers
-# (e.g. __std_replace_copy_2) aren't part of the stable ABI, so a toolset mismatch in either
-# direction can LNK2001 at final link. Requires matching major.minor against TOOLSET_VERSION.txt
-# (a bundle/compiler predating this stamp is treated as compatible). The stamp is the version of the
-# bundle's own compiler: cl.exe for an msvc bundle, clang for a clangcl one, so each family only
-# ever compares against its own version scheme.
+# An msvc bundle links with its own or a newer cl.exe of the same major, while an older one can lack
+# STL helpers the bundle calls (LNK2001); this holds only while the bundle is built without /GL.
+# A clangcl stamp is clang's version, which says nothing about the MSVC STL, so keep it exact.
 function(_commonlib_prebuilt_toolset_compatible dir out_var)
     set(${out_var} TRUE PARENT_SCOPE)
     _commonlib_toolchain_id(_consumer_id)
@@ -71,15 +69,130 @@ function(_commonlib_prebuilt_toolset_compatible dir out_var)
         return()
     endif()
     string(REGEX MATCH "^([0-9]+)\\.([0-9]+)" _ignore "${_producer_version}")
+    set(_producer_major "${CMAKE_MATCH_1}")
     set(_producer_majmin "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
     string(REGEX MATCH "^([0-9]+)\\.([0-9]+)" _ignore "${CMAKE_CXX_COMPILER_VERSION}")
     set(_consumer_majmin "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
-    if(NOT _consumer_majmin STREQUAL _producer_majmin)
+    set(_compatible FALSE)
+    if(_consumer_majmin STREQUAL _producer_majmin)
+        set(_compatible TRUE)
+    elseif(_bundle_id STREQUAL "msvc"
+           AND CMAKE_MATCH_1 EQUAL _producer_major
+           AND _consumer_majmin VERSION_GREATER _producer_majmin)
+        set(_compatible TRUE)
+    endif()
+    if(NOT _compatible)
         set(${out_var} FALSE PARENT_SCOPE)
-        message(STATUS "CommonLibSSE prebuilt bundle was built with a different ${_bundle_id} toolset "
-                        "(${_producer_version}) than this one (${CMAKE_CXX_COMPILER_VERSION}) "
+        message(STATUS "CommonLibSSE prebuilt bundle was built with an incompatible ${_bundle_id} toolset "
+                        "(${_producer_version}) for this one (${CMAKE_CXX_COMPILER_VERSION}) "
                         "- building from source instead of risking an unresolved-STL-symbol link.")
     endif()
+endfunction()
+
+# spdlog build options that change the symbols the bundle imports: the format backend and wide-char support.
+set(_COMMONLIB_SPDLOG_ABI_OPTIONS SPDLOG_FMT_EXTERNAL SPDLOG_USE_STD_FORMAT SPDLOG_WCHAR_TO_UTF8_SUPPORT SPDLOG_WCHAR_FILENAMES)
+
+# Which of those options a spdlog build enables (its exported definitions plus any tweakme.h defines),
+# sorted and comma-joined so the result survives a file(STRINGS) round trip in the bundle stamp.
+function(commonlib_spdlog_options definitions include_dirs out_var)
+    set(_found)
+    foreach(_def IN LISTS definitions)
+        if(_def IN_LIST _COMMONLIB_SPDLOG_ABI_OPTIONS)
+            list(APPEND _found "${_def}")
+        endif()
+    endforeach()
+    foreach(_dir IN LISTS include_dirs)
+        if(NOT EXISTS "${_dir}/spdlog/tweakme.h")
+            continue()
+        endif()
+        file(STRINGS "${_dir}/spdlog/tweakme.h" _lines REGEX "^#define SPDLOG_")
+        foreach(_line IN LISTS _lines)
+            if(_line MATCHES "^#define (SPDLOG_[A-Z0-9_]+)")
+                if(CMAKE_MATCH_1 IN_LIST _COMMONLIB_SPDLOG_ABI_OPTIONS)
+                    list(APPEND _found "${CMAKE_MATCH_1}")
+                endif()
+            endif()
+        endforeach()
+    endforeach()
+    list(REMOVE_DUPLICATES _found)
+    list(SORT _found)
+    list(JOIN _found "," _joined)
+    set(${out_var} "${_joined}" PARENT_SCOPE)
+endfunction()
+
+function(_commonlib_consumer_spdlog_options out_var)
+    set(${out_var} "" PARENT_SCOPE)
+    if(NOT TARGET spdlog::spdlog)
+        find_package(spdlog CONFIG QUIET)
+    endif()
+    if(NOT TARGET spdlog::spdlog)
+        set(${out_var} "NOTFOUND" PARENT_SCOPE)
+        return()
+    endif()
+    get_target_property(_defs spdlog::spdlog INTERFACE_COMPILE_DEFINITIONS)
+    get_target_property(_dirs spdlog::spdlog INTERFACE_INCLUDE_DIRECTORIES)
+    foreach(_var _defs _dirs)
+        if(NOT ${_var})
+            set(${_var} "")
+        endif()
+        list(FILTER ${_var} EXCLUDE REGEX "\\$<")
+    endforeach()
+    commonlib_spdlog_options("${_defs}" "${_dirs}" _options)
+    set(${out_var} "${_options}" PARENT_SCOPE)
+endfunction()
+
+# The bundle's objects call into the consumer's compiled dependencies, where a minor release can add
+# an exported symbol they need, so each must match its stamped major.minor; unstamped or unfound passes.
+# A stamped spdlog_options line must also match exactly, since the format backend changes the symbols.
+function(_commonlib_prebuilt_deps_compatible dir out_var)
+    set(${out_var} TRUE PARENT_SCOPE)
+    set(_stamp "${dir}/DEPENDENCY_VERSIONS.txt")
+    if(NOT EXISTS "${_stamp}")
+        return()
+    endif()
+    file(STRINGS "${_stamp}" _lines)
+    foreach(_line IN LISTS _lines)
+        if(_line MATCHES "^spdlog_options ?(.*)$")
+            set(_want "${CMAKE_MATCH_1}")
+            if(NOT DEFINED spdlog_ABI_OPTIONS)
+                _commonlib_consumer_spdlog_options(spdlog_ABI_OPTIONS)
+            endif()
+            if(NOT spdlog_ABI_OPTIONS STREQUAL "NOTFOUND" AND NOT spdlog_ABI_OPTIONS STREQUAL _want)
+                set(${out_var} FALSE PARENT_SCOPE)
+                message(STATUS "CommonLibSSE prebuilt bundle was built against spdlog with [${_want}] but this "
+                                "build's spdlog has [${spdlog_ABI_OPTIONS}] - building from source instead of "
+                                "risking an unresolved-symbol link.")
+                return()
+            endif()
+            continue()
+        endif()
+        if(NOT _line MATCHES "^([A-Za-z0-9_]+) ([0-9]+)\\.([0-9]+)")
+            continue()
+        endif()
+        set(_name "${CMAKE_MATCH_1}")
+        set(_want "${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
+        if(NOT DEFINED ${_name}_VERSION)
+            find_package(${_name} CONFIG QUIET)
+        endif()
+        if(NOT "${${_name}_VERSION}" MATCHES "^([0-9]+)\\.([0-9]+)")
+            continue()
+        endif()
+        if(NOT "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}" STREQUAL _want)
+            set(${out_var} FALSE PARENT_SCOPE)
+            message(STATUS "CommonLibSSE prebuilt bundle was built against ${_name} ${_want} but this build "
+                            "uses ${${_name}_VERSION} - building from source instead of risking an "
+                            "unresolved-symbol link.")
+            return()
+        endif()
+    endforeach()
+endfunction()
+
+function(_commonlib_prebuilt_compatible dir out_var)
+    _commonlib_prebuilt_toolset_compatible("${dir}" _ok)
+    if(_ok)
+        _commonlib_prebuilt_deps_compatible("${dir}" _ok)
+    endif()
+    set(${out_var} ${_ok} PARENT_SCOPE)
 endfunction()
 
 function(commonlib_resolve_prebuilt out_dir)
@@ -113,13 +226,17 @@ function(commonlib_resolve_prebuilt out_dir)
         return()
     endif()
 
+    if(DEFINED COMMONLIB_PREBUILT AND NOT COMMONLIB_PREBUILT)
+        return()
+    endif()
+
     # explicit override: a consumer (or this repo's self-test) points at an extracted bundle.
     # Incomplete falls through to auto-fetch (existing behavior); toolset-incompatible returns
     # empty instead, so it doesn't silently auto-fetch an unrelated tag.
     if(COMMONLIB_PREBUILT_DIR)
         _commonlib_prebuilt_complete("${COMMONLIB_PREBUILT_DIR}" _ok)
         if(_ok)
-            _commonlib_prebuilt_toolset_compatible("${COMMONLIB_PREBUILT_DIR}" _toolset_ok)
+            _commonlib_prebuilt_compatible("${COMMONLIB_PREBUILT_DIR}" _toolset_ok)
             if(_toolset_ok)
                 set(${out_dir} "${COMMONLIB_PREBUILT_DIR}" PARENT_SCOPE)
             endif()
@@ -161,7 +278,7 @@ function(commonlib_resolve_prebuilt out_dir)
     if(_ok)
         # No .failed marker for toolset incompatibility: completeness always wins on a later
         # run, so a marker here would never be read, and this lets a toolset upgrade retry free.
-        _commonlib_prebuilt_toolset_compatible("${_cache}" _toolset_ok)
+        _commonlib_prebuilt_compatible("${_cache}" _toolset_ok)
         if(_toolset_ok)
             set(${out_dir} "${_cache}" PARENT_SCOPE)
         endif()
@@ -214,7 +331,7 @@ function(commonlib_resolve_prebuilt out_dir)
     endif()
     # No .failed marker on toolset incompatibility here either — see the cached-bundle
     # short-circuit above for why it would never be read back.
-    _commonlib_prebuilt_toolset_compatible("${_cache}" _toolset_ok)
+    _commonlib_prebuilt_compatible("${_cache}" _toolset_ok)
     if(NOT _toolset_ok)
         return()
     endif()

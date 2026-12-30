@@ -33,33 +33,33 @@ namespace RE
 		bool PopulateFileEntryData();
 
 		// members
-		BSFixedString                         fileName;            // 00
-		BSFixedString                         characterName;       // 08
-		BSFixedString                         characterTitle;      // 10
-		BSFixedString                         currentLocation;     // 18
-		BSFixedString                         playTime;            // 20
-		BSFixedString                         characterRace;       // 28
-		std::int32_t                          saveVersion;         // 30
-		std::uint32_t                         saveNumber;          // 34
-		std::uint32_t                         characterLevel;      // 38
-		float                                 currentExperience;   // 3C
-		float                                 requiredExperience;  // 40
-		std::uint32_t                         screenshotWidth;     // 44
-		std::uint32_t                         screenshotHeight;    // 48
-		std::uint32_t                         unk4C;               // 4C
-		REX::W32::FILETIME                    fileTime;            // 50
-		REX::W32::FILETIME                    saveTime;            // 58
-		std::int32_t                          unk60;               // 60
-		bool                                  loaded;              // 64
-		bool                                  unk65;               // 65
-		bool                                  unk66;               // 66
-		std::uint8_t                          unk67;               // 67
-		std::uint8_t                          unk68;               // 68
-		bool                                  modded;              // 69
-		std::uint16_t                         pad6A;               // 6A
-		std::uint32_t                         characterID;         // 6C
-		REX::EnumSet<SaveType, std::uint32_t> saveType;            // 70
-		std::uint32_t                         pad74;               // 74
+		BSFixedString                          fileName;            // 00
+		BSFixedString                          characterName;       // 08
+		BSFixedString                          characterTitle;      // 10
+		BSFixedString                          currentLocation;     // 18
+		BSFixedString                          playTime;            // 20
+		BSFixedString                          characterRace;       // 28
+		std::int32_t                           saveVersion;         // 30
+		std::uint32_t                          saveNumber;          // 34
+		std::uint32_t                          characterLevel;      // 38
+		float                                  currentExperience;   // 3C
+		float                                  requiredExperience;  // 40
+		std::uint32_t                          screenshotWidth;     // 44
+		std::uint32_t                          screenshotHeight;    // 48
+		std::uint32_t                          screenshotOffset;    // 4C
+		REX::W32::FILETIME                     fileTime;            // 50
+		REX::W32::FILETIME                     saveTime;            // 58
+		std::int32_t                           deviceID;            // 60
+		bool                                   loaded;              // 64
+		bool                                   unk65;               // 65
+		bool                                   unk66;               // 66
+		std::uint8_t                           unk67;               // 67
+		std::uint8_t                           openFailed;          // 68 - the save file could not be opened
+		bool                                   modded;              // 69
+		std::uint16_t                          pad6A;               // 6A
+		std::uint32_t                          characterID;         // 6C
+		REX::TEnumSet<SaveType, std::uint32_t> saveType;            // 70
+		std::uint32_t                          pad74;               // 74
 	};
 	static_assert(sizeof(BGSSaveLoadFileEntry) == 0x78);
 
@@ -84,15 +84,29 @@ namespace RE
 			std::uint32_t ThreadProc() override;  // 01
 			void          Unk_02(void) override;  // 02
 
+			struct THREAD_RUNTIME_DATA
+			{
+#define THREAD_RUNTIME_DATA_CONTENT                                                                                                                                     \
+	bool                                                                    isRunnning;                  /* 00 */                                                       \
+	bool                                                                    isBusy;                      /* 01 */                                                       \
+	std::uint16_t                                                           pad52;                       /* 02 */                                                       \
+	std::uint32_t                                                           rejectRequests;              /* 04 - requests are neither queued nor processed while set */ \
+	BSEventFlag                                                             haveTask;                    /* 08 */                                                       \
+	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue; /* 10 */
+				THREAD_RUNTIME_DATA_CONTENT
+			};
+			static_assert(sizeof(THREAD_RUNTIME_DATA) == 0x70);
+
+			RUNTIME_DATA_ACCESSOR_EX(THREAD_RUNTIME_DATA, GetThreadRuntimeData, 0x50, 0x58);
+
 			// members
-			bool                                                                    isRunnning;                   // 50, 58
-			bool                                                                    isBusy;                       // 51, 59
-			std::uint16_t                                                           pad52;                        // 52, 5A
-			std::uint32_t                                                           pad54;                        // 54, 5C
-			BSEventFlag                                                             haveTask;                     // 58, 60
-			BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> asyncSaveLoadOperationQueue;  // 60, 68
+#ifndef SKYRIM_CROSS_VR
+			THREAD_RUNTIME_DATA_CONTENT;  // 50, 58
+#else
+			std::byte runtimeData[sizeof(THREAD_RUNTIME_DATA)];  // 50 - use GetThreadRuntimeData(), VR starts at 58
+#endif
 		};
-		STATIC_ASSERT_SIZE(Thread, 0xC0, 0xC8);
+		STATIC_ASSERT_SIZE(Thread, 0xC0, 0xC0, 0xC8, 0xC0, 0xC0);
 
 		struct SaveEntry
 		{
@@ -121,15 +135,23 @@ namespace RE
 		void GenerateCharacterID();
 		void Save(const char* a_fileName);
 		void Load(const char* a_fileName);
+		/** @param a_checkForMods inverted: true skips the engine's mod and missing content checks */
 		void Load(const char* a_fileName, bool a_checkForMods);
 		bool LoadMostRecentSaveGame();
 		bool PopulateSaveList();
 
+		using RequestQueue = BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>;
+
+		// In multi-runtime VR builds the queue after the thread moves, use GetRequestQueue()
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                                                  \
-	Thread                                                                  thread; /* 2B0 */ \
-	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370; /* 370 */
+#ifndef SKYRIM_CROSS_VR
+#	define RUNTIME_DATA_CONTENT       \
+		Thread       thread; /* 2B0 */ \
+		RequestQueue unk370; /* 370, VR 378 */
+#else
+#	define RUNTIME_DATA_CONTENT Thread thread; /* 2B0 */
+#endif
 			// nothing follows the queue; adding a member here changes the AE/VR totals
 			RUNTIME_DATA_CONTENT
 		};
@@ -137,24 +159,26 @@ namespace RE
 		// 1130 and later
 		struct AE_RUNTIME_DATA
 		{
-#define AE_RUNTIME_DATA_CONTENT                                                                                                                                   \
-	std::uint16_t                                                           unk2B0;           /* 2B0 */                                                           \
-	std::uint16_t                                                           unk2B2;           /* 2B2 */                                                           \
-	BGSSaveLoadFileEntry*                                                   pendingSaveEntry; /* 2B8 - single cached/pending entry, separate from saveGameList */ \
-	BSTArray<BSFixedString>                                                 unk2C0;           /* 2C0 */                                                           \
-	BSTArray<BSFixedString>                                                 unk2D8;           /* 2D8 */                                                           \
-	std::uint8_t                                                            unk2F0;           /* 2F0 */                                                           \
-	Thread                                                                  thread;           /* 2F8 */                                                           \
-	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370;           /* 370, 3B8 */
+#define AE_RUNTIME_DATA_CONTENT                                                                                                                                        \
+	std::uint8_t                                                            skipLoadOrderPrompt;   /* 2B0 */                                                           \
+	std::uint8_t                                                            reloadPending;         /* 2B1 */                                                           \
+	std::uint8_t                                                            keepPendingSaveEntry;  /* 2B2 */                                                           \
+	BGSSaveLoadFileEntry*                                                   pendingSaveEntry;      /* 2B8 - single cached/pending entry, separate from saveGameList */ \
+	BSTArray<BSFixedString>                                                 saveLoadOrder;         /* 2C0 */                                                           \
+	BSTArray<BSFixedString>                                                 contentToDownload;     /* 2D8 */                                                           \
+	std::uint8_t                                                            enablePluginsOnReload; /* 2F0 */                                                           \
+	Thread                                                                  thread;                /* 2F8 */                                                           \
+	BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8> unk370;                /* 370, 3B8 */
 			AE_RUNTIME_DATA_CONTENT
 		};
 		static_assert(offsetof(AE_RUNTIME_DATA, thread) == 0x48);
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED(RUNTIME_DATA, SKSE::RUNTIME_SSE_1_6_1130, 0x2b0, 0x2f8);
 		AE_ONLY_POINTER_ACCESSOR_VERSIONED(AE_RUNTIME_DATA, GetAERuntimeData, SKSE::RUNTIME_SSE_1_6_1130, 0x2b0);
+		RUNTIME_CAST_ACCESSOR_VERSIONED_VR(RequestQueue, GetRequestQueue, SKSE::RUNTIME_SSE_1_6_1130, 0x370, 0x378, 0x3B8);
 
 		// members
-		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 078
+		BSTHashMap<std::uint64_t, BSFixedString> characterIDNameMap;      // 070
 		std::uint64_t                            unk0A0;                  // 0A0
 		std::uint32_t                            unk0A8;                  // 0A8
 		std::uint32_t                            unk0AC;                  // 0AC
@@ -193,7 +217,7 @@ namespace RE
 		std::uint32_t                   unk24C;                   // 24C
 		std::int32_t                    unk250;                   // 250
 		std::uint32_t                   pad254;                   // 254
-		std::uint64_t                   unk258;                   // 258
+		void*                           openSaveFile;             // 258 - anonymous Win32FileType
 		std::uint16_t                   unk260;                   // 260
 		std::uint16_t                   unk262;                   // 262
 		std::uint32_t                   unk264;                   // 264
@@ -210,12 +234,13 @@ namespace RE
 		std::uint32_t                   unk2A4;                   // 2A4
 		std::uint64_t                   unk2A8;                   // 2A8
 #if defined(EXCLUSIVE_SKYRIM_AE)                                  // AE 1130 specific change
-		std::uint16_t           unk2B0;                           // 2B0
-		std::uint16_t           unk2B2;                           // 2B2
+		std::uint8_t            skipLoadOrderPrompt;              // 2B0
+		std::uint8_t            reloadPending;                    // 2B1
+		std::uint8_t            keepPendingSaveEntry;             // 2B2
 		BGSSaveLoadFileEntry*   pendingSaveEntry;                 // 2B8
-		BSTArray<BSFixedString> unk2C0;                           // 2C0
-		BSTArray<BSFixedString> unk2D8;                           // 2D8
-		std::uint8_t            unk2F0;                           // 2F0
+		BSTArray<BSFixedString> saveLoadOrder;                    // 2C0
+		BSTArray<BSFixedString> contentToDownload;                // 2D8
+		std::uint8_t            enablePluginsOnReload;            // 2F0
 #endif
 #if !defined(SKYRIM_CROSS_VR)
 		RUNTIME_DATA_CONTENT;
@@ -238,4 +263,5 @@ namespace RE
 }
 
 #undef RUNTIME_DATA_CONTENT
+#undef THREAD_RUNTIME_DATA_CONTENT
 #undef AE_RUNTIME_DATA_CONTENT

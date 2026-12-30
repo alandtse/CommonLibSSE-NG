@@ -28,11 +28,11 @@ namespace RE
 		};
 
 		// members
-		BGSProjectile*                   projectile;  // 00
-		REX::EnumSet<Flag, std::uint8_t> flags;       // 08
-		std::uint8_t                     pa09;        // 09
-		std::uint16_t                    pa0A;        // 0A
-		float                            damage;      // 0C
+		BGSProjectile*                    projectile;  // 00
+		REX::TEnumSet<Flag, std::uint8_t> flags;       // 08
+		std::uint8_t                      pa09;        // 09
+		std::uint16_t                     pa0A;        // 0A
+		float                             damage;      // 0C
 	};
 	static_assert(sizeof(AMMO_DATA) == 0x10);
 
@@ -118,6 +118,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;              // VR 100
 #endif
 	};
-	STATIC_ASSERT_SIZE(TESAmmo, 0x128, 0x118);
+	STATIC_ASSERT_SIZE(TESAmmo, 0x128, 0x128, 0x118, 0xB0, 0x128);
 }
 #undef RUNTIME_DATA_CONTENT

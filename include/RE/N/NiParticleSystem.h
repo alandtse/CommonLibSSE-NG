@@ -19,9 +19,9 @@ namespace RE
 		{
 #define RUNTIME_DATA_CONTENT                                                   \
 	NiTPointerList<NiPointer<NiPSysModifier>> modifierList;  /* 168, VR 1A8 */ \
-	float                                     unk180;        /* 180, VR 1C0 */ \
-	float                                     unk184;        /* 184, VR 1C4 */ \
-	float                                     unk188;        /* 188, VR 1C8 */ \
+	float                                     emitScale;     /* 180, VR 1C0 */ \
+	float                                     prevEmitScale; /* 184, VR 1C4 */ \
+	float                                     sizeScale;     /* 188, VR 1C8 */ \
 	float                                     lastUpdate;    /* 18C, VR 1CC */ \
 	bool                                      resetSystem;   /* 190, VR 1D0 */ \
 	bool                                      dynamicBounds; /* 191, VR 1D1 */ \

@@ -14,17 +14,17 @@ namespace RE
 		~BGSProcedureTreeBranch() override;  // 00
 
 		// override (BGSProcedureTreeConditionalItem)
-		void Unk_01(void) override;          // 01
-		void Unk_02(void) override;          // 02
-		void Load(TESFile* a_mod) override;  // 03
-		void Unk_05(void) override;          // 05
-		void Unk_0A(void) override;          // 0A - { return 1; }
-		void Unk_0B(void) override;          // 0B
-		void Unk_0C(void) override;          // 0C
-		void Unk_0D(void) override;          // 0D - { return 0; }
-		void Unk_0E(void) override;          // 0E - { return; }
-		void Unk_0F(void) override;          // 0F - { return 0; }
-		void Unk_10(void) override;          // 10
+		void  Copy(IProcedureTreeItem* a_src, TESForm* a_owner) override;                     // 01
+		void  InitItem(TESForm* a_owner) override;                                            // 02
+		void  Load(TESFile* a_mod) override;                                                  // 03
+		void  ResolveParameterData(BGSPackageDataList* a_dataList, bool a_resolve) override;  // 05
+		bool  CheckPackageData(void* a_context) override;                                     // 0A - { return 1; }
+		bool  GetCanSucceed() override;                                                       // 0B
+		void  Process(IProcedureTreeVisitor* a_visitor) override;                             // 0C
+		void* GetFlagsOverride() override;                                                    // 0D - { return 0; }
+		void  SetFlagsOverride(void* a_override) override;                                    // 0E - { return; }
+		bool  Unk_0F() override;                                                              // 0F - { return 0; }
+		bool  ValidateExecState(IProcedureTreeExecState* a_execState) override;               // 10
 
 		// add
 		virtual void AddConditionalItem(BGSProcedureTreeConditionalItem* a_item);  // 11

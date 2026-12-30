@@ -712,13 +712,27 @@ namespace RE
 		return HasKeywordHelper(a_keyword);
 	}
 
+	bool TESObjectREFR::HasKeywordByEditorID(std::string_view a_editorID) const
+	{
+		if (const auto keyword = TESForm::LookupByEditorID<BGSKeyword>(a_editorID)) {
+			return HasKeyword(keyword);
+		}
+		const auto base = GetObjectReference();
+		return base && base->HasKeywordByEditorID(a_editorID);
+	}
+
+	bool TESObjectREFR::HasKeywordByID(FormID a_formID) const
+	{
+		const auto keyword = TESForm::LookupByID<BGSKeyword>(a_formID);
+		return keyword && HasKeyword(keyword);
+	}
+
 	bool TESObjectREFR::HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const
 	{
 		bool hasKeyword = false;
 
 		for (const auto& keyword : a_keywords) {
-			hasKeyword = keyword && HasKeyword(keyword);
-			if ((a_matchAll && !hasKeyword) || hasKeyword) {
+			if (hasKeyword = keyword && HasKeyword(keyword); hasKeyword != a_matchAll) {
 				break;
 			}
 		}
@@ -736,8 +750,7 @@ namespace RE
 
 		a_keywordList->ForEachForm([&](TESForm* a_form) {
 			const auto keyword = a_form->As<BGSKeyword>();
-			hasKeyword = keyword && HasKeyword(keyword);
-			if ((a_matchAll && !hasKeyword) || hasKeyword) {
+			if (hasKeyword = keyword && HasKeyword(keyword); hasKeyword != a_matchAll) {
 				return BSContainer::ForEachResult::kStop;
 			}
 			return BSContainer::ForEachResult::kContinue;
@@ -896,6 +909,13 @@ namespace RE
 	bool TESObjectREFR::IsPointSubmergedMoreThan(const NiPoint3& a_pos, TESObjectCELL* a_cell, const float a_waterLevel) const
 	{
 		return GetSubmergeLevel(a_pos.z, a_cell) >= a_waterLevel;
+	}
+
+	void TESObjectREFR::MoveRefToNewSpace(TESObjectCELL* a_interior, TESWorldSpace* a_world)
+	{
+		using func_t = decltype(&TESObjectREFR::MoveRefToNewSpace);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(19372, 19799) };
+		return func(this, a_interior, a_world);
 	}
 
 	void TESObjectREFR::MoveTo(TESObjectREFR* a_target)
@@ -1293,9 +1313,9 @@ namespace RE
 		return REL::RelocateVirtual<decltype(&TESObjectREFR::Unk_A0)>(0xA0, 0xA1, this, a_node, a_angleX, a_angleZ, a_pos);
 	}
 
-	void TESObjectREFR::UnequipItem(std::uint64_t a_arg1, TESBoundObject* a_object)
+	void TESObjectREFR::UnequipItem(std::uint64_t a_arg1, TESBoundObject* a_object, std::uint32_t a_count, ExtraDataList* a_extraList)
 	{
-		REL::RelocateVirtual<decltype(&TESObjectREFR::UnequipItem)>(0xA1, 0xA2, this, a_arg1, a_object);
+		REL::RelocateVirtual<decltype(&TESObjectREFR::UnequipItem)>(0xA1, 0xA2, this, a_arg1, a_object, a_count, a_extraList);
 	}
 #endif
 }

@@ -105,8 +105,8 @@ namespace RE
 		virtual void                                      GetStats(GStatBag* a_bag, bool a_reset = true);                                                                     // 3C - pure
 		[[nodiscard]] virtual GMemoryHeap*                GetHeap() const;                                                                                                    // 3D - pure
 		virtual void                                      ForceCollectGarbage();                                                                                              // 3E - pure
-		virtual GPointF                                   TranslateToScreen(const GPointF& a_p, void* a_userMatrix);                                                          // 3F - pure
-		virtual GRectF                                    TranslateToScreen(const GRectF& a_p, void* a_userMatrix);                                                           // 40 - pure
+		virtual GPointF                                   TranslateToScreen(const GPointF& a_p, void* a_userMatrix);                                                          // 40 - pure
+		virtual GRectF                                    TranslateToScreen(const GRectF& a_p, void* a_userMatrix);                                                           // 3F - pure
 		virtual bool                                      TranslateLocalToScreen(const char* a_pathToCharacter, const GPointF& a_pt, GPointF* a_presPt, void* a_userMatrix);  // 41 - pure
 		virtual bool                                      SetControllerFocusGroup(std::uint32_t a_controllerIdx, std::uint32_t a_focusGroupIndex);                            // 42 - pure
 		[[nodiscard]] virtual std::uint32_t               GetControllerFocusGroup(std::uint32_t a_controllerIdx) const;                                                       // 43 - pure

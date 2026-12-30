@@ -74,16 +74,23 @@ namespace RE
 			return func(a_door, a_linkedDoor);
 		}
 
+		void CompleteDoorTeleport(std::uint32_t* a_doorHandle)
+		{
+			using func_t = void(TESObjectDOOR*, std::uint32_t*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(17523, 17924) };
+			func(this, a_doorHandle);
+		}
+
 		// members
-		std::uint64_t                    unk90;            // 90
-		BGSSoundDescriptorForm*          openSound;        // 98 - SNAM
-		BGSSoundDescriptorForm*          closeSound;       // A0 - ANAM
-		BGSSoundDescriptorForm*          loopSound;        // A8 - BNAM
-		REX::EnumSet<Flag, std::uint8_t> flags;            // B0 - FNAM
-		std::uint8_t                     padB1;            // B1
-		std::uint16_t                    padB2;            // B2
-		std::uint32_t                    padB4;            // B4
-		BSTArray<TESForm*>               randomTeleports;  // B8
+		std::uint64_t                     unk90;            // 90
+		BGSSoundDescriptorForm*           openSound;        // 98 - SNAM
+		BGSSoundDescriptorForm*           closeSound;       // A0 - ANAM
+		BGSSoundDescriptorForm*           loopSound;        // A8 - BNAM
+		REX::TEnumSet<Flag, std::uint8_t> flags;            // B0 - FNAM
+		std::uint8_t                      padB1;            // B1
+		std::uint16_t                     padB2;            // B2
+		std::uint32_t                     padB4;            // B4
+		BSTArray<TESForm*>                randomTeleports;  // B8
 	};
 	static_assert(sizeof(TESObjectDOOR) == 0xD0);
 }

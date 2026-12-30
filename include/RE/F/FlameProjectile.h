@@ -49,11 +49,11 @@ namespace RE
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(FLAME_RUNTIME_DATA, GetFlameRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x1D8, 0x1E0);
 		// members
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 		FLAME_RUNTIME_DATA_CONTENT;
 #endif
 	};
-#ifndef ENABLE_SKYRIM_AE
+#if !defined(ENABLE_SKYRIM_AE) && !defined(SKYRIM_CROSS_VR)
 	static_assert(sizeof(FlameProjectile) == 0x1E0);
 #endif
 }

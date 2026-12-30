@@ -29,7 +29,7 @@ namespace RE
 		bool          CompletelyWithinFrustum(NiFrustumPlanes const&) override;  // 2A
 		void          GetNiBound(NiBound*) override;                             // 2B
 		bool          GetWithinPoint(const NiPoint3& a_pos) override;            // 2C
-		void          MoveToWorld(NiTransform const&) override;                  // 2E
+		bool          MoveToWorld(NiTransform const&) override;                  // 2E
 
 		// members
 		NiMatrix3     rotation;  // 40

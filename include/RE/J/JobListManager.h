@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/B/BSJobs.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -47,14 +48,28 @@ namespace RE
 			// override
 			std::uint32_t ThreadProc() override;  // 01
 
+			struct SERVING_THREAD_RUNTIME_DATA
+			{
+#define SERVING_THREAD_RUNTIME_DATA_CONTENT \
+	BSEventFlag   newWork;     /* 00 */     \
+	BSEventFlag   workDone;    /* 08 */     \
+	RUNNING_STATE states[2];   /* 10 */     \
+	volatile bool bShutDown;   /* 18 */     \
+	volatile bool bProcessing; /* 19 */     \
+	volatile bool bRunning;    /* 1A */
+
+				SERVING_THREAD_RUNTIME_DATA_CONTENT
+			};
+			static_assert(sizeof(SERVING_THREAD_RUNTIME_DATA) == 0x20);
+
+			RUNTIME_DATA_ACCESSOR_EX(SERVING_THREAD_RUNTIME_DATA, GetServingThreadRuntimeData, 0x58, 0x60);
+
 			// members
-			BSEventFlag   newWork;      // 58, 60
-			BSEventFlag   workDone;     // 60, 68
-			RUNNING_STATE states[2];    // 68, 70
-			volatile bool bShutDown;    // 70, 78
-			volatile bool bProcessing;  // 71, 79
-			volatile bool bRunning;     // 72, 7A
+#ifndef SKYRIM_CROSS_VR
+			SERVING_THREAD_RUNTIME_DATA_CONTENT;  // 58, 60
+#endif
 		};
-		STATIC_ASSERT_SIZE(ServingThread, 0x78, 0x80);
+		STATIC_ASSERT_SIZE(ServingThread, 0x78, 0x78, 0x80, 0x58, 0x78);
 	};
 }
+#undef SERVING_THREAD_RUNTIME_DATA_CONTENT

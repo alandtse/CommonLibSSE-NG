@@ -5,6 +5,9 @@
 namespace RE
 {
 	class Actor;
+	struct BGSPackageDataList;
+	class IProcedureTreeVisitor;
+	class TESForm;
 	class ActorPackage;
 	class TESFile;
 	class TESQuest;
@@ -53,22 +56,22 @@ namespace RE
 		virtual ~IProcedureTreeItem();  // 00
 
 		// add
-		virtual void Unk_01(void) = 0;                            // 01
-		virtual void Unk_02(void) = 0;                            // 02
-		virtual void Load(TESFile* a_mod) = 0;                    // 03
-		virtual void Execute(ExecStateContext* a_execState) = 0;  // 04
-		virtual void Unk_05(void) = 0;                            // 05
-		virtual void Unk_06(void) = 0;                            // 06
-		virtual void Unk_07(void) = 0;                            // 07
-		virtual bool GetSuccessCompletesPackage();                // 08 - base returns false
-		virtual void Unk_09(void);                                // 09
-		virtual void Unk_0A(void) = 0;                            // 0A
-		virtual void Unk_0B(void) = 0;                            // 0B
-		virtual void Unk_0C(void) = 0;                            // 0C
-		virtual void Unk_0D(void) = 0;                            // 0D
-		virtual void Unk_0E(void) = 0;                            // 0E
-		virtual void Unk_0F(void) = 0;                            // 0F
-		virtual void Unk_10(void) = 0;                            // 10
+		virtual void                     Copy(IProcedureTreeItem* a_src, TESForm* a_owner) = 0;                     // 01
+		virtual void                     InitItem(TESForm* a_owner) = 0;                                            // 02
+		virtual void                     Load(TESFile* a_mod) = 0;                                                  // 03
+		virtual void                     Execute(ExecStateContext* a_execState) = 0;                                // 04
+		virtual void                     ResolveParameterData(BGSPackageDataList* a_dataList, bool a_resolve) = 0;  // 05
+		virtual BSFixedString*           GetPoolKey() = 0;                                                          // 06
+		virtual IProcedureTreeExecState* CreateExecState() = 0;                                                     // 07
+		virtual bool                     GetSuccessCompletesPackage();                                              // 08 - base returns false
+		virtual bool                     Unk_09();                                                                  // 09
+		virtual bool                     CheckPackageData(void* a_context) = 0;                                     // 0A
+		virtual bool                     GetCanSucceed() = 0;                                                       // 0B
+		virtual void                     Process(IProcedureTreeVisitor* a_visitor) = 0;                             // 0C
+		virtual void*                    GetFlagsOverride() = 0;                                                    // 0D
+		virtual void                     SetFlagsOverride(void* a_override) = 0;                                    // 0E
+		virtual bool                     Unk_0F() = 0;                                                              // 0F
+		virtual bool                     ValidateExecState(IProcedureTreeExecState* a_execState) = 0;               // 10
 	};
 	static_assert(sizeof(IProcedureTreeItem) == 0x8);
 }

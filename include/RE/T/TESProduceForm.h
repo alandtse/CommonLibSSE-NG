@@ -4,8 +4,10 @@
 
 namespace RE
 {
+	class TESForm;
 	class BGSSoundDescriptorForm;
 	class TESBoundObject;
+	class TESObjectREFR;
 
 	struct SEASON
 	{
@@ -33,6 +35,20 @@ namespace RE
 		void InitializeDataComponent() override;              // 01
 		void ClearDataComponent() override;                   // 02 - { return; }
 		void CopyComponent(BaseFormComponent* rhs) override;  // 03
+
+		void InitComponent(TESForm* a_owner)
+		{
+			using func_t = void(TESProduceForm*, TESForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14691, 14863) };
+			func(this, a_owner);
+		}
+
+		bool Harvest(TESObjectREFR* a_ref, TESObjectREFR* a_activator)
+		{
+			using func_t = decltype(&TESProduceForm::Harvest);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14692, 14864) };
+			return func(this, a_ref, a_activator);
+		}
 
 		// members
 		BGSSoundDescriptorForm* harvestSound;                   // 08 - SNAM

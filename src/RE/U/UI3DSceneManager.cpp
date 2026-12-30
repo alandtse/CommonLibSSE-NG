@@ -10,23 +10,23 @@ namespace RE
 
 	void UI3DSceneManager::AttachChild(NiAVObject* a_obj)
 	{
-		AttachChild(a_obj, currentlightScheme);
+		AttachChild(a_obj, GetSchemeData().currentlightScheme);
 	}
 
-	void UI3DSceneManager::AttachChild(NiAVObject* a_obj, INTERFACE_LIGHT_SCHEME a_scheme)
+	void UI3DSceneManager::AttachChild(NiAVObject* a_obj, INTERFACE_LIGHT_SCHEME a_scheme, bool a_vrSecondaryList)
 	{
-		using func_t = void (*)(UI3DSceneManager*, NiAVObject*, INTERFACE_LIGHT_SCHEME);
+		// only the VR function reads the fourth argument
+		using func_t = void (*)(UI3DSceneManager*, NiAVObject*, INTERFACE_LIGHT_SCHEME, bool);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(51859, 52731) };
-		return func(this, a_obj, a_scheme);
+		return func(this, a_obj, a_scheme, a_vrSecondaryList);
 	}
 
-	void UI3DSceneManager::DetachChild(NiAVObject* a_obj)
+	void UI3DSceneManager::DetachChild(NiAVObject* a_obj, bool a_vrSecondaryList)
 	{
-		constexpr bool kGameCallersPass = false;
-
+		// only the VR function reads the third argument
 		using func_t = void (*)(UI3DSceneManager*, NiAVObject*, bool);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(51861, 52733) };
-		return func(this, a_obj, kGameCallersPass);
+		return func(this, a_obj, REL::Module::IsVR() && a_vrSecondaryList);
 	}
 
 	void UI3DSceneManager::SetCameraFOV(float a_fov)

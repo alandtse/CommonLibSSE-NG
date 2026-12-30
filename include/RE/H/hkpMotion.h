@@ -59,8 +59,8 @@ namespace RE
 		virtual void ApplyLinearImpulse(const hkVector4& a_impulse);                                                                                      // 13
 		virtual void ApplyPointImpulse(const hkVector4& a_impulse, const hkVector4& a_point) = 0;                                                         // 14
 		virtual void ApplyAngularImpulse(const hkVector4& a_impulse) = 0;                                                                                 // 15
-		virtual void ApplyForce(const float a_deltaTime, const hkVector4& a_force) = 0;                                                                   // 16
 		virtual void ApplyForce(const float a_deltaTime, const hkVector4& a_force, const hkVector4& a_point) = 0;                                         // 17
+		virtual void ApplyForce(const float a_deltaTime, const hkVector4& a_force) = 0;                                                                   // 16
 		virtual void ApplyTorque(const float a_deltaTime, const hkVector4& a_torque) = 0;                                                                 // 18
 		virtual void GetMotionStateAndVelocitiesAndDeactivationType(hkpMotion* a_motionOut);                                                              // 19
 
@@ -71,22 +71,22 @@ namespace RE
 		}
 
 		// members
-		REX::EnumSet<MotionType, std::uint8_t> type;                              // 010
-		std::uint8_t                           deactivationIntegrateCounter;      // 011
-		std::uint16_t                          deactivationNumInactiveFrames[2];  // 012
-		std::uint16_t                          pad016;                            // 016
-		std::uint64_t                          pad018;                            // 018
-		hkMotionState                          motionState;                       // 020
-		hkVector4                              inertiaAndMassInv;                 // 0D0
-		hkVector4                              linearVelocity;                    // 0E0
-		hkVector4                              angularVelocity;                   // 0F0
-		hkVector4                              deactivationRefPosition[2];        // 100
-		std::uint32_t                          deactivationRefOrientation[2];     // 120
-		hkpMaxSizeMotion*                      savedMotion;                       // 128
-		std::uint16_t                          savedQualityTypeIndex;             // 130
-		hkHalf                                 gravityFactor;                     // 132
-		std::uint32_t                          pad134;                            // 134
-		std::uint64_t                          pad138;                            // 138
+		REX::TEnumSet<MotionType, std::uint8_t> type;                              // 010
+		std::uint8_t                            deactivationIntegrateCounter;      // 011
+		std::uint16_t                           deactivationNumInactiveFrames[2];  // 012
+		std::uint16_t                           pad016;                            // 016
+		std::uint64_t                           pad018;                            // 018
+		hkMotionState                           motionState;                       // 020
+		hkVector4                               inertiaAndMassInv;                 // 0D0
+		hkVector4                               linearVelocity;                    // 0E0
+		hkVector4                               angularVelocity;                   // 0F0
+		hkVector4                               deactivationRefPosition[2];        // 100
+		std::uint32_t                           deactivationRefOrientation[2];     // 120
+		hkpMaxSizeMotion*                       savedMotion;                       // 128
+		std::uint16_t                           savedQualityTypeIndex;             // 130
+		hkHalf                                  gravityFactor;                     // 132
+		std::uint32_t                           pad134;                            // 134
+		std::uint64_t                           pad138;                            // 138
 	};
 	static_assert(sizeof(hkpMotion) == 0x140);
 	static_assert(offsetof(hkpMotion, gravityFactor) == 0x132);

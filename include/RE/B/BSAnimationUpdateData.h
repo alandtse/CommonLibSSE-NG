@@ -20,7 +20,7 @@ namespace RE
 		bool                                unk2A;                           // 2A
 		bool                                unk2B;                           // 2B
 		bool                                unk2C;                           // 2C
-		bool                                unk2D;                           // 2D
+		bool                                useHavokJobQueue;                // 2D - generate the behavior graph as a Havok job
 		bool                                unk2E;                           // 2E
 		bool                                unk2F;                           // 2F
 	};

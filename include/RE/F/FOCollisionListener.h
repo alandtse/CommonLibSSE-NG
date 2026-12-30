@@ -32,7 +32,7 @@ namespace RE
 		// override (bhkBackfaceContactListener)
 		void ContactPointCallback(const hkpContactPointEvent&) override;  // 00
 
-		~FOCollisionListener() override;  // 04
+		~FOCollisionListener() override;  // 03
 
 		static FOCollisionListener* GetSingleton()
 		{

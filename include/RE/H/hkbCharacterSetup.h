@@ -11,8 +11,6 @@ namespace RE
 	class hkaSkeletonMapper;
 	class hkbAnimationBindingSet;
 	class hkbCharacterData;
-	class hkbSymbolIdMap;
-	class hkCriticalSection;
 
 	class hkbCharacterSetup : public hkReferencedObject
 	{
@@ -29,8 +27,6 @@ namespace RE
 		hkRefPtr<hkbCharacterData>                 data;                              // 40
 		hkRefPtr<const hkaSkeleton>                unscaledAnimationSkeleton;         // 48
 		mutable hkRefPtr<hkaMirroredSkeleton>      mirroredSkeleton;                  // 50
-		hkRefPtr<hkbSymbolIdMap>                   characterPropertyIdMap;            // 58
-		mutable hkCriticalSection*                 criticalSection;                   // 60
 	};
-	static_assert(sizeof(hkbCharacterSetup) == 0x68);
+	static_assert(sizeof(hkbCharacterSetup) == 0x58);
 }

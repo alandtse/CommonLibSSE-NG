@@ -9,6 +9,13 @@
 
 namespace RE
 {
+	bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTargetArgs& a_args, float a_resistance)
+	{
+		using func_t = decltype(&MagicTarget::AddTargetData::CheckAddEffect);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(33741, 34525) };
+		return func(this, a_args, a_resistance);
+	}
+
 	bool MagicTarget::DispelEffect(MagicItem* a_spell, BSPointerHandle<Actor>& a_caster, ActiveEffect* a_effect)
 	{
 		using func_t = decltype(&MagicTarget::DispelEffect);

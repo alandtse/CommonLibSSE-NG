@@ -307,13 +307,39 @@ namespace RE
 
 		[[nodiscard]] const char* GetName() const;
 		[[nodiscard]] float       GetWeight() const;
-		[[nodiscard]] bool        HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const;
-		[[nodiscard]] bool        HasAnyKeywordByEditorID(const std::vector<std::string>& editorIDs) const;
-		[[nodiscard]] bool        HasKeywordByEditorID(std::string_view a_editorID);
-		[[nodiscard]] bool        HasKeywordInList(BGSListForm* a_keywordList, bool a_matchAll) const;
-		[[nodiscard]] bool        HasVMAD() const;
-		[[nodiscard]] bool        HasWorldModel() const noexcept;
-		void                      InitItem() { InitItemImpl(); }
+
+		[[nodiscard]] bool HasAnyKeyword(const std::function<bool(const BGSKeyword*)>& a_callback) const;
+		[[nodiscard]] bool HasKeywordByEditorID(std::string_view a_editorID) const;
+		[[nodiscard]] bool HasKeywordByID(FormID a_formID) const;
+		[[nodiscard]] bool HasKeywordContaining(std::string_view a_str) const;
+		[[nodiscard]] bool HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const;
+		[[nodiscard]] bool HasKeywordInList(BGSListForm* a_keywordList, bool a_matchAll) const;
+
+		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
+			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
+		[[nodiscard]] bool HasAnyKeywordByEditorID(R&& a_editorIDs) const
+		{
+			return HasAnyKeyword([&](const auto& a_keyword) {
+				return std::ranges::any_of(a_editorIDs, [&](const auto& a_editorID) {
+					return a_keyword->formEditorID == static_cast<std::string_view>(a_editorID);
+				});
+			});
+		}
+
+		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
+			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
+		[[nodiscard]] bool HasAnyKeywordContaining(R&& a_strs) const
+		{
+			return HasAnyKeyword([&](const auto& a_keyword) {
+				return std::ranges::any_of(a_strs, [&](const auto& a_str) {
+					return a_keyword->formEditorID.contains(static_cast<std::string_view>(a_str));
+				});
+			});
+		}
+
+		[[nodiscard]] bool HasVMAD() const;
+		[[nodiscard]] bool HasWorldModel() const noexcept;
+		void               InitItem() { InitItemImpl(); }
 
 		[[nodiscard]] bool Is(FormType a_type) const noexcept { return GetFormType() == a_type; }
 
@@ -357,14 +383,28 @@ namespace RE
 		void SetFile(TESFile* a_file);
 		void SetPlayerKnows(bool a_known);
 
+		static std::uint32_t GetFormTypeFromRecordType(std::uint32_t a_recordType)
+		{
+			using func_t = std::uint32_t(std::uint32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14468, 14624) };
+			return func(a_recordType);
+		}
+
+		void LoadVMData(TESFile* a_mod)
+		{
+			using func_t = void(TESForm*, TESFile*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14496, 14654) };
+			func(this, a_mod);
+		}
+
 		// members
-		TESFileContainer                            sourceFiles;      // 08
-		std::uint32_t                               formFlags;        // 10
-		FormID                                      formID;           // 14
-		REX::EnumSet<InGameFormFlag, std::uint16_t> inGameFormFlags;  // 18
-		REX::EnumSet<FormType, std::uint8_t>        formType;         // 1A
-		std::uint8_t                                pad1B;            // 1B
-		std::uint32_t                               pad1C;            // 1C
+		TESFileContainer                             sourceFiles;      // 08
+		std::uint32_t                                formFlags;        // 10
+		FormID                                       formID;           // 14
+		REX::TEnumSet<InGameFormFlag, std::uint16_t> inGameFormFlags;  // 18
+		REX::TEnumSet<FormType, std::uint8_t>        formType;         // 1A
+		std::uint8_t                                 pad1B;            // 1B
+		std::uint32_t                                pad1C;            // 1C
 	};
 	static_assert(sizeof(TESForm) == 0x20);
 }

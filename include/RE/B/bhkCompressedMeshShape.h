@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class NiCloningProcess;
 	class bhkCompressedMeshShapeData;
 
 	class bhkCompressedMeshShape : public bhkShapeCollection
@@ -17,21 +18,21 @@ namespace RE
 		~bhkCompressedMeshShape() override;  // 00
 
 		// override (bhkShapeCollection)
-		const NiRTTI* GetRTTI() const override;                           // 02
-		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;  // 17
-		void          LoadBinary(NiStream& a_stream) override;            // 18
-		void          LinkObject(NiStream& a_stream) override;            // 19
-		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
-		void          SaveBinary(NiStream& a_stream) override;            // 1B
-		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C - { return 48; }
-		void          Unk_2D(void) override;                              // 2D
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
-		void          Unk_32(void) override;                              // 32
-		void          Unk_35(void) override;                              // 35
-		void          Unk_36(void) override;                              // 36
+		const NiRTTI* GetRTTI() const override;                                        // 02
+		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;               // 17
+		void          LoadBinary(NiStream& a_stream) override;                         // 18
+		void          LinkObject(NiStream& a_stream) override;                         // 19
+		bool          RegisterStreamables(NiStream& a_stream) override;                // 1A
+		void          SaveBinary(NiStream& a_stream) override;                         // 1B
+		bool          IsEqual(NiObject* a_object) override;                            // 1C
+		void          FreeCinfo(bool a_free) override;                                 // 2B
+		std::uint32_t GetCinfoSize() override;                                         // 2C - { return 48; }
+		std::uint32_t SaveCinfo(NiStream& a_stream) override;                          // 2D
+		void          Init(void* a_cinfo) override;                                    // 2E
+		void*         CreateCinfo(bool& a_created) override;                           // 2F
+		void          Unk_32(bhkShape* a_dest, NiCloningProcess& a_cloning) override;  // 32
+		bool          Unk_35(NiCloningProcess& a_cloning) override;                    // 35
+		MATERIAL_ID   GetSubShapeMaterialID(hkpShapeKey a_key) override;               // 36
 
 		// members
 		NiPointer<bhkCompressedMeshShapeData> data;  // 28

@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class bhkRigidBody;
 	class hkpCollidable;
 
 	namespace BGSWaterCollisionManager
@@ -67,8 +68,13 @@ namespace RE
 				func(this, a_collidable);
 			}
 
+			// override (hkpPhantomCallbackShape)
+			void PhantomEnterEvent(const hkpCollidable* a_phantom, const hkpCollidable* a_other) override;  // 0B
+			void PhantomLeaveEvent(const hkpCollidable* a_phantom, const hkpCollidable* a_other) override;  // 0C
+
 			// members
 			BGSWaterUpdateI updateI;     // 20
+			bhkRigidBody*   body;        // 60
 			std::uint32_t   usageCount;  // 68
 			std::uint32_t   pad6C;       // 6C
 		};

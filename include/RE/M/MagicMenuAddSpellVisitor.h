@@ -22,7 +22,6 @@ namespace RE
 
 		// members
 		MagicItemList* itemList;  // 08
-		std::uint64_t  unk10;     // 10
 	};
-	static_assert(sizeof(MagicMenuAddSpellVisitor) == 0x18);
+	static_assert(sizeof(MagicMenuAddSpellVisitor) == 0x10);
 }

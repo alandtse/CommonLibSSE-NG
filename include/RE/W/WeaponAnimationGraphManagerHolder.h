@@ -20,8 +20,8 @@ namespace RE
 		bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override;                 // 05
 
 		// add
-		virtual void Unk_13(void);  // 13
-		virtual void Unk_14(void);  // 14
+		virtual void Unk_13(IAnimationGraphManagerHolder* a_holder);  // 13
+		virtual void Unk_14(IAnimationGraphManagerHolder* a_holder);  // 14
 
 		// members
 		std::uint32_t                            pad0C;                  // 0C

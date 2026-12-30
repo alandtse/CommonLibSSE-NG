@@ -6,9 +6,11 @@
 #include "RE/B/BSShaderMaterial.h"
 #include "RE/B/BSTSmartPointer.h"
 #include "RE/N/NiShadeProperty.h"
+#include "REL/Relocation.h"
 
 namespace RE
 {
+	class BSLight;
 	class BSShaderAccumulator;
 	class BSShaderMaterial;
 	class BSShaderPropertyLightData;
@@ -218,7 +220,7 @@ namespace RE
 		[[nodiscard]] virtual bool             AcceptsEffectData() const;                                                                                                // 39 - { return false; }
 		virtual void                           PrecacheTextures(void);                                                                                                   // 3A - { return; }
 		virtual void                           Unk_3B(void);                                                                                                             // 3B - { return; }
-		virtual void                           Unk_3C(void);                                                                                                             // 3C - { return 0; }
+		virtual bool                           Unk_3C(void);                                                                                                             // 3C - { return 0; }
 		virtual std::uint32_t                  DetermineUtilityShaderDecl();                                                                                             // 3D - { return 0; }
 		virtual BSShaderMaterial::Type         GetMaterialType();                                                                                                        // 3E - { return 0; }
 
@@ -228,17 +230,24 @@ namespace RE
 		void              SetMaterial(BSShaderMaterial* a_material, bool a_unk1);
 		void              SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
 
+		bool IsValidLight(BSLight* a_light)
+		{
+			using func_t = bool (*)(BSShaderProperty*, BSLight*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(98902, 105550) };
+			return func(this, a_light);
+		}
+
 		// members
-		float                                            alpha;                      // 30
-		std::int32_t                                     lastRenderPassState;        // 34
-		REX::EnumSet<EShaderPropertyFlag, std::uint64_t> flags;                      // 38
-		RenderPassArray                                  renderPassList;             // 40
-		RenderPassArray                                  debugRenderPassList;        // 50
-		BSFadeNode*                                      fadeNode;                   // 60
-		BSTSmartPointer<BSEffectShaderData>              effectData;                 // 68
-		BSShaderPropertyLightData*                       lightData;                  // 70
-		BSShaderMaterial*                                material;                   // 78
-		std::uint32_t                                    lastAccumulatedFrameCount;  // 80
+		float                                             alpha;                      // 30
+		std::int32_t                                      lastRenderPassState;        // 34
+		REX::TEnumSet<EShaderPropertyFlag, std::uint64_t> flags;                      // 38
+		RenderPassArray                                   renderPassList;             // 40
+		RenderPassArray                                   debugRenderPassList;        // 50
+		BSFadeNode*                                       fadeNode;                   // 60
+		BSTSmartPointer<BSEffectShaderData>               effectData;                 // 68
+		BSShaderPropertyLightData*                        lightData;                  // 70
+		BSShaderMaterial*                                 material;                   // 78
+		std::uint32_t                                     lastAccumulatedFrameCount;  // 80
 	};
 	static_assert(sizeof(BSShaderProperty) == 0x88);
 }

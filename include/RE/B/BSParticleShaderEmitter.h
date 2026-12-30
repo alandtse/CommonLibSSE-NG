@@ -56,18 +56,25 @@ namespace RE
 		virtual ~BSParticleShaderEmitter();  // 00
 
 		// add
-		virtual NiAVObject* GetBoundsObject();                                              // 02
-		virtual bool        Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3) = 0;  // 03
+		virtual NiAVObject* GetBoundsObject();                                                             // 02
+		virtual bool        Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction) = 0;  // 03
+
+		void InitializeParticleData()
+		{
+			using func_t = decltype(&BSParticleShaderEmitter::InitializeParticleData);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(100363, 107081) };
+			return func(this);
+		}
 
 		// members
-		BSParticleShaderProperty*                 property;          // 10
-		REX::EnumSet<EMITTER_TYPE, std::uint16_t> emitterType;       // 18
-		std::uint16_t                             particleCount;     // 1A
-		float                                     alpha;             // 1C
-		float                                     generateReminder;  // 20
-		float                                     maxParticleRatio;  // 24
-		TextureAnimInfo*                          textureAnims;      // 28
-		ParticleData                              instanceData[78];  // 30
+		BSParticleShaderProperty*                  property;          // 10
+		REX::TEnumSet<EMITTER_TYPE, std::uint16_t> emitterType;       // 18
+		std::uint16_t                              particleCount;     // 1A
+		float                                      alpha;             // 1C
+		float                                      generateReminder;  // 20
+		float                                      maxParticleRatio;  // 24
+		TextureAnimInfo*                           textureAnims;      // 28
+		ParticleData                               instanceData[78];  // 30
 	};
 	static_assert(sizeof(BSParticleShaderEmitter) == 0xED0);
 }

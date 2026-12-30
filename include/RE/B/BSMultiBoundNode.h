@@ -60,6 +60,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT  // 128, 150
 #endif
 	};
-	STATIC_ASSERT_SIZE(BSMultiBoundNode, 0x138, 0x160);
+	STATIC_ASSERT_SIZE(BSMultiBoundNode, 0x138, 0x138, 0x160, 0x110, 0x138);
 }
 #undef RUNTIME_DATA_CONTENT

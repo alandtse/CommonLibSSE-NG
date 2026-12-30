@@ -26,5 +26,5 @@ namespace RE
 		std::uint8_t unkVr10[0x8];  // 10
 #endif
 	};
-	STATIC_ASSERT_SIZE(FavoritesHandler, 0x10, 0x18);
+	STATIC_ASSERT_SIZE(FavoritesHandler, 0x10, 0x10, 0x18, 0x10, 0x10);
 }

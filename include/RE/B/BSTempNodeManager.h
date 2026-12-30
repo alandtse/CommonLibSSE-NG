@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/N/NiNode.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -36,8 +37,20 @@ namespace RE
 		// elapsed time, detaching any that reach zero.
 		void UpdateTempNodeTimers(float a_elapsedTime);
 
+		struct TEMP_NODE_MANAGER_RUNTIME_DATA
+		{
+#define TEMP_NODE_MANAGER_RUNTIME_DATA_CONTENT \
+	std::uint64_t unk128; /* 00 - not yet reverse engineered */
+			TEMP_NODE_MANAGER_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(TEMP_NODE_MANAGER_RUNTIME_DATA, GetTempNodeManagerRuntimeData, 0x128, 0x150);
+
+#ifndef SKYRIM_CROSS_VR
 	private:
-		std::uint64_t unk128;  // 128 / 150 - not yet reverse engineered
+		TEMP_NODE_MANAGER_RUNTIME_DATA_CONTENT
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSTempNodeManager, 0x130, 0x130, 0x158, SIZE_UNDEFINED, 0x130);
+	STATIC_ASSERT_SIZE(BSTempNodeManager, 0x130, 0x130, 0x158, 0x110, 0x130);
 }
+#undef TEMP_NODE_MANAGER_RUNTIME_DATA_CONTENT

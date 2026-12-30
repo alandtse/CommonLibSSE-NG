@@ -237,6 +237,9 @@ namespace RE
 
 		struct ISendEventFilter
 		{
+			inline static constexpr auto RTTI = RTTI_SkyrimVM__ISendEventFilter;
+			inline static constexpr auto VTABLE = VTABLE_SkyrimVM__ISendEventFilter;
+
 			virtual bool matchesFilter(VMHandle handle) = 0;
 		};
 
@@ -250,6 +253,7 @@ namespace RE
             RUNTIME_DATA_CONTENT
 		};
 
+#pragma pack(push, 4)
 		struct VR_RUNTIME_DATA
 		{
 #define VR_RUNTIME_DATA_CONTENT                                                                               \
@@ -259,6 +263,8 @@ namespace RE
 	mutable BSSpinLock                       registeredSleepEventsLock; /* 0778 */
             VR_RUNTIME_DATA_CONTENT
 		};
+		static_assert(sizeof(VR_RUNTIME_DATA) == 0x2C);
+#pragma pack(pop)
 
 		struct RUNTIME_DATA2
 		{

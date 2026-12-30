@@ -25,17 +25,18 @@ namespace RE
 			kUp = 1 << 4
 		};
 
-		NiPoint3                                     offset;           // 00
-		float                                        heading;          // 0C
-		REX::EnumSet<AnimationType, std::uint16_t>   animationType;    // 10
-		REX::EnumSet<EntryProperties, std::uint16_t> entryProperties;  // 12
+		NiPoint3                                      offset;           // 00
+		float                                         heading;          // 0C
+		REX::TEnumSet<AnimationType, std::uint16_t>   animationType;    // 10
+		REX::TEnumSet<EntryProperties, std::uint16_t> entryProperties;  // 12
 	};
 
 	class BSFurnitureMarkerNode : public NiExtraData
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_BSFurnitureMarkerNode;
-		inline static auto           NiRTTI = NiRTTI_BSFurnitureMarkerNode;
+		inline static constexpr auto NiRTTI = NiRTTI_BSFurnitureMarkerNode;
+		inline static constexpr auto VTABLE = VTABLE_BSFurnitureMarkerNode;
 
 		[[nodiscard]] static BSFurnitureMarkerNode* FindBSFurnitureMarkerNode(NiObjectNET* a_object)
 		{

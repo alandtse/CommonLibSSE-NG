@@ -28,12 +28,26 @@ namespace RE
 		void ClearDataComponent() override;                     // 02
 		void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
+		void SetFightReaction(TESForm* a_form, std::int32_t a_reaction)
+		{
+			using func_t = void(TESReactionForm*, TESForm*, std::int32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14737, 14913) };
+			func(this, a_form, a_reaction);
+		}
+
+		void FreeReactionList()
+		{
+			using func_t = void(TESReactionForm*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(14730, 14906) };
+			func(this);
+		}
+
 		// members
-		BSSimpleList<GROUP_REACTION*>        reactions;      // 08 - XNAM
-		REX::EnumSet<FormType, std::uint8_t> groupFormType;  // 18
-		std::uint8_t                         pad19;          // 19
-		std::uint16_t                        pad1A;          // 1A
-		std::uint32_t                        pad1C;          // 1C
+		BSSimpleList<GROUP_REACTION*>         reactions;      // 08 - XNAM
+		REX::TEnumSet<FormType, std::uint8_t> groupFormType;  // 18
+		std::uint8_t                          pad19;          // 19
+		std::uint16_t                         pad1A;          // 1A
+		std::uint32_t                         pad1C;          // 1C
 	};
 	static_assert(sizeof(TESReactionForm) == 0x20);
 }

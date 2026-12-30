@@ -266,9 +266,9 @@ namespace RE
 	{
 	public:
 		// members
-		float                                      timer;   // 0
-		RefHandle                                  refObj;  // 4
-		REX::EnumSet<PLAYER_ACTION, std::uint32_t> next;    // 8
+		float                                       timer;   // 0
+		RefHandle                                   refObj;  // 4
+		REX::TEnumSet<PLAYER_ACTION, std::uint32_t> next;    // 8
 	};
 	static_assert(sizeof(PlayerActionObject) == 0xC);
 
@@ -451,25 +451,25 @@ namespace RE
 			bool          pad5_5: 3;  // 5:5
 			std::uint16_t pad6;       // 6
 #else
-			bool unk5_5: 1;                                                                // 5:5
-			bool unk5_6: 1;                                                                // 5:6
-			bool unk5_7: 1;                                                                // 5:7
-			bool unk6_0: 1;                                                                // 6:0
-			bool unk6_1: 1;                                                                // 6:1
-			bool unk6_2: 1;                                                                // 6:2
-			bool unk6_3: 1;                                                                // 6:3
-			bool unk6_4: 1;                                                                // 6:4
-			bool unk6_5: 1;                                                                // 6:5
-			bool unk6_6: 1;                                                                // 6:6
-			bool unk6_7: 1;                                                                // 6:7
-			bool vrComfortFadeActive: 1;                                                   // 7:0 - Set/cleared by PlayerCharacter::UpdateVRComfortCheck's per-frame comfort-radius Havok collision test (normally around the player's head; retargeted at DialogueMenu::occlusionCheckNode's position while a dialogue is open). Drives the VR comfort screen-fade-to-black. VR only.
-			bool unk7_1: 1;                                                                // 7:1
-			bool unk7_2: 1;                                                                // 7:2
-			bool unk7_3: 1;                                                                // 7:3
-			bool unk7_4: 1;                                                                // 7:4
-			bool unk7_5: 1;                                                                // 7:5
-			bool unk7_6: 1;                                                                // 7:6
-			bool unk7_7: 1;                                                                // 7:7
+			bool unk5_5: 1;               // 5:5
+			bool unk5_6: 1;               // 5:6
+			bool unk5_7: 1;               // 5:7
+			bool unk6_0: 1;               // 6:0
+			bool unk6_1: 1;               // 6:1
+			bool unk6_2: 1;               // 6:2
+			bool unk6_3: 1;               // 6:3
+			bool unk6_4: 1;               // 6:4
+			bool unk6_5: 1;               // 6:5
+			bool unk6_6: 1;               // 6:6
+			bool unk6_7: 1;               // 6:7
+			bool vrComfortFadeActive: 1;  // 7:0 - Set/cleared by PlayerCharacter::UpdateVRComfortCheck's per-frame comfort-radius Havok collision test (normally around the player's head; retargeted at DialogueMenu::occlusionCheckNode's position while a dialogue is open). Drives the VR comfort screen-fade-to-black. VR only.
+			bool unk7_1: 1;               // 7:1
+			bool unk7_2: 1;               // 7:2
+			bool unk7_3: 1;               // 7:3
+			bool unk7_4: 1;               // 7:4
+			bool unk7_5: 1;               // 7:5
+			bool unk7_6: 1;               // 7:6
+			bool unk7_7: 1;               // 7:7
 #endif
 		};
 		static_assert(sizeof(PlayerFlags) == 0x8);
@@ -517,13 +517,13 @@ namespace RE
 
 		struct GameStateData
 		{
-#define GAME_STATE_DATA_CONTENT                                        \
-	std::int32_t                              difficulty;      /* 0 */ \
-	ActorHandle                               assumedIdentity; /* 4 */ \
-	std::int8_t                               murder;          /* 8 */ \
-	std::uint8_t                              perkCount;       /* 9 */ \
-	REX::EnumSet<ByCharGenFlag, std::uint8_t> byCharGenFlag;   /* A */ \
-	std::uint8_t                              padB;            /* B */
+#define GAME_STATE_DATA_CONTENT                                         \
+	std::int32_t                               difficulty;      /* 0 */ \
+	ActorHandle                                assumedIdentity; /* 4 */ \
+	std::int8_t                                murder;          /* 8 */ \
+	std::uint8_t                               perkCount;       /* 9 */ \
+	REX::TEnumSet<ByCharGenFlag, std::uint8_t> byCharGenFlag;   /* A */ \
+	std::uint8_t                               padB;            /* B */
 
 			GAME_STATE_DATA_CONTENT
 		};
@@ -706,21 +706,162 @@ namespace RE
 
 		~PlayerCharacter() override;  // 000
 
-		// override
-#if defined(EXCLUSIVE_SKYRIM_FLAT)
-		void RemoveWeapon(BIPED_OBJECT equipIndex) override;  // 82
-#elif defined(EXCLUSIVE_SKYRIM_VR)
+		// override (TESForm)
+		void SaveGame(BGSSaveFormBuffer* a_buf) override;        // 0E
+		void LoadGame(BGSLoadFormBuffer* a_buf) override;        // 0F
+		void InitLoadGame(BGSLoadFormBuffer* a_buf) override;    // 10
+		void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 11
+		void Revert(BGSLoadFormBuffer* a_buf) override;          // 12
+
+		// override (TESObjectREFR)
+		bool                              QCanUpdateSync() const override;                                                                             // 46
+		bool                              GetAllowPromoteToPersistent() const override;                                                                // 47 - { return false; }
+		void                              UpdateRefLight() override;                                                                                   // 55
+		NiPoint3                          GetLookingAtLocation() const override;                                                                       // 5B
+		NiAVObject*                       Load3D(bool a_backgroundLoading) override;                                                                   // 6A
+		void                              Set3D(NiAVObject* a_object, bool a_queue3DTasks = true) override;                                            // 6C
+		NiAVObject*                       Get3D1(bool a_firstPerson) const override;                                                                   // 6F - { return a_firstPerson ? firstPerson3D : TESObjectREFR::Get3D2(); }
+		NiAVObject*                       Get3D2() const override;                                                                                     // 70
+		bool                              Is3rdPersonVisible() const override;                                                                         // 71 - { return playerFlags.isInThirdPersonMode; }
+		bool                              PopulateGraphProjectsToLoad(NiNode* a_root, BSScrapArray<BSStaticStringT<260>>& a_projects) const override;  // 72
+		void                              ModifyAnimationUpdateData(BSAnimationUpdateData& a_data) override;                                           // 79
+		void                              UpdateAnimation(float a_delta) override;                                                                     // 7D
+		const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const override;                                                                // 7E - { return a_firstPerson ? largeBiped : Character::GetBiped2(); }
+		const BSTSmartPointer<BipedAnim>& GetBiped2() const override;                                                                                  // 7F
+		const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const override;                                                                            // 80 - { return GetBiped1(!Is3rdPersonVisible()); }
+#ifndef SKYRIM_CROSS_VR
+#	if defined(EXCLUSIVE_SKYRIM_VR)
 		void AttachWeapon(RE::TESObjectWEAP* a_weapon, bool attachToShieldHand) override;  // 82
-		void RemoveWeapon(BIPED_OBJECT equipIndex) override;                               // 83
-#else
+#	endif
+		void        RemoveWeapon(BIPED_OBJECT equipIndex) override;                                                // SE/AE 082, VR 083
+		void        GetLinearVelocity(NiPoint3& a_velocity) const override;                                        // SE/AE 086, VR 087
+		NiAVObject* GetCurrent3D() const override;                                                                 // SE/AE 08D, VR 08E - { return Is3rdPersonVisible() ? TESObjectREFR::Get3D2() : firstPerson3D; }
+		void        SetParentCell(TESObjectCELL* a_cell) override;                                                 // SE/AE 098, VR 099
+		bool        ProcessInWater(hkpCollidable* a_collidable, float a_waterHeight, float a_deltaTime) override;  // SE/AE 09C, VR 09D
+		bool        Unk_A0(NiAVObject* a_node, float& a_angleX, float& a_angleZ, NiPoint3& a_pos) override;        // SE/AE 0A0, VR 0A1
+
+		// override (Actor)
+		void                 FreeRequestedModels(void) override;                                                                                                                                  // 0A2
+		void                 PlayPickUpSound(TESBoundObject* a_object, bool a_pickup, bool a_use) override;                                                                                       // 0A3
+		float                GetHeading(bool a_ignoreRaceSettings) const override;                                                                                                                // 0A4
+		void                 DrawWeaponMagicHands(bool a_draw) override;                                                                                                                          // 0A6
+		void                 Resurrect(bool a_resetInventory, bool a_attach3D) override;                                                                                                          // 0AB
+		void                 Update(float a_delta) override;                                                                                                                                      // 0AD
+		void                 UpdateCharacterControllerSimulationSettings(bhkCharacterController& a_controller) override;                                                                          // 0AF - { return; }
+		void                 PotentiallyFixRagdollState() override;                                                                                                                               // 0B0 - { return; }
+		void                 OnItemEquipped(bool a_playAnim) override;                                                                                                                            // 0B2
+		bool                 Unk_B3(void) override;                                                                                                                                               // 0B3
+		void                 Unk_B4(TESObjectWEAP* a_weapon, bool a_arg2, bool a_arg3) override;                                                                                                  // 0B4
+		void                 SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount) override;                                                                           // 0B5
+		std::int32_t         ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount) override;                                                                            // 0B6
+		void                 RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount) override;                                                                         // 0B7
+		std::uint32_t        GetCrimeGoldValue(const TESFaction* a_faction) const override;                                                                                                       // 0B8
+		void                 GoToPrison(TESFaction* a_faction, bool a_removeInventory, bool a_realJail) override;                                                                                 // 0B9
+		void                 ServePrisonTime() override;                                                                                                                                          // 0BA
+		void                 PayFine(TESFaction* a_faction, bool a_goToJail, bool a_removeStolenItems) override;                                                                                  // 0BB
+		bool                 GetCannibal() override;                                                                                                                                              // 0BC
+		void                 SetCannibal(bool a_set) override;                                                                                                                                    // 0BD - { return; }
+		bool                 GetVampireFeed() override;                                                                                                                                           // 0BE
+		void                 SetVampireFeed(bool a_set) override;                                                                                                                                 // 0BF - { return; }
+		void                 InitiateVampireFeedPackage(Actor* a_target, TESObjectREFR* a_furniture) override;                                                                                    // 0C0
+		void                 InitiateCannibalPackage(Actor* a_target) override;                                                                                                                   // 0C1
+		void                 GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_includeCameraOffset) override;                                                                        // 0C2
+		void                 SetRefraction(bool a_enable, float a_refraction) override;                                                                                                           // 0C3
+		std::int32_t         Unk_C6(void) override;                                                                                                                                               // 0C6
+		void                 Unk_C9(void) override;                                                                                                                                               // 0C9
+		ObjectRefHandle      DropObject(const TESBoundObject* a_object, ExtraDataList* a_extraList, std::int32_t a_count, const NiPoint3* a_dropLoc = 0, const NiPoint3* a_rotate = 0) override;  // 0CB
+		void                 PickUpObject(TESObjectREFR* a_object, std::int32_t a_count, bool a_arg3 = false, bool a_playSound = true) override;                                                  // 0CC
+		void                 AttachArrow(const BSTSmartPointer<BipedAnim>& a_biped) override;                                                                                                     // 0CD
+		void                 DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped) override;                                                                                                     // 0CE
+		bool                 AddShout(TESShout* a_shout) override;                                                                                                                                // 0CF
+		void                 UnlockWord(TESWordOfPower* a_power) override;                                                                                                                        // 0D0
+		bool                 Unk_D1(void* a_arg1) override;                                                                                                                                       // 0D1
+		std::uint32_t        UseAmmo(std::uint32_t a_shotCount) override;                                                                                                                         // 0D2
+		CombatGroup*         GetCombatGroup() const override;                                                                                                                                     // 0D4
+		void                 SetCombatGroup(CombatGroup* a_group) override;                                                                                                                       // 0D5
+		bool                 CheckValidTarget(TESObjectREFR& a_target) override;                                                                                                                  // 0D6
+		bool                 InitiateDialogue(Actor* a_target, PackageLocation* a_loc1, PackageLocation* a_loc2) override;                                                                        // 0D8
+		void                 EndDialogue() override;                                                                                                                                              // 0DA - { return; }
+		void                 InitiateSpectator(Actor* a_target) override;                                                                                                                         // 0DC - { return; }
+		void                 InitiateGetUpPackage() override;                                                                                                                                     // 0DE
+		void                 UpdateAlpha() override;                                                                                                                                              // 0E0
+		bool                 IsInCombat() const override;                                                                                                                                         // 0E3
+		void                 UpdateCombat() override;                                                                                                                                             // 0E4 - { return; }
+		void                 StopCombat() override;                                                                                                                                               // 0E5
+		void                 WeaponSwingCallBack() override;                                                                                                                                      // 0EF
+		void                 SetActorStartingPosition() override;                                                                                                                                 // 0F0 - { return; }
+		bool                 HasBeenAttacked() const override;                                                                                                                                    // 0F5
+		void                 SetBeenAttacked(bool a_set) override;                                                                                                                                // 0F6
+		void                 UseSkill(ActorValue a_av, float a_points, TESForm* a_advanceObject = nullptr, SKILL_ACTION a_advanceAction = SKILL_ACTION::kNormalUse) override;                     // 0F7
+		bool                 IsInFaction(const TESFaction* faction) const override;                                                                                                               // 0F9
+		void                 ForEachPerk(PerkEntryVisitor& a_visitor) const override;                                                                                                             // 0FA
+		void                 AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0) override;                                                                                                         // 0FB
+		void                 RemovePerk(BGSPerk* a_perk) override;                                                                                                                                // 0FC
+		void                 ApplyTemporaryPerk(BGSPerk* a_perk) override;                                                                                                                        // 0FD
+		void                 RemoveTemporaryPerk(BGSPerk* a_perk) override;                                                                                                                       // 0FE
+		void                 ApplyPerksFromBase() override;                                                                                                                                       // 101
+		void                 StartPowerAttackCoolDown() override;                                                                                                                                 // 102
+		bool                 IsPowerAttackCoolingDown() const override;                                                                                                                           // 103
+		void                 Unk_105(TESBoundObject* a_object) override;                                                                                                                          // 105
+		void                 CreateMovementController() override;                                                                                                                                 // 109
+		void                 KillImpl(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant) override;                                                                       // 10E
+		bool                 DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist) override;                                                                                             // 10F
+		bool                 CheckCast(MagicItem* a_spell, bool a_dualCast, MagicSystem::CannotCastReason* a_reason) override;                                                                    // 110
+		std::int32_t         GetCurrentShoutLevel() override;                                                                                                                                     // 112 - return -1 on error
+		void                 SetLastRiddenMount(ActorHandle a_mount) override;                                                                                                                    // 113 - { lastRiddenMount = a_mount; }
+		ActorHandle          QLastRiddenMount() const override;                                                                                                                                   // 114 - { return lastRiddenMount; }
+		void                 Unk_117(NiPoint3& a_origin) override;                                                                                                                                // 117
+		void                 InitValues() override;                                                                                                                                               // 118
+		const BSFixedString& GetResponseString() const override;                                                                                                                                  // 119
+		void                 ModifyMovementData(float a_delta, NiPoint3& a_arg3, NiPoint3& a_arg4) override;                                                                                      // 11A
+		void                 UpdateCombatControllerSettings() override;                                                                                                                           // 11B - { return; }
+		void                 UpdateFadeSettings(bhkCharacterController* a_controller) override;                                                                                                   // 11C - { return; }
+		bool                 ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData& a_data, float a_delta, ActorMotionFeedbackOutput& a_output) override;                          // 11D
+		void                 UpdateActor3DPosition() override;                                                                                                                                    // 11F
+		void                 WornArmorChanged(TESBoundObject* a_item) override;                                                                                                                   // 121
+		bool                 ShouldRespondToActorCollision(const MovementMessageActorCollision& a_msg, const ActorHandlePtr& a_target) override;                                                  // 126
+		float                CheckClampDamageModifier(ActorValue a_av, float a_delta) override;                                                                                                   // 127
+
+		// override (Character)
+		bool Unk_129(void) override;  // 129 - { return Is3rdPersonVisible(); }
 #endif
+
+		// override (IAnimationGraphManagerHolder)
+		bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) override;                             // 04
+		bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override;                       // 05
+		bool Unk_07(void) override;                                                                               // 07
+		void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& a_animGraphMgr) override;  // 0B
+
+		// override (MagicTarget)
+		bool IsInvulnerable() override;                     // 04
+		void EffectAdded(ActiveEffect* a_effect) override;  // 08
+
+		// override (ActorValueOwner)
+		bool GetIsPlayerOwner() const override;  // 08 - { return true; }
+
+		// override (ActorState)
+		void DoGetEulerAngles(NiPoint3& a_retAngles) override;    // 04
+		bool SetSitSleepState(SIT_SLEEP_STATE a_state) override;  // 14
+		bool SetWeaponMagicDrawn(bool a_drawn) override;          // 15
+
+		// override (BSTEventSink<MenuOpenCloseEvent>)
+		BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override;  // 01
+
+		// override (BSTEventSink<MenuModeChangeEvent>)
+		BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent* a_event, BSTEventSource<MenuModeChangeEvent>* a_eventSource) override;  // 01
+
+		// override (BSTEventSink<UserEventEnabledEvent>)
+		BSEventNotifyControl ProcessEvent(const UserEventEnabledEvent* a_event, BSTEventSource<UserEventEnabledEvent>* a_eventSource) override;  // 01
+
+		// override (BSTEventSink<TESTrackedStatsEvent>)
+		BSEventNotifyControl ProcessEvent(const TESTrackedStatsEvent* a_event, BSTEventSource<TESTrackedStatsEvent>* a_eventSource) override;  // 01
 
 		// add
 		SKYRIM_REL_VR_VIRTUAL void          Unk_12A(void);                                                                 // 12A
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetViolentCrimeGoldValue(const TESFaction* a_faction) const;     // 12B
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetNonViolentCrimeGoldValue(const TESFaction* a_faction) const;  // 12C
 		SKYRIM_REL_VR_VIRTUAL void                        ClearAllCrimeGold(TESFaction* a_faction);                        // 12D
-		SKYRIM_REL_VR_VIRTUAL void                        Unk_12E(void);                                                   // 12E - { return 0; }
+		SKYRIM_REL_VR_VIRTUAL bool                        Unk_12E(void);                                                   // 12E - { return 0; }
 
 		static PlayerCharacter* GetSingleton();
 		static bool             IsGodMode();
@@ -734,6 +875,7 @@ namespace RE
 		bool                                   CenterOnCell(TESObjectCELL* a_cell);
 		bool                                   CheckCast(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason& a_reason);
 		void                                   CheckPoisonWeapon(AlchemyItem* a_poison);
+		void                                   ClearCurrentPrisonFaction();
 		void                                   DestroyMouseSprings();
 		void                                   DestroyMouseSpringsVR(VR_DEVICE a_device);
 		void                                   EndGrabObject();
@@ -887,19 +1029,19 @@ namespace RE
 	GrabData                                                grabData;                                 /* 898 */                                                                                                                               \
 	std::uint32_t                                           unk8e0;                                   /* 8e0 */                                                                                                                               \
 	INFO_RUNTIME_DATA_CONTENT;                                                                        /* 8E4 */                                                                                                                               \
-	std::uint8_t                               unkA20[0xA0];                                          /* A20 */                                                                                                                               \
-	std::uint32_t                              unkAC0;                                                /* AC0 */                                                                                                                               \
-	std::uint32_t                              unkAC4;                                                /* AC4 */                                                                                                                               \
-	BGSLocation*                               currentLocation;                                       /* AC8 */                                                                                                                               \
-	AITimeStamp                                cachedVelocityTimeStamp;                               /* AD0 */                                                                                                                               \
-	float                                      telekinesisDistance;                                   /* AD4 */                                                                                                                               \
-	float                                      commandTimer;                                          /* AD8 */                                                                                                                               \
-	float                                      sunGazeTimer;                                          /* ADC */                                                                                                                               \
-	TESImageSpaceModifier*                     sunGazeImageSpaceModifier;                             /* AE0 */                                                                                                                               \
-	ActorValue                                 advanceSkill;                                          /* AE8 */                                                                                                                               \
-	std::uint32_t                              advanceAction;                                         /* AEC */                                                                                                                               \
-	REX::EnumSet<DEFAULT_OBJECT, std::int32_t> animationObjectAction;                                 /* AF0 */                                                                                                                               \
-	REX::EnumSet<GrabbingType, std::uint32_t>  grabType;                                              /* AF4 */                                                                                                                               \
+	std::uint8_t                                unkA20[0xA0];                                         /* A20 */                                                                                                                               \
+	std::uint32_t                               unkAC0;                                               /* AC0 */                                                                                                                               \
+	std::uint32_t                               unkAC4;                                               /* AC4 */                                                                                                                               \
+	BGSLocation*                                currentLocation;                                      /* AC8 */                                                                                                                               \
+	AITimeStamp                                 cachedVelocityTimeStamp;                              /* AD0 */                                                                                                                               \
+	float                                       telekinesisDistance;                                  /* AD4 */                                                                                                                               \
+	float                                       commandTimer;                                         /* AD8 */                                                                                                                               \
+	float                                       sunGazeTimer;                                         /* ADC */                                                                                                                               \
+	TESImageSpaceModifier*                      sunGazeImageSpaceModifier;                            /* AE0 */                                                                                                                               \
+	ActorValue                                  advanceSkill;                                         /* AE8 */                                                                                                                               \
+	std::uint32_t                               advanceAction;                                        /* AEC */                                                                                                                               \
+	REX::TEnumSet<DEFAULT_OBJECT, std::int32_t> animationObjectAction;                                /* AF0 */                                                                                                                               \
+	REX::TEnumSet<GrabbingType, std::uint32_t>  grabType;                                             /* AF4 */                                                                                                                               \
 	GAME_STATE_DATA_CONTENT;                                                                          /* AF8 */                                                                                                                               \
 	std::uint32_t        unkB04;                                                                      /* B04 */                                                                                                                               \
 	Crime*               resistArrestCrime;                                                           /* B08 */                                                                                                                               \
@@ -1041,18 +1183,18 @@ namespace RE
 	float                                                   unkFloatFD4;                              /* FD4 */                                                                                                                                                                                                                                                                                           \
 	std::uint64_t                                           unkFD8;                                   /* FD8 */                                                                                                                                                                                                                                                                                           \
 	VR_INFO_RUNTIME_DATA_CONTENT;                                                                     /* FE0 */                                                                                                                                                                                                                                                                                           \
-	std::uint8_t                               unk1120[0xA0];                                         /* 1120 - ctor memsets this to 0 as a block; no other read/write site found -- likely reserved/unused VR scratch space */                                                                                                                                                                           \
-	std::uint32_t                              unkAC0;                                                /* 11C0 */                                                                                                                                                                                                                                                                                          \
-	std::uint32_t                              unkAC4;                                                /* 11C4 */                                                                                                                                                                                                                                                                                          \
-	BGSLocation*                               currentLocation;                                       /* 11C8 */                                                                                                                                                                                                                                                                                          \
-	AITimeStamp                                cachedVelocityTimeStamp;                               /* 11D0 */                                                                                                                                                                                                                                                                                          \
-	float                                      telekinesisDistance;                                   /* 11D4 */                                                                                                                                                                                                                                                                                          \
-	float                                      commandTimer;                                          /* 11D8 */                                                                                                                                                                                                                                                                                          \
-	float                                      sunGazeTimer;                                          /* 11DC - Upon sungazing, counts down from 0.5 seconds. When 0, applies imagespace modifier */                                                                                                                                                                                                      \
-	TESImageSpaceModifier*                     sunGazeImageSpaceModifier;                             /* 11E0 */                                                                                                                                                                                                                                                                                          \
-	ActorValue                                 advanceSkill;                                          /* 11E8 - advance values set, then cleared in PlayerSkills::ModSkillPoints surronding ApplyPerkEntry */                                                                                                                                                                                             \
-	std::uint32_t                              advanceAction;                                         /* 11EC - Part of 10F0 and 11E8 */                                                                                                                                                                                                                                                                  \
-	REX::EnumSet<DEFAULT_OBJECT, std::int32_t> animationObjectAction;                                 /* 11F0 */                                                                                                                                                                                                                                                                                          \
+	std::uint8_t                                unk1120[0xA0];                                        /* 1120 - ctor memsets this to 0 as a block; no other read/write site found -- likely reserved/unused VR scratch space */                                                                                                                                                                           \
+	std::uint32_t                               unkAC0;                                               /* 11C0 */                                                                                                                                                                                                                                                                                          \
+	std::uint32_t                               unkAC4;                                               /* 11C4 */                                                                                                                                                                                                                                                                                          \
+	BGSLocation*                                currentLocation;                                      /* 11C8 */                                                                                                                                                                                                                                                                                          \
+	AITimeStamp                                 cachedVelocityTimeStamp;                              /* 11D0 */                                                                                                                                                                                                                                                                                          \
+	float                                       telekinesisDistance;                                  /* 11D4 */                                                                                                                                                                                                                                                                                          \
+	float                                       commandTimer;                                         /* 11D8 */                                                                                                                                                                                                                                                                                          \
+	float                                       sunGazeTimer;                                         /* 11DC - Upon sungazing, counts down from 0.5 seconds. When 0, applies imagespace modifier */                                                                                                                                                                                                      \
+	TESImageSpaceModifier*                      sunGazeImageSpaceModifier;                            /* 11E0 */                                                                                                                                                                                                                                                                                          \
+	ActorValue                                  advanceSkill;                                         /* 11E8 - advance values set, then cleared in PlayerSkills::ModSkillPoints surronding ApplyPerkEntry */                                                                                                                                                                                             \
+	std::uint32_t                               advanceAction;                                        /* 11EC - Part of 10F0 and 11E8 */                                                                                                                                                                                                                                                                  \
+	REX::TEnumSet<DEFAULT_OBJECT, std::int32_t> animationObjectAction;                                /* 11F0 */                                                                                                                                                                                                                                                                                          \
 	/* grabType (SE offset AF4) confirmed absent here -- VR's ctor writes animationObjectAction (11F0) then GAME_STATE_DATA_CONTENT's first field directly at 11F4, no gap. VR uses its own physical hand-grab system (grabbedObjectData) instead. */                                                                                                                                                     \
 	GAME_STATE_DATA_CONTENT;                         /* 11F4 */                                                                                                                                                                                                                                                                                                                                           \
 	Crime*               resistArrestCrime;          /* 1200 */                                                                                                                                                                                                                                                                                                                                           \
@@ -1081,7 +1223,19 @@ namespace RE
 		// this many bytes.
 		static constexpr std::size_t kAE1799ShiftBytes = 0x8;
 
-		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(PLAYER_RUNTIME_DATA, GetPlayerRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x3D8, REL::VersionShift(0x3E0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+#ifndef EXCLUSIVE_SKYRIM_VR
+		// SE/AE only; VR scatters these members, use the per-member accessors
+		[[nodiscard]] inline PLAYER_RUNTIME_DATA& GetPlayerRuntimeData() noexcept
+		{
+			assert(!REL::Module::IsVR() && "GetPlayerRuntimeData() has no VR layout");
+			return REL::RelocateMemberIfNewer<PLAYER_RUNTIME_DATA>(SKSE::RUNTIME_SSE_1_6_629, this, 0x3D8, REL::VersionShift(0x3E0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+		}
+		[[nodiscard]] inline const PLAYER_RUNTIME_DATA& GetPlayerRuntimeData() const noexcept
+		{
+			return const_cast<PlayerCharacter*>(this)->GetPlayerRuntimeData();
+		}
+#endif
+
 		// VR's block starts 0x18 later than SE's 0x3D8 anchor (3 extra VR-only BSTEventSink members);
 		// matches GetVRNodeData's own 0x3F0 anchor below.
 		VR_ONLY_POINTER_ACCESSOR(VR_PLAYER_RUNTIME_DATA, GetVRPlayerRuntimeData, 0x3F0);
@@ -1097,12 +1251,30 @@ namespace RE
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(BSSimpleList<TESQuestStageItem*>, GetQuestLog, SKSE::RUNTIME_SSE_1_6_629, 0x570, 0xB60, REL::VersionShift(0x578, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(QuestTargetsMap, GetQuestTargets, SKSE::RUNTIME_SSE_1_6_629, 0x598, 0xB88, REL::VersionShift(0x5A0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
 
-		RUNTIME_MEMBER_ACCESSOR_VERSIONED(INFO_RUNTIME_DATA, GetInfoRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x8E4, 0x8E4, REL::VersionShift(0x8EC, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+#ifndef EXCLUSIVE_SKYRIM_VR
+		// SE/AE only; VR uses GetVRInfoRuntimeData()
+		[[nodiscard]] inline INFO_RUNTIME_DATA& GetInfoRuntimeData() noexcept
+		{
+			assert(!REL::Module::IsVR() && "GetInfoRuntimeData() has no VR layout -- call GetVRInfoRuntimeData()");
+			return REL::RelocateMemberIfNewer<INFO_RUNTIME_DATA>(SKSE::RUNTIME_SSE_1_6_629, this, 0x8E4, REL::VersionShift(0x8EC, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
+		}
+		[[nodiscard]] inline const INFO_RUNTIME_DATA& GetInfoRuntimeData() const noexcept
+		{
+			return const_cast<PlayerCharacter*>(this)->GetInfoRuntimeData();
+		}
+#endif
 
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(PlayerFlags, GetPlayerFlags, SKSE::RUNTIME_SSE_1_6_629, 0xBD8, 0x12D0, REL::VersionShift(0xBE0, kAE1799ShiftBytes, SKSE::RUNTIME_SSE_1_7_99));
 
 		VR_ONLY_POINTER_ACCESSOR(VR_INFO_RUNTIME_DATA, GetVRInfoRuntimeData, 0xFE0);
 		VR_ONLY_POINTER_ACCESSOR(VR_NODE_DATA, GetVRNodeData, 0x3F0);
+
+		bool ActivateFurniture(TESObjectREFR* a_furniture)
+		{
+			using func_t = bool(PlayerCharacter*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39411, 40486) };
+			return func(this, a_furniture);
+		}
 
 		// members
 #if defined(EXCLUSIVE_SKYRIM_FLAT) && !defined(ENABLE_SKYRIM_AE)
@@ -1116,10 +1288,38 @@ namespace RE
 		VR_PLAYER_RUNTIME_DATA_CONTENT
 #endif
 
+		void UpdateInFreeCamera(float a_delta, bool a_freezeTime)
+		{
+			using func_t = void(PlayerCharacter*, float, bool);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39378, 40450) };
+			func(this, a_delta, a_freezeTime);
+		}
+
+		void UpdateActiveEffectsWhilePaused()
+		{
+			using func_t = void(PlayerCharacter*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39618, 40704) };
+			func(this);
+		}
+
+		void UpdateCameraAndAudioListener()
+		{
+			using func_t = void(PlayerCharacter*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(39377, 40449) };
+			func(this);
+		}
+
+		void UpdateCombatState(float a_delta)
+		{
+			using func_t = void(PlayerCharacter*, float);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(40235, 41238) };
+			func(this, a_delta);
+		}
+
 	private:
 		bool CenterOnCell_Impl(const char* a_cellName, RE::TESObjectCELL* a_cell);
 	};
-	STATIC_ASSERT_SIZE(PlayerCharacter, 0xBE0, 0xBE8, 0x12D8, 0x1E8);
+	STATIC_ASSERT_SIZE(PlayerCharacter, 0xBE0, 0xBE8, 0x12D8, 0x1E0 + sizeof(ExtraDataList), 0xA08);
 #if defined(EXCLUSIVE_SKYRIM_VR)
 	static_assert(offsetof(PlayerCharacter, questTargetsLock) == 0x9C8);
 	static_assert(offsetof(PlayerCharacter, questTargets) == 0xB88);

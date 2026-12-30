@@ -9,6 +9,7 @@
 namespace RE
 {
 	class BSCullingProcess;
+	class BSGeometryListCullingProcess;
 	class BSCompoundFrustum;
 	class BSLight;
 	class BSFogProperty;
@@ -53,7 +54,7 @@ namespace RE
 	BSTArray<NiPointer<BSShadowLight>> activeShadowLights;    /* 148 */ \
 	BSTArray<NiPointer<BSLight>>       lightQueueAdd;         /* 160 */ \
 	BSTArray<NiPointer<BSLight>>       lightQueueRemove;      /* 178 */ \
-	BSTArray<NiPointer<BSLight>>       unk190;                /* 190 */ \
+	BSTArray<NiPointer<BSLight>>       lightQueueEnable;      /* 190 */ \
 	mutable BSSpinLock                 lightQueueLock;        /* 1A8 */ \
 	BSTArray<NiPointer<NiAVObject>>    litGeometry;           /* 1B0 */ \
 	BSTArray<NiPointer<NiAVObject>>    particleNodes;         /* 1C8 */ \
@@ -135,13 +136,23 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(99728, 106365) };
 			func(this, a_light, a_startIndex, a_count);
 		}
+		void ClearShadowCasterArray()
+		{
+			using func_t = decltype(&ShadowSceneNode::ClearShadowCasterArray);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(99730, 106367) };
+			func(this);
+		}
 
 		// Convenience overload for a non-shadow, non-portal-strict, never-fading light.
-		void AddLight(NiLight* a_light)
+		BSLight* AddLight(NiLight* a_light) { return AddLight(a_light, true); }
+
+		// Constrained so that AddLight(light, {}) keeps selecting the LIGHT_CREATE_PARAMS overload.
+		template <std::same_as<bool> T>
+		BSLight* AddLight(NiLight* a_light, T a_dynamic)
 		{
-			using func_t = void (*)(ShadowSceneNode*, NiLight*);
+			using func_t = BSLight* (*)(ShadowSceneNode*, NiLight*, bool);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(99691, 106325) };
-			return func(this, a_light);
+			return func(this, a_light, a_dynamic);
 		}
 		BSLight*           GetLight(NiLight* a_light);
 		BSLight*           GetPointLight(NiLight* a_light);
@@ -151,6 +162,11 @@ namespace RE
 		void               RemoveLight(const NiPointer<BSLight>& a_light);
 		BSCompoundFrustum* BuildSharedCompoundFrustum(BSCullingProcess* a_cullingProcess, BSPortal* a_portal);
 		void               SetPortalGraph(BSPortalGraph* a_graph);  // called from ResetCellGrid on cell transition
+		/// Erases the light from activeLights or activeShadowLights without calling BSLight::ClearGeometryList.
+		void UnlinkLight(const NiPointer<BSLight>& a_light);
+		void ProcessQueuedLights(BSGeometryListCullingProcess* a_cullingProcess);
+		void RemoveLightAssociations(void* a_root);
+		void PurgeStaleLights(BSTArray<NiPointer<BSLight>>& a_lights, BSGeometryListCullingProcess* a_cullingProcess);
 
 		// members
 #ifndef SKYRIM_CROSS_VR

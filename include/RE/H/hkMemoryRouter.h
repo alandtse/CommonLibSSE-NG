@@ -38,7 +38,7 @@ namespace RE
 		hkMemoryAllocator* Heap;      // 58
 		hkMemoryAllocator* Debug;     // 60
 		hkMemoryAllocator* Solver;    // 68
-		void*              UserData;  // 70
+		void*              UserData;  // 70 - unset by the ctor; bhkMemorySystem::ThreadInit uses non-null as hkThreadMemory*
 	};
 	static_assert(sizeof(hkMemoryRouter) == 0x78);
 }

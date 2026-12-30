@@ -24,11 +24,11 @@ namespace RE
 
 	std::uint32_t ControlMap::GetMappedKey(std::string_view a_eventID, INPUT_DEVICE a_device, InputContextID a_context) const
 	{
-		assert(a_device < INPUT_DEVICE::kTotal);
+		assert(static_cast<std::uint32_t>(a_device) < INPUT_DEVICES::Total());
 		assert(a_context < InputContextID::kTotal);
 
 		if (controlMap[a_context]) {
-			const auto&   mappings = controlMap[a_context]->deviceMappings[a_device];
+			const auto&   mappings = controlMap[a_context]->GetDeviceMappings()[a_device];
 			BSFixedString eventID(a_eventID);
 			for (auto& mapping : mappings) {
 				if (mapping.eventID == eventID) {
@@ -44,7 +44,7 @@ namespace RE
 	{
 		const auto context = controlMap[a_context];
 		if (context) {
-			for (auto& mapping : context->deviceMappings[a_device]) {
+			for (auto& mapping : context->GetDeviceMappings()[a_device]) {
 				if (mapping.eventID == a_eventID) {
 					a_mapping = mapping;
 					return true;
@@ -57,11 +57,11 @@ namespace RE
 
 	std::string_view ControlMap::GetUserEventName(std::uint32_t a_buttonID, INPUT_DEVICE a_device, InputContextID a_context) const
 	{
-		assert(a_device < INPUT_DEVICE::kTotal);
+		assert(static_cast<std::uint32_t>(a_device) < INPUT_DEVICES::Total());
 		assert(a_context < InputContextID::kTotal);
 
 		if (controlMap[a_context]) {
-			const auto&      mappings = controlMap[a_context]->deviceMappings[a_device];
+			const auto&      mappings = controlMap[a_context]->GetDeviceMappings()[a_device];
 			UserEventMapping tmp{};
 			tmp.inputKey = static_cast<std::uint16_t>(a_buttonID);
 			auto range = std::equal_range(

@@ -7,6 +7,7 @@
 #include "RE/N/NiColor.h"
 #include "RE/N/NiRTTI.h"
 #include "RE/N/NiSmartPointer.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -49,14 +50,27 @@ namespace RE
 
 		// add
 		void                       SetFace(Face a_face);
-		SKYRIM_REL_VR_VIRTUAL void RenderCubemap(FaceEnableFlags a_faceMask, bool a_arg2, bool a_clearScenes, bool a_arg4);  // 35
+		SKYRIM_REL_VR_VIRTUAL void RenderCubemap(FaceEnableFlags a_faceMask, bool a_silhouette, bool a_clearScenes, bool a_arg4);  // 35
+
+		struct CUBE_MAP_RUNTIME_DATA
+		{
+#define CUBE_MAP_RUNTIME_DATA_CONTENT                           \
+	BSTArray<NiPointer<NiAVObject>> scenes;            /* 00 */ \
+	NiPointer<BSShaderAccumulator>  accumulator;       /* 18 */ \
+	NiPointer<BSShaderAccumulator>  secondAccumulator; /* 20 */ \
+	NiPointer<NiCamera>             unk1B0;            /* 28 */ \
+	NiColorA                        silhouetteColor;   /* 30 */
+
+			CUBE_MAP_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(CUBE_MAP_RUNTIME_DATA) == 0x40);
+
+		RUNTIME_DATA_ACCESSOR_EX(CUBE_MAP_RUNTIME_DATA, GetCubeMapRuntimeData, 0x188, 0x208);
 
 		// members
-		BSTArray<NiPointer<NiAVObject>> scenes;             // 188
-		NiPointer<BSShaderAccumulator>  accumulator;        // 1A0
-		NiPointer<BSShaderAccumulator>  secondAccumulator;  // 1A8
-		NiPointer<NiCamera>             unk1B0;             // 1B0
-		NiColorA                        silhouetteColor;    // 1B8
+#ifndef SKYRIM_CROSS_VR
+		CUBE_MAP_RUNTIME_DATA_CONTENT;  // 188, 208
+#endif
 
 	protected:
 		BSCubeMapCamera* Ctor();
@@ -64,5 +78,6 @@ namespace RE
 	private:
 		void Dtor();
 	};
-	STATIC_ASSERT_SIZE(BSCubeMapCamera, 0x1C8, 0x1C8, 0x248, 0x150, 0x1C8);
+	STATIC_ASSERT_SIZE(BSCubeMapCamera, 0x1C8, 0x1C8, 0x248, 0x110, 0x1C8);
 }
+#undef CUBE_MAP_RUNTIME_DATA_CONTENT

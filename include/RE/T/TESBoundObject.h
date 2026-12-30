@@ -38,6 +38,10 @@ namespace RE
 
 		~TESBoundObject() override;  // 00
 
+		// add (MSVC groups same-named virtuals at the first declaration; keep these above the overrides)
+		virtual void                        SetObjectVoiceType(BGSVoiceType* a_voiceType);  // 48 - { return; }
+		[[nodiscard]] virtual BGSVoiceType* GetObjectVoiceType() const;                     // 49 - { return 0; }
+
 		// override (TESObject)
 		void        LoadObjectBound(TESFile* a_mod) override;                                                                                                                 // 26
 		bool        IsBoundObject() const override;                                                                                                                           // 27 - { return true; }
@@ -53,17 +57,15 @@ namespace RE
 		}
 
 		// add
-		virtual void                        SetObjectVoiceType(BGSVoiceType* a_voiceType);                                                 // 48 - { return; }
-		[[nodiscard]] virtual BGSVoiceType* GetObjectVoiceType() const;                                                                    // 49 - { return 0; }
-		virtual NiAVObject*                 Clone3D(TESObjectREFR* a_ref);                                                                 // 4A - { Clone3D(a_ref, false); }
-		virtual bool                        ReplaceModel(const char* a_str);                                                               // 4B
-		virtual bool                        GetActivateText(TESObjectREFR* a_activator, BSString& a_dst);                                  // 4C
-		virtual bool                        CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3);  // 4D
-		virtual void                        HandleRemoveItemFromContainer(TESObjectREFR* a_container);                                     // 4E - { return; }
-		virtual void                        OnRemove3D(NiAVObject* a_obj3D);                                                               // 4F - { return; }
-		virtual void                        OnCheckModels();                                                                               // 50 - { return; }
-		virtual void                        OnCopyReference();                                                                             // 51 - { return; }
-		virtual void                        OnFinishScale();                                                                               // 52 - { return; }
+		virtual NiAVObject* Clone3D(TESObjectREFR* a_ref);                                                                 // 4A - { Clone3D(a_ref, false); }
+		virtual bool        ReplaceModel(const char* a_str);                                                               // 4B
+		virtual bool        GetActivateText(TESObjectREFR* a_activator, BSString& a_dst);                                  // 4C
+		virtual bool        CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3);  // 4D
+		virtual void        HandleRemoveItemFromContainer(TESObjectREFR* a_container);                                     // 4E - { return; }
+		virtual void        OnRemove3D(NiAVObject* a_obj3D);                                                               // 4F - { return; }
+		virtual void        OnCheckModels();                                                                               // 50 - { return; }
+		virtual void        OnCopyReference();                                                                             // 51 - { return; }
+		virtual void        OnFinishScale();                                                                               // 52 - { return; }
 
 		// members
 		BOUND_DATA    boundData;  // 20 - OBND

@@ -25,6 +25,8 @@ namespace RE
 			kSpecialCombat = 1 << 1,
 			kPlayerIsExpelled = 1 << 2,
 			kPlayerIsEnemy = 1 << 3,
+			kPlayerHasAttacked = 1 << 4,
+			kPlayerHasMurdered = 1 << 5,
 			kTrackCrime = 1 << 6,
 			kIgnoresCrimes_Murder = 1 << 7,
 			kIgnoresCrimes_Assult = 1 << 8,
@@ -188,6 +190,13 @@ namespace RE
 		void                       SetFactionFightReaction(TESFaction* a_faction, FIGHT_REACTION a_fightReaction);
 		[[nodiscard]] bool         TracksCrimes() const;
 		[[nodiscard]] bool         UsesCrimeGoldDefaults() const;
+
+		std::int32_t InitReactions()
+		{
+			using func_t = std::int32_t(TESFaction*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(24027, 24537) };
+			return func(this);
+		}
 
 		// members
 		BSTHashMap<const TESNPC*, std::uint32_t>* crimeGoldMap;           // 050

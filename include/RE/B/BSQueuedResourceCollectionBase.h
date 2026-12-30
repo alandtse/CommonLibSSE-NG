@@ -4,6 +4,7 @@
 #include "RE/B/BSResourceEntryDB.h"
 #include "RE/B/BSTArray.h"
 #include "RE/Q/QueuedFile.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -14,12 +15,15 @@ namespace RE
 	};
 	static_assert(sizeof(QueuedResourceEntry) == 0x10);
 
-	// Base of TESModelDB::TESQueuedHandles and the BSQueuedResourceCollection<Traits,N>
-	// instantiations; multiply-inherits QueuedFile (primary) and
+	// Base of the BSQueuedResourceCollection<EntryDB,N> instantiations; multiply-inherits QueuedFile (primary) and
 	// BSResource::IEntryDB::PostFlushNotify (secondary).
 	class BSQueuedResourceCollectionBase :
+#ifndef SKYRIM_CROSS_VR
 		public QueuedFile,                            // 00
 		public BSResource::IEntryDB::PostFlushNotify  // 38 (SE/AE) / 40 (VR)
+#else
+		public QueuedFile  // 00
+#endif
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_BSQueuedResourceCollectionBase;
@@ -37,16 +41,60 @@ namespace RE
 		void DoOnTaskFinished() override;      // 0B - calls Unk_13; if needNotifyFlag is set, notifies the global IOManager and clears it
 
 		// add
-		virtual void Unk_12() { return; }  // 12
-		virtual void Unk_13() { return; }  // 13
-		virtual void Unk_14() { return; }  // 14
+		virtual void          Unk_12() { return; }  // 0C
+		virtual void          Unk_13() { return; }  // 0D
+		virtual void          Unk_14() { return; }  // 0E
+		virtual void          Unk_15() = 0;         // 0F
+		virtual void          Unk_16() = 0;         // 10
+		virtual std::uint32_t Unk_17() = 0;         // 11
+
+		RUNTIME_CAST_ACCESSOR(BSResource::IEntryDB::PostFlushNotify, AsPostFlushNotify, 0x38, 0x40);
+
+		struct COLLECTION_RUNTIME_DATA
+		{
+#define COLLECTION_RUNTIME_DATA_CONTENT                                                          \
+	std::uint32_t pendingCount;   /* 50 (VR 58) - nonzero while entries are outstanding */       \
+	bool          needNotifyFlag; /* 54 (VR 5C) - set by Unk_10, consumed by Unk_11 */           \
+	bool          unk55;          /* 55 (VR 5D) - nonzero at construction; purpose unresolved */ \
+	std::uint16_t pad56;          /* 56 (VR 5E) */
+
+			COLLECTION_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(COLLECTION_RUNTIME_DATA, GetCollectionRuntimeData, 0x50, 0x58);
+		// members
+#ifndef SKYRIM_CROSS_VR
+		COLLECTION_RUNTIME_DATA_CONTENT;  // 50 (VR 58)
+#endif
+	};
+	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x58, 0x58, 0x60, 0x18, 0x58);
+
+	template <class T_EntryDB, std::uint32_t N>
+	class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
+	{
+	public:
+		// override (BSQueuedResourceCollectionBase)
+		void          Unk_15() override;  // 0F - unregisters via the global BSResourceEntryDB
+		void          Unk_16() override;  // 10 - ClearQueue: releases/frees every queued entry
+		std::uint32_t Unk_17() override;  // 11 - CountPending: counts entries whose handle flags (+0xC, masked 0x70000000) are unset
+
+		// add
+		virtual void Unk_18() { return; }  // 12
+
+		struct QUEUE_RUNTIME_DATA
+		{
+#define QUEUE_RUNTIME_DATA_CONTENT BSTSmallArray<QueuedResourceEntry, N> queue; /* 58 (VR 60) */
+
+			QUEUE_RUNTIME_DATA_CONTENT
+		};
+
+		RUNTIME_DATA_ACCESSOR_EX(QUEUE_RUNTIME_DATA, GetQueueRuntimeData, 0x58, 0x60);
 
 		// members
-		std::uint32_t                         pendingCount;    // 50 - nonzero while entries are outstanding
-		bool                                  needNotifyFlag;  // 54 - set by Unk_10, consumed by Unk_11
-		bool                                  unk55;           // 55 - nonzero at construction; purpose unresolved
-		std::uint16_t                         pad56;           // 56
-		BSTSmallArray<QueuedResourceEntry, 2> queue;           // 58
+#ifndef SKYRIM_CROSS_VR
+		QUEUE_RUNTIME_DATA_CONTENT;  // 58 (VR 60)
+#endif
 	};
-	STATIC_ASSERT_SIZE(BSQueuedResourceCollectionBase, 0x88, 0x90);
 }
+#undef COLLECTION_RUNTIME_DATA_CONTENT
+#undef QUEUE_RUNTIME_DATA_CONTENT

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "SKSE/Version.h"
+
 namespace RE
 {
 	struct INPUT_DEVICES
@@ -10,8 +12,10 @@ namespace RE
 			kKeyboard = 0,
 			kMouse = 1,
 			kGamepad = 2,
-			kFlatVirtualKeyboard = 3,
-			kFlatTotal = 4,
+			kFlatVirtualKeyboard = 3,  // SE, and AE before 1.7.99
+			kFlatTotal = 4,            // SE, and AE before 1.7.99
+			kAE1799VirtualKeyboard = 5,
+			kAE1799Total = 6,
 #ifdef ENABLE_SKYRIM_VR
 			kVivePrimary = 3,
 			kViveSecondary = 4,
@@ -29,12 +33,22 @@ namespace RE
 		static_assert(sizeof(INPUT_DEVICE) == 0x4);
 
 	public:
-		[[nodiscard]] static SKYRIM_REL_VR INPUT_DEVICE VirtualKeyboard()
+		// Number of devices the running game creates.
+		[[nodiscard]] static SKYRIM_REL std::uint32_t Total()
+		{
+			if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
+				return INPUT_DEVICES::kTotal;
+			} else {
+				return REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? INPUT_DEVICES::kAE1799Total : INPUT_DEVICES::kFlatTotal;
+			}
+		}
+
+		[[nodiscard]] static SKYRIM_REL INPUT_DEVICE VirtualKeyboard()
 		{
 			if SKYRIM_REL_VR_CONSTEXPR (REL::Module::IsVR()) {
 				return static_cast<INPUT_DEVICE>(INPUT_DEVICES::kTotal - 1);
 			} else {
-				return INPUT_DEVICES::kFlatVirtualKeyboard;
+				return REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? INPUT_DEVICES::kAE1799VirtualKeyboard : INPUT_DEVICES::kFlatVirtualKeyboard;
 			}
 		}
 	};

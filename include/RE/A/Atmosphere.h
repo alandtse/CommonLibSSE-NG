@@ -6,6 +6,8 @@
 namespace RE
 {
 	class BSFogProperty;
+
+	class BSFogProperty;
 	class BSTriShape;
 	class NiNode;
 
@@ -21,7 +23,7 @@ namespace RE
 		void Update(Sky* a_sky, float a_arg2) override;  // 03
 
 		// add
-		virtual void Unk_04(void);  // 04
+		virtual void Unk_04(NiNode* a_root, BSFogProperty* a_fogProperty);  // 04
 
 		// members
 		NiPointer<BSTriShape>    atmosphere;         // 10

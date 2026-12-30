@@ -30,5 +30,5 @@ namespace RE
 		std::uint8_t padVr29[7];  // 29
 #endif
 	};
-	STATIC_ASSERT_SIZE(FaderData, 0x28, 0x30);
+	STATIC_ASSERT_SIZE(FaderData, 0x28, 0x28, 0x30, 0x28, 0x28);
 }

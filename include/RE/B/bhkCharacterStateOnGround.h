@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class bhkCharacterController;
 	class bhkCharacterStateOnGround : public bhkCharacterState
 	{
 	public:
@@ -13,8 +14,8 @@ namespace RE
 		~bhkCharacterStateOnGround() override;  // 00
 
 		// override (bhkCharacterState)
-		hkpCharacterStateType GetType() const override;  // 03 - { return kOnGround; }
-		void                  Unk_08(void) override;     // 08
+		hkpCharacterStateType GetType() const override;                               // 03 - { return kOnGround; }
+		void                  Unk_08(bhkCharacterController* a_controller) override;  // 08
 
 		// members
 		std::uint64_t unk10;  // 10

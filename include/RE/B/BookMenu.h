@@ -62,6 +62,16 @@ namespace RE
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x48);
 
+		struct VR_TAIL_DATA
+		{
+#define VR_TAIL_DATA_CONTENT      \
+	std::uint32_t unkA8; /* 00 */ \
+	std::uint32_t padAC; /* 04 */
+
+			VR_TAIL_DATA_CONTENT
+		};
+		static_assert(sizeof(VR_TAIL_DATA) == 0x8);
+
 #ifdef ENABLE_SKYRIM_AE
 		struct AE1799_RUNTIME_DATA
 		{
@@ -100,6 +110,7 @@ namespace RE
 #endif
 
 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x50, 0x60);
+		VR_ONLY_POINTER_ACCESSOR(VR_TAIL_DATA, GetVRTailData, 0xA8);
 		static void OpenBookMenu(const BSString& a_description, const ExtraDataList* a_extraList, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_pos, const NiMatrix3& a_rot, float a_scale, bool a_useDefaultPos);
 
 		static void OpenMenuFromReference(TESObjectREFR* a_reference);                                                                                                                  // Can be taken.
@@ -107,15 +118,26 @@ namespace RE
 		static void OpenMenuFromBaseForm(TESObjectBOOK* a_book);                                                                                                                        // Can not be taken.
 		static void OpenMenuFromBaseForm(TESObjectBOOK* a_book, const ExtraDataList* a_extraList, const NiPoint3& a_pos, const NiMatrix3& a_rot, float a_scale, bool a_useDefaultPos);  // Can not be taken.
 
+		void InitializeBook()
+		{
+			using func_t = void(BookMenu*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(50126, 51057) };
+			func(this);
+		}
+
 		// members
 #ifndef SKYRIM_CROSS_VR
 		RUNTIME_DATA_CONTENT;  // 50, 60
+#	ifdef EXCLUSIVE_SKYRIM_VR
+		VR_TAIL_DATA_CONTENT;  // A8
+#	endif
 #endif
 
 	private:
 		static void
 			OpenMenu_Impl(const BSString& a_description, const ExtraDataList* a_extraList, TESObjectREFR* a_targetReference, TESObjectBOOK* a_targetBook, const NiPoint3& a_pos, const NiMatrix3& a_rot, float a_scale, bool a_useDefaultPos);
 	};
-	STATIC_ASSERT_SIZE(BookMenu, 0x98, 0x98, 0xA8, 0x30);
+	STATIC_ASSERT_SIZE(BookMenu, 0x98, 0x98, 0xB0, 0x30);
 }
 #undef RUNTIME_DATA_CONTENT
+#undef VR_TAIL_DATA_CONTENT

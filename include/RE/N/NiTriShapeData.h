@@ -28,6 +28,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;  // 70, 88 - triListLength is triangle count * 3, not the count itself
 #endif
 	};
-	STATIC_ASSERT_SIZE(NiTriShapeData, 0x80, 0x80, 0x98, 0x68);
+	STATIC_ASSERT_SIZE(NiTriShapeData, 0x80, 0x80, 0x98, 0x28);
 }
 #undef RUNTIME_DATA_CONTENT

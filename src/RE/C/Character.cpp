@@ -10,9 +10,9 @@ namespace RE
 		REL::RelocateVirtual<decltype(&Character::Unk_128)>(0x128, 0x12A, this);
 	}
 
-	void Character::Unk_129()
+	bool Character::Unk_129()
 	{
-		REL::RelocateVirtual<decltype(&Character::Unk_129)>(0x129, 0x12B, this);
+		return REL::RelocateVirtual<decltype(&Character::Unk_129)>(0x129, 0x12B, this);
 	}
 #endif
 

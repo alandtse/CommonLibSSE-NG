@@ -30,6 +30,10 @@ namespace RE
 			kNone = 0,
 			kThirdPerson = 1 << 0,
 			kInterfaceEffect = 1 << 1,
+			kForceRootUpdate = 1 << 2,
+			kTexturesReady = 1 << 3,
+			kAttached = 1 << 4,
+			kRetargeted = 1 << 5,
 			kSuspended = 1 << 6,
 			kAllowTargetRoot = 1 << 7
 		};
@@ -72,30 +76,65 @@ namespace RE
 		NiAVObject*      GetAttachRoot() override;                                  // 3C
 		void             DetachImpl() override;                                     // 3E
 
+		void AttachShaderEffect()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::AttachShaderEffect);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34132, 34934) };
+			return func(this);
+		}
+
+		void UpdateAttachState()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::UpdateAttachState);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34131, 34933) };
+			return func(this);
+		}
+
+		void ReleaseTextureRequests()
+		{
+			using func_t = decltype(&ShaderReferenceEffect::ReleaseTextureRequests);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34128, 34930) };
+			return func(this);
+		}
+
+		[[nodiscard]] static bool IsEquipmentOrMagicNode(const BSFixedString& a_name)
+		{
+			using func_t = decltype(&ShaderReferenceEffect::IsEquipmentOrMagicNode);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34136, 34938) };
+			return func(a_name);
+		}
+
+		BSParticleShaderObjectEmitter* CreateParticleEmitter(BSParticleShaderProperty* a_property)
+		{
+			using func_t = decltype(&ShaderReferenceEffect::CreateParticleEmitter);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(34134, 34936) };
+			return func(this, a_property);
+		}
+
 		// members
-		BSTArray<TextureRequest>          textureRequests;         // 048
-		BSTArray<NiPointer<NiAVObject>>   addonObjects;            // 060 - smart ptrs
-		BSTArray<ModelDBHandle>           modelHandles;            // 078
-		BSTArray<ParticleShader>          particleShaders;         // 090
-		BSTArray<void*>                   unk0A8;                  // 0A8 - smart ptrs
-		BSSoundHandle                     soundHandle;             // 0C0
-		std::uint32_t                     pad0CC;                  // 0CC
-		NiPointer<NiSourceTexture>        particleShaderTexture;   // 0D0 - smart ptr
-		NiPointer<NiSourceTexture>        particlePaletteTexture;  // 0D8 - smart ptr
-		NiPointer<NiSourceTexture>        fillTexture;             // 0E0
-		NiPointer<NiSourceTexture>        holesTexture;            // 0E8
-		NiPointer<NiSourceTexture>        paletteTexture;          // 0F0
-		NiPointer<NiAVObject>             lastRootNode;            // 0F8
-		TESBoundObject*                   wornObject;              // 100
-		TESEffectShader*                  effectData;              // 108
-		BSEffectShaderData*               effectShaderData;        // 110
-		NiPointer<NiAVObject>             targetRoot;              // 118 - smart ptr
-		float                             alphaTimer;              // 120
-		float                             addonAlpha;              // 124 - 1.0f
-		float                             addonScale;              // 128 - 1.0f
-		float                             effectShaderAge;         // 12C
-		REX::EnumSet<Flag, std::uint32_t> flags;                   // 130
-		std::uint32_t                     pushCount;               // 134
+		BSTArray<TextureRequest>           textureRequests;         // 048
+		BSTArray<NiPointer<NiAVObject>>    addonObjects;            // 060 - smart ptrs
+		BSTArray<ModelDBHandle>            modelHandles;            // 078
+		BSTArray<ParticleShader>           particleShaders;         // 090
+		BSTArray<void*>                    unk0A8;                  // 0A8 - smart ptrs
+		BSSoundHandle                      soundHandle;             // 0C0
+		std::uint32_t                      pad0CC;                  // 0CC
+		NiPointer<NiSourceTexture>         particleShaderTexture;   // 0D0 - smart ptr
+		NiPointer<NiSourceTexture>         particlePaletteTexture;  // 0D8 - smart ptr
+		NiPointer<NiSourceTexture>         fillTexture;             // 0E0
+		NiPointer<NiSourceTexture>         holesTexture;            // 0E8
+		NiPointer<NiSourceTexture>         paletteTexture;          // 0F0
+		NiPointer<NiAVObject>              lastRootNode;            // 0F8
+		TESBoundObject*                    wornObject;              // 100
+		TESEffectShader*                   effectData;              // 108
+		BSEffectShaderData*                effectShaderData;        // 110
+		NiPointer<NiAVObject>              targetRoot;              // 118 - smart ptr
+		float                              alphaTimer;              // 120
+		float                              addonAlpha;              // 124 - 1.0f
+		float                              addonScale;              // 128 - 1.0f
+		float                              effectShaderAge;         // 12C
+		REX::TEnumSet<Flag, std::uint32_t> flags;                   // 130
+		std::uint32_t                      pushCount;               // 134
 	};
 	static_assert(sizeof(ShaderReferenceEffect) == 0x138);
 }

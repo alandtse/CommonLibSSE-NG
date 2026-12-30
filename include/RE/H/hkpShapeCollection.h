@@ -34,7 +34,7 @@ namespace RE
 		float                    GetMaximumProjection(const hkVector4& a_direction) const override;                                                                         // 03
 		const hkpShapeContainer* GetContainer() const override;                                                                                                             // 04
 		void                     GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;                                           // 07
-		bool                     CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const override;                                          // 08
+		hkBool                   CastRayImpl(const hkpShapeRayCastInput& a_input, hkpShapeRayCastOutput& a_output) const override;                                          // 08
 		void                     CastRayWithCollectorImpl(const hkpShapeRayCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector) const override;  // 09
 
 		// override (hkpShapeContainer)
@@ -45,10 +45,10 @@ namespace RE
 		virtual void SetWeldingInfo(hkpShapeKey a_key, std::int16_t a_weldingInfo);  // 0C - { return; }
 
 		// members
-		bool                                       disableWelding;  // 28
-		REX::EnumSet<CollectionType, std::uint8_t> collectionType;  // 29
-		std::uint16_t                              pad2A;           // 2A
-		std::uint32_t                              pad2C;           // 2C
+		bool                                        disableWelding;  // 28
+		REX::TEnumSet<CollectionType, std::uint8_t> collectionType;  // 29
+		std::uint16_t                               pad2A;           // 2A
+		std::uint32_t                               pad2C;           // 2C
 	};
 	static_assert(sizeof(hkpShapeCollection) == 0x30);
 }

@@ -28,6 +28,6 @@ namespace RE
 		RUNTIME_DATA_CONTENT;  // 68, 80
 #endif
 	};
-	STATIC_ASSERT_SIZE(NiTriBasedGeomData, 0x70, 0x70, 0x88, 0x68);
+	STATIC_ASSERT_SIZE(NiTriBasedGeomData, 0x70, 0x70, 0x88, 0x28);
 }
 #undef RUNTIME_DATA_CONTENT

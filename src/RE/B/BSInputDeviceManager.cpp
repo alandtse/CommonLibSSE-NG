@@ -53,7 +53,7 @@ namespace RE
 			return nullptr;
 		}
 		const auto deviceType = BSOpenVR::GetSingleton()->GetHMDDeviceType();
-		return static_cast<BSTrackedControllerDevice*>(devices[2 * std::to_underlying(deviceType) + 3]);  //3,5,7 for vive, oculus, windows
+		return static_cast<BSTrackedControllerDevice*>(GetDevices()[2 * std::to_underlying(deviceType) + 3]);  //3,5,7 for vive, oculus, windows
 #endif
 	}
 
@@ -66,13 +66,13 @@ namespace RE
 			return nullptr;
 		}
 		const auto deviceType = BSOpenVR::GetSingleton()->GetHMDDeviceType();
-		return static_cast<BSTrackedControllerDevice*>(devices[2 * std::to_underlying(deviceType) + 4]);  //4,6,8 for vive, oculus, windows
+		return static_cast<BSTrackedControllerDevice*>(GetDevices()[2 * std::to_underlying(deviceType) + 4]);  //4,6,8 for vive, oculus, windows
 #endif
 	}
 
 	BSWin32VirtualKeyboardDevice* BSInputDeviceManager::GetVirtualKeyboard()
 	{
-		return static_cast<BSWin32VirtualKeyboardDevice*>(devices[std::to_underlying(INPUT_DEVICES::VirtualKeyboard())]);
+		return static_cast<BSWin32VirtualKeyboardDevice*>(GetDevices()[std::to_underlying(INPUT_DEVICES::VirtualKeyboard())]);
 	}
 
 	bool BSInputDeviceManager::IsGamepadConnected()
@@ -95,13 +95,13 @@ namespace RE
 
 	bool BSInputDeviceManager::GetDeviceButtonNameFromID(INPUT_DEVICE a_device, std::uint32_t a_key, BSFixedString& a_mapping)
 	{
-		auto device = devices[std::to_underlying(a_device)];
+		auto device = GetDevices()[std::to_underlying(a_device)];
 		return device && device->GetButtonNameFromID(a_key, a_mapping);
 	}
 
 	bool BSInputDeviceManager::GetDeviceKeyCodeFromID(INPUT_DEVICE a_device, std::uint32_t a_key, uint32_t& a_outKeyCode)
 	{
-		auto device = devices[std::to_underlying(a_device)];
+		auto device = GetDevices()[std::to_underlying(a_device)];
 		return device && device->GetKeyCodeFromID(a_key, a_outKeyCode);
 	}
 
@@ -114,37 +114,41 @@ namespace RE
 		}
 	}
 
-	void BSInputDeviceManager::ReinitializeMouse()
+	void BSInputDeviceManager::ReinitializeMouse(bool a_backgroundMouse)
 	{
 		auto mouse = GetMouse();
 		if (mouse) {
-			mouse->Reinitialize();
+			mouse->Reinitialize(a_backgroundMouse);
 		}
 	}
 
 	void BSInputDeviceManager::CreateInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
-			devices[i] = BSInputDeviceFactory::CreateInputDevice(static_cast<INPUT_DEVICE>(i));
-			devices[i]->Initialize();
+		const auto slots = GetDevices();
+		for (std::uint32_t i = 0; i < slots.size(); i++) {
+			slots[i] = BSInputDeviceFactory::CreateInputDevice(static_cast<INPUT_DEVICE>(i));
+			// the factory returns null for the unused AE 1.7.99+ slots 3 and 4
+			if (slots[i]) {
+				slots[i]->Initialize();
+			}
 		}
 	}
 
 	void BSInputDeviceManager::ResetInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
-			if (devices[i]) {
-				devices[i]->ClearInputState();
+		for (auto* device : GetDevices()) {
+			if (device) {
+				device->ClearInputState();
 			}
 		}
 	}
 
 	void BSInputDeviceManager::DestroyInputDevices()
 	{
-		for (std::uint32_t i = 0; i < INPUT_DEVICE::kTotal; i++) {
-			if (devices[i]) {
-				devices[i]->Shutdown();
-				BSInputDeviceFactory::DestroyInputDevice(devices[i]);
+		for (auto* device : GetDevices()) {
+			if (device) {
+				device->Shutdown();
+				BSInputDeviceFactory::DestroyInputDevice(device);
 			}
 		}
 	}

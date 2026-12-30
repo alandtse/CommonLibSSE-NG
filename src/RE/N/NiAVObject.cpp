@@ -164,6 +164,13 @@ namespace RE
 		a_cull ? GetFlags().set(Flag::kHidden) : GetFlags().reset(Flag::kHidden);
 	}
 
+	bool NiAVObject::SetCollisionEnabled(bool a_enable, bool a_recursive, bool a_ignoreBSXFlags)
+	{
+		using func_t = decltype(&NiAVObject::SetCollisionEnabled);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(76042, 77875) };
+		return func(this, a_enable, a_recursive, a_ignoreBSXFlags);
+	}
+
 	void NiAVObject::SetCollisionLayer(COL_LAYER a_collisionLayer)
 	{
 		using func_t = decltype(&NiAVObject::SetCollisionLayer);

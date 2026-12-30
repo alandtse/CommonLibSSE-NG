@@ -16,7 +16,7 @@ namespace RE
 		~BSParticleShaderCubeEmitter() override;  // 00
 
 		// override (BSParticleShaderEmitter)
-		bool Generate(bool a_arg1, NiPoint3& a_arg2, NiPoint3& a_arg3) override;  // 03 - { return false; }
+		bool Generate(bool a_worldSpace, NiPoint3& a_position, NiPoint3& a_direction) override;  // 03 - { return false; }
 
 		// members
 		alignas(0x10) REX::W32::XMFLOAT4X4 occlusionProjection;  // ED0

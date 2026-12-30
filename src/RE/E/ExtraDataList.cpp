@@ -371,6 +371,13 @@ namespace RE
 		return func(this, a_flags, a_enable);
 	}
 
+	void ExtraDataList::SetHeadingTargetRefHandle(ObjectRefHandle& a_handle)
+	{
+		using func_t = decltype(&ExtraDataList::SetHeadingTargetRefHandle);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11530, 11676) };
+		return func(this, a_handle);
+	}
+
 	void ExtraDataList::SetInventoryChanges(InventoryChanges* a_changes)
 	{
 		using func_t = decltype(&ExtraDataList::SetInventoryChanges);
@@ -410,6 +417,20 @@ namespace RE
 		if (!textData->displayNameText && !textData->ownerQuest) {
 			textData->SetName(a_name);
 		}
+	}
+
+	void ExtraDataList::SetGlobal(TESGlobal* a_global)
+	{
+		using func_t = decltype(&ExtraDataList::SetGlobal);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11464, 11610) };
+		return func(this, a_global);
+	}
+
+	void ExtraDataList::SetRank(std::int32_t a_rank)
+	{
+		using func_t = decltype(&ExtraDataList::SetRank);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11465, 11611) };
+		return func(this, a_rank);
 	}
 
 	void ExtraDataList::SetOwner(TESForm* a_owner)

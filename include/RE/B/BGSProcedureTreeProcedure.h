@@ -16,24 +16,24 @@ namespace RE
 		~BGSProcedureTreeProcedure() override;  // 00
 
 		// override (BGSProcedureTreeConditionalItem)
-		void Unk_01(void) override;                                                // 01
-		void Unk_02(void) override;                                                // 02
+		void Copy(IProcedureTreeItem* a_src, TESForm* a_owner) override;           // 01
+		void InitItem(TESForm* a_owner) override;                                  // 02
 		void Load(TESFile* a_mod) override;                                        // 03
 		void Execute(IProcedureTreeItem::ExecStateContext* a_execState) override;  // 04
 		// Unk_05, Unk_07, Unk_0A and Unk_10 tail-call into procedure's vtable and AV if procedure
 		// is null (record loaded without its BGSProcedureBase, e.g. broken record / load order)
-		void Unk_05(void) override;                  // 05
-		void Unk_06(void) override;                  // 06
-		void Unk_07(void) override;                  // 07
-		bool GetSuccessCompletesPackage() override;  // 08
-		void Unk_09(void) override;                  // 09
-		void Unk_0A(void) override;                  // 0A
-		void Unk_0B(void) override;                  // 0B
-		void Unk_0C(void) override;                  // 0C
-		void Unk_0D(void) override;                  // 0D
-		void Unk_0E(void) override;                  // 0E
-		void Unk_0F(void) override;                  // 0F - { return 1; }
-		void Unk_10(void) override;                  // 10
+		void                     ResolveParameterData(BGSPackageDataList* a_dataList, bool a_resolve) override;  // 05
+		BSFixedString*           GetPoolKey() override;                                                          // 06
+		IProcedureTreeExecState* CreateExecState() override;                                                     // 07
+		bool                     GetSuccessCompletesPackage() override;                                          // 08
+		bool                     Unk_09() override;                                                              // 09
+		bool                     CheckPackageData(void* a_context) override;                                     // 0A
+		bool                     GetCanSucceed() override;                                                       // 0B
+		void                     Process(IProcedureTreeVisitor* a_visitor) override;                             // 0C
+		void*                    GetFlagsOverride() override;                                                    // 0D
+		void                     SetFlagsOverride(void* a_override) override;                                    // 0E
+		bool                     Unk_0F() override;                                                              // 0F - { return 1; }
+		bool                     ValidateExecState(IProcedureTreeExecState* a_execState) override;               // 10
 
 		// members
 		BGSProcedureBase* procedure;  // 10

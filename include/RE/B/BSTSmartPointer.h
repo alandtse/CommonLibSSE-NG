@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/C/CRC.h"
+
 namespace RE
 {
 	template <class T>
@@ -278,6 +280,28 @@ namespace RE
 	template <class T>
 	using BSTAutoPointer = BSTSmartPointer<T, BSTSmartPointerAutoPtr>;
 	static_assert(sizeof(BSTAutoPointer<void*>) == 0x8);
+
+	template <class T, template <class> class RefManager>
+	struct BSCRC32_<BSTSmartPointer<T, RefManager>>
+	{
+	public:
+		[[nodiscard]] inline std::uint32_t operator()(const BSTSmartPointer<T, RefManager>& a_key) const noexcept
+		{
+			return BSCRC32_<T*>()(a_key.get());
+		}
+	};
+}
+
+namespace std
+{
+	template <class T, template <class> class RefManager>
+	struct hash<RE::BSTSmartPointer<T, RefManager>>
+	{
+		[[nodiscard]] std::size_t operator()(const RE::BSTSmartPointer<T, RefManager>& a_key) const noexcept
+		{
+			return std::hash<T*>()(a_key.get());
+		}
+	};
 }
 
 #define BSSmartPointer(className) \

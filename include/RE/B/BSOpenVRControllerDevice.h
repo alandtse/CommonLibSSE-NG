@@ -124,18 +124,23 @@ namespace RE
 		// C++ layout, still land on the engine's real offsets.
 		struct RUNTIME_DATA
 		{
-#	define RUNTIME_DATA_CONTENT                             \
-		std::uint32_t           prevPacketNum;     /* 080 */ \
-		std::uint32_t           pad84;             /* 084 */ \
-		std::uint64_t           prevButtonPressed; /* 088 */ \
-		std::uint64_t           prevButtonTouched; /* 090 */ \
-		vr::VRControllerAxis_t  prevAxis[5];       /* 098 */ \
-		vr::VRControllerState_t currentState;      /* 0C0 */ \
-		std::uint64_t           unk100[7];         /* 100 */ \
-		std::uint32_t           swipe[8];          /* 138 */
+#	define RUNTIME_DATA_CONTENT                                                    \
+		std::uint32_t           prevPacketNum;     /* 080 */                        \
+		std::uint32_t           pad84;             /* 084 */                        \
+		std::uint64_t           prevButtonPressed; /* 088 */                        \
+		std::uint64_t           prevButtonTouched; /* 090 */                        \
+		vr::VRControllerAxis_t  prevAxis[5];       /* 098 */                        \
+		vr::VRControllerState_t currentState;      /* 0C0 */                        \
+		std::uint8_t            unk100[0x34];      /* 100 */                        \
+		NiPoint2                swipeStartPos;     /* 134 - trackpad swipe state */ \
+		NiPoint2                swipeLastPos;      /* 13C */                        \
+		float                   swipeElapsedTime;  /* 144 */                        \
+		bool                    swipeActive;       /* 148 */                        \
+		std::uint8_t            pad149[3];         /* 149 */                        \
+		std::uint32_t           swipeDirection;    /* 14C - 0 up, 1 down, 2 left, 3 right, 4 none */
             RUNTIME_DATA_CONTENT
 		};
-		static_assert(sizeof(RUNTIME_DATA) == 0xD8);
+		static_assert(sizeof(RUNTIME_DATA) == 0xD0);
 
 		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x78, 0x80);
 #	ifndef SKYRIM_CROSS_VR
@@ -143,7 +148,7 @@ namespace RE
 		RUNTIME_DATA_CONTENT
 #	endif
 	};
-	STATIC_ASSERT_SIZE(BSOpenVRControllerDevice, SIZE_UNDEFINED, SIZE_UNDEFINED, 0x158, SIZE_UNDEFINED, SIZE_UNDEFINED);
+	STATIC_ASSERT_SIZE(BSOpenVRControllerDevice, SIZE_UNDEFINED, SIZE_UNDEFINED, 0x150, 0x8, SIZE_UNDEFINED);
 #	undef RUNTIME_DATA_CONTENT
 
 	// Returns a canonical string name for a given OpenVR controller key code

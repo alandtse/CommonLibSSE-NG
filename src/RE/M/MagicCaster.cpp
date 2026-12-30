@@ -6,6 +6,24 @@
 
 namespace RE
 {
+#ifdef SKYRIM_CROSS_VR
+	NiPoint3 MagicCaster::GetAimOrigin()
+	{
+		if (REL::Module::IsVR()) {
+			return REL::RelocateVirtual<decltype(&MagicCaster::GetAimOrigin)>(0x1D, 0x1D, this);
+		}
+		return {};
+	}
+
+	NiMatrix3 MagicCaster::GetAimRotation()
+	{
+		if (REL::Module::IsVR()) {
+			return REL::RelocateVirtual<decltype(&MagicCaster::GetAimRotation)>(0x1E, 0x1E, this);
+		}
+		return {};
+	}
+#endif
+
 	MagicTarget* MagicCaster::FindPickTarget(NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData)
 	{
 		using func_t = decltype(&MagicCaster::FindPickTarget);

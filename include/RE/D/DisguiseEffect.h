@@ -1,9 +1,12 @@
 #pragma once
 
 #include "RE/A/ActiveEffect.h"
+#include "RE/D/DetectionCollector.h"
 
 namespace RE
 {
+	class DetectionListener;
+
 	class DisguiseEffect :
 		public ActiveEffect  // 00
 	{
@@ -19,6 +22,19 @@ namespace RE
 			kFail
 		};
 
+		class DetectionChecker : public DetectionCollector
+		{
+		public:
+			inline static constexpr auto RTTI = RTTI_DisguiseEffect__DetectionChecker;
+			inline static constexpr auto VTABLE = VTABLE_DisguiseEffect__DetectionChecker;
+
+			// members
+			DisguiseEffect* effect;        // 30
+			std::uint32_t   casterHandle;  // 38
+			std::uint32_t   pad3C;         // 3C
+		};
+		static_assert(sizeof(DetectionChecker) == 0x40);
+
 		// override (ActiveEffect)
 		virtual void EvaluateConditions(float a_delta, bool a_forceUpdate) override;  // 05
 		virtual void SaveGame(BGSSaveFormBuffer* a_buf) override;                     // 08
@@ -28,8 +44,22 @@ namespace RE
 		virtual void Start() override;                                                // 14
 		virtual void Finish() override;                                               // 15
 
+		void StartDetectionCheck()
+		{
+			using func_t = void(DisguiseEffect*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(33516, 34295) };
+			func(this);
+		}
+
 		// members
 		DisguiseEffect::State state;  // 90
 	};
 	static_assert(sizeof(DisguiseEffect) == 0x98);
+
+	inline bool RefreshActorKnowledgeOfPlayer(DetectionListener** a_listener, std::uint32_t* a_handle)
+	{
+		using func_t = decltype(&RefreshActorKnowledgeOfPlayer);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(33521, 34300) };
+		return func(a_listener, a_handle);
+	}
 }

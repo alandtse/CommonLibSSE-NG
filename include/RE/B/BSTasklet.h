@@ -9,6 +9,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_BSTasklet;
 
 		virtual ~BSTasklet() = default;  // 00
+
+		// members
+		void* unk08;  // 08
 	};
-	static_assert(sizeof(BSTasklet) == 0x8);
+	static_assert(sizeof(BSTasklet) == 0x10);
 }

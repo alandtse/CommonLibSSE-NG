@@ -13,9 +13,9 @@ namespace RE
 		inline static constexpr auto VTABLE = VTABLE_SpecificItemCollector;
 
 		// override (hkpClosestRayHitCollector)
-		void AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo) override;  // 01
+		void AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hitInfo) override;  // 00
 
-		~SpecificItemCollector() override;  // 00
+		~SpecificItemCollector() override;  // 01
 
 		// members
 		CFilter filter;  // 70

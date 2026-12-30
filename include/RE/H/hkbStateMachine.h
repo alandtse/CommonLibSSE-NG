@@ -70,62 +70,62 @@ namespace RE
 		~hkbStateMachine() override;  // 00
 
 		// override (hkbGenerator)
-		hkClass* GetClassType() const override;                                                                     // 01
-		void     CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
-		void     Unk_03(void) override;                                                                             // 03
-		void     Activate(const hkbContext& a_context) override;                                                    // 04
-		void     Update(const hkbContext& a_context, float a_timestep) override;                                    // 05
-		void     handleEvent(const hkbContext& context, const hkbEvent e) override;                                 // 06
-		void     Deactivate(const hkbContext& a_context) override;                                                  // 07
-		void     Unk_08(void) override;                                                                             // 08
-		void     Unk_09(void) override;                                                                             // 09
-		void     Unk_0A(void) override;                                                                             // 0A
-		void     Unk_0C(void) override;                                                                             // 0C
-		void     Unk_0D(void) override;                                                                             // 0D
-		void     Unk_0E(void) override;                                                                             // 0E
-		void     Unk_0F(void) override;                                                                             // 0F
-		void     Unk_10(void) override;                                                                             // 10
-		void     Unk_11(void) override;                                                                             // 11
-		void     Unk_12(void) override;                                                                             // 12
-		void     Unk_14(void) override;                                                                             // 14
-		void     Generate(const hkbContext& a_context) override;                                                    // 17
-		void     Unk_18(void) override;                                                                             // 18 - { return 1; }
-		void     UpdateSync(const hkbContext& a_context) override;                                                  // 19
-		void     Unk_1B(void) override;                                                                             // 1B - { echoNextUpdate = true; }
+		hkClass*            GetClassType() const override;                                                                                                                         // 01
+		void                CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                      // 02
+		void                Unk_03(void* a_visitor) override;                                                                                                                      // 03
+		void                Activate(const hkbContext& a_context) override;                                                                                                        // 04
+		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                        // 05
+		void                handleEvent(const hkbContext& context, const hkbEvent e) override;                                                                                     // 06
+		void                Deactivate(const hkbContext& a_context) override;                                                                                                      // 07
+		std::int32_t        GetMaxNumChildren(GetChildrenFlagBits a_flags) override;                                                                                               // 08
+		void                GetChildren(GetChildrenFlagBits a_flags, void* a_children) override;                                                                                   // 09
+		bool                IsValid(hkStringPtr& a_errorString) override;                                                                                                          // 0A
+		hkbNode*            Clone(hkbBehaviorGraph& a_rootBehavior) override;                                                                                                      // 0C
+		hkReferencedObject* CreateInternalState() override;                                                                                                                        // 0D
+		void                GetInternalState(hkReferencedObject& a_state) override;                                                                                                // 0E
+		void                Unk_0F(hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_state) override;                                                                        // 0F
+		void                SetInternalState(const hkReferencedObject& a_state) override;                                                                                          // 10
+		void                Unk_11(const hkbContext& a_context, const hkReferencedObject& a_state, void* a_map) override;                                                          // 11
+		void                CollectReferencedEventIds(void* a_ids) override;                                                                                                       // 12
+		void                CollectReferencedVariableIds(void* a_ids) override;                                                                                                    // 14
+		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) override;  // 17
+		bool                Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
+		void                UpdateSync(const hkbContext& a_context, void* a_nodeInfo) override;                                                                                    // 19
+		void                Unk_1B(void) override;                                                                                                                                 // 1B - { echoNextUpdate = true; }
 
 		// members
-		hkbEvent                                                   eventToSendWhenStateOrTransitionChanges;  // 048
-		hkRefPtr<hkbStateChooser>                                  startStateChooser;                        // 060
-		std::int32_t                                               startStateID;                             // 068
-		std::int32_t                                               returnToPreviousStateEventID;             // 06C
-		std::int32_t                                               randomTransitionEventID;                  // 070
-		std::int32_t                                               transitionToNextHigherStateEventID;       // 074
-		std::int32_t                                               transitionToNextLowerStateEventID;        // 078
-		std::int32_t                                               syncVariableIndex;                        // 07C
-		std::int32_t                                               currentStateID;                           // 080
-		bool                                                       wrapAroundStateID;                        // 084
-		std::int8_t                                                maxSimultaneousTransitions;               // 085
-		REX::EnumSet<StartStateMode, std::uint8_t>                 startStateMode;                           // 086
-		REX::EnumSet<StateMachineSelfTransitionMode, std::uint8_t> selfTransitionMode;                       // 087
-		bool                                                       isActive;                                 // 088
-		std::uint8_t                                               pad41;                                    // 089
-		std::uint16_t                                              pad42;                                    // 08A
-		std::uint32_t                                              pad44;                                    // 08C
-		hkArray<StateInfo*>                                        states;                                   // 090
-		hkRefPtr<TransitionInfoArray>                              wildcardTransitions;                      // 0A0
-		hkRefVariant                                               stateIDToIndexMap;                        // 0A8
-		hkArray<hkRefVariant>                                      activeTransitions;                        // 0B0
-		hkArray<hkRefVariant>                                      transitionFlags;                          // 0C0
-		hkArray<hkRefVariant>                                      wildcardTransitionFlags;                  // 0D0
-		hkArray<hkRefVariant>                                      delayedTransitions;                       // 0E0
-		float                                                      timeInState;                              // 0F0
-		float                                                      lastLocalTime;                            // 0F4
-		std::int32_t                                               previousStateID;                          // 0F8
-		std::int32_t                                               nextStartStateIndexOverride;              // 0FC
-		bool                                                       stateOrTransitionChanged;                 // 100
-		bool                                                       echoNextUpdate;                           // 101
-		std::uint16_t                                              currentStateIndexAndEntered;              // 102
-		std::uint32_t                                              pad0BC;                                   // 104
+		hkbEvent                                                    eventToSendWhenStateOrTransitionChanges;  // 048
+		hkRefPtr<hkbStateChooser>                                   startStateChooser;                        // 060
+		std::int32_t                                                startStateID;                             // 068
+		std::int32_t                                                returnToPreviousStateEventID;             // 06C
+		std::int32_t                                                randomTransitionEventID;                  // 070
+		std::int32_t                                                transitionToNextHigherStateEventID;       // 074
+		std::int32_t                                                transitionToNextLowerStateEventID;        // 078
+		std::int32_t                                                syncVariableIndex;                        // 07C
+		std::int32_t                                                currentStateID;                           // 080
+		bool                                                        wrapAroundStateID;                        // 084
+		std::int8_t                                                 maxSimultaneousTransitions;               // 085
+		REX::TEnumSet<StartStateMode, std::uint8_t>                 startStateMode;                           // 086
+		REX::TEnumSet<StateMachineSelfTransitionMode, std::uint8_t> selfTransitionMode;                       // 087
+		bool                                                        isActive;                                 // 088
+		std::uint8_t                                                pad41;                                    // 089
+		std::uint16_t                                               pad42;                                    // 08A
+		std::uint32_t                                               pad44;                                    // 08C
+		hkArray<StateInfo*>                                         states;                                   // 090
+		hkRefPtr<TransitionInfoArray>                               wildcardTransitions;                      // 0A0
+		hkRefVariant                                                stateIDToIndexMap;                        // 0A8
+		hkArray<hkRefVariant>                                       activeTransitions;                        // 0B0
+		hkArray<hkRefVariant>                                       transitionFlags;                          // 0C0
+		hkArray<hkRefVariant>                                       wildcardTransitionFlags;                  // 0D0
+		hkArray<hkRefVariant>                                       delayedTransitions;                       // 0E0
+		float                                                       timeInState;                              // 0F0
+		float                                                       lastLocalTime;                            // 0F4
+		std::int32_t                                                previousStateID;                          // 0F8
+		std::int32_t                                                nextStartStateIndexOverride;              // 0FC
+		bool                                                        stateOrTransitionChanged;                 // 100
+		bool                                                        echoNextUpdate;                           // 101
+		std::uint16_t                                               currentStateIndexAndEntered;              // 102
+		std::uint32_t                                               pad0BC;                                   // 104
 	};
 	static_assert(sizeof(hkbStateMachine) == 0x108);
 }

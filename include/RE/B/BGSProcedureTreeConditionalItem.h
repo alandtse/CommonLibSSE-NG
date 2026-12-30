@@ -14,10 +14,10 @@ namespace RE
 		~BGSProcedureTreeConditionalItem() override;  // 00
 
 		// override (IProcedureTreeItem)
-		void Unk_01(void) override;          // 01
-		void Unk_02(void) override;          // 02
-		void Load(TESFile* a_mod) override;  // 03
-		void Unk_07(void) override;          // 07
+		void                     Copy(IProcedureTreeItem* a_src, TESForm* a_owner) override;  // 01
+		void                     InitItem(TESForm* a_owner) override;                         // 02
+		void                     Load(TESFile* a_mod) override;                               // 03
+		IProcedureTreeExecState* CreateExecState() override;                                  // 07
 
 		// members
 		TESCondition conditions;  // 08

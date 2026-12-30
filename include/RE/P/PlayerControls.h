@@ -5,6 +5,7 @@
 #include "RE/B/BSTEvent.h"
 #include "RE/B/BSTSingleton.h"
 #include "RE/P/PlayerControlsData.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -47,7 +48,21 @@ namespace RE
 		PlayerControls();
 		~PlayerControls() override = default;  // 00
 
+		struct RUNTIME_DATA
+		{
+#define RUNTIME_DATA_CONTENT                 \
+	bool          notifyingHandlers; /* 0 */ \
+	bool          blockPlayerInput;  /* 1 */ \
+	std::uint16_t unk1DA;            /* 2 */ \
+	std::uint32_t unk1DC;            /* 4 */
+
+			RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(RUNTIME_DATA) == 0x8);
+
 		static PlayerControls* GetSingleton();
+
+		RUNTIME_DATA_ACCESSOR(RUNTIME_DATA, 0x1D8, 0x1F0);
 
 		constexpr ActivateHandler* GetActivateHandler() const noexcept { return activateHandler; }
 
@@ -87,16 +102,16 @@ namespace RE
 		TeleportHandler*     teleportHandler;      // 1D8
 		VrSwimHandler*       vrSwimHandler;        // 1E0
 		DragonRidingHandler* dragonRidingHandler;  // 1E8
-		std::uint8_t         unkVr1F0[0x8];        // 1F0
+		RUNTIME_DATA_CONTENT;                      // 1F0
+#elif !defined(ENABLE_SKYRIM_VR)
+		RUNTIME_DATA_CONTENT;  // 1D8
 #else
-		bool          notifyingHandlers;  // 1D8
-		bool          blockPlayerInput;   // 1D9
-		std::uint16_t unk1DA;             // 1DA
-		std::uint32_t unk1DC;             // 1DC
+		std::byte pad1D8[0x20];  // 1D8
 #endif
 
 	private:
 		PlayerControls* Ctor();
 	};
-	STATIC_ASSERT_SIZE(PlayerControls, 0x1E0, 0x1E0, 0x1F8);
+	STATIC_ASSERT_SIZE(PlayerControls, 0x1E0, 0x1E0, 0x1F8, 0x1F8);
 }
+#undef RUNTIME_DATA_CONTENT

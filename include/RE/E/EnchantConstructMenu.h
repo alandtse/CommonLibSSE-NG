@@ -73,11 +73,11 @@ namespace RE
 				virtual void        SetData(GFxValue* dataContainer);              // 04
 
 				// members
-				REX::EnumSet<FilterFlag, std::uint32_t> filterFlag;  // 0C
-				bool                                    selected;    // 10
-				bool                                    enabled;     // 11
-				std::uint16_t                           pad12;       // 12
-				std::uint32_t                           pad14;       // 14
+				REX::TEnumSet<FilterFlag, std::uint32_t> filterFlag;  // 0C
+				bool                                     selected;    // 10
+				bool                                     enabled;     // 11
+				std::uint16_t                            pad12;       // 12
+				std::uint32_t                            pad14;       // 14
 			};
 			static_assert(sizeof(CategoryListEntry) == 0x18);
 
@@ -150,7 +150,7 @@ namespace RE
 				~EnchantMenuDisenchantCallback() override;  // 00
 
 				// override (EnchantMenuCallback)
-				void Run(std::uint8_t a_button) override;  // 01
+				void operator()(std::uint8_t a_button) override;  // 01
 			};
 			static_assert(sizeof(EnchantMenuDisenchantCallback) == 0x18);
 
@@ -163,7 +163,7 @@ namespace RE
 				~EnchantMenuCraftCallback() override;  // 00
 
 				// override (EnchantMenuCallback)
-				void Run(std::uint8_t a_button) override;  // 01
+				void operator()(std::uint8_t a_button) override;  // 01
 			};
 			static_assert(sizeof(EnchantMenuCraftCallback) == 0x18);
 
@@ -176,7 +176,7 @@ namespace RE
 				~EnchantMenuExitCallback() override;  // 00
 
 				// override (EnchantMenuCallback)
-				void Run(std::uint8_t a_button) override;  // 01
+				void operator()(std::uint8_t a_button) override;  // 01
 			};
 			static_assert(sizeof(EnchantMenuExitCallback) == 0x18);
 
@@ -205,7 +205,7 @@ namespace RE
 			void UpdateInterface();
 
 			// members
-			REX::EnumSet<FilterFlag, std::uint32_t>      filters[FilterType::kTotal];  // 100
+			REX::TEnumSet<FilterFlag, std::uint32_t>     filters[FilterType::kTotal];  // 100
 			std::uint32_t                                pad114;                       // 114
 			BSTArray<BSTSmartPointer<CategoryListEntry>> listEntries;                  // 118
 			BSString                                     customName;                   // 130
@@ -217,8 +217,8 @@ namespace RE
 			std::int32_t                                 sliderEnchantmentIndex;       // 200
 			float                                        sliderMaxMagnitude;           // 204
 			std::uint32_t                                highlightIndex;               // 208
-			REX::EnumSet<Category, std::uint32_t>        currentCategory;              // 20C
-			REX::EnumSet<FilterFlag, std::uint32_t>      enabledFilters;               // 210
+			REX::TEnumSet<Category, std::uint32_t>       currentCategory;              // 20C
+			REX::TEnumSet<FilterFlag, std::uint32_t>     enabledFilters;               // 210
 			float                                        enchantmentCost;              // 214
 			float                                        chargeAmount;                 // 218
 			bool                                         exiting;                      // 21C

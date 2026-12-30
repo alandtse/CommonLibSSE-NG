@@ -19,7 +19,7 @@ namespace RE
 		// members
 		TESWaterForm*         waterType;             // 10
 		float                 waterHeight;           // 18
-		std::uint32_t         unk1C;                 // 1C
+		std::uint32_t         displacementSlot;      // 1C
 		std::uint32_t         flags;                 // 20
 		std::uint32_t         pad24;                 // 24
 		NiPointer<NiAVObject> displacementGeometry;  // 28

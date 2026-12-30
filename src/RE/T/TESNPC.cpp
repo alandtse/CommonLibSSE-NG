@@ -56,17 +56,6 @@ namespace RE
 		return func(this, a_target);
 	}
 
-	bool TESNPC::ContainsKeyword(std::string_view a_editorID)
-	{
-		if (ContainsKeywordString(a_editorID)) {
-			return true;
-		}
-		if (auto npcRace = GetRace(); npcRace && npcRace->ContainsKeywordString(a_editorID)) {
-			return true;
-		}
-		return false;
-	}
-
 	BGSHeadPart** TESNPC::GetBaseOverlays() const
 	{
 		using func_t = decltype(&TESNPC::GetBaseOverlays);
@@ -174,6 +163,11 @@ namespace RE
 		return race;
 	}
 
+	const TESRace* TESNPC::GetRace() const
+	{
+		return race;
+	}
+
 	TESNPC* TESNPC::GetRootFaceNPC()
 	{
 		auto iter = this;
@@ -197,22 +191,18 @@ namespace RE
 		return static_cast<float>(interpolationValue) / static_cast<float>(100.0);
 	}
 
-	bool TESNPC::HasApplicableKeywordString(std::string_view a_editorID)
-	{
-		if (HasKeywordString(a_editorID)) {
-			return true;
-		}
-		if (const auto npcRace = GetRace(); npcRace && npcRace->HasKeywordString(a_editorID)) {
-			return true;
-		}
-		return false;
-	}
-
 	bool TESNPC::HasOverlays()
 	{
 		using func_t = decltype(&TESNPC::HasOverlays);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(24274, 24790) };
 		return func(this);
+	}
+
+	bool TESNPC::InitWornObject(TESObjectREFR* a_ref, const BSTSmartPointer<BipedAnim>& a_bipedAnim, InventoryEntryData* a_entry)
+	{
+		using func_t = decltype(&TESNPC::InitWornObject);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(24232, 24736) };
+		return func(this, a_ref, a_bipedAnim, a_entry);
 	}
 
 	bool TESNPC::IsInClass(TESClass* a_class) const

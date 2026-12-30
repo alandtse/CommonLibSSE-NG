@@ -180,11 +180,13 @@ namespace RE
 		bool        IsParentForm() override;                                                                            // 34 - { return true; }
 		bool        IsFormTypeChild(FormType a_type) override;                                                          // 36
 
+		void                         AddPersistentRef(RE::TESObjectREFR* a_ref);
 		[[nodiscard]] bool           HasMaxHeightData() const;
 		[[nodiscard]] bool           GetMaxHeightAt(const NiPoint3& a_xy, float& a_outHeight);
 		[[nodiscard]] TESObjectCELL* GetSkyCell();
 		[[nodiscard]] float          GetDefaultWaterHeight() const;
 		[[nodiscard]] TESObjectCELL* LoadCell(std::int16_t a_x, std::int16_t a_y);
+		void                         RemovePersistentRef(RE::TESObjectREFR* a_ref);
 
 		BGSTerrainManager* GetTerrainManager() const
 		{
@@ -200,9 +202,9 @@ namespace RE
 		TESObjectCELL*                                                persistentCell;           // 088
 		BGSTerrainManager*                                            terrainManager;           // 090
 		TESClimate*                                                   climate;                  // 098 - CNAM
-		REX::EnumSet<Flag, std::uint8_t>                              flags;                    // 0A0 - DATA
+		REX::TEnumSet<Flag, std::uint8_t>                             flags;                    // 0A0 - DATA
 		std::uint8_t                                                  unk0A1;                   // 0A1 - more flags
-		REX::EnumSet<ParentUseFlag, std::uint16_t>                    parentUseFlags;           // 0A2 - PNAM
+		REX::TEnumSet<ParentUseFlag, std::uint16_t>                   parentUseFlags;           // 0A2 - PNAM
 		ShortPoint                                                    fixedCenter;              // 0A4 - WCTR
 		BSTHashMap<std::uint32_t, BSTArray<NiPointer<TESObjectREFR>>> fixedPersistentRefMap;    // 0A8
 		BSTArray<NiPointer<TESObjectREFR>>                            mobilePersistentRefs;     // 0D8

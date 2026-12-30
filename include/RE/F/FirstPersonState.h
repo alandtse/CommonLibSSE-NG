@@ -5,6 +5,7 @@
 #include "RE/T/TESCameraState.h"
 
 #include "REL/Common.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
@@ -26,9 +27,9 @@ namespace RE
 #if defined(EXCLUSIVE_SKYRIM_FLAT)
 		// Function doesn't exist in SE/AE-only builds
 #elif defined(EXCLUSIVE_SKYRIM_VR)
-		void          Unk_03() override;    // 03 - VR only
+		void         Unk_03() override;             // 03 - VR only
 #else
-		void          Unk_03();             // 03 - Multi-runtime
+		void Unk_03();  // 03 - Multi-runtime
 #endif
 #ifndef SKYRIM_CROSS_VR
 		void Update(BSTSmartPointer<TESCameraState>& a_nextState) override;  // 03/04
@@ -45,60 +46,24 @@ namespace RE
 		void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_movementData) override;  // 06
 #endif
 
-#if defined(HAS_SKYRIM_MULTI_TARGETING) && defined(ENABLE_SKYRIM_SE) && defined(ENABLE_SKYRIM_AE)
-		// Both runtimes are compiled in: dispatch by REL::Module::IsAE(), not #ifdef.
-#	pragma pack(push, 4)
-		struct SE_RUNTIME_DATA
+		struct RUNTIME_DATA
 		{
-			float         unk7C;                // 7C
-			std::uint32_t unk80;                // 80
-			bool          cameraOverride;       // 84
-			bool          cameraPitchOverride;  // 85
-			std::uint16_t unk86;                // 86
-			std::uint64_t unk88;                // 88 -- tightly packed against unk86, no gap
+#define RUNTIME_DATA_CONTENT                               \
+	float         unk7C;               /* 7C, AE1799 80 */ \
+	std::uint32_t unk80;               /* 80, AE1799 84 */ \
+	bool          cameraOverride;      /* 84, AE1799 88 */ \
+	bool          cameraPitchOverride; /* 85, AE1799 89 */ \
+	bool          unk86;               /* 86, AE1799 8A */ \
+	bool          unk87;               /* 87, AE1799 8B */ \
+	bool          unk88;               /* 88, AE1799 8C */ \
+	std::uint8_t  pad89[3];            /* 89, AE1799 8D */
+
+			RUNTIME_DATA_CONTENT
 		};
-#	pragma pack(pop)
-		static_assert(sizeof(SE_RUNTIME_DATA) == 0x14);
+		static_assert(sizeof(RUNTIME_DATA) == 0x10);
 
-#	pragma pack(push, 4)
-		struct AE_RUNTIME_DATA
-		{
-			std::uint32_t unk7C;                // 7C
-			float         unk80;                // 80
-			std::uint32_t unk84;                // 84
-			bool          cameraOverride;       // 88
-			bool          cameraPitchOverride;  // 89
-			std::uint16_t unk8A;                // 8A
-			std::uint32_t pad8C;                // 8C -- real 4-byte gap before unk90
-			std::uint64_t unk90;                // 90
-		};
-#	pragma pack(pop)
-		static_assert(sizeof(AE_RUNTIME_DATA) == 0x1C);
-
-		[[nodiscard]] inline SE_RUNTIME_DATA* GetSERuntimeData() noexcept
-		{
-			if (!REL::Module::IsAE()) {
-				return &REL::RelocateMember<SE_RUNTIME_DATA>(this, 0x7C, 0);
-			}
-			return nullptr;
-		}
-		[[nodiscard]] inline const SE_RUNTIME_DATA* GetSERuntimeData() const noexcept
-		{
-			return const_cast<FirstPersonState*>(this)->GetSERuntimeData();
-		}
-
-		[[nodiscard]] inline AE_RUNTIME_DATA* GetAERuntimeData() noexcept
-		{
-			if (REL::Module::IsAE()) {
-				return &REL::RelocateMember<AE_RUNTIME_DATA>(this, 0, 0x7C);
-			}
-			return nullptr;
-		}
-		[[nodiscard]] inline const AE_RUNTIME_DATA* GetAERuntimeData() const noexcept
-		{
-			return const_cast<FirstPersonState*>(this)->GetAERuntimeData();
-		}
-#endif
+		// 1.7.99 inserts four bytes at 0x7C
+		RUNTIME_DATA_ACCESSOR_VERSIONED(RUNTIME_DATA, SKSE::RUNTIME_SSE_1_7_99, 0x7C, 0x80);
 
 		// members
 		NiPoint3      lastPosition;             // 30
@@ -112,26 +77,12 @@ namespace RE
 		float         unk70;                    // 70
 		float         currentPitchOffset;       // 74 - [-100, 100]
 		float         targetPitchOffset;        // 78 - [-100, 100]
-#if defined(HAS_SKYRIM_MULTI_TARGETING) && defined(ENABLE_SKYRIM_SE) && defined(ENABLE_SKYRIM_AE)
-		// Placeholder sized to the larger (AE) layout; real access goes through
-		// GetSERuntimeData()/GetAERuntimeData() above, not this member directly.
-		std::uint8_t runtimeDataPlaceholder[0x1C];  // 7C
-#elif !defined(ENABLE_SKYRIM_AE)
-		float         unk7C;                // 7C
-		std::uint32_t unk80;                // 80
-		bool          cameraOverride;       // 84
-		bool          cameraPitchOverride;  // 85
-		std::uint16_t unk86;                // 86
-		std::uint64_t unk88;                // 88
+#ifndef ENABLE_SKYRIM_AE
+		RUNTIME_DATA_CONTENT;  // 7C
 #else
-		std::uint32_t unk7C;                // 7C
-		float         unk80;                // 80
-		std::uint32_t unk84;                // 84
-		bool          cameraOverride;       // 88
-		bool          cameraPitchOverride;  // 89
-		std::uint16_t unk8A;                // 8A
-		std::uint64_t unk90;                // 90
+		std::uint8_t runtimeDataPlaceholder[0x14];  // 7C
 #endif
 	};
-	STATIC_ASSERT_SIZE(FirstPersonState, 0x90, 0x98, 0x90);
+	STATIC_ASSERT_SIZE(FirstPersonState, 0x90);
 }
+#undef RUNTIME_DATA_CONTENT

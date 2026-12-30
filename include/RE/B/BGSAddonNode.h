@@ -3,22 +3,26 @@
 #include "RE/F/FormTypes.h"
 #include "RE/T/TESBoundObject.h"
 #include "RE/T/TESModelTextureSwap.h"
+#include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
+	class BSValueNode;
+
 	struct ADDON_DATA
 	{
 	public:
 		enum class Flag
 		{
 			kNone = 0,
-			kAlwaysLoaded = 3
+			kMasterParticleSystem = 1 << 0,
+			kAlwaysLoaded = 1 << 1
 		};
 
 		// members
-		std::uint16_t                    masterParticleCap;  // 0
-		REX::EnumSet<Flag, std::uint8_t> flags;              // 2
-		std::uint8_t                     pad3;               // 3
+		std::uint16_t                     masterParticleCap;  // 0
+		REX::TEnumSet<Flag, std::uint8_t> flags;              // 2
+		std::uint8_t                      pad3;               // 3
 	};
 	static_assert(sizeof(ADDON_DATA) == 0x4);
 
@@ -46,6 +50,14 @@ namespace RE
 		void InitializeData() override;      // 04
 		bool Load(TESFile* a_mod) override;  // 06
 		void InitItemImpl() override;        // 13
+
+		// Creates the master particle system for this record if the manager has none, otherwise flags a_node.
+		void EnsureMasterParticleSystem(BSValueNode* a_node)
+		{
+			using func_t = decltype(&BGSAddonNode::EnsureMasterParticleSystem);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(16470, 16817) };
+			return func(this, a_node);
+		}
 
 		// members
 		std::uint32_t           index;  // 68 - DATA

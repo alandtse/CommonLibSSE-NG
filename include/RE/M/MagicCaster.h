@@ -6,6 +6,8 @@
 #include "RE/B/bhkPickData.h"
 #include "RE/M/MagicSystem.h"
 #include "RE/M/MagicTarget.h"
+#include "RE/N/NiMatrix3.h"
+#include "RE/N/NiPoint3.h"
 
 namespace RE
 {
@@ -30,26 +32,28 @@ namespace RE
 		enum class State
 		{
 			kNone = 0,
-			kUnk01,  // Start?
-			kUnk02,  // StartCharge?
+			kRequested,
+			kCharge,
 			kReady,
-			kUnk04,  // PreStart?
-			kCharging,
+			kStartCast,
+			kFiring,
 			kCasting,
-			kUnk07,  // Unknown
-			kUnk08,  // Interrupt
-			kUnk09,  // Interrupt/Deselect
+			kRejectedDisabledEffect,
+			kRejectedBusy,
+			kInterrupted,
+			kCharging [[deprecated("the value is kFiring; a spell charges in kCharge")]] = kFiring,
 		};
 
 		class PostCreationCallback : public MagicTarget::IPostCreationModification
 		{
 		public:
 			inline static constexpr auto RTTI = RTTI_MagicCaster__PostCreationCallback;
+			inline static constexpr auto VTABLE = VTABLE_MagicCaster__PostCreationCallback;
 
 			~PostCreationCallback() override;  // 00
 
 			// override (IPostCreationModification)
-			void ModifyActiveEffect(ActiveEffect* a_effect) override;  // 01
+			bool ModifyActiveEffect(ActiveEffect* a_effect) override;  // 01
 
 			// members
 			std::uint64_t unk08[8];
@@ -87,6 +91,13 @@ namespace RE
 		virtual void                       FinishLoadGame(BGSLoadGameBuffer* a_buf);                                                                                                                                                        // 1A
 		virtual void                       PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);                                                                                                                                  // 1B
 		virtual void                       AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3);                                                                                                                    // 1C
+#if defined(EXCLUSIVE_SKYRIM_VR)
+		virtual NiPoint3  GetAimOrigin();    // 1D - VR only
+		virtual NiMatrix3 GetAimRotation();  // 1E - VR only
+#elif defined(SKYRIM_CROSS_VR)
+		NiPoint3  GetAimOrigin();    // 1D - VR only, zero on other runtimes
+		NiMatrix3 GetAimRotation();  // 1E - VR only, default on other runtimes
+#endif
 
 		MagicTarget* FindPickTarget(NiPoint3& a_targetLocation, TESObjectCELL** a_targetCell, bhkPickData& a_pickData);
 		bool         FindTargets(float a_effectivenessMult, std::uint32_t& a_targetCount, TESBoundObject* a_source, bool a_loadCast, bool a_adjustOnlyHostileEffectiveness);
@@ -100,16 +111,16 @@ namespace RE
 		void         UpdateImpl(float a_delta);
 
 		// members
-		BSTArray<BSSoundHandle>            sounds;             // 08
-		ObjectRefHandle                    desiredTarget;      // 20
-		std::uint32_t                      pad24;              // 24
-		MagicItem*                         currentSpell;       // 28
-		REX::EnumSet<State, std::uint32_t> state;              // 30
-		float                              castingTimer;       // 34
-		float                              currentSpellCost;   // 38
-		float                              magnitudeOverride;  // 3C
-		float                              nextTargetUpdate;   // 40
-		float                              projectileTimer;    // 44
+		BSTArray<BSSoundHandle>             sounds;             // 08
+		ObjectRefHandle                     desiredTarget;      // 20
+		std::uint32_t                       pad24;              // 24
+		MagicItem*                          currentSpell;       // 28
+		REX::TEnumSet<State, std::uint32_t> state;              // 30
+		float                               castingTimer;       // 34
+		float                               currentSpellCost;   // 38
+		float                               magnitudeOverride;  // 3C
+		float                               nextTargetUpdate;   // 40
+		float                               projectileTimer;    // 44
 	};
 	static_assert(sizeof(MagicCaster) == 0x48);
 }

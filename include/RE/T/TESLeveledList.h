@@ -11,6 +11,7 @@ namespace RE
 	class TESFaction;
 	class TESForm;
 	class TESGlobal;
+	class TESObjectREFR;
 
 	struct LEVELED_OBJECT
 	{
@@ -35,6 +36,9 @@ namespace RE
 		ContainerItemExtra containerItem;  // 10
 	};
 	static_assert(sizeof(CALCED_OBJECT) == 0x28);
+
+	// Adds every entry to the ref; a_silent hides the player's inventory message.
+	void AddCalcedObjectsToRef(BSScrapArray<CALCED_OBJECT>& a_calcedObjects, TESObjectREFR* a_ref, bool a_silent);
 
 	class TESLeveledList : public BaseFormComponent
 	{

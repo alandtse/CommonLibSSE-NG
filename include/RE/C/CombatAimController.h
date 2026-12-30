@@ -3,7 +3,7 @@
 #include "RE/A/AITimer.h"
 #include "RE/B/BSCoreTypes.h"
 #include "RE/B/BSPointerHandle.h"
-#include "RE/C/CombatObject.h"
+#include "RE/C/CombatAimControllerBase.h"
 #include "RE/N/NiPoint3.h"
 
 namespace RE
@@ -11,7 +11,7 @@ namespace RE
 	class CombatController;
 	class MagicCaster;
 
-	class CombatAimController : public CombatObject
+	class CombatAimController : public CombatAimControllerBase
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_CombatAimController;
@@ -46,7 +46,7 @@ namespace RE
 
 		// add
 		virtual bool                               CanFireAtTarget(const NiPoint3* a_arg2, const NiPoint3* a_arg3);  // 05 - { return true; }
-		virtual bool                               CanFireNow();                                                     // 06 - { return true; }
+		virtual bool                               CanFireNow(const NiPoint3* a_origin);                             // 06 - { return true; }
 		virtual bool                               IsFacingTarget(float a_tolerance);                                // 07
 		virtual void                               Update();                                                         // 08
 		[[nodiscard]] virtual CombatAimController* Clone();                                                          // 09

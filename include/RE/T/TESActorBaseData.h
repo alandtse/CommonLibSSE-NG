@@ -63,17 +63,17 @@ namespace RE
 		};
 
 		// members
-		REX::EnumSet<Flag, std::uint32_t>              actorBaseFlags;    // 00
-		std::int16_t                                   magickaOffset;     // 04
-		std::int16_t                                   staminaOffset;     // 06
-		std::uint16_t                                  level;             // 08
-		std::uint16_t                                  calcLevelMin;      // 0A
-		std::uint16_t                                  calcLevelMax;      // 0C
-		std::uint16_t                                  speedMult;         // 0E
-		std::uint16_t                                  baseDisposition;   // 10 - unused
-		REX::EnumSet<TEMPLATE_USE_FLAG, std::uint16_t> templateUseFlags;  // 12
-		std::int16_t                                   healthOffset;      // 14
-		std::int16_t                                   bleedoutOverride;  // 16
+		REX::TEnumSet<Flag, std::uint32_t>              actorBaseFlags;    // 00
+		std::int16_t                                    magickaOffset;     // 04
+		std::int16_t                                    staminaOffset;     // 06
+		std::uint16_t                                   level;             // 08
+		std::uint16_t                                   calcLevelMin;      // 0A
+		std::uint16_t                                   calcLevelMax;      // 0C
+		std::uint16_t                                   speedMult;         // 0E
+		std::uint16_t                                   baseDisposition;   // 10 - unused
+		REX::TEnumSet<TEMPLATE_USE_FLAG, std::uint16_t> templateUseFlags;  // 12
+		std::int16_t                                    healthOffset;      // 14
+		std::int16_t                                    bleedoutOverride;  // 16
 	};
 	static_assert(sizeof(ACTOR_BASE_DATA) == 0x18);
 
@@ -94,7 +94,7 @@ namespace RE
 		virtual void               CopyFromTemplateForms(TESActorBase** a_templateForms);  // 04 - { return; }
 		[[nodiscard]] virtual bool GetIsGhost() const;                                     // 05 - { return (flags >> 29) & 1; }
 		[[nodiscard]] virtual bool GetInvulnerable() const;                                // 06 - { test flags, 80000000h; }
-		virtual void               Unk_07(void);                                           // 07 - { return 1; }
+		virtual bool               Unk_07(void);                                           // 07 - { return 1; }
 		virtual BGSVoiceType*      GetVoiceType(void);                                     // 08 - { return voice; }
 
 		[[nodiscard]] constexpr bool AffectsStealthMeter() const noexcept { return actorData.actorBaseFlags.none(ACTOR_BASE_DATA::Flag::kDoesntAffectStealthMeter); }
