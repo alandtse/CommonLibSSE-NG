@@ -23,9 +23,13 @@ namespace RE
 
 	BSTSmartPointer<NavMesh> NavMeshArray::FindNavMesh(FormID a_formID)
 	{
-		using func_t = decltype(&NavMeshArray::FindNavMesh);
+		// Not bound as returning by value: REL's hidden-return path never destroys its
+		// temporary, which would leak the engine's reference.
+		using func_t = void(NavMeshArray*, BSTSmartPointer<NavMesh>*, FormID);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(18926, 19341) };
-		return func(this, a_formID);
+		BSTSmartPointer<NavMesh>       result;
+		func(this, std::addressof(result), a_formID);
+		return result;
 	}
 
 	void TESObjectCELL::ForEachReference(std::function<BSContainer::ForEachResult(TESObjectREFR*)> a_callback) const

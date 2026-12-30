@@ -30,6 +30,7 @@ namespace RE
 		};
 
 		~NavMesh() override;  // 00
+		TES_HEAP_REDEFINE_NEW();
 
 		// override (TESForm)
 		bool Load(TESFile* a_mod) override;                                                        // 06
