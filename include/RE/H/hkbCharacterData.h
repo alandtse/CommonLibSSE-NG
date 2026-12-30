@@ -13,6 +13,7 @@ namespace RE
 	class hkbMirroredSkeletonInfo;
 	class hkbVariableInfo;
 	class hkbVariableValueSet;
+	class hkpCharacterControllerCinfo;
 
 	// Layout ported from https://github.com/adamhynek/activeragdoll (GPL-3.0), with
 	// the leading region's split and unk20/unk28/A8-AE's boundaries independently
@@ -23,6 +24,20 @@ namespace RE
 	public:
 		inline static constexpr auto RTTI = RTTI_hkbCharacterData;
 		inline static constexpr auto VTABLE = VTABLE_hkbCharacterData;
+
+		class CharacterControllerInfo
+		{
+		public:
+			// members
+			float                                 capsuleHeight;             // 00
+			float                                 capsuleRadius;             // 04
+			std::uint32_t                         collisionFilterInfo;       // 08
+			std::uint32_t                         pad0C;                     // 0C
+			hkRefPtr<hkpCharacterControllerCinfo> characterControllerCinfo;  // 10
+		};
+		static_assert(sizeof(CharacterControllerInfo) == 0x18);
+
+		~hkbCharacterData() override;  // 00
 
 		// members
 		float                             unk10;                    // 10
