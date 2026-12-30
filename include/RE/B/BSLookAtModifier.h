@@ -4,6 +4,7 @@
 #include "RE/H/hkArray.h"
 #include "RE/H/hkVector4.h"
 #include "RE/H/hkbClipGenerator.h"
+#include "RE/H/hkbEventProperty.h"
 #include "RE/H/hkbModifier.h"
 
 namespace RE
@@ -15,36 +16,52 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_BSLookAtModifier;
 		inline static constexpr auto VTABLE = VTABLE_BSLookAtModifier;
 
+		~BSLookAtModifier() override;  // 00
+
 		// override (hkbModifier)
-		void Modify(const hkbContext& a_context, hkbGeneratorOutput& a_output) override;  // 17
+		const hkClass* GetClassType() const override;                                              // 01
+		void           Activate(const hkbContext& a_context) override;                             // 04
+		void           Update(const hkbContext& a_context, float a_timestep) override;             // 05 - { timeStep = a_timestep; }
+		void           Deactivate(const hkbContext& a_context) override;                           // 07
+		bool           IsValid(hkStringPtr& a_errorString) const override;                         // 0A
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                 // 0C
+		void           Modify(const hkbContext& a_context, hkbGeneratorOutput& a_inOut) override;  // 17
 
 		// members
 		bool                              lookAtTarget;                // 50
-		std::uint8_t                      pad51[7];                    // 51
+		std::uint8_t                      pad51;                       // 51
+		std::uint16_t                     pad52;                       // 52
+		std::uint32_t                     pad54;                       // 54
 		hkArray<BSLookAtModifierBoneData> bones;                       // 58
 		hkArray<BSLookAtModifierBoneData> eyeBones;                    // 68
 		float                             limitAngleDegrees;           // 78
 		float                             limitAngleThresholdDegrees;  // 7C
 		bool                              continueLookOutsideOfLimit;  // 80
-		std::uint8_t                      pad81[3];                    // 81
+		std::uint8_t                      pad81;                       // 81
+		std::uint16_t                     pad82;                       // 82
 		float                             onGain;                      // 84
 		float                             offGain;                     // 88
 		bool                              useBoneGains;                // 8C
-		std::uint8_t                      pad8D[3];                    // 8D
-		float                             targetLocation[4];           // 90 (hkVector4)
+		std::uint8_t                      pad8D;                       // 8D
+		std::uint16_t                     pad8E;                       // 8E
+		hkVector4                         targetLocation;              // 90
 		bool                              targetOutsideLimits;         // A0
-		std::uint8_t                      padA1[7];                    // A1
+		std::uint8_t                      padA1;                       // A1
+		std::uint16_t                     padA2;                       // A2
+		std::uint32_t                     padA4;                       // A4
 		hkbEventProperty                  targetOutOfLimitEvent;       // A8
 		bool                              lookAtCamera;                // B8
-		std::uint8_t                      padB9[3];                    // B9
+		std::uint8_t                      padB9;                       // B9
+		std::uint16_t                     padBA;                       // BA
 		float                             lookAtCameraX;               // BC
 		float                             lookAtCameraY;               // C0
 		float                             lookAtCameraZ;               // C4
 		float                             timeStep;                    // C8
-		bool                              allBonesValid;               // CC
-		std::uint8_t                      padCD[3];                    // CD
+		bool                              ballBonesValid;              // CC
+		std::uint8_t                      padCD;                       // CD
+		std::uint16_t                     padCE;                       // CE
 		void*                             skeletonMemory;              // D0
-		std::uint8_t                      padD8[8];                    // D8
+		std::uint64_t                     padD8;                       // D8
 	};
 	static_assert(sizeof(BSLookAtModifier) == 0xE0);
 }

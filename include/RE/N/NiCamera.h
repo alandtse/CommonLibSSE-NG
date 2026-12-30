@@ -73,7 +73,7 @@ namespace RE
 #if defined(EXCLUSIVE_SKYRIM_FLAT)
 		// The following are virtual functions past the point where VR compatibility breaks.
 		void UpdateWorldBound() override;                     // 2F - { return; }
-		void UpdateWorldData(NiUpdateData* a_data) override;  // 30
+		void UpdateWorldData(NiUpdateData& a_data) override;  // 30
 #endif
 
 		static bool BoundInFrustum(const NiBound& a_bound, RE::NiCamera* a_camera);

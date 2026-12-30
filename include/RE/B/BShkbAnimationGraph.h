@@ -16,7 +16,7 @@ namespace RE
 	class BSTransformDeltaEvent;
 	class hkbBehaviorGraph;
 	struct BSAnimationGraphEvent;
-	struct hkbGeneratorOutput;
+	class hkbGeneratorOutput;
 
 	namespace BSResource
 	{

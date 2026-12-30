@@ -20,26 +20,30 @@ namespace RE
 		{
 		public:
 			// members
-			float                     groundPosition[4];  // 00 (hkVector4)
-			float                     groundNormal[4];    // 10 (hkVector4)
-			hkaFootPlacementIkSolver* footIkSolver;       // 20
-			float                     verticalError;      // 28
-			bool                      hitSomething;       // 2C
-			bool                      isPlantedMS;        // 2D
+			hkVector4                 groundPosition;  // 00
+			hkVector4                 groundNormal;    // 10
+			hkaFootPlacementIkSolver* footIkSolver;    // 20
+			float                     verticalError;   // 28
+			bool                      hitSomething;    // 2C
+			bool                      isFootPlanted;   // 2D
+			std::uint16_t             pad2E;           // 2E
 		};
+		static_assert(sizeof(InternalLegData) == 0x30);
 
 		~hkbFootIkDriver() override;  // 00
 
 		// members
 		hkArray<InternalLegData> internalLegData;          // 10
-		float                    errorOutTranslation[4];   // 20 (hkVector4)
+		hkVector4                errorOutTranslation;      // 20
 		hkQuaternion             alignWithGroundRotation;  // 30
-		std::uint64_t            unk40;                    // 40
-		std::uint16_t            unk48;                    // 48
-		std::uint8_t             disableFootIk;            // 4A - doFootIk checks this and bails if set
-		std::uint8_t             unk4B;                    // 4B
-		float                    deltaTime;                // 4C
+		float                    worldFromModelFeedback;   // 40
+		float                    prevOnFraction;           // 44
+		bool                     isSetup;                  // 48
+		bool                     isGroundPositionValid;    // 49
+		bool                     disabled;                 // 4A - doFootIk checks this and bails if set
+		std::uint8_t             pad4B;                    // 4B
+		float                    timestep;                 // 4C
 	};
-	static_assert(offsetof(hkbFootIkDriver, disableFootIk) == 0x4A);
+	static_assert(offsetof(hkbFootIkDriver, disabled) == 0x4A);
 	static_assert(sizeof(hkbFootIkDriver) == 0x50);
 }

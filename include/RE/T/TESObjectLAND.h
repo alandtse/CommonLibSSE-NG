@@ -80,7 +80,7 @@ namespace RE
 			std::int32_t          cellY;                // 49BC
 			float                 baseHeight;           // 49C0 - heights are relative to it
 			std::uint32_t         pad49C4;              // 49C4
-			LoadedLandData*       nextFree;             // 49C8
+			LoadedLandData*       next;                 // 49C8
 		};
 		static_assert(sizeof(LoadedLandData) == 0x49D0);
 		static_assert(offsetof(LoadedLandData, baseHeight) == 0x49C0);

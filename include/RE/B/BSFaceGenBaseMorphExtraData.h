@@ -12,7 +12,13 @@ namespace RE
 		inline static constexpr auto Ni_RTTI = NiRTTI_BSFaceGenBaseMorphExtraData;
 		inline static constexpr auto VTABLE = VTABLE_BSFaceGenBaseMorphExtraData;
 
-		NiPoint3*     vertexData;        // 18 - allocated using modelVertexCount, not vertexCount
+		~BSFaceGenBaseMorphExtraData() override;  // 00
+
+		// override (NiExtraData)
+		const NiRTTI* GetRTTI() const override;  // 02
+
+		// members
+		NiPoint3*     baseVerts;         // 18 - allocated using modelVertexCount, not vertexCount
 		std::uint32_t modelVertexCount;  // 20
 		std::uint32_t vertexCount;       // 24 - a distinct count used by other consumers
 	};

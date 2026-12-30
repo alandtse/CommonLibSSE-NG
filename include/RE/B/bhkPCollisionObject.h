@@ -20,9 +20,9 @@ namespace RE
 		void          LinkObject(NiStream& a_stream) override;            // 19
 		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
-		void          Unk_2B() override;                                  // 2B
-		void          Unk_2C() override;                                  // 2C
-		bool          Unk_2F() override;                                  // 2F
+		void          hktoNiTransform() override;                         // 2B
+		void          NitohkTransform() override;                         // 2C
+		bool          QKeyframe() override;                               // 2F
 	};
 	static_assert(sizeof(bhkPCollisionObject) == 0x28);
 }

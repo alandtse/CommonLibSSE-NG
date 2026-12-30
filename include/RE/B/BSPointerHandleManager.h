@@ -54,6 +54,13 @@ namespace RE
 			return std::span<Entry, 0x100000>{ *entries };
 		}
 
+		[[nodiscard]] static bool IsValid(const ObjectRefHandle& a_handle)
+		{
+			using func_t = decltype(&BSPointerHandleManager<TESObjectREFR>::IsValid);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(26544, 27163) };
+			return func(a_handle);
+		}
+
 		[[nodiscard]] static BSReadWriteLock& GetHandleManagerLock()
 		{
 			static REL::Relocation<BSReadWriteLock*> handleManagerLock{ RELOCATION_ID(514477, 400621) };

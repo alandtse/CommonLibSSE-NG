@@ -1,6 +1,6 @@
 #pragma once
 
-#include "RE/C/CombatBehaviorAction.h"
+#include "RE/C/CombatBehavior.h"
 
 namespace RE
 {

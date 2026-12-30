@@ -1408,6 +1408,7 @@ set(SOURCES
 	include/RE/H/hkbProjectStringData.h
 	include/RE/H/hkbRagdollDriver.h
 	include/RE/H/hkbRigidBodySetup.h
+	include/RE/H/hkbRoleAttribute.h
 	include/RE/H/hkbShapeSetup.h
 	include/RE/H/hkbStateMachine.h
 	include/RE/H/hkbSymbolIdMap.h
@@ -1415,6 +1416,7 @@ set(SOURCES
 	include/RE/H/hkbVariableBindingSet.h
 	include/RE/H/hkbVariableInfo.h
 	include/RE/H/hkbVariableValueSet.h
+	include/RE/H/hkbWorldFromModelModeData.h
 	include/RE/H/hkp3AxisSweep.h
 	include/RE/H/hkpAabbPhantom.h
 	include/RE/H/hkpAction.h
@@ -2090,7 +2092,6 @@ set(SOURCES
 	include/RE/Q/QueuedFile.h
 	include/RE/Q/QuickSaveLoadHandler.h
 	include/RE/R/REFREventCallbacks.h
-	include/RE/R/RaceMenuSlider.h
 	include/RE/R/RaceSexCamera.h
 	include/RE/R/RaceSexMenu.h
 	include/RE/R/RaceSexMenuEvent.h
@@ -2767,7 +2768,6 @@ set(SOURCES
 	src/RE/H/hkReferencedObject.cpp
 	src/RE/H/hkStringPtr.cpp
 	src/RE/H/hkVector4.cpp
-	src/RE/H/hkbBehaviorGraph.cpp
 	src/RE/H/hkbBehaviorGraphData.cpp
 	src/RE/H/hkbVariableValueSet.cpp
 	src/RE/H/hkpAabbPhantom.cpp

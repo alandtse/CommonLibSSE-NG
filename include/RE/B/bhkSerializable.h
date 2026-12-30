@@ -7,6 +7,7 @@ namespace RE
 	class ahkpWorld;
 	class hkpWorld;
 	class bhkWorld;
+	class hkSerializableCinfo;
 
 	class bhkSerializable : public bhkRefObject
 	{
@@ -26,22 +27,22 @@ namespace RE
 		void          SetReferencedObject(hkReferencedObject* a_object) override;  // 25
 
 		// add
-		virtual hkpWorld*     GetWorld1();                       // 27 - { return 0; }
-		virtual ahkpWorld*    GetWorld2();                       // 28 - { return 0; }
-		virtual bool          MoveToWorld(bhkWorld* a_world);    // 29
-		virtual bool          RemoveFromCurrentWorld();          // 2A
-		virtual void          FreeCinfo(bool a_free);            // 2B
-		virtual std::uint32_t GetCinfoSize();                    // 2C - { return 1; }
-		virtual std::uint32_t SaveCinfo(NiStream& a_stream);     // 2D
-		virtual void          Init(void* a_cinfo) = 0;           // 2E
-		virtual void*         CreateCinfo(bool& a_created) = 0;  // 2F
-		virtual void          Unk_30(void);                      // 30
-		virtual void          Unk_31(void* a_cinfo);             // 31
+		virtual hkpWorld*            GetWorld1();                                   // 27 - { return 0; }
+		virtual ahkpWorld*           GetWorld2();                                   // 28 - { return 0; }
+		virtual bool                 MoveToWorld(bhkWorld* a_world);                // 29 - { return false; }
+		virtual bool                 RemoveFromCurrentWorld();                      // 2A - { return false; }
+		virtual void                 KillCinfo(bool a_free);                        // 2B
+		virtual std::uint32_t        QCinfoSize() const;                            // 2C - { return 1; }
+		virtual std::int32_t         LoadCInfo(NiStream& a_stream);                 // 2D
+		virtual void                 Init(const hkSerializableCinfo& a_cinfo) = 0;  // 2E
+		virtual hkSerializableCinfo& CreateCinfo(bool& a_created) = 0;              // 2F
+		virtual void                 Kill();                                        // 30
+		virtual void                 PostInit(const hkSerializableCinfo& a_cinfo);  // 31 - { KillCinfo(true); }
 
 		// members - cinfo's identity confirmed by cross-referencing
 		// https://github.com/adamhynek/activeragdoll (GPL-3.0), which independently
 		// redeclares a cinfo-typed pointer at this same offset per subclass
-		void* cinfo;  // 18 - concrete type is per-subclass (e.g. bhkConstraint's hkConstraintCinfo*, bhkRigidBody's bhkRigidBodyCinfo*)
+		hkSerializableCinfo* cinfo;  // 18 - concrete type is per-subclass (e.g. bhkConstraint's hkConstraintCinfo*, bhkRigidBody's bhkRigidBodyCinfo*)
 	};
 	static_assert(sizeof(bhkSerializable) == 0x20);
 }

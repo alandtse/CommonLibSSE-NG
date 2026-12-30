@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class BSTaskletData;
+
 	class BSTasklet
 	{
 	public:
@@ -11,7 +13,7 @@ namespace RE
 		virtual ~BSTasklet() = default;  // 00
 
 		// members
-		void* unk08;  // 08
+		BSTaskletData* data;  // 08
 	};
 	static_assert(sizeof(BSTasklet) == 0x10);
 }

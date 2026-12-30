@@ -26,7 +26,7 @@ TEST_CASE("RaceSexMenu/RuntimeDataLayouts", "[unit][race-sex-menu]")
 	CHECK(offsetof(FlatData, camera) == 0xA8);
 	CHECK(offsetof(FlatData, sliderData) == 0x100);
 	CHECK(offsetof(FlatData, unk170) == 0x130);
-	CHECK(offsetof(FlatData, raceIndex) == 0x148);
+	CHECK(offsetof(FlatData, currentRace) == 0x148);
 	CHECK(offsetof(FlatData, sex) == 0x158);
 	CHECK(offsetof(FlatData, unk1A4) == 0x164);
 
@@ -34,7 +34,7 @@ TEST_CASE("RaceSexMenu/RuntimeDataLayouts", "[unit][race-sex-menu]")
 	CHECK(offsetof(VRData, headParts) == 0x0);
 	CHECK(offsetof(VRData, sliderData) == 0xA8);
 	CHECK(offsetof(VRData, unk170) == 0xD8);
-	CHECK(offsetof(VRData, raceIndex) == 0xF0);
+	CHECK(offsetof(VRData, currentRace) == 0xF0);
 	CHECK(offsetof(VRData, sex) == 0x100);
 	CHECK(offsetof(VRData, unk1A4) == 0x10B);
 	CHECK_FALSE(HasEmbeddedCamera<VRData>);
@@ -62,7 +62,7 @@ TEST_CASE("RaceSexMenu/DirectMemberLayout", "[unit][race-sex-menu]")
 	CHECK(offsetof(Menu, headParts) == runtimeDataOffset);
 	CHECK(offsetof(Menu, sliderData) == runtimeDataOffset + offsetof(Data, sliderData));
 	CHECK(offsetof(Menu, unk170) == runtimeDataOffset + offsetof(Data, unk170));
-	CHECK(offsetof(Menu, raceIndex) == runtimeDataOffset + offsetof(Data, raceIndex));
+	CHECK(offsetof(Menu, currentRace) == runtimeDataOffset + offsetof(Data, currentRace));
 	CHECK(offsetof(Menu, sex) == runtimeDataOffset + offsetof(Data, sex));
 	CHECK(offsetof(Menu, unk1A4) == runtimeDataOffset + offsetof(Data, unk1A4));
 #endif

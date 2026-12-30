@@ -18,7 +18,7 @@ namespace RE
 		~TESTrapListener() override;  // 00
 
 		// override (BGSZoneTargetListener)
-		ZoneEntry* CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable) override;  // 01 - creates a TrapEntry
+		ZoneEntry* CreateZoneEntry(ObjectRefHandle a_zoneRef, const hkpCollidable* a_collidable) override;  // 01 - creates a TrapEntry
 
 		// override (bhkEntityListener)
 		void EntityAddedCallback(hkpEntity* a_entity) override;              // 01 - { return; }
@@ -34,9 +34,9 @@ namespace RE
 		void PhantomDeletedCallback(hkpPhantom* a_phantom) override;  // 04 - { return; }
 
 		// members
-		TriggerEntry* triggerEntries;  // 30 - owned list, added by PhantomAddedCallback
-		bool          unk38;           // 38 - passed to each trigger entry by Update, then cleared
-		std::uint8_t  pad39[7];        // 39
+		TriggerEntry* triggers;  // 30 - owned list, added by PhantomAddedCallback
+		bool          unk38;     // 38 - passed to each trigger entry by Update, then cleared
+		std::uint8_t  pad39[7];  // 39
 	};
 	static_assert(sizeof(TESTrapListener) == 0x40);
 }

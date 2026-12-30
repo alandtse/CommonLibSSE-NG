@@ -3,7 +3,7 @@
 namespace RE
 {
 	// Ported from https://github.com/adamhynek/activeragdoll (GPL-3.0)
-	struct hkbGeneratorOutput
+	class hkbGeneratorOutput
 	{
 	public:
 		enum class StandardTracks
@@ -43,8 +43,9 @@ namespace RE
 			kBinary = 2,
 		};
 
-		enum class TrackFlag : std::int8_t
+		enum class TrackFlags
 		{
+			kNone = 0,
 			kAdditivePose = 1 << 0,
 			kPalette = 1 << 1,
 			kSparse = 1 << 2,
@@ -54,13 +55,14 @@ namespace RE
 		{
 		public:
 			// members
-			std::int16_t capacity;          // 00
-			std::int16_t numData;           // 02
-			std::int16_t dataOffset;        // 04
-			std::int16_t elementSizeBytes;  // 06
-			float        onFraction;        // 08
-			TrackFlag    flags;             // 0C
-			TrackType    type;              // 0D
+			std::int16_t                           capacity;          // 00
+			std::int16_t                           numData;           // 02
+			std::int16_t                           dataOffset;        // 04
+			std::int16_t                           elementSizeBytes;  // 06
+			float                                  onFraction;        // 08
+			REX::TEnumSet<TrackFlags, std::int8_t> flags;             // 0C
+			TrackType                              type;              // 0D
+			std::uint16_t                          pad0E;             // 0E
 		};
 		static_assert(sizeof(TrackHeader) == 0x10);
 
@@ -90,7 +92,11 @@ namespace RE
 		};
 
 		// members
-		Tracks* tracks;        // 00
-		bool    deleteTracks;  // 08
+		Tracks*       tracks;        // 00
+		bool          deleteTracks;  // 08
+		std::uint8_t  pad09;         // 09
+		std::uint16_t pad0A;         // 0A
+		std::uint32_t pad0C;         // 0C
 	};
+	static_assert(sizeof(hkbGeneratorOutput) == 0x10);
 }

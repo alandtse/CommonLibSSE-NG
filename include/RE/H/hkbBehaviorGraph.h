@@ -5,6 +5,7 @@
 #include "RE/H/hkRefVariant.h"
 #include "RE/H/hkbGenerator.h"
 #include "RE/H/hkbNodeInfo.h"
+#include "RE/H/hkbSymbolIdMap.h"
 #include "RE/H/hkbVariableValueSet.h"
 
 namespace RE
@@ -26,24 +27,18 @@ namespace RE
 		~hkbBehaviorGraph() override;  // 00
 
 		// override (hkbGenerator)
-		hkClass* GetClassType() const override;                                                                     // 01
-		void     CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
-		void     Activate(const hkbContext& a_context) override;                                                    // 04
-		void     Update(const hkbContext& a_context, float a_timestep) override;                                    // 05
-#if defined(EXCLUSIVE_SKYRIM_FLAT)
-		void Unk_06(void);  // 06 - New virtual in SE/AE
-#elif defined(EXCLUSIVE_SKYRIM_VR)
-		// VR has different vtable layout - this function doesn't exist
-#else
-		void Unk_06(void);  // 06 - Multi-runtime (non-virtual)
-#endif
-		void     Deactivate(const hkbContext& a_context) override;                                                                                                      // 07
-		void     GetChildren(GetChildrenFlagBits a_flags, void* a_children) override;                                                                                   // 09
-		hkbNode* Clone(hkbBehaviorGraph& a_rootBehavior) override;                                                                                                      // 0C
-		bool     IsBehaviorGraph() override;                                                                                                                            // 16 - { return 1; }
-		void     Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) override;  // 17
-		bool     Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
-		void     UpdateSync(const hkbContext& a_context, void* a_nodeInfo) override;                                                                                    // 19
+		const hkClass* GetClassType() const override;                                                                                                                              // 01
+		void           CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                           // 02
+		void           Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void           Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void           HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                 // 06
+		void           Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		void           GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		bool           IsBehaviorGraph() const override;                                                                                                                           // 16 - { return true; }
+		void           Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool           CanRecycleOutput() const override;                                                                                                                          // 18 - { return true; }
+		void           UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
 
 		// members
 		REX::TEnumSet<VariableMode, std::uint8_t> variableMode;                     // 048
@@ -56,15 +51,15 @@ namespace RE
 		hkRefVariant                              pseudoRandomGenerator;            // 078
 		hkRefPtr<hkbGenerator>                    rootGenerator;                    // 080
 		hkRefPtr<hkbBehaviorGraphData>            data;                             // 088
-		hkRefVariant                              rootGeneratorClone;               // 090
+		hkbGenerator*                             rootGeneratorClone;               // 090
 		NodeList*                                 activeNodes;                      // 098
 		hkRefVariant                              activeNodeTemplateToIndexMap;     // 0A0
 		hkRefVariant                              activeNodesChildrenIndices;       // 0A8
 		hkRefVariant                              globalTransitionData;             // 0B0
-		hkRefVariant                              eventIDMap;                       // 0B8
-		hkRefVariant                              attributeIDMap;                   // 0C0
-		hkRefVariant                              variableIDMap;                    // 0C8
-		hkRefVariant                              characterPropertyIDMap;           // 0D0
+		hkRefPtr<hkbSymbolIdMap>                  eventIDMap;                       // 0B8
+		hkRefPtr<hkbSymbolIdMap>                  attributeIDMap;                   // 0C0
+		hkRefPtr<hkbSymbolIdMap>                  variableIDMap;                    // 0C8
+		hkRefPtr<hkbSymbolIdMap>                  characterPropertyIDMap;           // 0D0
 		hkRefPtr<hkbVariableValueSet>             variableValueSet;                 // 0D8
 		hkRefVariant                              nodeTemplateToCloneMap;           // 0E0
 		hkRefVariant                              nodeCloneToTemplateMap;           // 0E8

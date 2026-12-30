@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/H/hkPointerMap.h"
 #include "RE/H/hkStringPtr.h"
 #include "RE/H/hkbBindable.h"
 #include "RE/H/hkbContext.h"
@@ -9,6 +10,7 @@
 namespace RE
 {
 	class hkbBehaviorGraph;
+	class hkbNodeInternalStateInfo;
 
 	class hkbNode : public hkbBindable
 	{
@@ -23,28 +25,30 @@ namespace RE
 			kIgnoreReferencedBehaviour = 1 << 2
 		};
 
+		struct ChildrenInfo;
+
 		~hkbNode() override;  // 00
 
 		// add
-		virtual void                              Activate(const hkbContext& a_context);                                                // 04 - { return; }
-		virtual void                              Update(const hkbContext& a_context, float a_timestep);                                // 05 - { userData |= 1; }
-		virtual void                              handleEvent(const hkbContext& context, const hkbEvent e);                             // 06 - { return; }
-		virtual void                              Deactivate(const hkbContext& a_context);                                              // 07 - { return; }
-		[[nodiscard]] virtual std::int32_t        GetMaxNumChildren(GetChildrenFlagBits a_flags);                                       // 08 - { return 2; }
-		virtual void                              GetChildren(GetChildrenFlagBits a_flags, void* a_children);                           // 09 - { return; }
-		[[nodiscard]] virtual bool                IsValid(hkStringPtr& a_errorString);                                                  // 0A - { return 1; }
-		virtual void                              Unk_0B(void);                                                                         // 0B - { return; }
-		[[nodiscard]] virtual hkbNode*            Clone(hkbBehaviorGraph& a_rootBehavior);                                              // 0C
-		[[nodiscard]] virtual hkReferencedObject* CreateInternalState();                                                                // 0D - { return 0; }
-		virtual void                              GetInternalState(hkReferencedObject& a_state);                                        // 0E - { return; }
-		virtual void                              Unk_0F(hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_state);                // 0F - { return; }
-		virtual void                              SetInternalState(const hkReferencedObject& a_state);                                  // 10 - { return; }
-		virtual void                              Unk_11(const hkbContext& a_context, const hkReferencedObject& a_state, void* a_map);  // 11 - { return; }
-		virtual void                              CollectReferencedEventIds(void* a_ids);                                               // 12 - { return; }
-		[[nodiscard]] virtual bool                IsTransitionEffect();                                                                 // 13 - { return 0; }
-		virtual void                              CollectReferencedVariableIds(void* a_ids);                                            // 14 - { return; }
-		[[nodiscard]] virtual bool                IsGenerator();                                                                        // 15 - { return 0; }
-		[[nodiscard]] virtual bool                IsBehaviorGraph();                                                                    // 16 - { return 0; }
+		virtual void                              Activate(const hkbContext& a_context);                                                                                                                                                  // 04 - { return; }
+		virtual void                              Update(const hkbContext& a_context, float a_timestep);                                                                                                                                  // 05 - { userData |= 1; }
+		virtual void                              HandleEvent(const hkbContext& a_context, const hkbEvent& a_event);                                                                                                                      // 06 - { return; }
+		virtual void                              Deactivate(const hkbContext& a_context);                                                                                                                                                // 07 - { return; }
+		[[nodiscard]] virtual std::int32_t        GetMaxNumChildren(std::int32_t a_flags);                                                                                                                                                // 08 - { return 2; }
+		virtual void                              GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo);                                                                                                                        // 09 - { return; }
+		[[nodiscard]] virtual bool                IsValid(hkStringPtr& a_errorString) const;                                                                                                                                              // 0A - { return true; }
+		virtual void                              Unk_0B(void);                                                                                                                                                                           // 0B - { return; }
+		[[nodiscard]] virtual hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const;                                                                                                                                      // 0C
+		[[nodiscard]] virtual hkReferencedObject* CreateInternalState();                                                                                                                                                                  // 0D - { return nullptr; }
+		virtual void                              GetInternalState(hkReferencedObject& a_internalState) const;                                                                                                                            // 0E - { return; }
+		virtual void                              GetInternalStateUser(const hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_internalState) const;                                                                                // 0F - { return; }
+		virtual void                              SetInternalState(const hkReferencedObject& a_internalState);                                                                                                                            // 10 - { return; }
+		virtual void                              SetInternalStateUser(const hkbContext& a_context, const hkReferencedObject& a_internalState, hkPointerMap<std::int16_t, const hkbNodeInternalStateInfo*>& a_nodeIDToInternalStateMap);  // 11 - { return; }
+		virtual void                              GetActiveEvents(hkPointerMap<std::int32_t, bool>& a_activeEvents) const;                                                                                                                // 12 - { return; }
+		[[nodiscard]] virtual bool                IsTransitionEffect() const;                                                                                                                                                             // 13 - { return false; }
+		virtual void                              GetActiveVariablesSpecial(hkPointerMap<std::int32_t, bool>& a_activeVariables) const;                                                                                                   // 14 - { return; }
+		[[nodiscard]] virtual bool                IsGenerator() const;                                                                                                                                                                    // 15 - { return false; }
+		[[nodiscard]] virtual bool                IsBehaviorGraph() const;                                                                                                                                                                // 16 - { return false; }
 
 		enum class CloneState
 		{

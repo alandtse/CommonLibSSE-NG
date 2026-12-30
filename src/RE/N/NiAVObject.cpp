@@ -391,7 +391,7 @@ namespace RE
 		REL::RelocateVirtual<decltype(&NiAVObject::UpdateWorldBound)>(0x2F, 0x30, this);
 	}
 
-	void NiAVObject::UpdateWorldData(NiUpdateData* a_data)
+	void NiAVObject::UpdateWorldData(NiUpdateData& a_data)
 	{
 		REL::RelocateVirtual<decltype(&NiAVObject::UpdateWorldData)>(0x30, 0x31, this, a_data);
 	}

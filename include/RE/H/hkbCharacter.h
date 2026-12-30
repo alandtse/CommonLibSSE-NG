@@ -7,14 +7,20 @@
 
 namespace RE
 {
+	class hkaRaycastInterface;
 	class hkbAnimationBindingSet;
 	class hkbBehaviorGraph;
 	class hkbCharacterSetup;
+	class hkbEventQueue;
 	class hkbFootIkDriver;
 	class hkbHandIkDriver;
 	class hkbProjectData;
 	class hkbRagdollDriver;
+	class hkbWorld;
+	class hkpRigidBody;
+	class hkpWorld;
 	class hkQsTransform;
+	class hkVector4;
 
 	// Fields cross-referenced against https://github.com/adamhynek/activeragdoll
 	// (GPL-3.0). worldFromModel is a raw hkQsTransform* here, not activeragdoll's
@@ -29,8 +35,8 @@ namespace RE
 		~hkbCharacter() override;  // 00
 
 		// add
-		virtual void Unk_03(void);                                                                // 03
-		virtual void GetNearbyCharacters(float maxDistance, hkArray<hkbCharacter*>& characters);  // 04
+		virtual void GetNearbyRigidBodies(const hkVector4& a_center, float a_radius, hkpWorld& a_world, hkArray<hkpRigidBody*>& a_rigidBodies, std::uint32_t a_collisionFilterInfo, bool a_ignoreSelf, bool a_onlyCharacters);  // 03
+		virtual void GetNearbyCharacters(float a_radius, hkArray<hkbCharacter*>& a_characters);                                                                                                                                 // 04
 
 		// members
 		hkArray<hkbCharacter*>           nearbyCharacters;           // 10
@@ -46,9 +52,9 @@ namespace RE
 		hkRefPtr<hkbBehaviorGraph>       behaviorGraph;              // 58
 		hkRefPtr<hkbProjectData>         projectData;                // 60
 		hkRefPtr<hkbAnimationBindingSet> animationBindingSet;        // 68
-		hkRefVariant                     raycastInterface;           // 70
-		hkRefVariant                     world;                      // 78
-		hkRefVariant                     eventQueue;                 // 80
+		hkaRaycastInterface*             raycastInterface;           // 70
+		hkbWorld*                        world;                      // 78
+		hkbEventQueue*                   eventQueue;                 // 80
 		hkQsTransform*                   worldFromModel;             // 88
 		const hkQsTransform*             poseLocal;                  // 90 - hkSimpleArray<hkRefVariant>
 		std::int32_t                     numPoseLocal;               // 98

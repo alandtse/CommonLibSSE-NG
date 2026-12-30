@@ -70,28 +70,28 @@ namespace RE
 		~hkbStateMachine() override;  // 00
 
 		// override (hkbGenerator)
-		hkClass*            GetClassType() const override;                                                                                                                         // 01
-		void                CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                      // 02
-		void                Unk_03(void* a_visitor) override;                                                                                                                      // 03
-		void                Activate(const hkbContext& a_context) override;                                                                                                        // 04
-		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                        // 05
-		void                handleEvent(const hkbContext& context, const hkbEvent e) override;                                                                                     // 06
-		void                Deactivate(const hkbContext& a_context) override;                                                                                                      // 07
-		std::int32_t        GetMaxNumChildren(GetChildrenFlagBits a_flags) override;                                                                                               // 08
-		void                GetChildren(GetChildrenFlagBits a_flags, void* a_children) override;                                                                                   // 09
-		bool                IsValid(hkStringPtr& a_errorString) override;                                                                                                          // 0A
-		hkbNode*            Clone(hkbBehaviorGraph& a_rootBehavior) override;                                                                                                      // 0C
-		hkReferencedObject* CreateInternalState() override;                                                                                                                        // 0D
-		void                GetInternalState(hkReferencedObject& a_state) override;                                                                                                // 0E
-		void                Unk_0F(hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_state) override;                                                                        // 0F
-		void                SetInternalState(const hkReferencedObject& a_state) override;                                                                                          // 10
-		void                Unk_11(const hkbContext& a_context, const hkReferencedObject& a_state, void* a_map) override;                                                          // 11
-		void                CollectReferencedEventIds(void* a_ids) override;                                                                                                       // 12
-		void                CollectReferencedVariableIds(void* a_ids) override;                                                                                                    // 14
-		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutputs, hkbGeneratorOutput& a_output, float a_timeOffset) override;  // 17
-		bool                Unk_18(void) override;                                                                                                                                 // 18 - { return 1; }
-		void                UpdateSync(const hkbContext& a_context, void* a_nodeInfo) override;                                                                                    // 19
-		void                Unk_1B(void) override;                                                                                                                                 // 1B - { echoNextUpdate = true; }
+		const hkClass*      GetClassType() const override;                                                                                                                                                                   // 01
+		void                CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                                                                // 02
+		void                CollectBindables(hkbBindableCollector& a_collector) override;                                                                                                                                    // 03
+		void                Activate(const hkbContext& a_context) override;                                                                                                                                                  // 04
+		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                                                                  // 05
+		void                HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                                                      // 06
+		void                Deactivate(const hkbContext& a_context) override;                                                                                                                                                // 07
+		std::int32_t        GetMaxNumChildren(std::int32_t a_flags) override;                                                                                                                                                // 08
+		void                GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                                                        // 09
+		bool                IsValid(hkStringPtr& a_errorString) const override;                                                                                                                                              // 0A
+		hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                                                      // 0C
+		hkReferencedObject* CreateInternalState() override;                                                                                                                                                                  // 0D
+		void                GetInternalState(hkReferencedObject& a_internalState) const override;                                                                                                                            // 0E
+		void                GetInternalStateUser(const hkbBehaviorGraph& a_rootBehavior, hkReferencedObject& a_internalState) const override;                                                                                // 0F
+		void                SetInternalState(const hkReferencedObject& a_internalState) override;                                                                                                                            // 10
+		void                SetInternalStateUser(const hkbContext& a_context, const hkReferencedObject& a_internalState, hkPointerMap<std::int16_t, const hkbNodeInternalStateInfo*>& a_nodeIDToInternalStateMap) override;  // 11
+		void                GetActiveEvents(hkPointerMap<std::int32_t, bool>& a_activeEvents) const override;                                                                                                                // 12
+		void                GetActiveVariablesSpecial(hkPointerMap<std::int32_t, bool>& a_activeVariables) const override;                                                                                                   // 14
+		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;                                       // 17
+		bool                CanRecycleOutput() const override;                                                                                                                                                               // 18 - { return true; }
+		void                UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                                                                  // 19
+		void                StartEcho(float a_echoDuration) override;                                                                                                                                                        // 1B - { echoNextUpdate = true; }
 
 		// members
 		hkbEvent                                                    eventToSendWhenStateOrTransitionChanges;  // 048
