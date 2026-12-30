@@ -13,7 +13,6 @@
 namespace RE
 {
 	class bhkRigidBody;
-	class hkpTriSampledHeightFieldBvTreeShape;
 
 	class CellMopp : public NiRefObject
 	{
@@ -33,7 +32,7 @@ namespace RE
 			void Process() override;  // 02
 
 			// members
-			hkRefPtr<hkpTriSampledHeightFieldBvTreeShape> shape;  // 28 - released via RemoveReference in the dtor
+			hkRefPtr<hkReferencedObject> shape;  // 28 - hkpTriSampledHeightFieldBvTreeShape, released via RemoveReference in the dtor
 		};
 		static_assert(sizeof(HeightFieldWeldingTasklet) == 0x30);
 

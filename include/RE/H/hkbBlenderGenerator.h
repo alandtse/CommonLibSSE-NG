@@ -40,8 +40,8 @@ namespace RE
 		void                Activate(const hkbContext& a_context) override;                                                                                                             // 04
 		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
 		void                Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
-		std::int32_t        GetMaxNumChildren(std::int32_t a_flags) override;                                                                                                           // 08
-		void                GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		std::int32_t        GetMaxNumChildren(GetChildrenFlagBits a_flags) override;                                                                                                    // 08
+		void                GetChildren(GetChildrenFlagBits a_flags, ChildrenInfo& a_childrenInfo) override;                                                                            // 09
 		bool                IsValid(hkStringPtr& a_errorString) const override;                                                                                                         // 0A
 		hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
 		hkReferencedObject* CreateInternalState() override;                                                                                                                             // 0D

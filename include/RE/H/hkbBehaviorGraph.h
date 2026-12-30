@@ -33,7 +33,7 @@ namespace RE
 		void           Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
 		void           HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                 // 06
 		void           Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
-		void           GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		void           GetChildren(GetChildrenFlagBits a_flags, ChildrenInfo& a_childrenInfo) override;                                                                            // 09
 		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
 		bool           IsBehaviorGraph() const override;                                                                                                                           // 16 - { return true; }
 		void           Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17

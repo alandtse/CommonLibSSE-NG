@@ -13,7 +13,7 @@ namespace RE
 		~TrapEntry() override;  // 00
 
 		// override (ZoneEntry)
-		void Update(bool& a_expired) override;  // 02 - updates each target
+		void Run(bool& a_needsCleanup) override;  // 02 - updates each target
 	};
 	static_assert(sizeof(TrapEntry) == 0x30);
 }

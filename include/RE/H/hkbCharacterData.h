@@ -13,7 +13,6 @@ namespace RE
 	class hkbHandIkDriverInfo;
 	class hkbMirroredSkeletonInfo;
 	class hkbVariableValueSet;
-	class hkpCharacterControllerCinfo;
 
 	// Layout ported from https://github.com/adamhynek/activeragdoll (GPL-3.0), with
 	// the leading region's split and characterControllerCinfo/pad28/A8-AE's boundaries independently
@@ -29,11 +28,11 @@ namespace RE
 		{
 		public:
 			// members
-			float                                 capsuleHeight;             // 00
-			float                                 capsuleRadius;             // 04
-			std::uint32_t                         collisionFilterInfo;       // 08
-			std::uint32_t                         pad0C;                     // 0C
-			hkRefPtr<hkpCharacterControllerCinfo> characterControllerCinfo;  // 10
+			float                        capsuleHeight;             // 00
+			float                        capsuleRadius;             // 04
+			std::uint32_t                collisionFilterInfo;       // 08
+			std::uint32_t                pad0C;                     // 0C
+			hkRefPtr<hkReferencedObject> characterControllerCinfo;  // 10 - hkpCharacterControllerCinfo
 		};
 		static_assert(sizeof(CharacterControllerInfo) == 0x18);
 
