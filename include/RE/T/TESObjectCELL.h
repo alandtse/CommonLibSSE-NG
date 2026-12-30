@@ -54,6 +54,20 @@ namespace RE
 	};
 	static_assert(sizeof(BGSTerrainVisibilityData) == 0x8);
 
+	struct CellMaxHeightData
+	{
+	public:
+		static constexpr std::size_t kGridSize = 32;
+		static constexpr float       kHeightScale = 128.0f;
+
+		[[nodiscard]] float GetHeight(std::size_t a_x, std::size_t a_y) const { return baseHeight + heights[a_x][a_y] * kHeightScale; }
+
+		// members
+		float        baseHeight;                     // 000
+		std::uint8_t heights[kGridSize][kGridSize];  // 004 - [x][y], 128 units apart
+	};
+	static_assert(sizeof(CellMaxHeightData) == 0x404);
+
 	struct EXTERIOR_DATA  // XCLC
 	{
 	public:
@@ -69,7 +83,7 @@ namespace RE
 		// members
 		std::int32_t                              cellX;          // 00
 		std::int32_t                              cellY;          // 04
-		char*                                     maxHeightData;  // 08
+		CellMaxHeightData*                        maxHeightData;  // 08
 		BGSTerrainVisibilityData*                 lodVisData;     // 10
 		float                                     worldX;         // 18
 		float                                     worldY;         // 1C

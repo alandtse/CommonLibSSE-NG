@@ -1613,6 +1613,7 @@ set(SOURCES
 	include/RE/I/InputDevices.h
 	include/RE/I/InputEvent.h
 	include/RE/I/InstructionStream.h
+	include/RE/I/IntSeenData.h
 	include/RE/I/InterfaceLightSchemes.h
 	include/RE/I/InterfaceStrings.h
 	include/RE/I/InterfacedClass.h
@@ -2120,6 +2121,7 @@ set(SOURCES
 	include/RE/S/ScriptMessageBoxCallback.h
 	include/RE/S/ScriptedRefEffect.h
 	include/RE/S/ScrollItem.h
+	include/RE/S/SeenData.h
 	include/RE/S/SendHUDMessage.h
 	include/RE/S/SendPlayerToJailFunctor.h
 	include/RE/S/SendUIMessage.h
