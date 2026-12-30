@@ -365,8 +365,7 @@ namespace RE
 		SKYRIM_REL_VR_VIRTUAL void               DoMoveToHigh();                                               // SE/AE 0x91, VR 0x92
 		SKYRIM_REL_VR_VIRTUAL void               TryMoveToMiddleLow();                                         // SE/AE 0x92, VR 0x93
 		SKYRIM_REL_VR_VIRTUAL bool               TryChangeSkyCellActorsProcessLevel();                         // SE/AE 0x93, VR 0x94
-		void                                     TryStagger(float a_staggerMult, Actor* a_attacker);
-		SKYRIM_REL_VR_VIRTUAL void               TryUpdateActorLastSeenTime();  // SE/AE 0x95, VR 0x96
+		SKYRIM_REL_VR_VIRTUAL void               TryUpdateActorLastSeenTime();                                 // SE/AE 0x95, VR 0x96
 #ifndef SKYRIM_CROSS_VR
 		void Unk_96(void) override;  // SE/AE 0x96, VR 0x97
 #endif

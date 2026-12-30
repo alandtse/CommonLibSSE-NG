@@ -1662,13 +1662,6 @@ namespace RE
 		return func(this, a_ref, a_ownership, a_crime);
 	}
 
-	void Actor::TryStagger(float a_staggerMult, Actor* a_attacker)
-	{
-		using func_t = decltype(&Actor::TryStagger);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(36700, 37710) };
-		func(this, a_staggerMult, a_attacker);
-	}
-
 	void Actor::UpdateArmorAbility(TESForm* a_armor, ExtraDataList* a_extraData)
 	{
 		using func_t = decltype(&Actor::UpdateArmorAbility);
