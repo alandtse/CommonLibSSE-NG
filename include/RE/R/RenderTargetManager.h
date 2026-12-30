@@ -21,10 +21,14 @@ namespace RE
 				return singleton.get();
 			}
 
-			void CreateCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, const CubeMapRenderTargetProperties& a_properties);
-			void CreateDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, const DepthStencilTargetProperties& a_properties);
-			void SetCurrentCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_faceIndex, bool a_updateViewport);
-			void SetCurrentDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_slice);
+			void                        CreateCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, const CubeMapRenderTargetProperties& a_properties);
+			void                        CreateDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, const DepthStencilTargetProperties& a_properties);
+			void                        SetCurrentCubeMapRenderTarget(RENDER_TARGET_CUBEMAP a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_faceIndex, bool a_updateViewport);
+			void                        SetCurrentDepthStencilTarget(RENDER_TARGET_DEPTHSTENCIL a_renderTarget, SetRenderTargetMode a_mode, std::uint32_t a_slice);
+			[[nodiscard]] std::uint32_t GetCurrentRenderTargetWidth();
+			[[nodiscard]] std::uint32_t GetCurrentRenderTargetHeight();
+			[[nodiscard]] std::uint32_t GetCurrentCubeMapWidth();
+			[[nodiscard]] std::uint32_t GetCurrentCubeMapHeight();
 
 #if defined(SKYRIM_CROSS_VR) || defined(ENABLE_SKYRIM_AE)
 			// Several layouts are compiled in: dispatch on the running game, not #ifdef.

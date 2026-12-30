@@ -56,7 +56,8 @@ namespace RE
 			return address > 0x10000 && (address % alignof(TESFileCollection) == 0);
 		}
 
-		bool AddFormToDataHandler(TESForm* a_form);
+		bool           AddFormToDataHandler(TESForm* a_form);
+		TESObjectCELL* CreateInteriorCell(const char* a_editorID);
 
 		std::uint32_t LoadScripts();
 		TESForm*      LookupForm(FormID a_localFormID, std::string_view a_modName);

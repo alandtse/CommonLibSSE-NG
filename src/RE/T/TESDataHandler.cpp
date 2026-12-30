@@ -103,6 +103,13 @@ namespace RE
 		return func(this, a_form);
 	}
 
+	TESObjectCELL* TESDataHandler::CreateInteriorCell(const char* a_editorID)
+	{
+		using func_t = decltype(&TESDataHandler::CreateInteriorCell);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(13613, 13711) };
+		return func(this, a_editorID);
+	}
+
 	std::uint32_t TESDataHandler::LoadScripts()
 	{
 		using func_t = decltype(&TESDataHandler::LoadScripts);

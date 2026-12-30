@@ -83,6 +83,12 @@ namespace RE
 	class NavMeshArray
 	{
 	public:
+		// Takes a navmesh by value: the engine releases the argument before returning.
+		void                                   AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
+		void                                   RemoveNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
+		void                                   RemoveNavMeshAt(std::uint32_t a_index);
+		[[nodiscard]] BSTSmartPointer<NavMesh> FindNavMesh(FormID a_formID);
+
 		// members
 		BSTArray<BSTSmartPointer<NavMesh>> navMeshes;  // 00
 	};
@@ -232,6 +238,13 @@ namespace RE
 		[[nodiscard]] bool                  IsAttached() const;
 		[[nodiscard]] bool                  IsExteriorCell() const;
 		[[nodiscard]] bool                  IsInteriorCell() const;
+		[[nodiscard]] static bool           IsFormCellChild(FORM* a_form);
+		bool                                LoadTempDataImpl(TESFile* a_file);
+		bool                                ReplaceNavMesh(const BSTSmartPointer<NavMesh>& a_old, const BSTSmartPointer<NavMesh>& a_new);
+		void                                SetCellCoordinates(std::int32_t a_x, std::int32_t a_y);
+		void                                SetHasTempData(bool a_hasTempData);
+		void                                SetInterior(bool a_interior);
+		void                                SetNavMeshes(NavMeshArray* a_navMeshes);
 		[[nodiscard]] BSTempEffectParticle* PlaceParticleEffect(float a_lifetime, const char* a_modelName, const NiMatrix3& a_normal, const NiPoint3& a_pos, float a_scale, std::uint32_t a_flags, NiAVObject* a_target);
 		void                                SetActorOwner(TESNPC* a_owner);
 		void                                SetFactionOwner(TESFaction* a_owner);

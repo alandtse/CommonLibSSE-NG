@@ -9,6 +9,9 @@
 
 namespace RE
 {
+	class BSLightingShaderMaterialBase;
+	class NiSourceTexture;
+
 	class BSLightingShader : public BSShader
 	{
 	public:
@@ -44,6 +47,13 @@ namespace RE
 			kCharacterLight = 1 << 22,
 			kAdditionalAlphaMask = 1 << 23
 		};
+
+		static void SetupTexture(std::uint32_t a_slot, NiSourceTexture* a_texture, BSLightingShaderMaterialBase* a_material)
+		{
+			using func_t = decltype(&BSLightingShader::SetupTexture);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(100587, 107329) };
+			return func(a_slot, a_texture, a_material);
+		}
 
 		[[nodiscard]] static std::uint32_t GetVertexTechnique(std::uint32_t a_technique)
 		{

@@ -31,5 +31,33 @@ namespace RE
 			static REL::Relocation<func_t> func{ RELOCATION_ID(75647, 77454) };
 			return func(this, a_renderTarget, a_mode, a_slice);
 		}
+
+		std::uint32_t RenderTargetManager::GetCurrentRenderTargetWidth()
+		{
+			using func_t = decltype(&RenderTargetManager::GetCurrentRenderTargetWidth);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75641, 77448) };
+			return func(this);
+		}
+
+		std::uint32_t RenderTargetManager::GetCurrentRenderTargetHeight()
+		{
+			using func_t = decltype(&RenderTargetManager::GetCurrentRenderTargetHeight);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75642, 77449) };
+			return func(this);
+		}
+
+		std::uint32_t RenderTargetManager::GetCurrentCubeMapWidth()
+		{
+			using func_t = decltype(&RenderTargetManager::GetCurrentCubeMapWidth);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75644, 77452) };
+			return func(this);
+		}
+
+		std::uint32_t RenderTargetManager::GetCurrentCubeMapHeight()
+		{
+			using func_t = decltype(&RenderTargetManager::GetCurrentCubeMapHeight);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(75645, 77451) };
+			return func(this);
+		}
 	}
 }
