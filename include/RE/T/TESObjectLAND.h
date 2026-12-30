@@ -75,11 +75,14 @@ namespace RE
 			TESLandTexture*       quadTextures[4][6];   // 48B0
 			hkpMoppCode           moppCode;             // 4970
 			std::uint64_t         unk49B0;              // 49B0
-			std::uint64_t         unk49B8;              // 49B8
-			std::uint64_t         unk49C0;              // 49C0
-			std::uint64_t         unk49C8;              // 49C8
+			std::int32_t          cellX;                // 49B8
+			std::int32_t          cellY;                // 49BC
+			float                 baseHeight;           // 49C0 - heights are relative to it
+			std::uint32_t         pad49C4;              // 49C4
+			LoadedLandData*       nextFree;             // 49C8
 		};
 		static_assert(sizeof(LoadedLandData) == 0x49D0);
+		static_assert(offsetof(LoadedLandData, baseHeight) == 0x49C0);
 
 		~TESObjectLAND() override;  // 00
 
@@ -231,6 +234,69 @@ namespace RE
 			using func_t = void(TESLandTexture*, TESLandTexture**, std::uint8_t*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(18367, 18790) };
 			func(a_baseTexture, a_layers, a_weights);
+		}
+
+		bool AllocateLoadedData()
+		{
+			using func_t = bool(TESObjectLAND*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18365, 18788) };
+			return func(this);
+		}
+
+		bool UnloadLoadedData()
+		{
+			using func_t = bool(TESObjectLAND*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18333, 18749) };
+			return func(this);
+		}
+
+		static LoadedLandData* AcquireLoadedLandData()
+		{
+			using func_t = LoadedLandData*();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18376, 18802) };
+			return func();
+		}
+
+		static void ReleaseLoadedLandData(LoadedLandData* a_data)
+		{
+			using func_t = void(LoadedLandData*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18377, 18803) };
+			func(a_data);
+		}
+
+		void GetNiPointHeight(std::int32_t a_quad, std::int32_t a_vertex, NiPoint3* a_out)
+		{
+			using func_t = void(TESObjectLAND*, std::int32_t, std::int32_t, NiPoint3*);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18370, 18793) };
+			func(this, a_quad, a_vertex, a_out);
+		}
+
+		float GetQuadMinHeight(std::int32_t a_quad)
+		{
+			using func_t = float(TESObjectLAND*, std::int32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18346, 18765) };
+			return func(this, a_quad);
+		}
+
+		NiPoint2* GetQuadHeightExtents(NiPoint2* a_out, std::int32_t a_quad)
+		{
+			using func_t = NiPoint2*(TESObjectLAND*, NiPoint2*, std::int32_t);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18347, 18766) };
+			return func(this, a_out, a_quad);
+		}
+
+		static void InitializeStatics()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18363, 18786) };
+			func();
+		}
+
+		static void DestroyStatics()
+		{
+			using func_t = void();
+			static REL::Relocation<func_t> func{ RELOCATION_ID(18364, 18787) };
+			func();
 		}
 
 		// members
