@@ -1,3 +1,10 @@
+## [22.7.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.6.0...v22.7.0) (2026-12-30)
+
+### Features
+
+* add cell flag and navmesh bindings ([#685](https://github.com/alandtse/CommonLibSSE-NG/issues/685)) ([77c5377](https://github.com/alandtse/CommonLibSSE-NG/commit/77c537700592af8cb3218d457bfd8dc969d78866))
+* add land buffer fields and methods ([#686](https://github.com/alandtse/CommonLibSSE-NG/issues/686)) ([143bef9](https://github.com/alandtse/CommonLibSSE-NG/commit/143bef945041edf3eeeeb841fcae733efdba058a))
+
 ## [22.6.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.5.0...v22.6.0) (2026-12-27)
 
 ### Features
