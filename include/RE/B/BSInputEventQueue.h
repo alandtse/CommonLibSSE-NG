@@ -143,6 +143,14 @@ namespace RE
 			AmiiboEvent        amiiboEvents[MAX_AMIIBO_EVENTS];                 // 190
 		};
 		static_assert(sizeof(AE1799_EVENT_DATA) == 0x1D0);
+
+		struct AE1799_EVENT_COUNT_DATA
+		{
+			std::uint32_t sixaxisEventCount;        // 01C
+			std::uint32_t motionGestureEventCount;  // 020
+			std::uint32_t amiiboEventCount;         // 024
+		};
+		static_assert(sizeof(AE1799_EVENT_COUNT_DATA) == 0xC);
 #endif
 
 		// members
@@ -178,6 +186,7 @@ namespace RE
 		}
 
 #ifdef ENABLE_SKYRIM_AE
+		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(AE1799_EVENT_COUNT_DATA, GetAe1799EventCountData, SKSE::RUNTIME_SSE_1_7_99, 0x1C);
 		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(AE1799_EVENT_DATA, GetAe1799EventData, SKSE::RUNTIME_SSE_1_7_99, 0x388);
 #endif
 
