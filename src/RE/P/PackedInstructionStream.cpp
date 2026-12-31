@@ -10,8 +10,10 @@ namespace
 		RE::BSScript::ByteCode::Argument argument{};
 		argument.ReadFromBitStream(a_reader, a_localBits, a_memberBits);
 		if (argument.IsString() || argument.IsIdentifier()) {
-			auto ptr = argument.GetString().data();
-			RE::BSStringPool::Entry::release(ptr);  // releases the stream's original reference
+			auto ptr = argument.GetString().underlying();
+			if (ptr) {
+				RE::BSStringPool::Entry::release(ptr);  // releases the stream's original reference
+			}
 		}
 		// argument's own destructor releases the reference ReadFromBitStream just took
 	}
