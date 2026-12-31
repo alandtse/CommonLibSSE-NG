@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BGSDecalManager.h"
 #include "RE/B/BSFixedString.h"
 #include "RE/B/BSLightingShaderProperty.h"
 #include "RE/B/BSShaderMaterial.h"
@@ -122,6 +123,7 @@ namespace RE
 		[[nodiscard]] float               GetMass();
 		[[nodiscard]] TESObjectREFR*      GetUserData() const;
 		void                              SetUserData(TESObjectREFR* a_ref) noexcept;
+		std::uint32_t                     AddDecal(BGSDecalManager::AdditionData& a_additionData);
 		[[nodiscard]] bool                HasAnimation() const;
 		[[nodiscard]] bool                HasShaderType(BSShaderMaterial::Feature a_type);
 		void                              RemoveDecals();

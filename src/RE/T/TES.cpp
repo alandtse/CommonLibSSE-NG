@@ -168,6 +168,13 @@ namespace RE
 		}
 	}
 
+	void TES::AddGrassForGrid()
+	{
+		using func_t = decltype(&TES::AddGrassForGrid);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(13190, 13335) };
+		func(this);
+	}
+
 	void TES::CancelMasterFileLoads()
 	{
 		using func_t = decltype(&TES::CancelMasterFileLoads);
@@ -228,6 +235,13 @@ namespace RE
 	{
 		using func_t = decltype(&TES::PurgeBufferedCells);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(13159, 13299) };
+		func(this);
+	}
+
+	void TES::RemoveGrassForGrid()
+	{
+		using func_t = decltype(&TES::RemoveGrassForGrid);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(13191, 13336) };
 		func(this);
 	}
 

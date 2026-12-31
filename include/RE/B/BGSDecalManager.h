@@ -7,12 +7,38 @@
 
 namespace RE
 {
+	class BGSDecalEmitter;
+	class BGSDecalNode;
 	class BSShaderAccumulator;
 	class NiCamera;
 
 	class BGSDecalManager
 	{
 	public:
+		struct AdditionData
+		{
+		public:
+			// members
+			DECAL_CREATION_DATA* creationData;                // 00
+			bool                 forceDecal;                  // 08
+			bool                 filterShapeIndex;            // 09
+			std::uint16_t        pad0A;                       // 0A
+			std::uint32_t        decalCount;                  // 0C
+			std::uint32_t        skinDecalCount;              // 10
+			std::uint32_t        skinDecalCountCurrentFrame;  // 14
+			std::uint32_t        decalCountCurrentFrame;      // 18
+			std::uint32_t        shapeIndex;                  // 1C
+			BGSDecalGroup*       decalGroup;                  // 20
+		};
+		static_assert(offsetof(AdditionData, creationData) == 0x00);
+		static_assert(offsetof(AdditionData, forceDecal) == 0x08);
+		static_assert(offsetof(AdditionData, decalCount) == 0x0C);
+		static_assert(offsetof(AdditionData, skinDecalCount) == 0x10);
+		static_assert(offsetof(AdditionData, skinDecalCountCurrentFrame) == 0x14);
+		static_assert(offsetof(AdditionData, decalCountCurrentFrame) == 0x18);
+		static_assert(offsetof(AdditionData, decalGroup) == 0x20);
+		static_assert(sizeof(AdditionData) == 0x28);
+
 		static BGSDecalManager* GetSingleton()
 		{
 			static REL::Relocation<BGSDecalManager**> singleton{ RELOCATION_ID(514414, 400561) };

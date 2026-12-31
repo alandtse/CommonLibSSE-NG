@@ -61,6 +61,20 @@ namespace RE
 			return *singleton;
 		}
 
+		static void ToggleGrass()
+		{
+			using func_t = decltype(&BGSGrassManager::ToggleGrass);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(22391, 22866) };
+			func();
+		}
+
+		void AttachPendingGrassShapes()
+		{
+			using func_t = decltype(&BGSGrassManager::AttachPendingGrassShapes);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(15209, 15377) };
+			func(this);
+		}
+
 		void AddCellGrass(TESObjectCELL* a_cell, volatile bool* a_cancel)
 		{
 			using func_t = decltype(&BGSGrassManager::AddCellGrass);
