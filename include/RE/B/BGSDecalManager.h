@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class BGSDecalEmitter;
+	class BGSDecalNode;
 	class BSShaderAccumulator;
 	class NiCamera;
 
