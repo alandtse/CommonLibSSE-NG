@@ -43,7 +43,7 @@ namespace RE
 		bool                  IsEqual(NiObject* a_object) override;                // 1C
 		void                  SetSceneGraphObject(NiAVObject* a_object) override;  // 25
 		void                  UpdateWorldData(NiUpdateData& a_data) override;      // 26
-		void                  Unk_27(void) override;                               // 27 - { return; }
+		void                  RecreateWorldData() override;                        // 27 - { return; }
 
 		// add
 		virtual NiPoint3 GetVelocity();                                                                             // 2A - { return NiPoint3::Zero(); }
