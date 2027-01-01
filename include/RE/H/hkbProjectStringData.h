@@ -20,8 +20,8 @@ namespace RE
 		hkStringPtr          animationPath;       // 50
 		hkStringPtr          behaviorPath;        // 58
 		hkStringPtr          characterPath;       // 60
-		hkStringPtr          scriptsPath;         // 68
-		hkStringPtr          fullPathToSource;    // 70
+		hkStringPtr          fullPathToSource;    // 68
+		hkStringPtr          rootPath;            // 70
 	};
 	static_assert(sizeof(hkbProjectStringData) == 0x78);
 }
