@@ -14,7 +14,7 @@
 
 namespace RE
 {
-	void NavMeshArray::AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
+	std::uint32_t NavMeshArray::AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh)
 	{
 		using func_t = decltype(&NavMeshArray::AddNavMesh);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(13752, 19314) };

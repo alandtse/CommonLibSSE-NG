@@ -6,6 +6,7 @@
 namespace RE
 {
 	class AlchemyItem;
+	class bhkRigidBody;
 
 	class ArrowProjectile : public MissileProjectile
 	{
@@ -52,11 +53,11 @@ namespace RE
 		};
 
 		RUNTIME_DATA_ACCESSOR_VERSIONED_EX(ARROW_RUNTIME_DATA, GetArrowRuntimeData, SKSE::RUNTIME_SSE_1_6_629, 0x1E0, 0x1E8);
-		void BounceOffImpact()
+		bool BounceOffImpact()
 		{
-			using func_t = void(ArrowProjectile*);
+			using func_t = bool(ArrowProjectile*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(42854, 44029) };
-			func(this);
+			return func(this);
 		}
 
 		void AttachImpaledProjectile()
@@ -66,11 +67,11 @@ namespace RE
 			func(this);
 		}
 
-		void UpdateCollisionFilter(NiAVObject* a_object)
+		void UpdateCollisionFilter(bhkRigidBody* a_body)
 		{
-			using func_t = void(ArrowProjectile*, NiAVObject*);
+			using func_t = void(ArrowProjectile*, bhkRigidBody*);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(42857, 44032) };
-			func(this, a_object);
+			func(this, a_body);
 		}
 
 		void RestoreImpale()
