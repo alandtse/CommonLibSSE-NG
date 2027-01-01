@@ -1,3 +1,10 @@
+## [22.8.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.8.0...v22.8.1) (2027-01-01)
+
+### Bug Fixes
+
+* correct texture slots, LOD flags, gamepad ([#696](https://github.com/alandtse/CommonLibSSE-NG/issues/696)) ([391ff59](https://github.com/alandtse/CommonLibSSE-NG/commit/391ff597c21884294f0e0d8c0b87c42c2e53cbaf))
+* **re:** correct signatures found by an audit ([#697](https://github.com/alandtse/CommonLibSSE-NG/issues/697)) ([50e6d06](https://github.com/alandtse/CommonLibSSE-NG/commit/50e6d0656685864f9b477ed66653c50804504fd6))
+
 ## [22.8.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.7.0...v22.8.0) (2026-12-31)
 
 ### Features
