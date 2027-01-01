@@ -22,8 +22,8 @@ namespace RE
 		// VR-only members; nullptr from the accessor on SE/AE
 		struct VR_RUNTIME_DATA
 		{
-			std::uint8_t unk10;     // 10
-			std::uint8_t pad11[7];  // 11
+			std::uint8_t pressPending;  // 10 - grip press waiting for fWaitMenuDelay before it acts
+			std::uint8_t pad11[7];      // 11
 		};
 		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x10);
 #ifdef EXCLUSIVE_SKYRIM_VR

@@ -22,7 +22,7 @@ namespace RE
 		};
 
 		virtual ~CombatNavmeshSearch();                                                                                     // 00
-		virtual void  ExpandNode(AStarNode* a_node, void* a_arg2);                                                          // 01
+		virtual bool  ExpandNode(AStarNode* a_node, void* a_arg2);                                                          // 01
 		virtual bool  IsGoalNode(AStarNode* a_node);                                                                        // 02
 		virtual void  QueueStartNode(BSFastNavmeshTriLocation* a_location, float a_cost);                                   // 03
 		virtual void  QueueSuccessorNode(BSFastNavmeshTriLocation* a_location, void* a_arg2, float* a_arg3, float a_arg4);  // 04

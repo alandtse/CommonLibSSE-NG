@@ -11,7 +11,7 @@ namespace RE
 	void BarterMenu::OpenMenu(Actor* a_targetActor)
 	{
 		using func_t = decltype(&BarterMenu::OpenMenu);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(0, 50955) };
+		static REL::Relocation<func_t> func{ RELOCATION_ID(50011, 50955) };
 		return func(a_targetActor);
 	}
 

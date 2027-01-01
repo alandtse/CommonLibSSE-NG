@@ -298,7 +298,7 @@ namespace RE
 		}
 
 		[[nodiscard]] inline iterator       begin() { return empty() ? end() : iterator(get_head()); }
-		[[nodiscard]] inline const_iterator begin() const { return empty() ? end() : const_iterator(get_head()); }
+		[[nodiscard]] inline const_iterator begin() const { return empty() ? end() : const_iterator(const_cast<Node*>(get_head())); }
 		[[nodiscard]] inline const_iterator cbegin() const { return begin(); }
 
 		[[nodiscard]] constexpr iterator       end() noexcept { return iterator(nullptr); }
@@ -364,7 +364,7 @@ namespace RE
 		inline iterator insert_after(const_iterator a_pos, size_type a_count, const_reference a_value)
 		{
 			if (a_count <= 0) {
-				return a_pos;
+				return iterator(a_pos.get_current());
 			}
 
 			return insert_after_impl(

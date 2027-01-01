@@ -67,22 +67,18 @@ namespace SKSE
 
 			static std::once_flag once;
 			std::call_once(once, [&]() {
-#ifdef ENABLE_SKYRIM_AE
 				if (const auto data = PluginVersionData::GetSingleton()) {
 					pluginName = data->GetPluginName();
 					pluginAuthor = data->GetAuthorName();
 					pluginVersion = data->GetPluginVersion();
 				} else {
-#endif
 					std::vector<char> buf(REX::W32::MAX_PATH, '\0');
 					const auto        size = REX::W32::GetModuleFileNameA(REX::W32::GetCurrentModule(), buf.data(), REX::W32::MAX_PATH);
 					if (size) {
 						std::filesystem::path p(buf.begin(), buf.begin() + size);
 						pluginName = p.stem().string();
 					}
-#ifdef ENABLE_SKYRIM_AE
 				}
-#endif
 
 				skseVersion = a_intfc->SKSEVersion();
 				pluginHandle = a_intfc->GetPluginHandle();

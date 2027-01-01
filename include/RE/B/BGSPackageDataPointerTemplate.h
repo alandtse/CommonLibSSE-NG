@@ -14,8 +14,8 @@ namespace RE
 		virtual ~BGSPackageDataPointerTemplate();  // 00
 
 		// override (BGSNamedPackageData<Parent>)
-		bool                               Unk_05(void) override;         // 05 - { return 1; }
-		[[nodiscard]] const BSFixedString& GetTypeName() const override;  // 0B - { return TYPE_NAME; }
+		bool                               Unk_05(void* a_arg1) override;  // 05 - { return 1; }
+		[[nodiscard]] const BSFixedString& GetTypeName() const override;   // 0B - { return TYPE_NAME; }
 
 		// add
 		virtual void LoadPointer(TESFile* a_mod) = 0;  // ??

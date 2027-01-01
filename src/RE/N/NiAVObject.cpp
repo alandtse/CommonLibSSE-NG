@@ -22,6 +22,13 @@
 
 namespace RE
 {
+	std::uint32_t NiAVObject::AddDecal(BGSDecalManager::AdditionData& a_additionData)
+	{
+		using func_t = decltype(&NiAVObject::AddDecal);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(15060, 15234) };
+		return func(this, a_additionData);
+	}
+
 	void NiAVObject::CullGeometry(bool a_cull)
 	{
 		BSVisit::TraverseScenegraphGeometries(this, [&](BSGeometry* a_geo) -> BSVisit::BSVisitControl {

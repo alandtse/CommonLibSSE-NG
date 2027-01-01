@@ -39,11 +39,11 @@ namespace RE
 		hkSerializableCinfo& CreateCinfo(bool& a_created) override;                       // 2F
 
 		// add
-		virtual bool StepSimulation(std::uint32_t a_flags);                     // 32
-		virtual bool PickObject(bhkPickData& a_pickData);                       // 33
-		virtual void Unk_34(void);                                              // 34
-		virtual bool Unk_35(void);                                              // 35
-		virtual bool InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);  // 36
+		virtual bool StepSimulation(std::uint32_t a_flags);                                              // 32
+		virtual bool PickObject(bhkPickData& a_pickData);                                                // 33
+		virtual void Unk_34(void);                                                                       // 34
+		virtual bool Unk_35(void* a_arg1, bool a_arg2, bool a_arg3, std::uint32_t a_arg4, bool a_arg5);  // 35
+		virtual bool InitHavok(NiAVObject* a_sceneObject, NiAVObject* a_root);                           // 36
 
 		static float GetWorldScale()
 		{

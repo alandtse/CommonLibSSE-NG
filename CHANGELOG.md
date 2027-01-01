@@ -1,3 +1,22 @@
+## [22.8.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.8.0...v22.8.1) (2027-01-01)
+
+### Bug Fixes
+
+* correct texture slots, LOD flags, gamepad ([#696](https://github.com/alandtse/CommonLibSSE-NG/issues/696)) ([391ff59](https://github.com/alandtse/CommonLibSSE-NG/commit/391ff597c21884294f0e0d8c0b87c42c2e53cbaf))
+* **re:** correct signatures found by an audit ([#697](https://github.com/alandtse/CommonLibSSE-NG/issues/697)) ([50e6d06](https://github.com/alandtse/CommonLibSSE-NG/commit/50e6d0656685864f9b477ed66653c50804504fd6))
+
+## [22.8.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.7.0...v22.8.0) (2026-12-31)
+
+### Features
+
+* add grass and decal bindings from fork ([#694](https://github.com/alandtse/CommonLibSSE-NG/issues/694)) ([df0d08f](https://github.com/alandtse/CommonLibSSE-NG/commit/df0d08ff00461c1cade27425b78775a3fad2ea54))
+
+### Bug Fixes
+
+* **re:** take the lock for extra data ([#692](https://github.com/alandtse/CommonLibSSE-NG/issues/692)) ([82335c2](https://github.com/alandtse/CommonLibSSE-NG/commit/82335c240015c18584e0c5a17642e9deec1ee5a5))
+* skip release of a null instruction string ([#695](https://github.com/alandtse/CommonLibSSE-NG/issues/695)) ([119b450](https://github.com/alandtse/CommonLibSSE-NG/commit/119b450b3bc7890f26175a262b0918648bed62a5))
+* **skse:** read the plugin version everywhere ([#693](https://github.com/alandtse/CommonLibSSE-NG/issues/693)) ([868309b](https://github.com/alandtse/CommonLibSSE-NG/commit/868309be440840e7b727e7ba34fe9495ba1383fc))
+
 ## [22.7.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.6.0...v22.7.0) (2026-12-30)
 
 ### Features

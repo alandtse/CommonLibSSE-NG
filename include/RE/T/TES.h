@@ -96,6 +96,7 @@ namespace RE
 		void ForEachReference(std::function<BSContainer::ForEachResult(TESObjectREFR*)> a_callback);
 		void ForEachReferenceInRange(TESObjectREFR* a_origin, float a_radius, std::function<BSContainer::ForEachResult(TESObjectREFR*)> a_callback);
 
+		void            AddGrassForGrid();
 		void            CancelMasterFileLoads();
 		TESObjectCELL*  GetCell(const NiPoint3& a_position) const;
 		MATERIAL_ID     GetLandMaterialType(const NiPoint3& a_position) const;
@@ -105,6 +106,7 @@ namespace RE
 		void            LoadInterior(TESObjectCELL* a_cell, const NiPoint3& a_position);
 		NiAVObject*     Pick(bhkPickData& a_pickData);
 		void            PurgeBufferedCells();
+		void            RemoveGrassForGrid();
 		void            ResumeMasterFileLoads();
 
 		// Delegates to LoadInterior; a_unk4 is unused by engine function 13171/13316.

@@ -100,7 +100,7 @@ TEST_CASE("BSInputEventQueue/ButtonCache", "[unit][input-queue]")
 	CHECK(static_cast<RE::ButtonEvent*>(*expectedHead)->GetIDCode() == 17);
 	CHECK((*expectedHead)->next == nullptr);
 	if (runtime == Runtime::VR) {
-		CHECK(static_cast<RE::ButtonEvent*>(*expectedHead)->AsVRWandEvent()->unkVR28 == 7);
+		CHECK(static_cast<RE::ButtonEvent*>(*expectedHead)->AsVRWandEvent()->trackedDeviceIndex == 7);
 	}
 }
 

@@ -147,7 +147,7 @@ namespace RE
 	float PlayerCharacter::GetInventoryDisplayDamage()
 	{
 		using func_t = decltype(&PlayerCharacter::GetInventoryDisplayDamage);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(0, 40252) };
+		static REL::Relocation<func_t> func{ RELOCATION_ID(39178, 40252) };
 		return func(this);
 	}
 

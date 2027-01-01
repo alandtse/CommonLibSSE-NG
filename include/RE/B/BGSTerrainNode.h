@@ -46,14 +46,14 @@ namespace RE
 			kFullLand = 0x1000,
 			kInActiveGrid = 0x4000,
 			kInLargeRefGrid = 0x8000,
-			kLODLevel4 = 0x80000,
-			kLODLevel8 = 0x100000,
-			kLODLevel16 = 0x200000,
-			kLODLevel32 = 0x400000,
-			kLODLevel64 = 0x800000,
-			kLODLevel128 = 0x1000000,
-			kLODLevel256 = 0x2000000,
-			kLODLevel512 = 0x4000000
+			kLODLevel4 = 0x800000,
+			kLODLevel8 = 0x1000000,
+			kLODLevel16 = 0x2000000,
+			kLODLevel32 = 0x4000000,
+			kLODLevel64 = 0x8000000,
+			kLODLevel128 = 0x10000000,
+			kLODLevel256 = 0x20000000,
+			kLODLevel512 = 0x40000000
 		};
 
 		std::uint32_t GetLODLevel() const { return (nodeState.underlying() >> 21) & 0x3FC; }
