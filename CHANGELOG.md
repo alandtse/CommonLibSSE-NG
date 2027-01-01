@@ -1,3 +1,72 @@
+## [23.0.0](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.8.1...v23.0.0) (2027-01-01)
+
+### ⚠ BREAKING CHANGES
+
+* sync powerof3 dev (#689)
+* Unk_27, Unk_28 and Unk_29 are RecreateWorldData,
+Initialize(void*) and Convert(uint32_t, void*).
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+* hkbCharacterSetup 0x48 is mirroredSkeleton and 0x50
+is characterPropertyIdMap; unscaledAnimationSkeleton is gone.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+* many members and virtuals take PO3's names (bhk,
+hkb, Havok cinfo, combat, land and RaceSexMenu types).
+RaceMenuSlider is now RaceSexMenu::MorphSlider. Two names are reused
+and still compile with a new meaning: MorphSlider::value is the old
+currentValue (the old value is position), and
+hkbRagdollDriver::worldFromModelModeData is the member at 0x50 (the
+old one at 0x14 is defaultWorldFromModelModeData).
+SubtitleManager::RemoveSubtitle is HideSubtitle.
+PlayerCharacter::GetEquippedWeaponsDamage is GetInventoryDisplayDamage.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+* Actor::TryStagger and RE::FlashHUDMeter are removed.
+Use Actor::Stagger and HUDMenu::FlashMeter.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01LPZxBTZAG1KzmpP4rHkQqS
+
+### Features
+
+* add older powerof3 members ([f785a3e](https://github.com/alandtse/CommonLibSSE-NG/commit/f785a3e156476c95d048729a2f514d6daa90c0d5))
+* define SeenData and cell max heights ([#687](https://github.com/alandtse/CommonLibSSE-NG/issues/687)) ([5066e17](https://github.com/alandtse/CommonLibSSE-NG/commit/5066e173003759858d6c603f215f45daa78cebef))
+* havok stuff ([9488b24](https://github.com/alandtse/CommonLibSSE-NG/commit/9488b245c966cda31522db928886c36e8f1d36dd))
+* misc havok RE ([14ed30d](https://github.com/alandtse/CommonLibSSE-NG/commit/14ed30dddcd55c79ef9ea5e5bc3db38629c82e02))
+* misc havok RE ([73e79f3](https://github.com/alandtse/CommonLibSSE-NG/commit/73e79f33a014fdfebbfaee1c8e51ef7f8c8415dc))
+* misc RE ([49e0c1c](https://github.com/alandtse/CommonLibSSE-NG/commit/49e0c1c212d23898315fad80aea81c70e938bf30))
+* RE BSTasklet, use REX in some classes ([6910220](https://github.com/alandtse/CommonLibSSE-NG/commit/69102202fc37259bc3322a6c071f4a9099ff1ca0))
+* RE CellMopp and related ([9e04607](https://github.com/alandtse/CommonLibSSE-NG/commit/9e04607e43b2fb7d03d27872e0415ade630e5ce7))
+* RE some Ni stuff ([04d54fa](https://github.com/alandtse/CommonLibSSE-NG/commit/04d54fa0e193b2415679b15459686f3bb23a3ee5))
+* sync powerof3 dev ([#689](https://github.com/alandtse/CommonLibSSE-NG/issues/689)) ([081faf8](https://github.com/alandtse/CommonLibSSE-NG/commit/081faf80e878fb808ac8b37d048310d4c8e0921b))
+* sync powerof3 dev helpers ([ed5bff0](https://github.com/alandtse/CommonLibSSE-NG/commit/ed5bff0690a4bc75f5d97b7077e1158bb3a887d0))
+* TESTrapListener and related ([791e21c](https://github.com/alandtse/CommonLibSSE-NG/commit/791e21c167f39e0c5f54aa6910a108a6278ff7ff))
+
+### Bug Fixes
+
+* add SE ids for barter and weapon damage ([#688](https://github.com/alandtse/CommonLibSSE-NG/issues/688)) ([0056e2b](https://github.com/alandtse/CommonLibSSE-NG/commit/0056e2b5fc1de78925c1fe431f72e6f1eef489f1))
+* correct HandleHits parameter type ([#698](https://github.com/alandtse/CommonLibSSE-NG/issues/698)) ([ee7f0eb](https://github.com/alandtse/CommonLibSSE-NG/commit/ee7f0eb43a875f3d8bcefddae3ccb58b5d358ab7))
+* correct hkbCharacterSetup and bhkPCollisionObject ([9e36d41](https://github.com/alandtse/CommonLibSSE-NG/commit/9e36d41036e6faddeea48103b5e2005f3cde3faa))
+* correct hkbProjectStringData paths ([#691](https://github.com/alandtse/CommonLibSSE-NG/issues/691)) ([f763172](https://github.com/alandtse/CommonLibSSE-NG/commit/f763172f2e36a3090c03e72bc1f8da4f0ba32fcb))
+* minor fixes ([db72144](https://github.com/alandtse/CommonLibSSE-NG/commit/db721442b57943053d2d2964b412ba6631f38a2b))
+* minor issues ([441a9d0](https://github.com/alandtse/CommonLibSSE-NG/commit/441a9d0be504d1f840ff38f99bc5d3b095082bd5))
+* NiStringsExtraData funcs ([12ee112](https://github.com/alandtse/CommonLibSSE-NG/commit/12ee112b2a05644928e5517bf9b75245870648a3))
+* override ZoneEntry::Run in TrapEntry ([cfba541](https://github.com/alandtse/CommonLibSSE-NG/commit/cfba54109b5ce312f3cb1d5689fffc812e695c58))
+* remove duplicate FlashHUDMeter ([275a00e](https://github.com/alandtse/CommonLibSSE-NG/commit/275a00e370f699e64348ff5eaaa149a7152f7435))
+* remove duplicate Stagger func ([44ed662](https://github.com/alandtse/CommonLibSSE-NG/commit/44ed66263748a931bb959349ad1fc11ba2cd7dc3))
+* some includes ([aa0f278](https://github.com/alandtse/CommonLibSSE-NG/commit/aa0f2786387a7bcad633bea69d016806a4de38bd))
+* some wrong IDs ([5266eea](https://github.com/alandtse/CommonLibSSE-NG/commit/5266eea6c1671d30028fa0dba9872dcd0de81711))
+
+### Code Refactoring
+
+* adopt powerof3 names and members ([bc1e3d9](https://github.com/alandtse/CommonLibSSE-NG/commit/bc1e3d95aaf77db0485867f0421f9cc0f15de626))
+* drop duplicate wrappers, as po3 did ([7ed180a](https://github.com/alandtse/CommonLibSSE-NG/commit/7ed180a97b4e4fa284a76dcc4a8fa1317a1862f0))
+* name NiCollisionObject slots 27-29 ([791af94](https://github.com/alandtse/CommonLibSSE-NG/commit/791af94f01a9f80277a323abd4034f5a05b5d4e5))
+
 ## [22.8.1](https://github.com/alandtse/CommonLibSSE-NG/compare/v22.8.0...v22.8.1) (2027-01-01)
 
 ### Bug Fixes
