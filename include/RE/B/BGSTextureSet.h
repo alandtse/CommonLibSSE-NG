@@ -36,6 +36,31 @@ namespace RE
 			};
 		};
 
+		// TXST record order, which differs from the slot order BSTextureSet's virtuals take
+		struct Textures
+		{
+			enum Texture : std::uint32_t
+			{
+				kDiffuse = 0,
+				kNormal,
+				kGloss = kNormal,
+				kEnvironmentMask,
+				kSubsurfaceTint = kEnvironmentMask,
+				kGlowMap,
+				kDetailMap = kGlowMap,
+				kHeight,
+				kEnvironment,
+				kMultilayer,
+				kBacklightMask,
+				kSpecular = kBacklightMask,
+				kUnused08,
+				kUsedTotal = kUnused08,
+
+				kTotal
+			};
+		};
+		using Texture = Textures::Texture;
+
 		~BGSTextureSet() override;  // 00
 
 		// override (TESBoundObject)

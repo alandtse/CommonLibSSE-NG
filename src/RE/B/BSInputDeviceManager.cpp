@@ -7,6 +7,8 @@
 #include "RE/B/BSWin32KeyboardDevice.h"
 #include "RE/B/BSWin32MouseDevice.h"
 #include "RE/B/BSWin32VirtualKeyboardDevice.h"
+#include "RE/M/Misc.h"
+#include "RE/S/Setting.h"
 
 namespace RE
 {
@@ -83,6 +85,12 @@ namespace RE
 
 	bool BSInputDeviceManager::IsGamepadEnabled()
 	{
+		if (REL::Module::IsVR()) {
+			const auto setting = GetINISetting("bUsingMotionControllers:VRInput");
+			if (setting && setting->GetBool()) {
+				return false;
+			}
+		}
 		auto handler = GetGamepadHandler();
 		return handler && handler->GetRuntimeData().currentPCGamePadDelegate && handler->GetRuntimeData().currentPCGamePadDelegate->IsEnabled();
 	}
