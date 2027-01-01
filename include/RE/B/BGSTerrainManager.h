@@ -168,10 +168,11 @@ namespace RE
 		BSTArray<BGSTerrainNode*> immediateUpdates;      // 80
 		BSSpinLock                immediateUpdateLock;   // 98
 		std::uint64_t             unkA0;                 // A0
-		std::uint64_t             unkA8;                 // A8
-		std::uint64_t             unkB0;                 // B0
-		std::uint64_t             unkB8;                 // B8
-		std::uint64_t             unkC0;                 // C0
+		std::uint32_t             unkA8;                 // A8
+		std::uint32_t             nodePoolCount;         // AC
+		BGSTerrainNode*           nodePool;              // B0
+		BGSTerrainNode*           nextFreeNode;          // B8
+		BGSTerrainNode*           nodePoolEnd;           // C0
 		std::uint64_t             unkC8;                 // C8
 	};
 	static_assert(sizeof(BGSTerrainManager) == 0xD0);

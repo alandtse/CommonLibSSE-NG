@@ -22,8 +22,13 @@ namespace RE
 		// VR members; the accessor is always valid because the class only exists on VR
 		struct VR_RUNTIME_DATA
 		{
-			std::uint64_t unk_60;  // 60
-			std::uint64_t unk_68;  // 68
+			float        teleportStartTime;      // 60
+			float        lastTeleportEndTime;    // 64
+			float        autoTeleportNextDelay;  // 68
+			bool         autoTeleportEnabled;    // 6C
+			bool         autoTeleportFired;      // 6D
+			bool         teleportActive;         // 6E
+			std::uint8_t pad6F;                  // 6F
 		};
 		VR_ONLY_POINTER_ACCESSOR(VR_RUNTIME_DATA, GetVRRuntimeData, 0x60);
 #	ifdef EXCLUSIVE_SKYRIM_VR

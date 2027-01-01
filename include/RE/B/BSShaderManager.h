@@ -152,7 +152,7 @@ namespace RE
 			// members
 			ShadowSceneNode*     shadowSceneNode[4];                      // 000
 			float                timerValues[BSShaderTimerMode::kTotal];  // 020
-			NiColorA             loadedRange;                             // 034
+			NiColorA             loadedRange;                             // 034 - not a color: cell center x, y, half width, half height
 			bool                 interior;                                // 044
 			bool                 liteBrite;                               // 045
 			bool                 characterLightEnabled;                   // 046

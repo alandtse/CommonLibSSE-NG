@@ -158,7 +158,7 @@ namespace RE
 			Init(a_device, a_id, a_value, a_duration, ""sv);
 			if SKYRIM_REL_CONSTEXPR (REL::Module::IsVR()) {
 				if (auto vr = AsVRWandEvent()) {
-					vr->unkVR28 = a_vrArg;
+					vr->trackedDeviceIndex = a_vrArg;
 				}
 			}
 		}
@@ -168,7 +168,7 @@ namespace RE
 			Init(a_device, a_id, a_value, a_duration, a_userEvent);
 			if SKYRIM_REL_CONSTEXPR (REL::Module::IsVR()) {
 				if (auto vr = AsVRWandEvent()) {
-					vr->unkVR28 = a_vrArg;
+					vr->trackedDeviceIndex = a_vrArg;
 				}
 			}
 		}
