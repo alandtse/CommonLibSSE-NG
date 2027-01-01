@@ -84,7 +84,7 @@ namespace RE
 	{
 	public:
 		// Takes a navmesh by value: the engine releases the argument before returning.
-		void                                   AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
+		std::uint32_t                          AddNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
 		void                                   RemoveNavMesh(BSTSmartPointer<NavMesh> a_navMesh);
 		void                                   RemoveNavMeshAt(std::uint32_t a_index);
 		[[nodiscard]] BSTSmartPointer<NavMesh> FindNavMesh(FormID a_formID);

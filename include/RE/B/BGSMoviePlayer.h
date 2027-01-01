@@ -32,7 +32,7 @@ namespace RE
 		float         GetScreenHeight() override;        // 0A
 		bool          IsRendererInsideFrame() override;  // 0B
 		std::uint64_t GetMainThreadID() override;        // 0C
-		bool          Unk_0D(void) override;             // 0D
+		bool          Unk_0D(bool a_arg1) override;      // 0D
 
 		// members
 		std::uint8_t  unkB8;  // B8
