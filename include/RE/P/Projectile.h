@@ -24,6 +24,7 @@ namespace RE
 	class bhkSimpleShapePhantom;
 	class BGSMaterialType;
 	class CombatController;
+	class hkpAllCdPointTempCollector;
 	class MagicItem;
 	class NiLight;
 	class QueuedFile;
@@ -227,7 +228,7 @@ namespace RE
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL std::uint32_t GetCollisionGroup();                                                                                                                                               // SE/AE 0xBB, VR 0xBC
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bhkShape*     GetCollisionShape();                                                                                                                                               // SE/AE 0xBC, VR 0xBD
 		SKYRIM_REL_VR_VIRTUAL ImpactData*                 AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7);  // SE/AE 0xBD, VR 0xBE
-		SKYRIM_REL_VR_VIRTUAL bool                        HandleHits(hkpCollidable* a_collidable);                                                                                                                           // SE/AE 0xBE, VR 0xBF
+		SKYRIM_REL_VR_VIRTUAL bool                        HandleHits(hkpAllCdPointTempCollector* a_collector);                                                                                                               // SE/AE 0xBE, VR 0xBF
 		SKYRIM_REL_VR_VIRTUAL void                        OnTriggerEnter();                                                                                                                                                  // SE/AE 0xBF, VR 0xC0 - { return; }
 		SKYRIM_REL_VR_VIRTUAL void                        Handle3DLoaded();                                                                                                                                                  // SE/AE 0xC0, VR 0xC1
 		[[nodiscard]] SKYRIM_REL_VR_VIRTUAL bool          ShouldUseDesiredTarget();                                                                                                                                          // SE/AE 0xC1, VR 0xC2 - { return 0; }

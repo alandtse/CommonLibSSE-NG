@@ -41,7 +41,7 @@ namespace RE
 		bool        GetKillOnCollision() override;                                                                                                                                              // B8 - { return 0; }
 		bhkShape*   GetCollisionShape() override;                                                                                                                                               // BC
 		ImpactData* AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override;  // BD
-		bool        HandleHits(hkpCollidable* a_collidable) override;                                                                                                                           // BE
+		bool        HandleHits(hkpAllCdPointTempCollector* a_collector) override;                                                                                                               // BE
 		void        Handle3DLoaded() override;                                                                                                                                                  // C0
 #endif
 
