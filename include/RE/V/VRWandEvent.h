@@ -7,7 +7,7 @@ namespace RE
 	class VRWandEvent : public IDEvent
 	{
 	public:
-		std::int32_t  trackedDeviceIndex;  // 28 - same as BSOpenVRControllerDevice+0x124
+		std::int32_t  trackedDeviceIndex;  // 28 - same as BSTrackedControllerDevice::trackedDeviceIndex (+0x7C)
 		std::uint32_t padVR2C;             // 2C
 
 		[[nodiscard]] VRWandEvent* AsVRWandEvent() noexcept
