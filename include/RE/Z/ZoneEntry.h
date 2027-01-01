@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSPointerHandle.h"
 #include "RE/B/bhkTTNode.h"
 
 namespace RE
@@ -15,8 +16,8 @@ namespace RE
 		~ZoneEntry() override;  // 00 - deletes the targets
 
 		// add
-		virtual TargetEntry* AddTarget(const ObjectRefHandle& a_target, hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_isNew);  // 01 - finds by handle or allocates
-		virtual void         Update(bool& a_expired);                                                                                        // 02 - { return; }
+		virtual TargetEntry* AddTarget(ObjectRefHandle a_targetRef, const hkpCollidable* a_collidable, std::uint32_t a_flags, bool& a_created);  // 01 - finds by handle or allocates
+		virtual void         Run(bool& a_needsCleanup);                                                                                          // 02 - { return; }
 
 		// members
 		TargetEntry* targets;  // 28 - owned list

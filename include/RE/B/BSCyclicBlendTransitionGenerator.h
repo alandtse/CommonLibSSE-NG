@@ -1,48 +1,67 @@
 #pragma once
 
 #include "RE/H/hkbBlendingTransitionEffect.h"
+#include "RE/H/hkbEventProperty.h"
 #include "RE/H/hkbGenerator.h"
 
 namespace RE
 {
+	class hkbBlenderGenerator;
+
 	// Ported from https://github.com/adamhynek/activeragdoll (GPL-3.0). Its own
-	// inline comment for crossBlendEventId (0x64) doesn't reproduce its own
-	// confirmed offsetof(state)==0xA8 anchor; 0x68 (computed here) does.
+	// inline comment for eventToCrossBlend (0x64) doesn't reproduce its own
+	// confirmed offsetof(currentMode)==0xA8 anchor; 0x68 (computed here) does.
 	class BSCyclicBlendTransitionGenerator : public hkbGenerator
 	{
 	public:
 		inline static constexpr auto RTTI = RTTI_BSCyclicBlendTransitionGenerator;
 		inline static constexpr auto VTABLE = VTABLE_BSCyclicBlendTransitionGenerator;
 
-		enum class State : std::int8_t
+		enum class CurrentBlendMode : std::int8_t
 		{
-			kInvalid = -1,
-			kNone = 0,
-			kFreeze = 1,
-			kCrossBlend = 2,
-			kCrossBlendStart = 3,
+			kInactive = -1,
+			kDefault = 0,
+			kFrozen = 1,
+			kBlending = 2,
+			kWaitingForBlending = 3
 		};
 
+		~BSCyclicBlendTransitionGenerator() override;  // 00
+
+		// override (hkbGenerator)
+		const hkClass* GetClassType() const override;                                                                                                                              // 01
+		void           Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void           Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void           HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                 // 06
+		void           Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		std::int32_t   GetMaxNumChildren(GetChildrenFlagBits a_flags) override;                                                                                                    // 08
+		void           GetChildren(GetChildrenFlagBits a_flags, ChildrenInfo& a_childrenInfo) override;                                                                            // 09
+		bool           IsValid(hkStringPtr& a_errorString) const override;                                                                                                         // 0A
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		void           Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool           CanRecycleOutput() const override;                                                                                                                          // 18 - { return currentMode != kBlending; }
+		void           UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
+
 		// members
-		std::uint32_t                unk48;                     // 48
-		std::uint32_t                pad4C;                     // 4C
-		hkbGenerator*                generator;                 // 50
-		std::uint32_t                freezeEventId;             // 58
-		std::uint32_t                pad5C;                     // 5C
-		std::uint64_t                unk60;                     // 60
-		std::uint32_t                crossBlendEventId;         // 68
-		std::uint32_t                pad6C;                     // 6C
-		std::uint64_t                unk70;                     // 70
-		float                        blendParameter;            // 78
-		float                        transitionDuration;        // 7C
-		std::uint8_t                 unk80;                     // 80
-		std::uint8_t                 pad81[3];                  // 81
-		std::uint32_t                pad84;                     // 84
-		std::uint64_t                unk88;                     // 88
-		hkbGenerator*                clonedGenerator;           // 90
-		std::uint64_t                unk98;                     // 98
-		hkbBlendingTransitionEffect* blendingTransitionEffect;  // A0
-		State                        state;                     // A8
+		std::uint64_t                           pad48;                       // 48
+		hkbGenerator*                           blenderGenerator;            // 50
+		hkbEventProperty                        eventToFreezeBlendValue;     // 58
+		hkbEventProperty                        eventToCrossBlend;           // 68
+		float                                   blendParameter;              // 78
+		float                                   transitionDuration;          // 7C
+		hkbBlendingTransitionEffect::BlendCurve blendCurve;                  // 80
+		std::uint8_t                            pad81;                       // 81
+		std::uint16_t                           pad82;                       // 82
+		std::uint32_t                           pad84;                       // 84
+		std::uint64_t                           pad88;                       // 88
+		hkbBlenderGenerator*                    transitionBlenderGenerator;  // 90
+		std::uint64_t                           pad98;                       // 98
+		hkbBlendingTransitionEffect*            transitionEffect;            // A0
+		CurrentBlendMode                        currentMode;                 // A8
+		std::uint8_t                            padA9;                       // A9
+		std::uint16_t                           padAA;                       // AA
+		std::uint32_t                           padAC;                       // AC
 	};
-	static_assert(offsetof(BSCyclicBlendTransitionGenerator, state) == 0xA8);
+	static_assert(offsetof(BSCyclicBlendTransitionGenerator, currentMode) == 0xA8);
+	static_assert(sizeof(BSCyclicBlendTransitionGenerator) == 0xB0);
 }

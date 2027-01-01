@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class hkSerializableCinfo;
 	class bhkRigidBodyT : bhkRigidBody
 	{
 	public:
@@ -20,7 +21,7 @@ namespace RE
 		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;                                 // 17
 		void          LoadBinary(NiStream& a_stream) override;                                           // 18
 		void          SaveBinary(NiStream& a_stream) override;                                           // 1B
-		void          Unk_31(void* a_cinfo) override;                                                    // 31
+		void          PostInit(const hkSerializableCinfo& a_cinfo) override;                             // 31
 		hkVector4&    GetPosition(hkVector4& a_outPosition) override;                                    // 33
 		hkQuaternion& GetRotation(hkQuaternion& a_outRotation) override;                                 // 34
 		void          SetPosition(hkVector4& a_position) override;                                       // 35

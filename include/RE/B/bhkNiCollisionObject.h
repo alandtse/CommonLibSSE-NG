@@ -1,12 +1,13 @@
 #pragma once
 
+#include "RE/H/hkpMotion.h"
 #include "RE/N/NiCollisionObject.h"
+#include "RE/N/NiPoint3.h"
 #include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
 	class bhkWorldObject;
-	class NiPoint3;
 
 	class bhkNiCollisionObject : public NiCollisionObject
 	{
@@ -25,6 +26,7 @@ namespace RE
 			kUseVelocity = 1 << 5,
 			kReset = 1 << 6,
 			kSyncOnUpdate = 1 << 7,
+			kBlendPos = 1 << 8,
 			kAnimTargeted = 1 << 10,
 			kDismemberLimb = 1 << 11
 		};
@@ -41,16 +43,16 @@ namespace RE
 		bool                  IsEqual(NiObject* a_object) override;                // 1C
 		void                  SetSceneGraphObject(NiAVObject* a_object) override;  // 25
 		void                  UpdateWorldData(NiUpdateData& a_data) override;      // 26
-		void                  Unk_27(void) override;                               // 27 - { return; }
+		void                  RecreateWorldData() override;                        // 27 - { return; }
 
 		// add
-		virtual NiPoint3& Unk_2A(NiPoint3& a_out);  // 2A
-		virtual void      Unk_2B(void) = 0;         // 2B
-		virtual void      Unk_2C(void) = 0;         // 2C
-		virtual void      Unk_2D(void) = 0;         // 2D
-		virtual void      Unk_2E(void) = 0;         // 2E
-		virtual bool      Unk_2F(void);             // 2F
-		virtual bool      Unk_30(void);             // 30 - { return 1; }
+		virtual NiPoint3 GetVelocity();                                                                             // 2A - { return NiPoint3::Zero(); }
+		virtual void     hktoNiTransform() = 0;                                                                     // 2B
+		virtual void     NitohkTransform() = 0;                                                                     // 2C
+		virtual void     ClearVelocities() = 0;                                                                     // 2D
+		virtual void     SetMotionType(hkpMotion::MotionType a_type, bhkWorldObject* a_body, bool a_activate) = 0;  // 2E
+		virtual bool     QKeyframe();                                                                               // 2F
+		virtual bool     Unk_30(void);                                                                              // 30 - { return 1; }
 
 		// members
 		REX::TEnumSet<Flag, std::uint32_t> flags;  // 18

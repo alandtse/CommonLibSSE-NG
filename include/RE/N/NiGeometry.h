@@ -39,6 +39,14 @@ namespace RE
 		bool          IsEqual(NiObject* a_object) override;                // 1C
 		void          ProcessClone(NiCloningProcess& a_cloning) override;  // 1D
 
+		// override (NiAVObject)
+		SKYRIM_REL_VR_VIRTUAL void AttachProperty(NiAlphaProperty* a_property);                                                        // 27, 28
+		SKYRIM_REL_VR_VIRTUAL void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);  // 2B, 2C
+		SKYRIM_REL_VR_VIRTUAL void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                                     // 2C, 2D
+		SKYRIM_REL_VR_VIRTUAL void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                             // 2D, 2E
+		SKYRIM_REL_VR_VIRTUAL void UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                                // 2E, 2F
+		SKYRIM_REL_VR_VIRTUAL void UpdateWorldBound();                                                                                 // 2F, 30
+
 		// override (NiObject)
 		NiGeometry* AsNiGeometry() { return nullptr; }                             // 0D
 		void        PostLinkObject([[maybe_unused]] NiStream& a_stream) override;  // 1E

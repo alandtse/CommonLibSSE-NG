@@ -882,7 +882,7 @@ namespace RE
 		[[nodiscard]] NiPointer<Actor>         GetActorDoingPlayerCommand() const;
 		[[nodiscard]] float                    GetArmorValue(InventoryEntryData* a_form);
 		[[nodiscard]] float                    GetDamage(InventoryEntryData* a_form);
-		float                                  GetEquippedWeaponsDamage();
+		float                                  GetInventoryDisplayDamage();
 		[[nodiscard]] NiPointer<TESObjectREFR> GetGrabbedRef(VR_DEVICE a_device = VR_DEVICE::kLeftController);
 		[[nodiscard]] std::int32_t             GetItemCount(TESBoundObject* a_object);
 		[[nodiscard]] std::uint32_t            GetNumTints(std::uint32_t a_tintType);

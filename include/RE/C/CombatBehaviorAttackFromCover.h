@@ -1,18 +1,19 @@
 #pragma once
 
 #include "RE/A/AITimer.h"
-#include "RE/C/CombatObject.h"
+#include "RE/C/CombatBehavior.h"
+#include "RE/C/CombatPath.h"
 #include "RE/N/NiSmartPointer.h"
 
 namespace RE
 {
-	class CombatBehaviorAttackFromCover
+	class CombatBehaviorAttackFromCover : public CombatBehaviorAction
 	{
 	public:
 		// members
-		AITimer                 timer00;   // 00
-		AITimer                 timer08;   // 08
-		NiPointer<CombatObject> object10;  // 10
+		AITimer               waitTimer;    // 00
+		AITimer               attackTimer;  // 08
+		NiPointer<CombatPath> path;         // 10
 	};
 	static_assert(sizeof(CombatBehaviorAttackFromCover) == 0x18);
 }

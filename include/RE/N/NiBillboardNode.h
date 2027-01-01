@@ -40,7 +40,7 @@ namespace RE
 		bool          IsEqual(NiObject* a_object) override;               // 1C
 #ifndef SKYRIM_CROSS_VR
 		void UpdateWorldBound() override;                                                      // 2F
-		void UpdateWorldData(NiUpdateData* a_data) override;                                   // 30
+		void UpdateWorldData(NiUpdateData& a_data) override;                                   // 30
 		void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override;  // 34
 #endif
 		[[nodiscard]] FaceMode GetMode() const

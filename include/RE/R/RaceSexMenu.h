@@ -4,13 +4,14 @@
 #include "RE/B/BSTArray.h"
 #include "RE/I/IMenu.h"
 #include "RE/M/MenuEventHandler.h"
-#include "RE/R/RaceMenuSlider.h"
 #include "RE/R/RaceSexCamera.h"
 #include "RE/S/Sexes.h"
 #include "REL/RuntimeDataAccessors.h"
 
 namespace RE
 {
+	class TESRace;
+
 	// menuDepth = 3
 	// flags = kPausesGame | kUsesMenuContext | kRequiresUpdate | kTopmostRenderedMenu | kUpdateUsesCursor
 	// context = kItemMenu
@@ -24,27 +25,77 @@ namespace RE
 	{
 	public:
 		inline static constexpr auto      RTTI = RTTI_RaceSexMenu;
+		inline static constexpr auto      VTABLE = VTABLE_RaceSexMenu;
 		constexpr static std::string_view MENU_NAME = "RaceSex Menu";
+
+		// RaceSexMenu::RUNTIME_DATA::sliderData element. No RTTI (POD); verified
+		// against SkyrimSE.exe: sizeof 0x138, index at +0x124, +0x130 is float
+		// (not uint32) with a ~FLT_MAX sentinel for "unset".
+		struct MorphSlider
+		{
+			enum
+			{
+				kTypeHeadPart = 0,
+				kTypeMorph,
+				kTypeDoubleMorph,
+				kTypePreset,
+				kTypeTintingMask,
+				kTypeHairColorPreset,
+				kTypeUnk6,
+				kTypeUnused7,
+				kTypeMask,
+				kTypeMaskColor,
+				kTypeFaceDetails
+			};
+
+			float         min;                // 000
+			float         max;                // 004
+			float         position;           // 008
+			float         interval;           // 00C
+			std::uint32_t filterFlag;         // 010
+			std::uint32_t type;               // 014
+			const char*   text;               // 018
+			char          callbackName[260];  // 020
+			std::uint32_t index;              // 124 - index into the associated head-part list
+			std::uint32_t sliderID;           // 128
+			std::uint32_t unk12C;             // 12C
+			float         value;              // 130 - selected value; ~FLT_MAX sentinel when unset
+			std::uint8_t  unk134;             // 134
+			std::uint8_t  pad135[3];          // 135
+		};
+		static_assert(sizeof(MorphSlider) == 0x138);
+
+		// One race+sex slider set. Stride 0x28 verified against SkyrimSE.exe.
+		struct RaceAndSliderSet
+		{
+			TESRace*              race;         // 00
+			BSTArray<MorphSlider> sliders;      // 08
+			bool                  initialized;  // 20
+			std::uint8_t          modified;     // 21 - set to 1 after any slider in this set is changed
+			std::uint16_t         pad22;        // 22
+			std::uint32_t         pad24;        // 24
+		};
+		static_assert(sizeof(RaceAndSliderSet) == 0x28);
 
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                                                \
-	BSTArray<BGSHeadPart*>            headParts[7];  /* 000 */                              \
-	RaceSexCamera                     camera;        /* 0A8 */                              \
-	BSTArray<RaceComponent>           sliderData[2]; /* 100 */                              \
-	BSTArray<void*>                   unk170;        /* 130 */                              \
-	std::uint32_t                     raceIndex;     /* 148 - index into sliderData[sex] */ \
-	std::uint32_t                     pad18C;        /* 14C */                              \
-	std::uint32_t                     unk190;        /* 150 */                              \
-	std::uint32_t                     unk194;        /* 154 */                              \
-	REX::TEnumSet<SEX, std::uint32_t> sex;           /* 158 */                              \
-	std::uint16_t                     unk19C;        /* 15C */                              \
-	std::uint8_t                      unk19E;        /* 15E */                              \
-	std::uint8_t                      unk19F;        /* 15F */                              \
-	std::uint8_t                      unk1A0;        /* 160 */                              \
-	std::uint8_t                      unk1A1;        /* 161 */                              \
-	std::uint16_t                     unk1A2;        /* 162 */                              \
-	std::uint32_t                     unk1A4;        /* 164 */
+#define RUNTIME_DATA_CONTENT                                                                  \
+	BSTArray<BGSHeadPart*>            headParts[7];    /* 000 */                              \
+	RaceSexCamera                     camera;          /* 0A8 */                              \
+	BSTArray<RaceAndSliderSet>        sliderData[2];   /* 100 */                              \
+	BSTArray<void*>                   unk170;          /* 130 */                              \
+	std::uint32_t                     currentRace;     /* 148 - index into sliderData[sex] */ \
+	std::uint32_t                     headPresetIndex; /* 14C */                              \
+	std::uint32_t                     unk190;          /* 150 */                              \
+	std::uint32_t                     unk194;          /* 154 */                              \
+	REX::TEnumSet<SEX, std::uint32_t> sex;             /* 158 */                              \
+	std::uint16_t                     unk19C;          /* 15C */                              \
+	std::uint8_t                      unk19E;          /* 15E */                              \
+	std::uint8_t                      unk19F;          /* 15F */                              \
+	std::uint8_t                      unk1A0;          /* 160 */                              \
+	std::uint8_t                      unk1A1;          /* 161 */                              \
+	std::uint16_t                     unk1A2;          /* 162 */                              \
+	std::uint32_t                     unk1A4;          /* 164 */
             RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x168);
@@ -54,30 +105,30 @@ namespace RE
 		// and VR also has no counterpart of unk19F.
 		struct VR_RUNTIME_DATA
 		{
-#define VR_RUNTIME_DATA_CONTENT                                                             \
-	BSTArray<BGSHeadPart*>            headParts[7];  /* 000 */                              \
-	BSTArray<RaceComponent>           sliderData[2]; /* 0A8 */                              \
-	BSTArray<void*>                   unk170;        /* 0D8 */                              \
-	std::uint32_t                     raceIndex;     /* 0F0 - index into sliderData[sex] */ \
-	std::uint32_t                     pad18C;        /* 0F4 */                              \
-	std::uint32_t                     unk190;        /* 0F8 */                              \
-	std::uint32_t                     unk194;        /* 0FC */                              \
-	REX::TEnumSet<SEX, std::uint32_t> sex;           /* 100 */                              \
-	std::uint16_t                     unk19C;        /* 104 */                              \
-	std::uint8_t                      unk19E;        /* 106 */                              \
-	std::uint8_t                      unk1A0;        /* 107 */                              \
-	std::uint8_t                      unk1A1;        /* 108 */                              \
-	std::uint8_t                      unk1A2;        /* 109 */                              \
-	std::uint8_t                      unk1A3;        /* 10A */                              \
-	std::uint8_t                      unk1A4;        /* 10B */                              \
-	std::uint8_t                      unk1A5;        /* 10C */                              \
-	std::uint8_t                      unk15D;        /* 10D */                              \
-	std::uint8_t                      pad10E[2];     /* 10E */
+#define VR_RUNTIME_DATA_CONTENT                                                               \
+	BSTArray<BGSHeadPart*>            headParts[7];    /* 000 */                              \
+	BSTArray<RaceAndSliderSet>        sliderData[2];   /* 0A8 */                              \
+	BSTArray<void*>                   unk170;          /* 0D8 */                              \
+	std::uint32_t                     currentRace;     /* 0F0 - index into sliderData[sex] */ \
+	std::uint32_t                     headPresetIndex; /* 0F4 */                              \
+	std::uint32_t                     unk190;          /* 0F8 */                              \
+	std::uint32_t                     unk194;          /* 0FC */                              \
+	REX::TEnumSet<SEX, std::uint32_t> sex;             /* 100 */                              \
+	std::uint16_t                     unk19C;          /* 104 */                              \
+	std::uint8_t                      unk19E;          /* 106 */                              \
+	std::uint8_t                      unk1A0;          /* 107 */                              \
+	std::uint8_t                      unk1A1;          /* 108 */                              \
+	std::uint8_t                      unk1A2;          /* 109 */                              \
+	std::uint8_t                      unk1A3;          /* 10A */                              \
+	std::uint8_t                      unk1A4;          /* 10B */                              \
+	std::uint8_t                      unk1A5;          /* 10C */                              \
+	std::uint8_t                      unk15D;          /* 10D */                              \
+	std::uint8_t                      pad10E[2];       /* 10E */
             VR_RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(VR_RUNTIME_DATA) == 0x110);
 		static_assert(offsetof(VR_RUNTIME_DATA, sliderData) == 0xA8);
-		static_assert(offsetof(VR_RUNTIME_DATA, raceIndex) == 0xF0);
+		static_assert(offsetof(VR_RUNTIME_DATA, currentRace) == 0xF0);
 		static_assert(offsetof(VR_RUNTIME_DATA, sex) == 0x100);
 
 		~RaceSexMenu() override;  // 00
@@ -117,7 +168,7 @@ namespace RE
 	STATIC_ASSERT_SIZE(RaceSexMenu, 0x1A8, 0x1A8, 0x160, 0x30, 0x1A8);
 #ifdef EXCLUSIVE_SKYRIM_VR
 	static_assert(offsetof(RaceSexMenu, sliderData) == 0xF8);
-	static_assert(offsetof(RaceSexMenu, raceIndex) == 0x140);
+	static_assert(offsetof(RaceSexMenu, currentRace) == 0x140);
 	static_assert(offsetof(RaceSexMenu, sex) == 0x150);
 #endif
 }

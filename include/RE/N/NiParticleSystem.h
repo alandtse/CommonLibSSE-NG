@@ -46,7 +46,7 @@ namespace RE
 		void          UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                                     // 2C
 		void          UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                             // 2D
 		void          UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                                // 2E
-		void          UpdateWorldData(NiUpdateData* a_data);                                                              // 30
+		void          UpdateWorldData(NiUpdateData& a_data);                                                              // 30
 
 		// add
 		SKYRIM_REL_VR_VIRTUAL void UpdateSystem(float a_time);     // 38 - { return NiParticleSystem::Do_UpdateSystem(a_time); }

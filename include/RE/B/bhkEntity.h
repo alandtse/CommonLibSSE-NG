@@ -18,7 +18,7 @@ namespace RE
 		void          LoadBinary(NiStream& a_stream) override;  // 18
 		void          SaveBinary(NiStream& a_stream) override;  // 1B
 		bool          RemoveFromCurrentWorld() override;        // 2A
-		void          Unk_30(void) override;                    // 30
+		void          Kill() override;                          // 30
 	};
 	static_assert(sizeof(bhkEntity) == 0x28);
 }

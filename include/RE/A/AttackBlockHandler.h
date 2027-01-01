@@ -54,6 +54,19 @@ namespace RE
 	std::uint32_t unk44;                      /* 44, 8C, BC */
 
 #if defined(ENABLE_SKYRIM_AE) || defined(SKYRIM_CROSS_VR)
+		struct AE1799_GESTURE_DATA
+		{
+			BSFixedString gestureEngageLL;     // 18
+			BSFixedString gestureEngageLR;     // 20
+			BSFixedString gestureEngageRL;     // 28
+			BSFixedString gestureEngageRR;     // 30
+			BSFixedString gesturePunchLeft;    // 38
+			BSFixedString gesturePunchRight;   // 40
+			BSFixedString gestureRaiseShield;  // 48
+			BSFixedString gestureDropShield;   // 50
+		};
+		static_assert(sizeof(AE1799_GESTURE_DATA) == 0x40);
+
 		// offsets are SE, VR, AE 1.7.99+
 		struct RUNTIME_DATA
 		{
@@ -70,6 +83,7 @@ namespace RE
 			ATTACK_BLOCK_STATE_DATA_CONTENT
 		};
 
+		RUNTIME_DATA_ACCESSOR_VERSIONED_OPTIONAL_EX(AE1799_GESTURE_DATA, GetAe1799GestureData, SKSE::RUNTIME_SSE_1_7_99, 0x18);
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(RUNTIME_DATA, GetRuntimeData, SKSE::RUNTIME_SSE_1_7_99, 0x18, 0x60, 0x58);
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(ATTACK_DATA, GetAttackData, SKSE::RUNTIME_SSE_1_7_99, 0x28, 0x70, 0x9C);
 		RUNTIME_MEMBER_ACCESSOR_VERSIONED(STATE_DATA, GetStateData, SKSE::RUNTIME_SSE_1_7_99, 0x30, 0x78, 0xA8);

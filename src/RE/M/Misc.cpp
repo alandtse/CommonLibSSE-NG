@@ -103,10 +103,4 @@ namespace RE
 		return func(a_strength, a_position, a_duration);
 	}
 
-	void FlashHUDMeter(ActorValue a_actorValue)
-	{
-		using func_t = decltype(&FlashHUDMeter);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(51907, 52845) };
-		return func(a_actorValue);
-	}
 }

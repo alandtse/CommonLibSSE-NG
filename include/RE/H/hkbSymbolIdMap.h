@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/H/hkArray.h"
+#include "RE/H/hkPointerMap.h"
 #include "RE/H/hkReferencedObject.h"
 
 namespace RE
@@ -12,9 +13,11 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkbSymbolIdMap;
 		inline static constexpr auto VTABLE = VTABLE_hkbSymbolIdMap;
 
+		~hkbSymbolIdMap() override;  // 00
+
 		// members
-		hkArray<std::int32_t> internalToExternalMap;        // 10
-		std::uint8_t          externalToInternalMap[0x10];  // 20 - hkMap<int32_t, int32_t>, not modeled as a generic type here
+		hkArray<std::int32_t>                    internalToExternalMap;  // 10
+		hkPointerMap<std::int32_t, std::int32_t> externalToInternalMap;  // 20 - key is external id + 1
 	};
 	static_assert(offsetof(hkbSymbolIdMap, internalToExternalMap) == 0x10);
 	static_assert(offsetof(hkbSymbolIdMap, externalToInternalMap) == 0x20);

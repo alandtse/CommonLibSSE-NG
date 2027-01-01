@@ -22,6 +22,7 @@ namespace RE
 			kVertexNormals_HeightMap = 1 << 0,
 			kVertexColors = 1 << 1,
 			kLayers = 1 << 2,
+			kLoaded = 1 << 3,
 			kMPCD = 1 << 10
 		};
 
@@ -65,8 +66,8 @@ namespace RE
 			// members
 			NiNode*               mesh[4];              // 0000
 			float                 heights[4][289];      // 0020
-			std::int8_t           percents[4][289][6];  // 1230
-			std::int8_t           colors[4][289][3];    // 2D48
+			std::uint8_t          percents[4][289][6];  // 1230
+			std::uint8_t          colors[4][289][3];    // 2D48
 			CHAR_NORM             normals[4][289];      // 3AD4
 			NiPointer<BSTriShape> geom[4];              // 4860
 			NiPointer<BSTriShape> border;               // 4880
@@ -79,7 +80,7 @@ namespace RE
 			std::int32_t          cellY;                // 49BC
 			float                 baseHeight;           // 49C0 - heights are relative to it
 			std::uint32_t         pad49C4;              // 49C4
-			LoadedLandData*       nextFree;             // 49C8
+			LoadedLandData*       next;                 // 49C8
 		};
 		static_assert(sizeof(LoadedLandData) == 0x49D0);
 		static_assert(offsetof(LoadedLandData, baseHeight) == 0x49C0);

@@ -22,10 +22,10 @@ namespace RE
 
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT              \
-	BSTArray<PerkData> perkData; /* 00 */ \
-	float              unk48;    /* 18 */ \
-	float              unk4C;    /* 1C */
+#define RUNTIME_DATA_CONTENT                          \
+	BSTArray<PerkData> perkData;             /* 00 */ \
+	float              storedKeyRepeatShort; /* 18 */ \
+	float              storedKeyRepeatLong;  /* 1C */
 
 			RUNTIME_DATA_CONTENT
 		};

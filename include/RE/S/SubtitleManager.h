@@ -31,9 +31,16 @@ namespace RE
 
 		void KillSubtitles()
 		{
-			using func_t = decltype(&SubtitleManager ::KillSubtitles);
+			using func_t = decltype(&SubtitleManager::KillSubtitles);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(51755, 52628) };
-			return func(this);
+			func(this);
+		}
+
+		void HideSubtitle(TESObjectREFR* a_speaker)
+		{
+			using func_t = decltype(&SubtitleManager::HideSubtitle);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(51754, 52627) };
+			func(this, a_speaker);
 		}
 
 		void AddSubtitle(TESObjectREFR* a_speaker, const char* a_subtitle, bool a_forceDisplay)
@@ -41,13 +48,6 @@ namespace RE
 			using func_t = decltype(&SubtitleManager::AddSubtitle);
 			static REL::Relocation<func_t> func{ RELOCATION_ID(51753, 52626) };
 			return func(this, a_speaker, a_subtitle, a_forceDisplay);
-		}
-
-		void RemoveSubtitle(TESObjectREFR* a_speaker)
-		{
-			using func_t = decltype(&SubtitleManager::RemoveSubtitle);
-			static REL::Relocation<func_t> func{ RELOCATION_ID(51754, 52627) };
-			return func(this, a_speaker);
 		}
 
 		// members

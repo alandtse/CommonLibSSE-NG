@@ -73,7 +73,10 @@ namespace RE
 			BSEventNotifyControl ProcessEvent(const BSSystemEvent* a_event, BSTEventSource<BSSystemEvent>* a_eventSource) override;  // 01
 
 			// members
-			std::uint64_t unk08;  // 08
+			bool          unk08;  // 08
+			std::uint8_t  pad09;  // 09
+			std::uint16_t pad0A;  // 0A
+			std::uint32_t pad0C;  // 0C
 		};
 		STATIC_ASSERT_SIZE(SystemEventAdapter, 0x10);
 
@@ -118,7 +121,7 @@ namespace RE
 	std::uint8_t  unk12B;              /* 12B */ \
 	std::uint8_t  unk12C;              /* 12C */ \
 	std::uint8_t  unk12D;              /* 12D */ \
-	std::uint8_t  unk12E;              /* 12E */ \
+	bool          runningCellTests2;   /* 12E */ \
 	std::uint8_t  unk12F;              /* 12F */ \
 	std::uint16_t unk130;              /* 130 */ \
 	std::uint8_t  unk132;              /* 132 */ \
@@ -142,7 +145,7 @@ namespace RE
 	std::uint8_t  unk135;              /* 135 */ \
 	std::uint8_t  unk136;              /* 136 */ \
 	std::uint8_t  unk137;              /* 137 */ \
-	std::uint8_t  unk138;              /* 138 */ \
+	bool          runningCellTests2;   /* 138 */ \
 	std::uint8_t  unk139;              /* 139 */ \
 	std::uint8_t  unk13A;              /* 13A */ \
 	std::uint8_t  unk13B;              /* 13B */ \

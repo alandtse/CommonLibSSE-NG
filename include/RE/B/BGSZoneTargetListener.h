@@ -17,11 +17,18 @@ namespace RE
 		virtual ~BGSZoneTargetListener();  // 00
 
 		// add
-		virtual ZoneEntry*   CreateZoneEntry(const ObjectRefHandle& a_zone, hkpCollidable* a_collidable);      // 01
-		virtual TargetEntry* CreateTargetEntry(const ObjectRefHandle& a_target, hkpCollidable* a_collidable);  // 02
+		virtual ZoneEntry*   CreateZoneEntry(ObjectRefHandle a_zoneRef, const hkpCollidable* a_collidable);      // 01
+		virtual TargetEntry* CreateTargetEntry(ObjectRefHandle a_targetRef, const hkpCollidable* a_collidable);  // 02
+
+		void RemoveZoneEntry(ZoneEntry* a_zone)
+		{
+			using func_t = decltype(&BGSZoneTargetListener::RemoveZoneEntry);
+			static REL::Relocation<func_t> func{ RELOCATION_ID(25190, 25718) };
+			func(this, a_zone);
+		}
 
 		// members
-		ZoneEntry* zoneEntries;  // 08 - owned list
+		ZoneEntry* zones;  // 08 - owned list
 	};
 	static_assert(sizeof(BGSZoneTargetListener) == 0x10);
 }

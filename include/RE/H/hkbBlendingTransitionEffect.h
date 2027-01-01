@@ -6,7 +6,9 @@
 
 namespace RE
 {
+	class hkbBehaviorGraph;
 	class hkbContext;
+	class hkbGeneratorSyncInfo;
 
 	// Ported from https://github.com/adamhynek/activeragdoll (GPL-3.0). Total size
 	// isn't asserted there either; left to natural compiler alignment.
@@ -16,36 +18,76 @@ namespace RE
 		inline static constexpr auto RTTI = RTTI_hkbBlendingTransitionEffect;
 		inline static constexpr auto VTABLE = VTABLE_hkbBlendingTransitionEffect;
 
+		enum class FlagBits
+		{
+			kNone = 0,
+			kIgnoreFromWorldFromModel = 1 << 0,
+			kSync = 1 << 1,
+			kIgnoreToWorldFromModel = 1 << 2
+		};
+
+		enum class EndMode : std::int8_t
+		{
+			kNone = 0,
+			kTransitionUntilEndOfFromGenerator = 1,
+			kCapDurationAtEndOfFromGenerator = 2
+		};
+
+		enum class BlendCurve : std::int8_t
+		{
+			kSmooth = 0,
+			kLinear = 1,
+			kLinearToSmooth = 2,
+			kSmoothToLinear = 3
+		};
+
+		~hkbBlendingTransitionEffect() override;  // 00
+
 		// override (hkbTransitionEffect)
-		bool  IsDone() override;                                     // 1C
-		void  SetFromGenerator(hkbGenerator* a_generator) override;  // 1D
-		void  SetToGenerator(hkbGenerator* a_generator) override;    // 1E
-		float Unk_1F() override;                                     // 1F
-		float Unk_20() override;                                     // 20
+		const hkClass*      GetClassType() const override;                                                                                                                              // 01
+		void                Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void                Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		void                GetChildren(GetChildrenFlagBits a_flags, ChildrenInfo& a_childrenInfo) override;                                                                            // 09
+		hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		hkReferencedObject* CreateInternalState() override;                                                                                                                             // 0D
+		void                GetInternalState(hkReferencedObject& a_internalState) const override;                                                                                       // 0E
+		void                SetInternalState(const hkReferencedObject& a_internalState) override;                                                                                       // 10
+		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool                CanRecycleOutput() const override;                                                                                                                          // 18
+		void                UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
+		bool                IsDone() override;                                                                                                                                          // 1C
+		void                SetFromGenerator(hkbGenerator* a_fromGen) override;                                                                                                         // 1D
+		void                SetToGenerator(hkbGenerator* a_toGen) override;                                                                                                             // 1E
+		float               GetFromGeneratorBlendOutTime() override;                                                                                                                    // 1F
+		float               GetToGeneratorBlendInTime() override;                                                                                                                       // 20
 
 		// add
-		virtual bool  Unk_21(const hkbContext& a_context);  // 21
-		virtual bool  Unk_22();                             // 22
-		virtual bool  Unk_23();                             // 23
-		virtual void* Unk_24(const hkbContext& a_context);  // 24
-		virtual float Unk_25();                             // 25
-		virtual bool  Unk_26();                             // 26
+		virtual bool                  IsSyncable(hkbBehaviorGraph& a_behaviorGraph);                // 21
+		virtual bool                  HasToGeneratorBeenActivatedInThisFrame() const;               // 22
+		virtual bool                  Unk_23();                                                     // 23
+		virtual hkbGeneratorSyncInfo& GetFromGeneratorSyncInfo(hkbBehaviorGraph& a_behaviorGraph);  // 24
+		virtual float                 GetTransitionDuration() const;                                // 25 - { return duration; }
+		virtual bool                  IsFirstFrame() const;                                         // 26
 
 		// members
-		float                  duration;                      // 50
-		float                  toGeneratorStartTimeFraction;  // 54
-		std::uint16_t          flags;                         // 58
-		std::uint8_t           endMode;                       // 5A
-		std::uint8_t           blendCurve;                    // 5B
-		std::uint16_t          alignmentBone;                 // 5C
-		std::uint16_t          pad5E;                         // 5E
-		hkbGenerator*          fromGenerator;                 // 60
-		hkbGenerator*          toGenerator;                   // 68
-		hkArray<hkQsTransform> worldFromModelTransforms;      // 70 - from, to, last(?)
-		float                  timeRemaining;                 // 80
-		float                  timeInTransition;              // 84
-		bool                   applySelfTransition;           // 88
-		bool                   initializeCharacterPose;       // 89
+		float                                  duration;                              // 50
+		float                                  toGeneratorStartTimeFraction;          // 54
+		REX::TEnumSet<FlagBits, std::uint16_t> flags;                                 // 58
+		EndMode                                endMode;                               // 5A
+		BlendCurve                             blendCurve;                            // 5B
+		std::uint16_t                          alignmentBone;                         // 5C
+		std::uint16_t                          pad5E;                                 // 5E
+		hkbGenerator*                          fromGenerator;                         // 60
+		hkbGenerator*                          toGenerator;                           // 68
+		hkArray<hkQsTransform>                 characterPoseAtBeginningOfTransition;  // 70 - from, to, last(?)
+		float                                  timeRemaining;                         // 80
+		float                                  timeInTransition;                      // 84
+		bool                                   applySelfTransition;                   // 88
+		bool                                   initializeCharacterPose;               // 89
+		std::uint16_t                          pad8A;                                 // 8A
+		std::uint32_t                          pad8C;                                 // 8C
 	};
 	static_assert(offsetof(hkbBlendingTransitionEffect, fromGenerator) == 0x60);
+	static_assert(sizeof(hkbBlendingTransitionEffect) == 0x90);
 }

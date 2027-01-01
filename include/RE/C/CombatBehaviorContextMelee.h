@@ -43,15 +43,15 @@ namespace RE
 		bool StartAttack();
 
 		// members
-		float                      reach;                 // 00
-		ATTACK_TYPE                attack_type;           // 04
-		AITimeStamp                finishedAttackTime;    // 08
-		uint32_t                   equipment_set;         // 0C
-		BSTArray<SetEventData>*    attackAnimationArray;  // 10
-		BSTArray<CombatAttackData> combatattackdatas;     // 18
-		float                      min_P1_len;            // 30
-		float                      attack_time_mult;      // 34
-		CombatMeleeAimController*  aim_controller;        // 38
+		float                      reach;               // 00
+		ATTACK_TYPE                attack_type;         // 04
+		AITimeStamp                finishedAttackTime;  // 08
+		uint32_t                   equipmentSet;        // 0C
+		BSTArray<SetEventData>*    attackArray;         // 10
+		BSTArray<CombatAttackData> combatattackdatas;   // 18
+		float                      maxAttackDistance;   // 30
+		float                      attack_time_mult;    // 34
+		CombatMeleeAimController*  aim_controller;      // 38
 	};
 	static_assert(sizeof(CombatBehaviorContextMelee) == 0x40);
 }

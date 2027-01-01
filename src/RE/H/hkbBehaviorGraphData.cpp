@@ -30,9 +30,9 @@ namespace RE
 	{
 		if (stringData && stringData->variableNames.data() && variableInfos.data() && variableInitialValues && !HasVariableString(a_name)) {
 			hkbVariableInfo info;
-			info.m_type = hkbVariableInfo::VariableType::VARIABLE_TYPE_BOOL;
-			info.m_role.m_role = hkbRoleAttribute::ROLE_DEFAULT;
-			info.m_role.m_flags = hkbRoleAttribute::FLAG_NONE;
+			info.type = hkbVariableInfo::VariableType::kBool;
+			info.role.role = hkbRoleAttribute::Role::kDefault;
+			info.role.flags = hkbRoleAttribute::RoleFlags::kNone;
 			stringData->variableNames.push_back(a_name);
 			variableInfos.push_back(info);
 
@@ -46,9 +46,9 @@ namespace RE
 	{
 		if (stringData && stringData->variableNames.data() && variableInfos.data() && variableInitialValues && !HasVariableString(a_name)) {
 			hkbVariableInfo info;
-			info.m_type = hkbVariableInfo::VariableType::VARIABLE_TYPE_INT32;
-			info.m_role.m_role = hkbRoleAttribute::ROLE_DEFAULT;
-			info.m_role.m_flags = hkbRoleAttribute::FLAG_NONE;
+			info.type = hkbVariableInfo::VariableType::kInt32;
+			info.role.role = hkbRoleAttribute::Role::kDefault;
+			info.role.flags = hkbRoleAttribute::RoleFlags::kNone;
 			stringData->variableNames.push_back(a_name);
 			variableInfos.push_back(info);
 
@@ -62,9 +62,9 @@ namespace RE
 	{
 		if (stringData && stringData->variableNames.data() && variableInfos.data() && variableInitialValues && !HasVariableString(a_name)) {
 			hkbVariableInfo info;
-			info.m_type = hkbVariableInfo::VariableType::VARIABLE_TYPE_REAL;
-			info.m_role.m_role = hkbRoleAttribute::ROLE_DEFAULT;
-			info.m_role.m_flags = hkbRoleAttribute::FLAG_NONE;
+			info.type = hkbVariableInfo::VariableType::kReal;
+			info.role.role = hkbRoleAttribute::Role::kDefault;
+			info.role.flags = hkbRoleAttribute::RoleFlags::kNone;
 			stringData->variableNames.push_back(a_name);
 			variableInfos.push_back(info);
 

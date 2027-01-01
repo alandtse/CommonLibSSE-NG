@@ -320,6 +320,7 @@ set(SOURCES
 	include/RE/B/BSGraphicsShapes.h
 	include/RE/B/BSGrassShaderProperty.h
 	include/RE/B/BSHandleRefObject.h
+	include/RE/B/BSIFootIkRaycastInterfaceDB.h
 	include/RE/B/BSIInputDevice.h
 	include/RE/B/BSIMusicTrack.h
 	include/RE/B/BSIMusicType.h
@@ -686,6 +687,7 @@ set(SOURCES
 	include/RE/C/CombatBehaviorAcquireResource.h
 	include/RE/C/CombatBehaviorAdvance.h
 	include/RE/C/CombatBehaviorAttackFromCover.h
+	include/RE/C/CombatBehaviorAttackLow.h
 	include/RE/C/CombatBehaviorBackoff.h
 	include/RE/C/CombatBehaviorBlock.h
 	include/RE/C/CombatBehaviorBlockAttack.h
@@ -1314,6 +1316,7 @@ set(SOURCES
 	include/RE/H/hkBallAndSocketConstraintCinfo.h
 	include/RE/H/hkBaseObject.h
 	include/RE/H/hkBaseTypes.h
+	include/RE/H/hkBitField.h
 	include/RE/H/hkClass.h
 	include/RE/H/hkClassEnum.h
 	include/RE/H/hkClassMember.h
@@ -1322,12 +1325,15 @@ set(SOURCES
 	include/RE/H/hkContactPointMaterial.h
 	include/RE/H/hkContainerAllocators.h
 	include/RE/H/hkCpuJobThreadPool.h
+	include/RE/H/hkEntityCinfo.h
 	include/RE/H/hkFinishLoadedObjectFlag.h
 	include/RE/H/hkFixedConstraintCinfo.h
+	include/RE/H/hkGenericConstraintCinfo.h
 	include/RE/H/hkJobQueue.h
 	include/RE/H/hkJobQueueHwSetup.h
 	include/RE/H/hkJobThreadPool.h
 	include/RE/H/hkLifoAllocator.h
+	include/RE/H/hkListShapeCinfo.h
 	include/RE/H/hkLocalFrame.h
 	include/RE/H/hkLocalFrameGroup.h
 	include/RE/H/hkMalleableConstraintCinfo.h
@@ -1338,6 +1344,7 @@ set(SOURCES
 	include/RE/H/hkMoppBvTreeShapeBase.h
 	include/RE/H/hkMotionState.h
 	include/RE/H/hkMultiThreadCheck.h
+	include/RE/H/hkPointerMap.h
 	include/RE/H/hkQsTransform.h
 	include/RE/H/hkQuaternion.h
 	include/RE/H/hkRagdollConstraintCinfo.h
@@ -1345,6 +1352,8 @@ set(SOURCES
 	include/RE/H/hkRefVariant.h
 	include/RE/H/hkReferencedObject.h
 	include/RE/H/hkRotation.h
+	include/RE/H/hkSerializableCinfo.h
+	include/RE/H/hkShapeCinfo.h
 	include/RE/H/hkSimpleLocalFrame.h
 	include/RE/H/hkSmallArray.h
 	include/RE/H/hkSolverAllocator.h
@@ -1355,6 +1364,7 @@ set(SOURCES
 	include/RE/H/hkThreadMemory.h
 	include/RE/H/hkTransform.h
 	include/RE/H/hkVector4.h
+	include/RE/H/hkWorldObjectCinfo.h
 	include/RE/H/hkaAnimatedReferenceFrame.h
 	include/RE/H/hkaAnimation.h
 	include/RE/H/hkaAnimationBinding.h
@@ -1371,6 +1381,7 @@ set(SOURCES
 	include/RE/H/hkbBehaviorGraphData.h
 	include/RE/H/hkbBehaviorGraphStringData.h
 	include/RE/H/hkbBindable.h
+	include/RE/H/hkbBlenderGenerator.h
 	include/RE/H/hkbBlendingTransitionEffect.h
 	include/RE/H/hkbCharacter.h
 	include/RE/H/hkbCharacterControllerSetup.h
@@ -1381,9 +1392,14 @@ set(SOURCES
 	include/RE/H/hkbContext.h
 	include/RE/H/hkbEvent.h
 	include/RE/H/hkbEventBase.h
+	include/RE/H/hkbEventProperty.h
 	include/RE/H/hkbFootIkDriver.h
+	include/RE/H/hkbFootIkDriverInfo.h
+	include/RE/H/hkbFootIkGains.h
 	include/RE/H/hkbGenerator.h
 	include/RE/H/hkbGeneratorOutput.h
+	include/RE/H/hkbHandIkDriverInfo.h
+	include/RE/H/hkbMirroredSkeletonInfo.h
 	include/RE/H/hkbModifier.h
 	include/RE/H/hkbNode.h
 	include/RE/H/hkbNodeInfo.h
@@ -1392,6 +1408,7 @@ set(SOURCES
 	include/RE/H/hkbProjectStringData.h
 	include/RE/H/hkbRagdollDriver.h
 	include/RE/H/hkbRigidBodySetup.h
+	include/RE/H/hkbRoleAttribute.h
 	include/RE/H/hkbShapeSetup.h
 	include/RE/H/hkbStateMachine.h
 	include/RE/H/hkbSymbolIdMap.h
@@ -1399,6 +1416,7 @@ set(SOURCES
 	include/RE/H/hkbVariableBindingSet.h
 	include/RE/H/hkbVariableInfo.h
 	include/RE/H/hkbVariableValueSet.h
+	include/RE/H/hkbWorldFromModelModeData.h
 	include/RE/H/hkp3AxisSweep.h
 	include/RE/H/hkpAabbPhantom.h
 	include/RE/H/hkpAction.h
@@ -1485,6 +1503,7 @@ set(SOURCES
 	include/RE/H/hkpRayShapeCollectionFilter.h
 	include/RE/H/hkpResponseModifier.h
 	include/RE/H/hkpRigidBody.h
+	include/RE/H/hkpRigidBodyCinfo.h
 	include/RE/H/hkpRootCdPoint.h
 	include/RE/H/hkpShape.h
 	include/RE/H/hkpShapeBuffer.h
@@ -2075,7 +2094,6 @@ set(SOURCES
 	include/RE/Q/QueuedFile.h
 	include/RE/Q/QuickSaveLoadHandler.h
 	include/RE/R/REFREventCallbacks.h
-	include/RE/R/RaceMenuSlider.h
 	include/RE/R/RaceSexCamera.h
 	include/RE/R/RaceSexMenu.h
 	include/RE/R/RaceSexMenuEvent.h
@@ -2753,7 +2771,6 @@ set(SOURCES
 	src/RE/H/hkReferencedObject.cpp
 	src/RE/H/hkStringPtr.cpp
 	src/RE/H/hkVector4.cpp
-	src/RE/H/hkbBehaviorGraph.cpp
 	src/RE/H/hkbBehaviorGraphData.cpp
 	src/RE/H/hkbVariableValueSet.cpp
 	src/RE/H/hkpAabbPhantom.cpp

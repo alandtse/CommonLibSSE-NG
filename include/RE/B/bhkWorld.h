@@ -8,8 +8,10 @@
 
 namespace RE
 {
+	class hkSerializableCinfo;
 	struct bhkPickData;
 	class BGSAcousticSpaceListener;
+	class bhkTrapListener;
 	class bhkIWorldStepListener;
 	class hkpSuspendInactiveAgentsUtil;
 	class NiAVObject;
@@ -26,15 +28,15 @@ namespace RE
 		~bhkWorld() override;  // 00
 
 		// override (bhkSerializable)
-		const NiRTTI* GetRTTI() const override;                                    // 02
-		void          SetReferencedObject(hkReferencedObject* a_object) override;  // 25
-		void          AdjustRefCount(bool a_increment) override;                   // 26
-		hkpWorld*     GetWorld1() override;                                        // 27 - { return referencedObject.ptr; }
-		ahkpWorld*    GetWorld2() override;                                        // 28 - { return referencedObject.ptr; }
-		void          FreeCinfo(bool a_free) override;                             // 2B
-		std::uint32_t GetCinfoSize() override;                                     // 2C - { return 0x100; }
-		void          Init(void* a_cinfo) override;                                // 2E
-		void*         CreateCinfo(bool& a_created) override;                       // 2F
+		const NiRTTI*        GetRTTI() const override;                                    // 02
+		void                 SetReferencedObject(hkReferencedObject* a_object) override;  // 25
+		void                 AdjustRefCount(bool a_increment) override;                   // 26
+		hkpWorld*            GetWorld1() override;                                        // 27 - { return referencedObject.ptr; }
+		ahkpWorld*           GetWorld2() override;                                        // 28 - { return referencedObject.ptr; }
+		void                 KillCinfo(bool a_free) override;                             // 2B
+		std::uint32_t        QCinfoSize() const override;                                 // 2C - { return 0x100; }
+		void                 Init(const hkSerializableCinfo& a_cinfo) override;           // 2E
+		hkSerializableCinfo& CreateCinfo(bool& a_created) override;                       // 2F
 
 		// add
 		virtual bool StepSimulation(std::uint32_t a_flags);                                              // 32
@@ -83,7 +85,7 @@ namespace RE
 		mutable BSReadWriteLock          stepListenerLock;           // C5A0
 		std::uint64_t                    unkC5A8;                    // C5A8
 		hkVector4                        unkC5B0;                    // C5B0
-		std::uint64_t                    unkC5C0;                    // C5C0
+		bhkTrapListener*                 trapListener;               // C5C0
 		BGSAcousticSpaceListener*        acousticSpaceListener;      // C5C8
 		hkpSuspendInactiveAgentsUtil*    suspendInactiveAgentsUtil;  // C5D0
 		std::uint32_t                    unkC5D8;                    // C5D8 - incremented per frame
